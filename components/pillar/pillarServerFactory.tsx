@@ -10,7 +10,7 @@ import type { PillarData } from "./pillarData";
 
 function getBaseUrl() {
   if (process.env.NODE_ENV === "production") return "https://lionxe.com";
-  return process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : "http://localhost:3000";
+  return process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
 }
 
 function generateOGImageURL(params: Record<string, string>) {

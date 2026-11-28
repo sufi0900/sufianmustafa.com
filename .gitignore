@@ -36,6 +36,7 @@ yarn-error.log*
 /.open-next/
 /.wrangler/
 tsconfig.tsbuildinfo
+/sufian-portfolio/
 
 # vercel
 .vercel

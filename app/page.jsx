@@ -1,7 +1,7 @@
 // app/page.jsx — Server Component (SEO + Schema Layer)
-// The client-side interactive hero lives in ./HeroClient.jsx (or ./index.jsx)
+// The client-side interactive hero lives in @/components/Hero/index
 import React from "react";
-import HeroClient from "@/components/Hero/index"; // Client-side interactive hero component
+import HeroClient from "@/components/Hero/index";
 
 function getBaseUrl() {
   if (process.env.NODE_ENV === "production") return "https://sufianmustafa.com";
@@ -16,31 +16,30 @@ function generateOGImageURL(params) {
 }
 
 export const metadata = {
-  title:
-    "Sufian Mustafa | Growth Systems Architect and LIONXE™ Creator ",
+  title: "Sufian Mustafa | Founder & AI SEO Builder",
   description:
-    "Discover how Sufian Mustafa combines systems thinking, AI-augmented engineering, & search visibility to build Do It With AI Tools & the LIONXE™ framework",
+    "Sufian Mustafa is a Founder & AI SEO Builder behind DoItWithAI.tools—shipping full-stack AI SEO software, autonomous AI agents, and forensic growth systems.",
   keywords: [
     "Sufian Mustafa",
-    "Growth Systems Architect",
+    "Founder and AI SEO Builder",
+    "AI SEO Builder",
     "Technical SEO",
-    "AI SEO",
-    "AI-Augmented Web Engineering",
-    "LIONXE Framework",
-    "DoItWithAI Tools",
-    "Next.js Developer",
-    "Content Architecture",
+    "Entity SEO",
+    "AI Search Optimization",
     "GEO Optimization",
     "AEO Strategy",
-    "Schema Markup",
-    "Enterprise Digital Auditing",
-    "Sanity CMS",
-    "Dubai Tech",
-    "GCC Digital",
+    "DoItWithAI.tools",
+    "ContentGrit",
+    "AI SaaS Builder",
+    "AI Agents",
+    "Custom AI Chatbots",
+    "Model Context Protocol",
+    "Next.js",
+    "Cloudflare Workers",
+    "Supabase",
+    "Prompt Engineering",
     "Systems Thinking",
-    "Digital Authority",
-    "Pillar Cluster Architecture",
-    "Core Web Vitals",
+    "LIONXE Framework",
   ].join(", "),
   authors: [{ name: "Sufian Mustafa", url: "https://sufianmustafa.com" }],
   creator: "Sufian Mustafa",
@@ -49,25 +48,24 @@ export const metadata = {
   metadataBase: new URL(getBaseUrl()),
 
   openGraph: {
-    title:
-      "Sufian Mustafa — Growth Systems Architect | LIONXE™ Creator",
+    title: "Sufian Mustafa — Founder & AI SEO Builder",
     description:
-      "Architects digital growth systems that compound. Technical SEO, AI-augmented web engineering, structured content, and a proprietary quality framework — proven through a live AI SEO platform and a 15-chapter enterprise audit.",
+      "Founder of DoItWithAI.tools. Learning from first principles and building real systems with AI—from full-stack AI SEO SaaS to autonomous agents and forensic audits.",
     url: getBaseUrl(),
     siteName: "Sufian Mustafa",
-    locale: "en_AE",
+    locale: "en_US",
     type: "website",
     images: [
       {
         url: generateOGImageURL({
           title: "Sufian Mustafa",
-          subtitle: "Growth Systems Architect · LIONXE™ Creator · DoItWithAI Founder",
+          subtitle: "Founder & AI SEO Builder · DoItWithAI.tools · AI Agents & Systems",
           category: "Portfolio",
           theme: "gold",
         }),
         width: 1200,
         height: 630,
-        alt: "Sufian Mustafa — Growth Systems Architect",
+        alt: "Sufian Mustafa — Founder & AI SEO Builder",
         type: "image/png",
       },
     ],
@@ -75,19 +73,18 @@ export const metadata = {
 
   twitter: {
     card: "summary_large_image",
-    title:
-      "Sufian Mustafa — Growth Systems Architect",
+    title: "Sufian Mustafa — Founder & AI SEO Builder",
     description:
-      "Combines technical SEO, AI-augmented web engineering, content architecture, and the LIONXE™ framework into digital growth systems that compound.",
+      "Founder of DoItWithAI.tools. Shipping full-stack AI SEO software, autonomous AI agents, and search-driven growth systems from first principles.",
     images: [
       generateOGImageURL({
         title: "Sufian Mustafa",
-        subtitle: "Growth Systems Architect · LIONXE™ Creator · DoItWithAI Founder",
+        subtitle: "Founder & AI SEO Builder · DoItWithAI.tools · AI Agents & Systems",
         category: "Portfolio",
         theme: "gold",
       }),
     ],
-    creator: "@sufianmustafa",
+    creator: "@SufianWebDev",
   },
 
   alternates: {
@@ -116,51 +113,52 @@ export const metadata = {
 };
 
 export default function HomePage() {
-  /* ── Schema 1: WebSite (sitelinks search box eligibility + site identity) ── */
+  const baseUrl = getBaseUrl();
+
+  /* ── Schema 1: WebSite ── */
   const webSiteSchema = {
     "@context": "https://schema.org",
     "@type": "WebSite",
+    "@id": `${baseUrl}/#website`,
     name: "Sufian Mustafa",
     alternateName: "Sufian Mustafa Portfolio",
-    url: getBaseUrl(),
+    url: baseUrl,
     description:
-      "The professional authority hub of Sufian Mustafa — Growth Systems Architect, LIONXE™ creator, and founder of DoItWithAI.tools.",
+      "Personal portfolio and build log of Sufian Mustafa — Founder & AI SEO Builder behind DoItWithAI.tools and autonomous AI systems.",
     publisher: {
-      "@type": "Person",
-      name: "Sufian Mustafa",
-    },
-    potentialAction: {
-      "@type": "SearchAction",
-      target: {
-        "@type": "EntryPoint",
-        urlTemplate: `${getBaseUrl()}/search?q={search_term_string}`,
-      },
-      "query-input": "required name=search_term_string",
+      "@id": `${baseUrl}/#person`,
     },
   };
 
-  /* ── Schema 2: Person (the primary entity — most important for AI bots) ── */
+  /* ── Schema 2: Person (primary entity for Google Knowledge Graph & LLMs) ── */
   const personSchema = {
     "@context": "https://schema.org",
     "@type": "Person",
+    "@id": `${baseUrl}/#person`,
     name: "Sufian Mustafa",
     givenName: "Sufian",
     familyName: "Mustafa",
-    jobTitle: "Growth Systems Architect",
+    jobTitle: "Founder & AI SEO Builder",
     url: "https://sufianmustafa.com",
+    email: "mailto:contact@sufianmustafa.com",
     description:
-      "A systems-focused builder combining technical SEO, AI-augmented web engineering, structured content systems, and the LIONXE™ evaluation framework to build digital authority that compounds.",
+      "Founder & AI SEO Builder creating DoItWithAI.tools, autonomous AI agents, and search-driven software systems from first principles.",
     image: generateOGImageURL({
       title: "Sufian Mustafa",
-      subtitle: "Growth Systems Architect",
+      subtitle: "Founder & AI SEO Builder",
       theme: "gold",
     }),
     sameAs: [
       "https://doitwithai.tools",
-      "https://lionxeframework.com",
-      "https://www.linkedin.com/in/sufianmustafa",
-      "https://github.com/sufianmustafa",
-      "https://dev.to/sufianmustafa",
+      "https://github.com/sufi0900",
+      "https://www.linkedin.com/in/sufian-mustafa/",
+      "https://x.com/SufianWebDev",
+      "https://dev.to/sufian",
+      "https://medium.com/@sufianmustafa0900",
+      "https://substack.com/@sufianai",
+      "https://www.youtube.com/@doitwithaitools",
+      "https://www.instagram.com/doitwithaitools/",
+      "https://linktr.ee/doitwithaitools",
     ],
     alumniOf: [
       {
@@ -184,116 +182,76 @@ export default function HomePage() {
     ],
     hasOccupation: {
       "@type": "Occupation",
-      name: "Growth Systems Architect",
+      name: "Founder & AI SEO Builder",
       description:
-        "Designing interconnected digital ecosystems that combine engineering, AI, technical SEO, structured content, research, and long-term business strategy into integrated growth systems.",
+        "Designing and shipping full-stack AI SEO software, autonomous AI agents, and search-driven content systems from first principles.",
       skills: [
-        "Growth Systems Architecture",
-        "Technical SEO Architecture",
-        "AI Search Visibility (GEO/AEO)",
-        "AI-Augmented Web Engineering",
-        "Content Systems Engineering",
-        "Enterprise Digital Auditing",
-        "LIONXE™ Framework Design",
+        "Technical SEO",
+        "AI Search Optimization (GEO / AEO)",
+        "Entity SEO & JSON-LD Schema",
+        "Full-Stack AI SaaS Development",
+        "Next.js & Cloudflare Workers",
+        "AI Agents & Autonomous Workflows",
+        "Model Context Protocol (MCP)",
         "Prompt Architecture",
-        "Information Architecture",
-        "Performance Engineering",
+        "Content Systems & Editorial Strategy",
+        "Enterprise Forensic Auditing",
       ],
     },
     knowsAbout: [
       {
         "@type": "Thing",
-        name: "Growth Systems Architecture",
+        name: "Search Engine Optimization",
+        sameAs: "https://en.wikipedia.org/wiki/Search_engine_optimization",
         description:
-          "Designing complete digital ecosystems where engineering, AI, SEO, research, content, and business strategy compound together.",
+          "Technical SEO, entity SEO, structured data (JSON-LD), Core Web Vitals, and AI search optimization (GEO/AEO).",
       },
       {
         "@type": "Thing",
-        name: "Technical SEO",
+        name: "Artificial Intelligence",
+        sameAs: "https://en.wikipedia.org/wiki/Artificial_intelligence",
         description:
-          "Crawl architecture, indexation control, Core Web Vitals, schema markup (7+ JSON-LD types), and structural search optimization.",
+          "Applied AI workflows, prompt engineering, LLM integration, and AI-assisted full-stack product development.",
       },
       {
         "@type": "Thing",
-        name: "AI Search Visibility",
+        name: "AI Agents & Autonomous Systems",
         description:
-          "GEO optimization for AI-generated answers and AEO strategy for featured snippets across ChatGPT, Perplexity, and Google AI Overviews.",
+          "Building local desktop voice agents, mobile task assistants, custom chatbots, and Model Context Protocol (MCP) platforms.",
       },
       {
         "@type": "Thing",
-        name: "AI-Augmented Web Engineering",
+        name: "Full-Stack SaaS Development",
         description:
-          "Building production web platforms using Next.js 14, React, Sanity CMS, and Tailwind CSS with AI-assisted development on a manual coding foundation.",
+          "End-to-end web software built on Next.js, React, TypeScript, Tailwind CSS, Cloudflare Workers, Supabase, and Sanity CMS.",
       },
       {
         "@type": "Thing",
-        name: "LIONXE™ Framework",
+        name: "Content Systems & Strategy",
         description:
-          "A proprietary four-gate quality standard — Logic & Longevity, Internal Optimization, Non-Negotiable Integrity, Exceptional Execution — with governing laws and a scoring engine.",
+          "AI Content Writer Studio architecture, pillar-cluster models, E-E-A-T signals, and compounding organic distribution.",
       },
       {
         "@type": "Thing",
-        name: "Enterprise Digital Auditing",
+        name: "Systems Research & Auditing",
         description:
-          "Full-system diagnostic demonstrated through a 15-chapter audit of an 87-website network covering 226,200+ URLs.",
-      },
-      {
-        "@type": "Thing",
-        name: "Content Systems Engineering",
-        description:
-          "Pillar-cluster architecture, E-E-A-T signal engineering, 8,000+ word depth standards, and topical authority design.",
-      },
-      {
-        "@type": "Thing",
-        name: "Prompt Architecture",
-        description:
-          "Designing layered, reusable prompt systems and AI workflows that produce consistent, humanized output at scale.",
+          "Forensic multi-site diagnostics (190-page, 15-chapter audit across 87 websites / 226,200+ URLs) and the LIONXE™ 4-gate standard.",
       },
     ],
     worksFor: {
       "@type": "Organization",
-      name: "WAYWE Gaming",
-    },
-    hasOfferCatalog: {
-      "@type": "OfferCatalog",
-      name: "Growth Systems Architecture & Advisory Services",
-      itemListElement: [
-        {
-          "@type": "Offer",
-          itemOffered: {
-            "@type": "Service",
-            name: "The LIONXE™ Digital Diagnostic & Architecture Audit",
-            url: "https://sufianmustafa.com/services/lionxe-audit",
-            description: "15-point root-cause technical SEO and multi-site architecture audit.",
-          },
-        },
-        {
-          "@type": "Offer",
-          itemOffered: {
-            "@type": "Service",
-            name: "Next.js AI-Search (GEO / AEO) & Systems Architecture",
-            url: "https://sufianmustafa.com/services/ai-search-architecture",
-            description: "3-6 week engineering sprint building Next.js 14 platforms optimized for ChatGPT Search, Perplexity, and Google AI Overviews.",
-          },
-        },
-        {
-          "@type": "Offer",
-          itemOffered: {
-            "@type": "Service",
-            name: "Fractional Growth Systems Architect",
-            url: "https://sufianmustafa.com/services/fractional-growth-architect",
-            description: "Executive advisory retainer for Dubai, UAE, Saudi Arabia, and global technology enterprises.",
-          },
-        },
-      ],
+      "@id": "https://doitwithai.tools/#organization",
+      name: "DoItWithAI.tools",
+      url: "https://doitwithai.tools",
     },
     founder: [
       {
         "@type": "Organization",
-        name: "Do It With AI Tools",
+        "@id": "https://doitwithai.tools/#organization",
+        name: "DoItWithAI.tools",
         url: "https://doitwithai.tools",
         description:
-          "A solo-built AI SEO platform with 8,000+ word articles, 7+ schema types, and pillar-cluster content architecture.",
+          "A solo-built AI Content Writer & SEO Studio SaaS featuring 100+ free SEO tools, credit-metered AI workflows, and search-engineered content systems.",
         foundingDate: "2025",
       },
     ],
@@ -308,48 +266,32 @@ export default function HomePage() {
     },
   };
 
-  /* ── Schema 3: Organization (the three-platform ecosystem) ── */
-  const ecosystemSchema = {
+  /* ── Schema 3: Organization + Flagship Software (DoItWithAI.tools) ── */
+  const productOrgSchema = {
     "@context": "https://schema.org",
-    "@type": "Organization",
-    name: "Sufian Mustafa Digital Ecosystem",
-    url: "https://sufianmustafa.com",
+    "@type": "SoftwareApplication",
+    "@id": "https://doitwithai.tools/#software",
+    name: "DoItWithAI.tools Studio",
+    applicationCategory: "BusinessApplication",
+    operatingSystem: "Web",
+    url: "https://doitwithai.tools",
     description:
-      "A three-platform digital ecosystem: sufianmustafa.com (authority hub), DoItWithAI.tools (live AI SEO platform), and the LIONXE™ framework (proprietary quality standard).",
-    founder: {
-      "@type": "Person",
-      name: "Sufian Mustafa",
-      url: "https://sufianmustafa.com",
+      "Full-stack AI Content Writer & SEO Studio SaaS with 100+ free SEO tools, credit-metered workflows, and editorial scoring—evolving into ContentGrit.",
+    creator: {
+      "@id": `${baseUrl}/#person`,
     },
-    subOrganization: [
-      {
-        "@type": "Organization",
-        name: "Do It With AI Tools",
-        url: "https://doitwithai.tools",
-        description: "AI SEO and AI tools platform.",
-      },
-      {
-        "@type": "Organization",
-        name: "LIONXE™ Framework",
-        url: "https://lionxeframework.com",
-        description: "Proprietary four-gate quality and auditing standard.",
-      },
-    ],
   };
 
-  /* ── Schema 4: CreativeWork (LIONXE™) ── */
+  /* ── Schema 4: CreativeWork (LIONXE™ Blueprint) ── */
   const lionxeSchema = {
     "@context": "https://schema.org",
     "@type": "CreativeWork",
     name: "LIONXE™ Framework",
-    url: "https://lionxeframework.com",
     author: {
-      "@type": "Person",
-      name: "Sufian Mustafa",
-      url: "https://sufianmustafa.com",
+      "@id": `${baseUrl}/#person`,
     },
     description:
-      "A proprietary four-gate digital quality standard — Logic & Longevity, Internal Optimization, Non-Negotiable Integrity, Exceptional Execution — with governing laws, sequential evaluation logic, and a scoring engine. Applied at enterprise scale in a 15-chapter, 87-site audit.",
+      "A four-gate digital quality and auditing methodology — Logic & Longevity, Internal Optimization, Non-Negotiable Integrity, Exceptional Execution — distilled from a 15-chapter, 87-site enterprise audit.",
     genre: "Quality Framework / Audit Methodology",
     inLanguage: "en",
     dateCreated: "2025",
@@ -364,7 +306,7 @@ export default function HomePage() {
         "@type": "ListItem",
         position: 1,
         name: "Home",
-        item: getBaseUrl(),
+        item: baseUrl,
       },
     ],
   };
@@ -373,34 +315,30 @@ export default function HomePage() {
   const webPageSchema = {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    name: "Sufian Mustafa — Growth Systems Architect",
-    url: getBaseUrl(),
+    "@id": `${baseUrl}/#webpage`,
+    name: "Sufian Mustafa — Founder & AI SEO Builder",
+    url: baseUrl,
     description:
-      "The professional authority hub of Sufian Mustafa — Growth Systems Architect, LIONXE™ creator, and founder of DoItWithAI.tools.",
+      "Personal portfolio and build log of Sufian Mustafa — Founder & AI SEO Builder behind DoItWithAI.tools and autonomous AI systems.",
     isPartOf: {
-      "@type": "WebSite",
-      name: "Sufian Mustafa",
-      url: getBaseUrl(),
+      "@id": `${baseUrl}/#website`,
     },
     about: {
-      "@type": "Person",
-      name: "Sufian Mustafa",
-      jobTitle: "Growth Systems Architect",
+      "@id": `${baseUrl}/#person`,
     },
     speakable: {
       "@type": "SpeakableSpecification",
       cssSelector: ["h1", ".hero-fade-in p"],
     },
     mainEntity: {
-      "@type": "Person",
-      name: "Sufian Mustafa",
+      "@id": `${baseUrl}/#person`,
     },
   };
 
   const structuredData = [
     ["schema-website", webSiteSchema],
     ["schema-person", personSchema],
-    ["schema-ecosystem", ecosystemSchema],
+    ["schema-product", productOrgSchema],
     ["schema-lionxe", lionxeSchema],
     ["schema-breadcrumb", breadcrumbSchema],
     ["schema-webpage", webPageSchema],

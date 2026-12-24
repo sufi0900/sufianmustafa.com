@@ -3,51 +3,50 @@
 // Keep this file lean — anything only used inside the tablet mockup
 // belongs in tabletData.js instead, so it ships only in that lazy chunk.
 
-import { Shield, SearchCheck, Lightbulb, Globe, Blocks, Cpu, Network } from "lucide-react";
+import { Shield, SearchCheck, Globe, Blocks, Cpu, Terminal } from "lucide-react";
 
 export const NAV_LINKS = [
-  { label: "Services",    href: "/services" },
+  { label: "Projects",     href: "/work" },
   { label: "Case Studies", href: "/case-studies" },
-  { label: "About",       href: "/about" },
-  { label: "LIONXE™",     href: "https://lionxeframework.com" },
-  { label: "DoItWithAI",  href: "https://doitwithai.tools" },
-  { label: "Contact",     href: "/contact" },
+  { label: "Skills",       href: "/skills" },
+  { label: "About",        href: "/about" },
+  { label: "DoItWithAI",   href: "https://doitwithai.tools" },
+  { label: "Contact",      href: "/contact" },
 ];
 
-/*  Content: 4 focused roles from Golden version.
-    Design: each role keeps its own distinct color (previous version approach). */
 export const ROLES = [
   {
-    label: "LIONXE® Framework Creator",
-    color: "#a78bfa",
-    icon: Shield,
+    label: "Founder & AI SEO Builder",
+    color: "#E3B341",
+    icon: Globe,
   },
   {
-    label: "Growth Systems Architect",
-    color: "#5271ff",
-    icon: Network,
+    label: "Full-Stack AI SaaS Builder",
+    color: "#00D9FF",
+    icon: Cpu,
   },
   {
-    label: "Search Visibility Strategist",
+    label: "AI Agent & Chatbot Developer",
+    color: "#f97316",
+    icon: Terminal,
+  },
+  {
+    label: "Technical SEO & AI Search Strategist",
     color: "#22c55e",
     icon: SearchCheck,
   },
   {
-    label: "AI-Augmented Web Systems Builder",
-    color: "#f97316",
-    icon: Cpu,
-  },
-  {
-    label: "Digital Ecosystem Founder",
-    color: "#f472b6",
-    icon: Globe,
-  },
-  {
-    label: "Structured Content Systems Designer",
+    label: "Content & Growth Systems Designer",
     color: "#facc15",
     icon: Blocks,
   },
+  {
+    label: "Systems Researcher & Framework Creator",
+    color: "#a78bfa",
+    icon: Shield,
+  },
 ];
+
 export const GOLD = "#E3B341";
 export const ACCENT_THEMES = [
   { name: "Royal Gold",    value: "#E3B341", ink: "#2E2106" },

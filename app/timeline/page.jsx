@@ -17,23 +17,22 @@ function generateOGImageURL(params) {
 }
 
 export const metadata = {
-  title:
-    "Timeline — Sufian Mustafa | BCS to LIONXE™",
+  title: "Timeline — Sufian Mustafa | Founder & AI SEO Builder",
   description:
-    "The professional timeline of Sufian Mustafa — from BCS through manual web development, AI, technical SEO, DoItWithAI.tools, enterprise auditing, and the LIONXE™ framework.",
+    "Chronological builder timeline of Sufian Mustafa — from manual web development and technical SEO through LIONXE™, Voxfolio, Bizoveya, Personal PC Control System, PC Voice Agent, and DoItWithAI.tools Studio.",
   keywords: [
     "Sufian Mustafa",
-    "Growth Systems Architect",
-    "Professional Timeline",
-    "Career History",
+    "Founder and AI SEO Builder",
+    "Builder Timeline",
+    "DoItWithAI.tools Studio",
+    "ContentGrit",
+    "PC Voice Agent",
+    "Personal PC Control System",
+    "Bizoveya",
+    "Voxfolio",
     "LIONXE Framework",
-    "DoItWithAI Tools",
-    "BCS MCS Computer Science",
-    "AI-Augmented Web Engineering",
     "Technical SEO",
-    "Enterprise Digital Audit",
-    "Dubai GCC Career",
-    "Next.js Developer",
+    "AI Agents",
   ].join(", "),
   authors: [{ name: "Sufian Mustafa", url: "https://sufianmustafa.com" }],
   creator: "Sufian Mustafa",
@@ -41,24 +40,24 @@ export const metadata = {
   formatDetection: { email: false, address: false, telephone: false },
 
   openGraph: {
-    title: "Timeline — Sufian Mustafa | BCS to LIONXE™",
+    title: "Timeline — Sufian Mustafa | Founder & AI SEO Builder",
     description:
-      "A visual timeline of every defining professional milestone — from academic foundations to a proprietary quality framework.",
+      "Every milestone from first HTML tag through technical SEO, enterprise audits, PC Voice Agent, and DoItWithAI.tools Studio.",
     url: `${getBaseUrl()}/timeline`,
     siteName: "Sufian Mustafa",
-    locale: "en_AE",
+    locale: "en_US",
     type: "profile",
     images: [
       {
         url: generateOGImageURL({
-          title: "Professional Timeline",
-          subtitle: "BCS → MCS → AI → SEO → Platform → LIONXE™",
+          title: "Builder Timeline",
+          subtitle: "HTML → SEO → LIONXE™ → PC Voice Agent → DoItWithAI Studio",
           category: "Timeline",
           theme: "gold",
         }),
         width: 1200,
         height: 630,
-        alt: "Sufian Mustafa — professional timeline",
+        alt: "Sufian Mustafa — Founder & AI SEO Builder Timeline",
         type: "image/png",
       },
     ],
@@ -66,18 +65,18 @@ export const metadata = {
 
   twitter: {
     card: "summary_large_image",
-    title: "Timeline — Sufian Mustafa | BCS to LIONXE™",
+    title: "Timeline — Sufian Mustafa | Founder & AI SEO Builder",
     description:
-      "Every milestone from BCS to the LIONXE™ framework — the path that built a Growth Systems Architect.",
+      "Every milestone from first HTML tag through PC Voice Agent and DoItWithAI.tools Studio.",
     images: [
       generateOGImageURL({
-        title: "Professional Timeline",
-        subtitle: "BCS → MCS → AI → SEO → Platform → LIONXE™",
+        title: "Builder Timeline",
+        subtitle: "HTML → SEO → LIONXE™ → PC Voice Agent → DoItWithAI Studio",
         category: "Timeline",
         theme: "gold",
       }),
     ],
-    creator: "@sufianmustafa",
+    creator: "@SufianWebDev",
   },
 
   alternates: {
@@ -100,105 +99,78 @@ export const metadata = {
 };
 
 export default function TimelinePage() {
-  /* ── Schema 1: ItemList (the timeline as a ranked list) ── */
+  const baseUrl = getBaseUrl();
+
   const timelineSchema = {
     "@context": "https://schema.org",
     "@type": "ItemList",
-    name: "Sufian Mustafa — Professional Timeline",
+    name: "Sufian Mustafa — Builder Timeline",
     description:
-      "Chronological milestones from academic foundations through platform building, enterprise auditing, and framework creation.",
-    numberOfItems: 11,
+      "Chronological milestones from computer science fundamentals and technical SEO through AI agents, desktop systems, and DoItWithAI.tools Studio.",
+    numberOfItems: 16,
     itemListOrder: "https://schema.org/ItemListOrderAscending",
     itemListElement: [
-      { "@type": "ListItem", position: 1, name: "BCS Computer Science", description: "Academic foundation in logic, mathematics, and systems thinking." },
-      { "@type": "ListItem", position: 2, name: "MCS Computer Science (AWKUM)", description: "First HTML tag in Notepad. Web fundamentals and the turning point." },
-      { "@type": "ListItem", position: 3, name: "Manual Web Development", description: "HTML, CSS, JavaScript, React, MERN, Next.js — hand-coded, no AI." },
-      { "@type": "ListItem", position: 4, name: "AI as Catalyst", description: "AI-augmented development, prompt engineering, and AI content workflows." },
-      { "@type": "ListItem", position: 5, name: "Technical SEO & Search Systems", description: "Crawl architecture, schema, keyword architecture, E-E-A-T, and content depth." },
-      { "@type": "ListItem", position: 6, name: "18-Month Isolation Grind", description: "Intense focused building — skills, platforms, and professional identity forged under pressure." },
-      { "@type": "ListItem", position: 7, name: "DoItWithAI.tools Founded", description: "Solo-built AI SEO platform — Next.js 14, Sanity CMS, 8K+ word articles, 7+ schema types." },
-      { "@type": "ListItem", position: 8, name: "Think Higher Consultants", description: "First professional role — Australian immigration niche, corporate deadlines, reporting." },
-      { "@type": "ListItem", position: 9, name: "WAYWE Gaming — Enterprise SEO", description: "UK/US carpet cleaning sector — local SEO, compliance, and the 87-site enterprise audit." },
-      { "@type": "ListItem", position: 10, name: "LIONXE™ Framework Created", description: "Proprietary four-gate quality standard with governing laws and a scoring engine." },
-      { "@type": "ListItem", position: 11, name: "Gulf Vision", description: "Strategic direction for enterprise digital environments in Dubai, UAE, and the GCC." },
+      { "@type": "ListItem", position: 1, name: "BCS — Computer Science", description: "Academic foundation in logic, mathematics, and systems thinking." },
+      { "@type": "ListItem", position: 2, name: "MCS — The First HTML Tag", description: "First HTML tag in Notepad during Web Fundamentals." },
+      { "@type": "ListItem", position: 3, name: "Manual Web Development", description: "HTML, CSS, JavaScript, React, MERN, and Next.js — hand-coded, no AI." },
+      { "@type": "ListItem", position: 4, name: "Content Writing & SEO", description: "GA4, keyword research, schema, and technical SEO." },
+      { "@type": "ListItem", position: 5, name: "AI Workflows & Prompt Architecture", description: "AI-augmented development and layered prompt workflows." },
+      { "@type": "ListItem", position: 6, name: "The Isolation Grind", description: "18 months of focused solo building." },
+      { "@type": "ListItem", position: 7, name: "Do It With AI Tools (v1)", description: "Solo-built AI SEO platform on Next.js and Sanity CMS." },
+      { "@type": "ListItem", position: 8, name: "Think Higher Consultants", description: "First corporate SEO role in the Australian immigration/education niche." },
+      { "@type": "ListItem", position: 9, name: "WAYWE Gaming", description: "UK/US local SEO and the 190-page, 15-chapter audit across 87 websites." },
+      { "@type": "ListItem", position: 10, name: "The LIONXE™ Framework", description: "Proprietary four-gate quality standard distilled from enterprise auditing." },
+      { "@type": "ListItem", position: 11, name: "Voxfolio — Voice-Directed 3D Builder", description: "First AI build created for the AssemblyAI Voice Agent Hackathon." },
+      { "@type": "ListItem", position: 12, name: "Bizoveya & Custom AI Chatbots", description: "Next.js 15 + Vercel AI SDK + MCP monorepo platform and custom AI chatbots." },
+      { "@type": "ListItem", position: 13, name: "Personal PC Control System", description: "Mobile-to-PC remote control system engineered with AI-assisted development." },
+      { "@type": "ListItem", position: 14, name: "PC Voice Agent (v5.13.0)", description: "Flagship local-first Windows Electron + Python desktop AI Agent OS with voice, chat, and autonomous research." },
+      { "@type": "ListItem", position: 15, name: "DoItWithAI.tools Mega Upgrade & Studio", description: "100+ free SEO tools, 950+ prompts, and a commercial AI Content Writer & SEO Studio SaaS." },
+      { "@type": "ListItem", position: 16, name: "Scaling the Studio → ContentGrit", description: "Growing DoItWithAI.tools Studio into ContentGrit and building next-frontier AI systems." },
     ],
   };
 
-  /* ── Schema 2: Person (lightweight) ── */
   const personSchema = {
     "@context": "https://schema.org",
     "@type": "Person",
+    "@id": `${baseUrl}/#person`,
     name: "Sufian Mustafa",
-    jobTitle: "Growth Systems Architect",
+    jobTitle: "Founder & AI SEO Builder",
     url: "https://sufianmustafa.com",
     sameAs: [
       "https://doitwithai.tools",
-      "https://lionxeframework.com",
-      "https://www.linkedin.com/in/sufianmustafa",
+      "https://github.com/sufi0900",
+      "https://www.linkedin.com/in/sufian-mustafa/",
+      "https://x.com/SufianWebDev",
+      "https://dev.to/sufian",
     ],
   };
 
-  /* ── Schema 3: BreadcrumbList ── */
   const breadcrumbSchema = {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     itemListElement: [
-      { "@type": "ListItem", position: 1, name: "Home", item: getBaseUrl() },
-      { "@type": "ListItem", position: 2, name: "Timeline", item: `${getBaseUrl()}/timeline` },
+      { "@type": "ListItem", position: 1, name: "Home", item: baseUrl },
+      { "@type": "ListItem", position: 2, name: "Timeline", item: `${baseUrl}/timeline` },
     ],
   };
 
-  /* ── Schema 4: WebPage ── */
   const webPageSchema = {
     "@context": "https://schema.org",
     "@type": "WebPage",
     name: "Timeline — Sufian Mustafa",
-    url: `${getBaseUrl()}/timeline`,
+    url: `${baseUrl}/timeline`,
     description:
-      "A visual timeline of every defining professional milestone from academic foundations to the LIONXE™ framework.",
-    isPartOf: {
-      "@type": "WebSite",
-      name: "Sufian Mustafa",
-      url: getBaseUrl(),
-    },
-    about: {
-      "@type": "Person",
-      name: "Sufian Mustafa",
-      jobTitle: "Growth Systems Architect",
-    },
-    speakable: {
-      "@type": "SpeakableSpecification",
-      cssSelector: ["h1", ".tl-station-title"],
-    },
+      "Chronological builder timeline from first HTML tag to PC Voice Agent and DoItWithAI.tools Studio.",
+    isPartOf: { "@id": `${baseUrl}/#website` },
+    about: { "@id": `${baseUrl}/#person` },
   };
 
   return (
     <>
-      <Script
-        id="schema-tl-list"
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(timelineSchema) }}
-        strategy="afterInteractive"
-      />
-      <Script
-        id="schema-tl-person"
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(personSchema) }}
-        strategy="afterInteractive"
-      />
-      <Script
-        id="schema-tl-breadcrumb"
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
-        strategy="afterInteractive"
-      />
-      <Script
-        id="schema-tl-webpage"
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(webPageSchema) }}
-        strategy="afterInteractive"
-      />
-
+      <Script id="schema-tl-list" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(timelineSchema) }} strategy="afterInteractive" />
+      <Script id="schema-tl-person" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(personSchema) }} strategy="afterInteractive" />
+      <Script id="schema-tl-breadcrumb" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} strategy="afterInteractive" />
+      <Script id="schema-tl-webpage" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(webPageSchema) }} strategy="afterInteractive" />
       <TimelineClient />
     </>
   );

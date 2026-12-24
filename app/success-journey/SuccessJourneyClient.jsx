@@ -7,18 +7,24 @@ import React, { useEffect, useRef, useState, useCallback } from "react";
 import Link from "next/link";
 import {
   GraduationCap, Code2, Boxes, PenTool, Sparkles, Moon, Rocket,
-  Briefcase, Search, Layers, Plane, Lock, ArrowRight, MousePointer2,
+  Briefcase, Search, Layers, Cpu, Smartphone, Mic, Globe, Lock,
+  ArrowRight, MousePointer2,
 } from "lucide-react";
 import "./successjourney.css";
 
 const ACCENT = "#E3B341";
 
 const PHASE_COLOR = {
-  Foundation: "#8A7340", Craft: "#C9952C", Creation: "#E3B341",
-  Profession: "#D4943A", Vision: "#F2CC6B",
+  Foundation:      "#8A7340",
+  Craft:           "#C9952C",
+  Creation:        "#E3B341",
+  Profession:      "#D4943A",
+  "AI Systems":    "#f97316",
+  "Commercial SaaS":"#00D9FF",
+  Vision:          "#F2CC6B",
 };
 
-/* achieved milestones the climber ascends (BCS … LIONXE) */
+/* achieved milestones the climber ascends (BCS … DoItWithAI Studio) */
 const MILESTONES = [
   { phase: "Foundation", icon: GraduationCap, short: "BCS", when: "Academic foundation", title: "Systems Thinking Began", tagline: "Not just a degree — a way of seeing.", body: "Strong academic foundation in logic, mathematics, and structured problem-solving. The instinct to look beneath the surface and understand how things actually work — that became the lens for everything after.", impact: "Permanently changed: started seeing everything as a system, not an isolated output." },
   { phase: "Foundation", icon: Code2, short: "MCS", when: "The turning point", title: "Code Became Visible", tagline: "The first <html> tag in Notepad.", body: "In a Web Fundamentals class during my Master's, I wrote my first HTML in Notepad, opened the file in a browser, and watched code become something I could see and interact with. That was the moment web development captured me completely.", impact: "Permanently changed: discovered that software could become something people experience." },
@@ -26,13 +32,25 @@ const MILESTONES = [
   { phase: "Craft", icon: Sparkles, short: "AI", when: "The catalyst", title: "AI Changed the Speed", tagline: "The accelerator, earned after the foundation.", body: "AI entered only after the manual foundation existed — so it multiplied execution instead of replacing understanding. Prompt engineering, AI-assisted development, AI content workflows. Through AI, the path to SEO, schema, AI search, structured content, and digital growth opened up.", impact: "Permanently changed: AI became the catalyst that unlocked every discipline that followed." },
   { phase: "Craft", icon: PenTool, short: "SEO", when: "Systems, not keywords", title: "Search Engines Are Systems", tagline: "Realized SEO is architecture, not tricks.", body: "Content writing led to SEO — GA4, keyword research, schema, technical SEO, crawl architecture, E-E-A-T. But the breakthrough was realizing search engines are systems that reward structural quality, not keyword stuffing. That insight aligned perfectly with how I already thought.", impact: "Permanently changed: search became a system I could engineer, not a game to play." },
   { phase: "Creation", icon: Moon, short: "Isolation", when: "~18 months", title: "The Deep Grind", tagline: "Heads-down, building through everything.", body: "Roughly 18 months of intense, focused building — through heat, power cuts, noise, and a tight budget. Cut all distractions. Built skills, platforms, confidence, and the professional identity that exists today. Not a gap — the most defining stretch of the journey.", impact: "Permanently changed: transformed from a learner into a builder with a live ecosystem." },
-  { phase: "Creation", icon: Rocket, short: "DoItWithAI", when: "doitwithai.tools", title: "Do It With AI Tools", tagline: "A solo-built AI SEO platform — live.", body: "The isolation grind produced a real platform: Next.js 14, Sanity CMS, 8K+ word articles, 7+ schema types, pillar-cluster architecture, AI-augmented content workflows, and a strict quality standard. Proof that every skill ships in production.", impact: "Permanently changed: became a platform founder, not just a developer." },
+  { phase: "Creation", icon: Rocket, short: "DoItWithAI v1", when: "doitwithai.tools", title: "Do It With AI Tools (v1)", tagline: "A solo-built AI SEO platform — live.", body: "The isolation grind produced a real platform: Next.js 14, Sanity CMS, 8K+ word articles, 7+ schema types, pillar-cluster architecture, AI-augmented content workflows, and a strict quality standard. Proof that every skill ships in production.", impact: "Permanently changed: became a platform founder, not just a developer." },
   { phase: "Profession", icon: Briefcase, short: "Think Higher", when: "First professional role", title: "Think Higher Consultants", tagline: "Where personal work became commercial value.", body: "Australian immigration and education niche. First taste of corporate pressure — real deadlines, reporting, client expectations, feedback loops, and the confidence that comes from converting self-taught skills into market value.", impact: "Permanently changed: validated that the self-built portfolio could survive professional scrutiny." },
-  { phase: "Profession", icon: Search, short: "WAYWE", when: "Enterprise-level work", title: "WAYWE Gaming — Enterprise SEO", tagline: "Where research became architecture.", body: "Carpet-cleaning-sector SEO for UK and US markets: service pages, local SEO, multi-location strategy, compliance-aware content, competitive analysis, and the 87-website network research that became the 15-chapter enterprise audit. (The 'Gaming' is the company name, not the work.)", impact: "Permanently changed: proved the ability to diagnose and document enterprise-scale digital systems." },
-  { phase: "Vision", icon: Layers, short: "LIONXE™", when: "The creation", title: "The LIONXE™ Framework", tagline: "Everything before this led here.", body: "Diagnosing real-world failures across 87 sites pushed something to crystallize: LIONXE™ — a four-gate quality standard with governing laws, sequential evaluation, and a scoring engine. Not just a digital framework — a decision framework. How I evaluate systems, approach work, and think.", impact: "Permanently changed: created original methodology. The difference between a practitioner and an architect." },
+  { phase: "Profession", icon: Search, short: "WAYWE", when: "Enterprise-level work", title: "WAYWE Gaming — Enterprise SEO", tagline: "Where research became architecture.", body: "Carpet-cleaning-sector SEO for UK and US markets: service pages, local SEO, multi-location strategy, compliance-aware content, competitive analysis, and the 87-website network research that became the 190-page, 15-chapter enterprise audit. (The 'Gaming' is the company name, not the work.)", impact: "Permanently changed: proved the ability to diagnose and document enterprise-scale digital systems." },
+  { phase: "Vision", icon: Layers, short: "LIONXE™", when: "The blueprint", title: "The LIONXE™ Framework", tagline: "Original methodology distilled from real-world audits.", body: "Diagnosing real-world failures across 87 sites crystallized into LIONXE™ — a four-gate quality standard with governing laws, sequential evaluation, and a scoring engine. Documented as a research blueprint for evaluating whether digital systems are built to last.", impact: "Permanently changed: moved from practitioner to original framework designer." },
+  { phase: "AI Systems", icon: Sparkles, short: "Voxfolio 3D", when: "First AI build", title: "Voxfolio — Voice-Directed 3D Builder", tagline: "Choosing building over waiting.", body: "After leaving the corporate role and realizing the right job or overseas move wasn't going to hand itself to me, I doubled down on building with AI. My first build was Voxfolio — a voice-directed 3D portfolio builder created for the AssemblyAI Voice Agent Hackathon.", impact: "Permanently changed: proved I could learn a brand-new AI domain from zero and ship a working interactive product." },
+  { phase: "AI Systems", icon: Cpu, short: "Bizoveya & Bots", when: "Full-stack AI & MCP", title: "Bizoveya & Custom AI Chatbots", tagline: "Multi-app AI architecture and MCP servers.", body: "Expanded rapidly into applied AI engineering — building Bizoveya (a dual-app pnpm monorepo business site builder, AI agent governance platform, and MCP server on Next.js 15, Vercel AI SDK, and Supabase) alongside multiple custom AI chatbots.", impact: "Permanently changed: mastered modern AI SDKs, MCP tool integration, and multi-app architecture." },
+  { phase: "AI Systems", icon: Smartphone, short: "PC Control", when: "Mobile-to-PC system", title: "Personal PC Control System", tagline: "Remote desktop control engineered from mobile.", body: "Built a dedicated personal PC control system allowing me to operate and command my desktop computer directly from my mobile phone — combining AI-assisted engineering, networking, and real-time command routing rather than relying on off-the-shelf remote tools.", impact: "Permanently changed: bridged mobile interfaces with local desktop execution through custom engineering." },
+  { phase: "AI Systems", icon: Mic, short: "PC Voice Agent", when: "Core AI mega-project", title: "PC Voice Agent (v5.13.0)", tagline: "My flagship local-first desktop AI Agent OS.", body: "My most demanding engineering build: a local-first Windows Electron + Python desktop AI Agent OS featuring voice control, a full interactive chat interface, autonomous web research, and OS-level automation. Built through relentless iteration, hard debugging struggles, and deep systems learning.", impact: "Permanently changed: forged real-world AI agent engineering grit across local LLMs, voice pipelines, and desktop OS control." },
+  { phase: "Commercial SaaS", icon: Globe, short: "AI Studio SaaS", when: "doitwithai.tools", title: "DoItWithAI.tools Mega Upgrade & Studio", tagline: "Turning years of SEO + AI engineering into a commercial SaaS.", body: "Returned to DoItWithAI.tools with full AI engineering firepower — first shipping a mega expansion of 100+ free SEO tools and 950+ curated prompts, then building a complete commercial AI Content Writer & SEO Studio backend with Supabase, Cloudflare Workers, AI credit/token metering, and Creem billing.", impact: "Permanently changed: unified my primary SEO craft and AI product engineering into one live commercial SaaS." },
 ];
 
-const GOAL = { phase: "Vision", icon: Plane, short: "The Gulf", title: "The Gulf Vision", tagline: "The next chapter is deliberate.", body: "Everything before this point was preparation. The next chapter is about applying years of disciplined learning, a proprietary framework, and a live ecosystem within larger organisations, stronger engineering cultures, and international standards across the UAE, Saudi Arabia, and the wider GCC. Not starting over — scaling up." };
+const GOAL = {
+  phase: "Vision",
+  icon: Rocket,
+  short: "ContentGrit",
+  title: "Scaling the Studio → ContentGrit",
+  tagline: "Promoting the commercial product and building what comes next.",
+  body: "The current mission is clear: grow and promote DoItWithAI.tools Studio into a thriving self-serve SaaS, evolve it into ContentGrit (a unified Content OS), and keep learning from first principles to build whatever AI software, agents, or hardware frontier comes next.",
+};
 const FUTURE_COUNT = 3;
 
 const IDX_TOP = MILESTONES.length - 1;
@@ -64,24 +82,15 @@ export default function SuccessJourney() {
   const update = useCallback(() => {
     const scrolly = scrollyRef.current, stage = stageRef.current, world = worldRef.current, char = charRef.current, shadow = shadowRef.current;
     if (!scrolly || !stage || !world || !char || !shadow) return;
- const sRect = stage.getBoundingClientRect();
+    const sRect = stage.getBoundingClientRect();
     const stageW = sRect.width, stageH = sRect.height;
-    
-    // Breakpoints for strict device tiers
+
     const mobile = stageW < 760;
     const tablet = stageW >= 760 && stageW <= 1024;
-    
-    // Dynamic system scaling optimized per device tier
     const scale = clamp(stageW / 1240, mobile ? 0.5 : tablet ? 0.65 : 0.78, 1.1);
-
-    // Structural headroom calculation
     const neededHeadroom = (CHAR_H + HOP) * scale + HEADROOM_BUFFER;
-    
-    // Shift camera X/Y coordinates based on device split zones
     const anchorX = stageW * (mobile ? 0.5 : tablet ? 0.45 : 0.4);
-    
-    // Pushes the staircase into the upper half on mobile to clear room for the bottom text sheet
-    const anchorY = mobile 
+    const anchorY = mobile
       ? Math.max(neededHeadroom, stageH * 0.38)
       : Math.max(neededHeadroom, stageH * (tablet ? 0.55 : 0.62));
 
@@ -131,28 +140,19 @@ export default function SuccessJourney() {
     return () => { window.removeEventListener("scroll", onScroll); window.removeEventListener("resize", onScroll); if (raf) cancelAnimationFrame(raf); };
   }, [update]);
 
-  // Handle precise click-to-jump calculation
   const handleStepClick = (stepIndex) => {
     const scrolly = scrollyRef.current;
     if (!scrolly) return;
-
-    // 1. Find the absolute document offset of the scroll container
     const rect = scrolly.getBoundingClientRect();
     const scrollTop = window.scrollY || document.documentElement.scrollTop;
     const absoluteTop = rect.top + scrollTop;
-
-    // 2. Determine the total scroll range
     const total = rect.height - window.innerHeight;
-
-    // 3. Constrain index and map progress ratio
     const stepIdx = Math.min(stepIndex, IDX_TOP);
     const targetProgress = stepIdx / IDX_TOP;
     const targetScrollInside = targetProgress * total;
-
-    // 4. Smoothly scroll the whole window
     window.scrollTo({
       top: absoluteTop + targetScrollInside,
-      behavior: "smooth"
+      behavior: "smooth",
     });
   };
 
@@ -166,26 +166,23 @@ export default function SuccessJourney() {
 
   return (
     <section className="sj-root" style={{ "--accent": ACCENT }} aria-label="Success journey — the climb">
-      {/* ambient */}
       <div className="sj-ambient" aria-hidden><span className="sj-glow sj-glow--1" /><span className="sj-glow sj-glow--2" /><span className="sj-stars" /></div>
 
-      {/* scrollytelling */}
-<div className="sj-scrolly" ref={scrollyRef} style={{ height: `${IDX_TOP * 56 + 110}vh` }}>        <div className="sj-stage" ref={stageRef}>
-          
-          {/* Header floats inside the staircase viewport, above BCS */}
-         {/* Page heading + navigation hint — floats in the empty space above BCS */}
-<div className="sj-page-header">
-          <span className="sj-header-eyebrow">
-            <Rocket size={13} aria-hidden /> The Climb
-          </span>
-          <h1 className="sj-header-title">Success Journey</h1>
-          <p className="sj-header-desc">
-            Every step is a milestone. Scroll to climb the professional architecture — or click any step to jump directly to that milestone chapter.
-          </p>
-          <div className="sj-header-nav">
-            <MousePointer2 size={13} aria-hidden /> <span>Scroll to explore the framework timeline</span>
+      <div className="sj-scrolly" ref={scrollyRef} style={{ height: `${IDX_TOP * 46 + 110}vh` }}>
+        <div className="sj-stage" ref={stageRef}>
+          <div className="sj-page-header">
+            <span className="sj-header-eyebrow">
+              <Rocket size={13} aria-hidden /> The Climb
+            </span>
+            <h1 className="sj-header-title">Success Journey</h1>
+            <p className="sj-header-desc">
+              Every step is a real build. Scroll to climb from my first HTML tag through AI agents and desktop systems to DoItWithAI.tools Studio — or click any step to jump directly to it.
+            </p>
+            <div className="sj-header-nav">
+              <MousePointer2 size={13} aria-hidden /> <span>Scroll to explore the 15-step builder timeline</span>
+            </div>
           </div>
-        </div>
+
           <div className="sj-world" ref={worldRef}>
             {steps.map((s) => {
               const left = s.i * RUN;
@@ -196,16 +193,16 @@ export default function SuccessJourney() {
               const isCurrent = s.kind === "achieved" && s.i === active;
               const cls = ["sj-step", `sj-step--${s.kind}`, reached ? "sj-step--reached" : "", isCurrent ? "sj-step--current" : ""].join(" ");
               return (
-                <div 
-                  key={s.i} 
-                  className={cls} 
-                  style={{ 
-                    left: `${left}px`, 
-                    top: `${top}px`, 
-                    width: `${RUN}px`, 
-                    height: `${height}px`, 
+                <div
+                  key={s.i}
+                  className={cls}
+                  style={{
+                    left: `${left}px`,
+                    top: `${top}px`,
+                    width: `${RUN}px`,
+                    height: `${height}px`,
                     "--pc": s.kind === "future" ? "#475569" : pc,
-                    cursor: s.kind !== "future" ? "pointer" : "default"
+                    cursor: s.kind !== "future" ? "pointer" : "default",
                   }}
                   onClick={() => s.kind !== "future" && handleStepClick(s.i)}
                   onKeyDown={(e) => {
@@ -228,7 +225,7 @@ export default function SuccessJourney() {
                     <div className="sj-step-tag sj-step-tag--goal">
                       <span className="sj-goal-badge"><Lock size={12} aria-hidden /></span>
                       <span className="sj-step-name">{s.m.short}</span>
-                      <span className="sj-goal-flag" aria-hidden><Plane size={14} /></span>
+                      <span className="sj-goal-flag" aria-hidden><Rocket size={14} /></span>
                     </div>
                   )}
                   {s.kind === "future" && <div className="sj-step-tag sj-step-tag--future"><span>Future</span></div>}
@@ -236,8 +233,6 @@ export default function SuccessJourney() {
               );
             })}
 
-            {/* THE CLIMBER */}
-           {/* THE CLIMBER */}
             <div className={`sj-char ${celebrate ? "sj-char--celebrate" : ""}`} ref={charRef} aria-hidden>
               <div className="sj-char-glow" />
               <svg width="56" height="100" viewBox="0 0 56 100" className="sj-char-svg">
@@ -276,14 +271,12 @@ export default function SuccessJourney() {
                 </g>
               </svg>
             </div>
-            {/* Ground shadow */}
             <div className="sj-shadow" ref={shadowRef} aria-hidden />
           </div>
 
-          {/* Milestone panel */}
           <aside className="sj-panel" style={{ "--pc": PHASE_COLOR[cur.phase] }} aria-live="polite">
             {celebrate && (
-              <div className="sj-panel-celebrate"><Sparkles size={14} aria-hidden /> Summit reached — the Gulf is next</div>
+              <div className="sj-panel-celebrate"><Sparkles size={14} aria-hidden /> Live SaaS shipped — scaling to ContentGrit</div>
             )}
             <div className="sj-panel-top">
               <span className="sj-panel-icon"><CurIcon size={20} aria-hidden /></span>
@@ -296,19 +289,18 @@ export default function SuccessJourney() {
             {cur.impact && <p className="sj-panel-impact">{cur.impact}</p>}
             <div className="sj-panel-track" aria-hidden><span className="sj-panel-track-fill" style={{ width: `${(active / IDX_TOP) * 100}%` }} /></div>
             {active === IDX_TOP && (
-              <div className="sj-panel-next"><span className="sj-panel-next-dot" /> Next summit in sight: <strong>The Gulf</strong></div>
+              <div className="sj-panel-next"><span className="sj-panel-next-dot" /> Next summit in sight: <strong>Scaling the Studio → ContentGrit</strong></div>
             )}
           </aside>
         </div>
       </div>
 
-      {/* destination / outro */}
       <div className="sj-outro">
         <div className="sj-outro-card">
-          <span className="sj-outro-badge"><Plane size={18} aria-hidden /></span>
-          <h2 className="sj-outro-title">The summit ahead: <span className="sj-gold">the Gulf</span></h2>
-          <p className="sj-outro-sub">The climb so far was the preparation. The next step is golden and deliberately in sight — Dubai, the UAE, and the wider GCC — with more stairs still to build beyond it.</p>
-          <Link href="/gulf-vision" className="sj-outro-link">See the Gulf Vision dossier <ArrowRight size={16} aria-hidden /></Link>
+          <span className="sj-outro-badge"><Rocket size={18} aria-hidden /></span>
+          <h2 className="sj-outro-title">The summit ahead: <span className="sj-gold">Scaling the Studio → ContentGrit</span></h2>
+          <p className="sj-outro-sub">Every step so far built the foundation. Right now the focus is growing DoItWithAI.tools Studio into a compounding commercial SaaS, evolving it into ContentGrit, and continuing to learn from first principles to build whatever AI software, agents, or hardware frontier comes next.</p>
+          <a href="https://doitwithai.tools" target="_blank" rel="noopener noreferrer" className="sj-outro-link">Explore DoItWithAI.tools Studio <ArrowRight size={16} aria-hidden /></a>
         </div>
       </div>
     </section>

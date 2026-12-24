@@ -1,4 +1,4 @@
-// app/journey/page.jsx — Server Component (SEO + Schema Layer)
+// app/success-journey/page.jsx — Server Component (SEO + Schema Layer)
 // The client-side interactive staircase lives in ./SuccessJourneyClient.jsx
 import React from "react";
 import Script from "next/script";
@@ -17,29 +17,23 @@ function generateOGImageURL(params) {
 }
 
 export const metadata = {
-  title:
-    "The Journey — Sufian Mustafa | From BCS to Growth Systems Architecture",
+  title: "Success Journey — Sufian Mustafa | Founder & AI SEO Builder",
   description:
-    "Every milestone that permanently changed how Sufian Mustafa thinks, builds, and architects digital systems — from a BCS foundation and first HTML tag, through an 18-month isolation grind, to building DoItWithAI.tools, delivering a 15-chapter enterprise audit, and creating the LIONXE™ framework.",
+    "The 15-step builder journey of Sufian Mustafa — from a first HTML tag and technical SEO to Voxfolio 3D, Bizoveya MCP, Personal PC Control System, PC Voice Agent, and DoItWithAI.tools Studio.",
   keywords: [
     "Sufian Mustafa",
-    "Growth Systems Architect",
-    "Professional Journey",
-    "Career Timeline",
+    "Founder and AI SEO Builder",
+    "Success Journey",
+    "DoItWithAI.tools Studio",
+    "ContentGrit",
+    "PC Voice Agent",
+    "Personal PC Control System",
+    "Bizoveya",
+    "Voxfolio",
     "LIONXE Framework",
-    "DoItWithAI Tools",
-    "BCS Computer Science",
-    "MCS Computer Science",
-    "AI-Augmented Web Engineering",
     "Technical SEO",
-    "Enterprise Digital Audit",
-    "Think Higher Consultants",
-    "WAYWE Gaming",
-    "Next.js Developer",
-    "Dubai Tech Career",
-    "GCC Digital",
-    "Sanity CMS",
-    "18-Month Grind",
+    "AI Agents",
+    "Full-Stack AI SaaS",
   ].join(", "),
   authors: [{ name: "Sufian Mustafa", url: "https://sufianmustafa.com" }],
   creator: "Sufian Mustafa",
@@ -47,25 +41,24 @@ export const metadata = {
   formatDetection: { email: false, address: false, telephone: false },
 
   openGraph: {
-    title:
-      "The Journey — Sufian Mustafa | BCS → LIONXE™ → Gulf Vision",
+    title: "Success Journey — Sufian Mustafa | Founder & AI SEO Builder",
     description:
-      "An interactive staircase through every defining milestone: academic foundation, manual coding discipline, AI as catalyst, technical SEO, platform founding, enterprise research, and the creation of the LIONXE™ framework.",
-    url: `${getBaseUrl()}/journey`,
+      "An interactive 15-step staircase from first HTML tag through technical SEO, enterprise audits, LIONXE™, AI systems (PC Voice Agent, Personal PC Control System, Bizoveya), and DoItWithAI.tools Studio.",
+    url: `${getBaseUrl()}/success-journey`,
     siteName: "Sufian Mustafa",
-    locale: "en_AE",
+    locale: "en_US",
     type: "profile",
     images: [
       {
         url: generateOGImageURL({
-          title: "The Journey",
-          subtitle: "BCS → Web Dev → AI → SEO → Platform → Enterprise → LIONXE™",
+          title: "Success Journey",
+          subtitle: "First HTML → SEO → LIONXE™ → PC Voice Agent → DoItWithAI Studio",
           category: "Success Journey",
           theme: "gold",
         }),
         width: 1200,
         height: 630,
-        alt: "Sufian Mustafa — professional journey from BCS to Growth Systems Architecture",
+        alt: "Sufian Mustafa — Founder & AI SEO Builder Success Journey",
         type: "image/png",
       },
     ],
@@ -73,23 +66,22 @@ export const metadata = {
 
   twitter: {
     card: "summary_large_image",
-    title:
-      "The Journey — Sufian Mustafa | From First HTML Tag to LIONXE™",
+    title: "Success Journey — Sufian Mustafa | Founder & AI SEO Builder",
     description:
-      "Every step that built a Growth Systems Architect — from academic foundations through an 18-month grind to a proprietary quality framework applied at enterprise scale.",
+      "Every milestone from first HTML tag to PC Voice Agent and DoItWithAI.tools Studio.",
     images: [
       generateOGImageURL({
-        title: "The Journey",
-        subtitle: "BCS → Web Dev → AI → SEO → Platform → Enterprise → LIONXE™",
+        title: "Success Journey",
+        subtitle: "First HTML → SEO → LIONXE™ → PC Voice Agent → DoItWithAI Studio",
         category: "Success Journey",
         theme: "gold",
       }),
     ],
-    creator: "@sufianmustafa",
+    creator: "@SufianWebDev",
   },
 
   alternates: {
-    canonical: `${getBaseUrl()}/journey`,
+    canonical: `${getBaseUrl()}/success-journey`,
   },
 
   robots: {
@@ -108,189 +100,78 @@ export const metadata = {
 };
 
 export default function JourneyPage() {
-  /* ── Schema 1: ItemList (the journey timeline — primary schema for this page) ── */
+  const baseUrl = getBaseUrl();
+
   const journeySchema = {
     "@context": "https://schema.org",
     "@type": "ItemList",
-    name: "Sufian Mustafa — The Journey That Built the System",
+    name: "Sufian Mustafa — Success Journey",
     description:
-      "A chronological record of every milestone that permanently changed how Sufian Mustafa thinks, builds, and architects digital systems — from academic foundations to enterprise-scale execution.",
-    numberOfItems: 11,
+      "A 15-step chronological record of how Sufian Mustafa evolved from computer science fundamentals and SEO into a Founder & AI SEO Builder shipping AI agents and full-stack SaaS.",
+    numberOfItems: 16,
     itemListOrder: "https://schema.org/ItemListOrderAscending",
     itemListElement: [
-      {
-        "@type": "ListItem",
-        position: 1,
-        name: "BCS — Systems Thinking Began",
-        description:
-          "Academic foundation in logic, mathematics, and structured problem-solving. The instinct to look beneath the surface and understand how things actually work.",
-      },
-      {
-        "@type": "ListItem",
-        position: 2,
-        name: "MCS — Code Became Visible",
-        description:
-          "First HTML tag written in Notepad during a Web Fundamentals class at AWKUM. The moment web development captured the imagination completely.",
-      },
-      {
-        "@type": "ListItem",
-        position: 3,
-        name: "Manual Web Development — Built Everything by Hand",
-        description:
-          "HTML, CSS, JavaScript, responsive design — all hand-coded. Then React and component thinking, MERN stack, followed by Next.js and Sanity CMS.",
-      },
-      {
-        "@type": "ListItem",
-        position: 4,
-        name: "AI Catalyst — AI Changed the Speed",
-        description:
-          "AI entered after the manual foundation — multiplying execution instead of replacing understanding. Prompt engineering, AI-assisted development, AI content workflows.",
-      },
-      {
-        "@type": "ListItem",
-        position: 5,
-        name: "Search Systems — SEO Is Architecture",
-        description:
-          "Realized search engines are systems that reward structural quality. Technical SEO, schema, keyword architecture, E-E-A-T, and content depth.",
-      },
-      {
-        "@type": "ListItem",
-        position: 6,
-        name: "The Deep Grind — 18 Months of Intense Building",
-        description:
-          "Roughly 18 months of focused building through heat, power cuts, and a tight budget. Built skills, platforms, confidence, and the professional identity that exists today.",
-      },
-      {
-        "@type": "ListItem",
-        position: 7,
-        name: "Do It With AI Tools — Platform Founded",
-        description:
-          "A solo-built AI SEO platform: Next.js 14, Sanity CMS, 8,000+ word articles, 7+ schema types, pillar-cluster architecture, and AI-augmented content workflows.",
-      },
-      {
-        "@type": "ListItem",
-        position: 8,
-        name: "Think Higher Consultants — First Professional Role",
-        description:
-          "Australian immigration and education niche. First taste of corporate pressure — real deadlines, reporting, client expectations, and professional confidence building.",
-      },
-      {
-        "@type": "ListItem",
-        position: 9,
-        name: "WAYWE Gaming — Enterprise-Level SEO Research",
-        description:
-          "Carpet cleaning sector SEO for UK/US markets: service pages, local SEO, multi-location strategy, compliance-aware content, and the 87-website network research that became the 15-chapter enterprise audit.",
-      },
-      {
-        "@type": "ListItem",
-        position: 10,
-        name: "LIONXE™ Framework — The Standard",
-        description:
-          "A proprietary four-gate quality standard with governing laws, sequential evaluation, and a scoring engine. Everything before this led here — the difference between a practitioner and an architect.",
-      },
-      {
-        "@type": "ListItem",
-        position: 11,
-        name: "Gulf Vision — The Next Chapter",
-        description:
-          "Strategic positioning for enterprise-scale digital environments in Dubai, UAE, Saudi Arabia, and the wider GCC. Not starting over — scaling up.",
-      },
+      { "@type": "ListItem", position: 1, name: "Systems Thinking Began", description: "Academic foundation in logic, mathematics, and structured problem-solving." },
+      { "@type": "ListItem", position: 2, name: "Code Became Visible", description: "First HTML tag written in Notepad during Web Fundamentals." },
+      { "@type": "ListItem", position: 3, name: "Built Everything by Hand", description: "Manual HTML, CSS, JavaScript, React, MERN, and Next.js + Sanity CMS." },
+      { "@type": "ListItem", position: 4, name: "AI Changed the Speed", description: "AI workflows and prompt engineering layered onto a manual coding foundation." },
+      { "@type": "ListItem", position: 5, name: "Search Engines Are Systems", description: "Technical SEO, schema, crawl architecture, and E-E-A-T." },
+      { "@type": "ListItem", position: 6, name: "The Deep Grind", description: "18 months of focused solo building." },
+      { "@type": "ListItem", position: 7, name: "Do It With AI Tools (v1)", description: "Solo-built AI SEO platform on Next.js and Sanity CMS." },
+      { "@type": "ListItem", position: 8, name: "Think Higher Consultants", description: "First corporate SEO role in the Australian immigration and education niche." },
+      { "@type": "ListItem", position: 9, name: "WAYWE Gaming — Enterprise SEO", description: "UK/US local SEO and a 190-page, 15-chapter audit across 87 websites (226,200+ URLs)." },
+      { "@type": "ListItem", position: 10, name: "The LIONXE™ Framework", description: "Four-gate quality and auditing methodology distilled from enterprise diagnostics." },
+      { "@type": "ListItem", position: 11, name: "Voxfolio — Voice-Directed 3D Builder", description: "First AI build created for the AssemblyAI Voice Agent Hackathon." },
+      { "@type": "ListItem", position: 12, name: "Bizoveya & Custom AI Chatbots", description: "Next.js 15 + Vercel AI SDK + MCP monorepo platform and custom AI chatbots." },
+      { "@type": "ListItem", position: 13, name: "Personal PC Control System", description: "Mobile-to-PC remote control system engineered with AI-assisted development." },
+      { "@type": "ListItem", position: 14, name: "PC Voice Agent (v5.13.0)", description: "Core local-first Windows Electron + Python desktop AI Agent OS with voice, chat, and autonomous research." },
+      { "@type": "ListItem", position: 15, name: "DoItWithAI.tools Mega Upgrade & Studio", description: "100+ free SEO tools, 950+ prompts, and a full commercial AI Content Writer & SEO Studio SaaS backend." },
+      { "@type": "ListItem", position: 16, name: "Scaling the Studio → ContentGrit", description: "Growing DoItWithAI.tools Studio, evolving into ContentGrit, and building next-frontier AI systems." },
     ],
   };
 
-  /* ── Schema 2: Person (lightweight — full Person is on homepage) ── */
   const personSchema = {
     "@context": "https://schema.org",
     "@type": "Person",
+    "@id": `${baseUrl}/#person`,
     name: "Sufian Mustafa",
-    jobTitle: "Growth Systems Architect",
+    jobTitle: "Founder & AI SEO Builder",
     url: "https://sufianmustafa.com",
     sameAs: [
       "https://doitwithai.tools",
-      "https://lionxeframework.com",
-      "https://www.linkedin.com/in/sufianmustafa",
-    ],
-    alumniOf: [
-      {
-        "@type": "EducationalOrganization",
-        name: "Abdul Wali Khan University Mardan (AWKUM)",
-      },
-    ],
-    hasCredential: [
-      {
-        "@type": "EducationalOccupationalCredential",
-        credentialCategory: "Master's Degree",
-        name: "Master of Computer Science (MSc)",
-      },
-      {
-        "@type": "EducationalOccupationalCredential",
-        credentialCategory: "Bachelor's Degree",
-        name: "Bachelor of Computer Science (BCS)",
-      },
+      "https://github.com/sufi0900",
+      "https://www.linkedin.com/in/sufian-mustafa/",
+      "https://x.com/SufianWebDev",
+      "https://dev.to/sufian",
     ],
   };
 
-  /* ── Schema 3: BreadcrumbList ── */
   const breadcrumbSchema = {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     itemListElement: [
-      { "@type": "ListItem", position: 1, name: "Home", item: getBaseUrl() },
-      { "@type": "ListItem", position: 2, name: "The Journey", item: `${getBaseUrl()}/journey` },
+      { "@type": "ListItem", position: 1, name: "Home", item: baseUrl },
+      { "@type": "ListItem", position: 2, name: "Success Journey", item: `${baseUrl}/success-journey` },
     ],
   };
 
-  /* ── Schema 4: WebPage ── */
   const webPageSchema = {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    name: "The Journey — Sufian Mustafa",
-    url: `${getBaseUrl()}/journey`,
+    name: "Success Journey — Sufian Mustafa",
+    url: `${baseUrl}/success-journey`,
     description:
-      "An interactive chronological staircase through every defining professional milestone — from BCS to the LIONXE™ framework and Gulf Vision.",
-    isPartOf: {
-      "@type": "WebSite",
-      name: "Sufian Mustafa",
-      url: getBaseUrl(),
-    },
-    about: {
-      "@type": "Person",
-      name: "Sufian Mustafa",
-      jobTitle: "Growth Systems Architect",
-    },
-    speakable: {
-      "@type": "SpeakableSpecification",
-      cssSelector: [".sj-floating-title", ".sj-floating-desc"],
-    },
+      "Interactive 15-step builder journey from first HTML tag to PC Voice Agent and DoItWithAI.tools Studio.",
+    isPartOf: { "@id": `${baseUrl}/#website` },
+    about: { "@id": `${baseUrl}/#person` },
   };
 
   return (
     <>
-      <Script
-        id="schema-journey-list"
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(journeySchema) }}
-        strategy="afterInteractive"
-      />
-      <Script
-        id="schema-journey-person"
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(personSchema) }}
-        strategy="afterInteractive"
-      />
-      <Script
-        id="schema-journey-breadcrumb"
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
-        strategy="afterInteractive"
-      />
-      <Script
-        id="schema-journey-webpage"
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(webPageSchema) }}
-        strategy="afterInteractive"
-      />
-
+      <Script id="schema-journey-list" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(journeySchema) }} strategy="afterInteractive" />
+      <Script id="schema-journey-person" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(personSchema) }} strategy="afterInteractive" />
+      <Script id="schema-journey-breadcrumb" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} strategy="afterInteractive" />
+      <Script id="schema-journey-webpage" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(webPageSchema) }} strategy="afterInteractive" />
       <SuccessJourneyClient />
     </>
   );

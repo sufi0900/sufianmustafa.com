@@ -5,20 +5,16 @@ import Script from "next/script";
 import {
   Shield,
   Zap,
-  Globe2,
   Cpu,
   Search,
   CheckCircle2,
   ArrowUpRight,
-  TrendingUp,
   Layers,
-  FileText,
-  BarChart3,
   HelpCircle,
-  Building2,
-  Sparkles,
   ChevronRight,
-  Target,
+  Clock,
+  Briefcase,
+  Code2,
 } from "lucide-react";
 
 function getBaseUrl() {
@@ -34,53 +30,53 @@ function generateOGImageURL(params) {
 }
 
 export const metadata = {
-  title: "High-Ticket Services & Advisory — Sufian Mustafa | Growth Systems Architect",
+  title: "Services & Collaboration — Sufian Mustafa | Founder & AI SEO Builder",
   description:
-    "Productized architecture audits, AI Search (GEO/AEO) engineering sprints, and fractional growth systems advisory by Sufian Mustafa, creator of the LIONXE™ Framework.",
+    "Async technical & AI SEO audits (LIONXE™ methodology), Next.js search architecture sprints, and custom AI chatbots, MCP servers, and workflow automation by Sufian Mustafa.",
   keywords: [
-    "Technical SEO Services",
+    "Technical SEO Audit",
     "AI SEO Consultant",
     "GEO Generative Engine Optimization",
     "AEO Answer Engine Optimization",
     "LIONXE Audit",
     "Next.js SEO Architecture",
-    "Dubai SEO Consultant",
-    "GCC Growth Architect",
-    "Enterprise SEO Diagnostic",
+    "Custom AI Chatbots",
+    "MCP Server Development",
     "Sufian Mustafa Services",
+    "Founder & AI SEO Builder",
   ].join(", "),
   authors: [{ name: "Sufian Mustafa", url: "https://sufianmustafa.com" }],
   creator: "Sufian Mustafa",
   publisher: "Sufian Mustafa",
   metadataBase: new URL(getBaseUrl()),
   openGraph: {
-    title: "High-Ticket Services & Advisory — Sufian Mustafa",
+    title: "Services & Collaboration — Sufian Mustafa | Founder & AI SEO Builder",
     description:
-      "Enterprise technical SEO diagnostics, AI search optimization (GEO/AEO), and high-performance Next.js systems architecture.",
+      "Async-first technical & AI SEO audits, hands-on Next.js search architecture sprints, and custom AI systems backed by real shipped products.",
     url: `${getBaseUrl()}/services`,
     siteName: "Sufian Mustafa",
-    locale: "en_AE",
+    locale: "en_US",
     type: "website",
     images: [
       {
         url: generateOGImageURL({
-          title: "Services & Strategic Advisory",
-          subtitle: "LIONXE™ Audit · AI Search Systems · Fractional Architect",
-          category: "Advisory",
+          title: "Services & Collaboration",
+          subtitle: "Async SEO Audits · Next.js AI Search · Custom AI Systems",
+          category: "Services",
           theme: "gold",
         }),
         width: 1200,
         height: 630,
-        alt: "Services & Strategic Advisory — Sufian Mustafa",
+        alt: "Services & Collaboration — Sufian Mustafa",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Services & Strategic Advisory — Sufian Mustafa",
+    title: "Services & Collaboration — Sufian Mustafa | Founder & AI SEO Builder",
     description:
-      "High-ticket technical SEO audits, AI search architecture, and fractional advisory for GCC & global enterprises.",
-    creator: "@sufianmustafa",
+      "Async technical & AI SEO audits, Next.js search architecture sprints, and custom AI chatbots & automation.",
+    creator: "@SufianWebDev",
   },
   alternates: {
     canonical: `${getBaseUrl()}/services`,
@@ -90,84 +86,88 @@ export const metadata = {
 const SERVICES = [
   {
     id: "lionxe-audit",
-    badge: "Most Requested Diagnostic",
-    title: "The LIONXE™ Digital Diagnostic & Architecture Audit",
-    subtitle: "Full-system audit across crawl budget, indexation, entity graph, and structural cannibalization.",
-    price: "$1,500 – $3,500",
-    cadence: "One-Time Engagement · 7–10 Business Days",
-    tagline: "Fix the root cause behind algorithmic volatility and crawl collapse.",
-    color: "#4D7BFF",
+    badge: "Async Diagnostic",
+    title: "Async Technical & AI SEO Audit",
+    subtitle:
+      "Forensic audit of crawlability, indexation, cannibalization, JSON-LD entity graphs, and AEO/GEO readiness using the 4-gate LIONXE™ rubric.",
+    timeline: "5–7 Business Days · Async Delivery",
+    pricingNote: "Custom quote based on site size & scope",
+    tagline: "Find the real structural bottlenecks behind stalled rankings before paying for a redesign.",
     href: "/services/lionxe-audit",
+    proofLabel: "Backed by the 87-Site Enterprise Audit",
+    proofHref: "/work/enterprise-87-site-audit",
     deliverables: [
-      "15-point multi-layer diagnostic covering codebase, CMS, and crawl logs",
-      "Duplication and cannibalization mapping across multi-domain/subdomain networks",
-      "Crawl budget efficiency breakdown and orphaned URL isolation",
-      "7+ JSON-LD Schema.org architecture blueprints tailored to your entity type",
-      "Executive tear-down video + prioritized 90-day structural action roadmap",
+      "Full crawl, indexation, and canonical health review across your live site",
+      "Keyword cannibalization and thin/duplicate URL footprint mapping",
+      "AEO & GEO readiness audit for Google AI Overviews, ChatGPT, and Perplexity",
+      "JSON-LD structured data blueprint tailored to your core entities",
+      "Written prioritized 90-day action roadmap + Loom walkthrough video",
     ],
-    idealFor: "SaaS founders, multi-location networks, and content publishers with 500+ URLs experiencing stalled growth or volatility.",
-    roi: "Unblocks indexing bottlenecks, restores algorithmic authority, and eliminates wasted crawl budget before costly redesigns.",
+    idealFor:
+      "SaaS founders, content publishers, and service businesses with growing or multi-page sites experiencing indexing leaks or flat organic growth.",
   },
   {
     id: "ai-search-architecture",
-    badge: "Flagship Implementation Sprint",
-    title: "Next.js AI-Search (GEO / AEO) & Systems Architecture",
-    subtitle: "Complete platform rebuild or retrofit to get cited in ChatGPT Search, Perplexity, and Google AI Overviews.",
-    price: "$5,000 – $12,000",
-    cadence: "3–6 Week Implementation Sprint",
-    tagline: "Move beyond traditional keyword rankings: Become the cited source in AI answer engines.",
-    color: "#E3B341",
+    badge: "Hands-On Engineering",
+    title: "AI SEO & Next.js Search Architecture Sprint",
+    subtitle:
+      "Direct implementation of technical SEO fixes, structured entity graphs, Core Web Vitals, 3-tier edge caching, and AEO/GEO-ready content architecture.",
+    timeline: "2–3 Weeks · Focused Build Sprint",
+    pricingNote: "Custom quote based on codebase & scope",
+    tagline: "Move from audit notes to shipped production code built for both Google and AI answer engines.",
     href: "/services/ai-search-architecture",
+    proofLabel: "Proven on DoItWithAI.tools (100+ Tools & Studio)",
+    proofHref: "/work/doitwithai-tools",
     deliverables: [
-      "Next.js 14 App Router headless architecture configured for instant edge rendering",
-      "Sanity CMS structured content modeling engineered for dynamic schema mapping",
-      "GEO (Generative Engine Optimization) and AEO (Answer Engine Optimization) content cluster design",
-      "8,000+ word pillar-cluster content templates with zero-AI-detection editorial protocols",
-      "Entity citation optimization targeting ChatGPT, Perplexity AI, Claude, and Google SGE",
-      "Core Web Vitals 95+ performance optimization (SSR + ISR caching layer)",
+      "Next.js App Router SSR/ISR rendering and clean dynamic metadata pipelines",
+      "7+ JSON-LD Schema.org entity graphs wired directly into production templates",
+      "3-tier caching optimization (SWR + Upstash Redis + Cloudflare Edge/Workers)",
+      "Pillar-cluster topical architecture, XML sitemaps, and clean internal linking",
+      "Core Web Vitals and zero-CLS layout cleanup ready for production traffic",
     ],
-    idealFor: "VC-backed tech startups, modern media platforms, and high-growth brands who demand an unfair advantage in the AI-search era.",
-    roi: "Proven in production on DoItWithAI.tools — captures authoritative citations in LLM responses and dominates zero-click searches.",
+    idealFor:
+      "SaaS teams, founders, and web platforms on Next.js/React who want technical SEO and AI search visibility implemented directly in code.",
   },
   {
-    id: "fractional-growth-architect",
-    badge: "Executive Advisory Retainer",
-    title: "Fractional Growth Systems Architect",
-    subtitle: "Strategic leadership bridging full-stack engineering, technical search visibility, and GCC regional expansion.",
-    price: "$3,000 – $7,000 / month",
-    cadence: "Quarterly Advisory Retainer · Limited to 2 Clients",
-    tagline: "Executive technical oversight for brands scaling in Dubai, UAE, Saudi Arabia, and globally.",
-    color: "#2FB07A",
-    href: "/services/fractional-growth-architect",
+    id: "custom-ai-systems",
+    badge: "Applied AI Build",
+    title: "Custom AI Systems, Chatbots & Automation",
+    subtitle:
+      "Practical applied AI software—custom chatbots, MCP servers, multi-step prompt pipelines, and tailored workflow or control tools.",
+    timeline: "Scoped by Build · Async-First",
+    pricingNote: "Custom quote based on architecture",
+    tagline: "Reliable AI tools and integrations engineered around real workflows—not fragile chat wrappers.",
+    href: "/services/custom-ai-systems",
+    proofLabel: "Proven via PC Voice Agent, Bizoveya & PC Control",
+    proofHref: "/work/pc-voice-agent",
     deliverables: [
-      "Bi-weekly strategic architecture sessions with executive founders or engineering leads",
-      "Technical code review for search-critical features before production deployment",
-      "GCC & Dubai localized search architecture (Arabic/English hreflang, local entity mapping)",
-      "Vetting and oversight of external agencies, contractors, and internal content pipelines",
-      "Continuous LIONXE™ quality gate reviews on all published digital assets",
-      "Direct asynchronous access via private Slack or WhatsApp channel",
+      "Custom domain-aware AI chatbots with structured guardrails (Vercel AI SDK / Supabase)",
+      "Model Context Protocol (MCP) servers connecting LLMs to your internal tools and data",
+      "Multi-step prompt pipelines with deterministic JSON schemas and scoring loops",
+      "Practical browser extensions, web dashboards, or local/cross-device automation utilities",
+      "Clean documentation and handoff so your team can run and extend it",
     ],
-    idealFor: "Gulf-based enterprise leaders, Dubai scale-ups, and international companies establishing their Middle East digital authority.",
-    roi: "Saves hundreds of thousands in agency bloat and botched migrations by ensuring systems are engineered correctly the first time.",
+    idealFor:
+      "Founders and small teams who need a focused AI tool, custom chatbot, MCP integration, or internal workflow system shipped cleanly.",
   },
 ];
 
 const FAQS = [
   {
-    q: "How does a Growth Systems Architect differ from an SEO agency?",
-    a: "Agencies sell retainers focused on shallow surface deliverables (backlinks, basic blog posts, keyword trackers). A Growth Systems Architect diagnoses and builds the entire underlying infrastructure: codebase rendering models (Next.js SSR/ISR), Schema.org entity graphs, crawl efficiency, and long-term content systems. You receive engineering-grade assets that compound over years, not rented tactics that evaporate when retainers stop.",
+    q: "How do engagements work—do we need a lot of meetings?",
+    a: "Everything is async-first. We align on scope via email or a short written brief, and I deliver written documentation, clean pull requests, and clear Loom walkthrough videos. Calls are optional and kept brief only when needed.",
   },
   {
-    q: "Why is the LIONXE™ Framework critical for modern audits?",
-    a: "Standard SEO tools produce generic 50-page PDFs flagging trivial issues like missing meta descriptions. LIONXE™ evaluates assets vertically through four non-negotiable gates: Logic & Longevity, Internal Optimization, Non-Negotiable Integrity, and Exceptional Distinction. If an asset fails foundational logic or has structural duplication, higher-level optimization is void. It guarantees you fix root causes instead of treating symptoms.",
+    q: "How is pricing determined?",
+    a: "Every engagement is quoted upfront based on actual scope—such as total URLs for an audit, codebase complexity for a Next.js SEO sprint, or integration count for an AI build. No bloated retainers or surprise add-ons.",
   },
   {
-    q: "Can you work with our existing engineering and marketing teams?",
-    a: "Yes. Engagements are designed to empower your internal developers and content leaders. All deliverables come with concrete architecture blueprints, Pull Request specifications, and actionable editorial standards that your existing team can immediately execute.",
+    q: "What is the LIONXE™ 4-Gate Quality Standard?",
+    a: "It is the evaluation rubric I distilled from auditing an 87-website, 226,200+ URL network. It checks Logic & Longevity, Internal Optimization, Non-Negotiable Integrity, and Exceptional Execution in sequence so surface fixes never mask structural flaws.",
   },
   {
-    q: "Do you offer remote advisory for companies in Dubai, UAE, and the GCC?",
-    a: "Yes. Sufian specializes in Gulf tech ecosystems (Dubai, UAE, Saudi Arabia, and GCC), with verified academic credentials (HEC verified & MOFA attested Computer Science MSc) and structured frameworks tailored for regional localization and multi-market search domination.",
+    q: "Are you also open to full-time or long-term remote roles?",
+    a: "Yes. Alongside async client audits and focused build sprints, I am open to select remote AI SEO, Technical SEO, or AI Product Builder roles with product-focused teams.",
   },
 ];
 
@@ -175,421 +175,379 @@ export default function ServicesPage() {
   const serviceSchema = {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    name: "High-Ticket Services & Advisory — Sufian Mustafa",
+    name: "Services & Collaboration — Sufian Mustafa",
     url: `${getBaseUrl()}/services`,
-    description: "Productized architecture audits, AI Search (GEO/AEO) engineering sprints, and fractional growth systems advisory.",
+    description:
+      "Async technical & AI SEO audits, Next.js search architecture sprints, and custom AI chatbots, MCP servers, and workflow automation by Sufian Mustafa.",
     mainEntity: {
       "@type": "OfferCatalog",
-      name: "Growth Systems Architecture Services",
-      itemListElement: SERVICES.map((service, idx) => ({
+      name: "AI SEO & Applied AI Services",
+      itemListElement: SERVICES.map((service, index) => ({
         "@type": "Offer",
+        position: index + 1,
         itemOffered: {
           "@type": "Service",
           name: service.title,
           description: service.subtitle,
+          url: `${getBaseUrl()}${service.href}`,
           provider: {
             "@type": "Person",
             name: "Sufian Mustafa",
+            jobTitle: "Founder & AI SEO Builder",
             url: "https://sufianmustafa.com",
-            jobTitle: "Growth Systems Architect",
           },
         },
-        position: idx + 1,
       })),
     },
+  };
+
+  const faqSchema = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: FAQS.map((f) => ({
+      "@type": "Question",
+      name: f.q,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: f.a,
+      },
+    })),
   };
 
   const breadcrumbSchema = {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     itemListElement: [
-      {
-        "@type": "ListItem",
-        position: 1,
-        name: "Home",
-        item: getBaseUrl(),
-      },
-      {
-        "@type": "ListItem",
-        position: 2,
-        name: "Services",
-        item: `${getBaseUrl()}/services`,
-      },
+      { "@type": "ListItem", position: 1, name: "Home", item: getBaseUrl() },
+      { "@type": "ListItem", position: 2, name: "Services", item: `${getBaseUrl()}/services` },
     ],
   };
 
   return (
-    <>
-      <main className="relative min-h-screen bg-[#040c1e] text-slate-100 overflow-hidden pt-28 pb-24 px-4 sm:px-6 lg:px-8">
-        {/* Background glow and subtle grid */}
-        <div className="pointer-events-none absolute inset-0 z-0 bg-[radial-gradient(ellipse_80%_60%_at_50%_-20%,rgba(227,179,65,0.15),rgba(255,255,255,0))]" />
-        <div className="pointer-events-none absolute inset-0 z-0 bg-[linear-gradient(to_right,rgba(227,179,65,0.04)_1px,transparent_1px),linear-gradient(to_bottom,rgba(227,179,65,0.04)_1px,transparent_1px)] bg-[size:48px_48px]" />
+    <div className="min-h-screen bg-[#050a18] text-slate-200 selection:bg-amber-500/30">
+      <Script
+        id="schema-services"
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }}
+        strategy="afterInteractive"
+      />
+      <Script
+        id="schema-services-faq"
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+        strategy="afterInteractive"
+      />
+      <Script
+        id="schema-services-breadcrumb"
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+        strategy="afterInteractive"
+      />
 
-        <div className="relative z-10 mx-auto max-w-7xl">
-          {/* Breadcrumb */}
-          <nav aria-label="Breadcrumb" className="mb-8 flex items-center gap-2 text-xs font-semibold text-slate-400">
+      {/* HERO SECTION */}
+      <section className="relative pt-14 pb-16 px-4 sm:px-6 lg:px-8 border-b border-white/[0.08] overflow-hidden">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 w-[780px] h-[360px] bg-amber-500/10 blur-[130px] rounded-full"
+        />
+
+        <div className="max-w-5xl mx-auto relative z-10 text-center">
+          <nav
+            aria-label="Breadcrumb"
+            className="flex items-center justify-center gap-2 text-xs font-semibold text-slate-400 mb-6"
+          >
             <Link href="/" className="hover:text-amber-400 transition-colors">
               Home
             </Link>
-            <ChevronRight size={14} className="text-slate-600" />
-            <span className="text-amber-400">Services & Advisory</span>
+            <ChevronRight size={13} />
+            <span className="text-amber-400">Services</span>
           </nav>
 
-          {/* Hero Header */}
-          <header className="mb-20 max-w-4xl">
-            <div className="inline-flex items-center gap-2 rounded-full border border-amber-400/25 bg-amber-400/10 px-4 py-1.5 text-xs font-bold uppercase tracking-widest text-amber-300 backdrop-blur-md mb-6">
-              <Sparkles size={14} className="text-amber-400" />
-              Strategic Growth & Architecture Services
-            </div>
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight text-white leading-[1.08]">
-              Digital systems engineered to{" "}
-              <span className="bg-gradient-to-r from-amber-200 via-amber-400 to-amber-500 bg-clip-text text-transparent">
-                compound authority
-              </span>{" "}
-              and withstand algorithm shifts.
-            </h1>
-            <p className="mt-6 text-lg sm:text-xl text-slate-300 leading-relaxed">
-              We do not sell vanity traffic or shallow SEO retainers. We architect the underlying technical infrastructure—Next.js rendering, AI search visibility (GEO/AEO), structured data graphs, and multi-site consolidation—proven through live platforms and enterprise audits.
-            </p>
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-500/10 border border-amber-500/25 text-amber-300 text-xs font-bold tracking-wider uppercase mb-6">
+            <Zap size={13} />
+            Async-First · Proof-Backed · Zero Agency Fluff
+          </div>
 
-            <div className="mt-8 flex flex-wrap gap-4 items-center">
-              <a
-                href="#offerings"
-                className="inline-flex items-center gap-2 rounded-xl bg-amber-400 px-6 py-3.5 text-sm font-bold text-slate-950 shadow-lg shadow-amber-400/20 hover:bg-amber-300 transition-all transform hover:-translate-y-0.5"
-              >
-                Explore Service Tiers <ChevronRight size={16} />
-              </a>
-              <Link
-                href="/contact"
-                className="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/5 px-6 py-3.5 text-sm font-bold text-white hover:bg-white/10 transition-colors"
-              >
-                Inquire for Advisory <ArrowUpRight size={16} />
-              </Link>
-              <Link
-                href="/case-studies/doitwithai"
-                className="inline-flex items-center gap-2 text-sm font-semibold text-slate-400 hover:text-amber-300 transition-colors ml-2"
-              >
-                <Globe2 size={16} className="text-amber-400" /> See Proof of Work (DoItWithAI.tools) →
-              </Link>
-            </div>
-          </header>
+          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight text-white leading-[1.08] mb-6">
+            AI SEO, Search Architecture &amp;{" "}
+            <span className="bg-gradient-to-r from-amber-300 via-amber-400 to-yellow-500 bg-clip-text text-transparent">
+              Custom AI Builds
+            </span>
+          </h1>
 
-          {/* The 4 Gates of LIONXE Banner */}
-          <section className="mb-24 rounded-3xl border border-white/10 bg-slate-900/60 p-8 sm:p-10 backdrop-blur-xl shadow-2xl">
-            <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 pb-8 border-b border-white/10">
-              <div>
-                <span className="text-xs font-black uppercase tracking-widest text-blue-400">Our Governing Doctrine</span>
-                <h2 className="text-2xl sm:text-3xl font-black text-white mt-1">
-                  The LIONXE™ Four-Gate Quality Standard
-                </h2>
+          <p className="text-lg sm:text-xl text-slate-300 max-w-3xl mx-auto leading-relaxed mb-9">
+            I work directly with founders and product teams to diagnose technical SEO bottlenecks,
+            engineer Next.js platforms for Google &amp; AI search citations, and ship practical AI
+            chatbots, MCP servers, and workflow tools.
+          </p>
+
+          <div className="flex flex-wrap items-center justify-center gap-3.5">
+            <a
+              href="#offerings"
+              className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-sm transition-colors duration-200"
+            >
+              View 3 Core Services
+              <ChevronRight size={16} />
+            </a>
+            <Link
+              href="/contact"
+              className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-white/[0.05] hover:bg-white/[0.09] border border-white/[0.12] text-white font-semibold text-sm transition-colors duration-200"
+            >
+              Request a Custom Quote
+              <ArrowUpRight size={16} />
+            </Link>
+            <Link
+              href="/work"
+              className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-transparent hover:bg-white/[0.05] border border-white/[0.1] text-slate-300 hover:text-white font-semibold text-sm transition-colors duration-200"
+            >
+              Inspect Live Projects
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* THREE CORE SERVICES */}
+      <section id="offerings" className="py-16 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
+        <div className="mb-12 text-center">
+          <span className="text-xs font-bold uppercase tracking-widest text-amber-400">
+            How We Can Work Together
+          </span>
+          <h2 className="text-3xl sm:text-4xl font-black text-white mt-2">
+            Three Focused Ways to Collaborate
+          </h2>
+          <p className="text-slate-400 mt-3 max-w-2xl mx-auto">
+            Every engagement is scoped transparently around your site size or technical architecture,
+            delivered async-first with clear documentation and zero filler.
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          {SERVICES.map((s) => (
+            <article
+              key={s.id}
+              className="flex flex-col rounded-2xl border border-white/[0.1] bg-[#0a1122] p-7 transition-colors duration-200 hover:border-amber-400/40"
+            >
+              <div className="flex items-center justify-between gap-2 mb-4">
+                <span className="inline-flex items-center px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-amber-400/10 text-amber-300 border border-amber-400/20">
+                  {s.badge}
+                </span>
               </div>
-              <p className="max-w-xl text-sm text-slate-400">
-                Every service and system deliverable is certified against our proprietary four-gate quality framework. Failure at any gate voids the entire assessment.
+
+              <h3 className="text-2xl font-black text-white leading-snug mb-3">
+                {s.title}
+              </h3>
+
+              <p className="text-sm text-slate-300 leading-relaxed mb-5">
+                {s.subtitle}
               </p>
-            </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mt-8">
-              <div className="rounded-2xl border border-white/5 bg-white/[0.02] p-5">
-                <div className="flex items-center gap-3 mb-2">
-                  <span className="grid h-8 w-8 place-items-center rounded-lg bg-blue-500/20 text-blue-400 font-black text-sm">L</span>
-                  <h3 className="font-bold text-white text-base">Logic & Longevity</h3>
+              {/* Scope & Timeline Box (Option A) */}
+              <div className="rounded-xl border border-white/[0.08] bg-white/[0.03] p-4 mb-6">
+                <div className="flex items-center gap-2 text-sm font-bold text-white">
+                  <Clock size={15} className="text-amber-400 shrink-0" />
+                  <span>{s.timeline}</span>
                 </div>
-                <p className="text-xs text-slate-400 leading-relaxed">
-                  Structural integrity designed for 5+ year lifespans, immune to superficial algorithmic shifts.
-                </p>
+                <p className="text-xs text-slate-400 mt-1.5">{s.pricingNote}</p>
               </div>
 
-              <div className="rounded-2xl border border-white/5 bg-white/[0.02] p-5">
-                <div className="flex items-center gap-3 mb-2">
-                  <span className="grid h-8 w-8 place-items-center rounded-lg bg-indigo-500/20 text-indigo-400 font-black text-sm">IO</span>
-                  <h3 className="font-bold text-white text-base">Internal Optimization</h3>
-                </div>
-                <p className="text-xs text-slate-400 leading-relaxed">
-                  100% completion across underlying crawl budget, clean rendering, and relational entity schemas.
+              <div className="mb-6 flex-1">
+                <p className="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-3">
+                  What&apos;s Included
                 </p>
+                <ul className="space-y-2.5">
+                  {s.deliverables.map((item) => (
+                    <li
+                      key={item}
+                      className="flex items-start gap-2.5 text-sm text-slate-300 leading-snug"
+                    >
+                      <CheckCircle2
+                        size={15}
+                        className="text-amber-400 shrink-0 mt-0.5"
+                      />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
               </div>
 
-              <div className="rounded-2xl border border-white/5 bg-white/[0.02] p-5">
-                <div className="flex items-center gap-3 mb-2">
-                  <span className="grid h-8 w-8 place-items-center rounded-lg bg-emerald-500/20 text-emerald-400 font-black text-sm">N</span>
-                  <h3 className="font-bold text-white text-base">Non-Negotiable Integrity</h3>
-                </div>
+              <div className="pt-4 border-t border-white/[0.08] space-y-3">
                 <p className="text-xs text-slate-400 leading-relaxed">
-                  Zero black-hat shortcuts, zero spam manipulation, and absolute compliance with search engine guidelines.
+                  <strong className="text-slate-200">Best for:</strong> {s.idealFor}
                 </p>
-              </div>
-
-              <div className="rounded-2xl border border-white/5 bg-white/[0.02] p-5">
-                <div className="flex items-center gap-3 mb-2">
-                  <span className="grid h-8 w-8 place-items-center rounded-lg bg-amber-500/20 text-amber-400 font-black text-sm">XE</span>
-                  <h3 className="font-bold text-white text-base">Exceptional Distinction</h3>
-                </div>
-                <p className="text-xs text-slate-400 leading-relaxed">
-                  Work so deeply engineered that competitors cannot replicate it with generic AI generation.
-                </p>
-              </div>
-            </div>
-          </section>
-
-          {/* Service Offerings */}
-          <section id="offerings" className="mb-24">
-            <div className="text-center max-w-3xl mx-auto mb-16">
-              <span className="text-xs font-black uppercase tracking-widest text-amber-400">Three Tailored Engagement Models</span>
-              <h2 className="text-3xl sm:text-4xl font-black text-white mt-2">
-                Choose the Right System Architecture
-              </h2>
-              <p className="mt-4 text-slate-400 text-sm sm:text-base">
-                Whether you need a full enterprise diagnostic, a Next.js AI-search modernization sprint, or continuous executive advisory, each offering delivers permanent compounding assets.
-              </p>
-            </div>
-
-            <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-              {SERVICES.map((s) => (
-                <article
-                  key={s.id}
-                  className="flex flex-col justify-between rounded-3xl border border-white/10 bg-slate-900/70 p-8 hover:border-amber-400/40 transition-all duration-300 relative shadow-2xl group"
+                <Link
+                  href={s.proofHref}
+                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-amber-300 hover:text-amber-200 transition-colors"
                 >
-                  <div>
-                    {/* Badge */}
-                    <div className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/5 px-3 py-1 text-[11px] font-bold text-amber-300 mb-6">
-                      <Sparkles size={12} className="text-amber-400" />
-                      {s.badge}
-                    </div>
-
-                    <h3 className="text-2xl font-black text-white leading-tight group-hover:text-amber-300 transition-colors">
-                      {s.title}
-                    </h3>
-                    <p className="mt-3 text-sm text-slate-400 leading-relaxed">
-                      {s.subtitle}
-                    </p>
-
-                    {/* Pricing */}
-                    <div className="mt-6 pt-6 border-t border-white/10">
-                      <div className="text-3xl font-black text-white tracking-tight">{s.price}</div>
-                      <div className="text-xs font-semibold text-slate-400 mt-1">{s.cadence}</div>
-                    </div>
-
-                    {/* Deliverables List */}
-                    <div className="mt-8">
-                      <div className="text-xs font-bold uppercase tracking-wider text-slate-300 mb-4">
-                        Key Deliverables:
-                      </div>
-                      <ul className="space-y-3">
-                        {s.deliverables.map((item, i) => (
-                          <li key={i} className="flex items-start gap-2.5 text-xs text-slate-300 leading-relaxed">
-                            <CheckCircle2 size={15} className="text-amber-400 shrink-0 mt-0.5" />
-                            <span>{item}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-
-                    {/* ROI / Value */}
-                    <div className="mt-6 rounded-2xl bg-white/[0.03] border border-white/5 p-4 text-xs">
-                      <span className="font-bold text-amber-300">Expected Impact:</span>
-                      <p className="text-slate-400 mt-1 leading-relaxed">{s.roi}</p>
-                    </div>
-                  </div>
-
-                  {/* CTAs */}
-                  <div className="mt-8 pt-6 border-t border-white/10 flex flex-col gap-3">
-                    <Link
-                      href={s.href}
-                      className="inline-flex items-center justify-center gap-2 rounded-xl bg-amber-400 px-5 py-3 text-sm font-bold text-slate-950 hover:bg-amber-300 transition-all"
-                    >
-                      View Service Details <ChevronRight size={16} />
-                    </Link>
-                    <Link
-                      href={`/contact?service=${s.id}`}
-                      className="inline-flex items-center justify-center gap-2 rounded-xl border border-white/10 bg-white/5 px-5 py-2.5 text-xs font-bold text-white hover:bg-white/10 transition-colors"
-                    >
-                      Request Immediate Proposal <ArrowUpRight size={14} />
-                    </Link>
-                  </div>
-                </article>
-              ))}
-            </div>
-          </section>
-
-          {/* Proof of Execution Highlight: DoItWithAI & Enterprise 87-Site Audit */}
-          <section className="mb-24 rounded-3xl border border-amber-400/20 bg-gradient-to-br from-slate-900 via-[#0a1532] to-slate-900 p-8 sm:p-12 shadow-2xl relative overflow-hidden">
-            <div className="pointer-events-none absolute -right-20 -bottom-20 w-96 h-96 rounded-full bg-amber-400/10 blur-3xl" />
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
-              <div>
-                <span className="text-xs font-black uppercase tracking-widest text-amber-400">Living Proof of Execution</span>
-                <h2 className="text-3xl sm:text-4xl font-black text-white mt-2 leading-tight">
-                  We don't theorize. We test on live production platforms.
-                </h2>
-                <p className="mt-4 text-slate-300 text-sm sm:text-base leading-relaxed">
-                  Before consulting for any client, our methodologies are proven in the wild. We founded <strong>DoItWithAI.tools</strong>—a live AI SEO platform with 8,000+ word deep-dive content clusters and 7+ schema types—and performed the 15-chapter diagnostic of an 87-website network spanning 226,200+ URLs.
-                </p>
-                <div className="mt-6 flex flex-wrap gap-4">
-                  <a
-                    href="https://doitwithai.tools"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 rounded-xl bg-white px-5 py-3 text-sm font-bold text-slate-950 hover:bg-slate-200 transition-all"
-                  >
-                    <Globe2 size={16} className="text-blue-600" /> Visit DoItWithAI.tools Live <ArrowUpRight size={15} />
-                  </a>
+                  <span>{s.proofLabel}</span>
+                  <ArrowUpRight size={13} />
+                </Link>
+                <div className="grid grid-cols-2 gap-2.5 pt-1">
                   <Link
-                    href="/case-studies/enterprise-87-site-audit"
-                    className="inline-flex items-center gap-2 rounded-xl border border-white/20 bg-white/5 px-5 py-3 text-sm font-bold text-white hover:bg-white/10 transition-colors"
+                    href={s.href}
+                    className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl border border-white/[0.12] bg-white/[0.04] hover:bg-white/[0.08] text-xs font-bold text-white transition-colors duration-200"
                   >
-                    <FileText size={16} className="text-amber-400" /> Read 87-Site Teardown
+                    Full Scope
+                  </Link>
+                  <Link
+                    href={`/contact?service=${s.id}`}
+                    className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-xs font-bold text-slate-950 transition-colors duration-200"
+                  >
+                    Get Quote
+                    <ArrowUpRight size={13} />
                   </Link>
                 </div>
               </div>
+            </article>
+          ))}
+        </div>
+      </section>
 
-              {/* Stats Grid */}
-              <div className="grid grid-cols-2 gap-4">
-                <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-5 text-center">
-                  <div className="text-3xl sm:text-4xl font-black text-amber-400">226K+</div>
-                  <div className="text-xs font-semibold text-slate-400 mt-1">Enterprise URLs Audited</div>
-                </div>
-                <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-5 text-center">
-                  <div className="text-3xl sm:text-4xl font-black text-blue-400">8,000+</div>
-                  <div className="text-xs font-semibold text-slate-400 mt-1">Avg Word Depth per Pillar</div>
-                </div>
-                <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-5 text-center">
-                  <div className="text-3xl sm:text-4xl font-black text-emerald-400">7+</div>
-                  <div className="text-xs font-semibold text-slate-400 mt-1">JSON-LD Schemas Deployed</div>
-                </div>
-                <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-5 text-center">
-                  <div className="text-3xl sm:text-4xl font-black text-amber-400">4 Gates</div>
-                  <div className="text-xs font-semibold text-slate-400 mt-1">LIONXE™ Quality Doctrine</div>
-                </div>
-              </div>
-            </div>
-          </section>
-
-          {/* Interactive Scope & Qualification Tool */}
-          <section className="mb-24 rounded-3xl border border-white/10 bg-slate-900/60 p-8 sm:p-10 backdrop-blur-xl">
-            <div className="max-w-3xl">
-              <span className="text-xs font-black uppercase tracking-widest text-amber-400">Client Qualification</span>
+      {/* PROOF STRIP */}
+      <section className="py-12 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
+        <div className="rounded-2xl border border-white/[0.1] bg-[#0a1122] p-8">
+          <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-7">
+            <div>
+              <span className="text-xs font-bold uppercase tracking-widest text-amber-400">
+                Proof Over Promises
+              </span>
               <h2 className="text-2xl sm:text-3xl font-black text-white mt-1">
-                Is Your Organization a Match?
+                Every Service Mirrors Something I Built Myself
               </h2>
-              <p className="mt-3 text-slate-400 text-sm leading-relaxed">
-                We only accept 2 active architecture sprint clients and 2 advisory retainers per quarter to guarantee uncompromised depth.
+            </div>
+            <Link
+              href="/work"
+              className="inline-flex items-center gap-1.5 text-sm font-bold text-amber-300 hover:text-amber-200 transition-colors"
+            >
+              Explore all 7 flagship projects
+              <ArrowUpRight size={15} />
+            </Link>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <Link
+              href="/work/doitwithai-tools"
+              className="rounded-xl border border-white/[0.08] bg-white/[0.02] p-5 hover:border-amber-400/35 transition-colors duration-200"
+            >
+              <div className="text-2xl font-black text-amber-300">100+ Tools</div>
+              <div className="text-sm font-bold text-white mt-1">DoItWithAI.tools</div>
+              <p className="text-xs text-slate-400 mt-1.5">
+                Live AI SEO SaaS, Content Writer Studio, and 3-tier edge caching.
+              </p>
+            </Link>
+            <Link
+              href="/work/enterprise-87-site-audit"
+              className="rounded-xl border border-white/[0.08] bg-white/[0.02] p-5 hover:border-amber-400/35 transition-colors duration-200"
+            >
+              <div className="text-2xl font-black text-amber-300">87 Sites</div>
+              <div className="text-sm font-bold text-white mt-1">190-Page SEO Audit</div>
+              <p className="text-xs text-slate-400 mt-1.5">
+                15-chapter forensic audit covering 226,200+ URLs and compliance risks.
+              </p>
+            </Link>
+            <Link
+              href="/work/pc-voice-agent"
+              className="rounded-xl border border-white/[0.08] bg-white/[0.02] p-5 hover:border-amber-400/35 transition-colors duration-200"
+            >
+              <div className="text-2xl font-black text-amber-300">v5.13.0</div>
+              <div className="text-sm font-bold text-white mt-1">PC Voice Agent</div>
+              <p className="text-xs text-slate-400 mt-1.5">
+                Local-first Windows Electron + Python Agent OS built from scratch.
+              </p>
+            </Link>
+            <Link
+              href="/work/lionxe-framework"
+              className="rounded-xl border border-white/[0.08] bg-white/[0.02] p-5 hover:border-amber-400/35 transition-colors duration-200"
+            >
+              <div className="text-2xl font-black text-amber-300">4 Gates</div>
+              <div className="text-sm font-bold text-white mt-1">LIONXE™ Standard</div>
+              <p className="text-xs text-slate-400 mt-1.5">
+                16-criterion quality evaluation blueprint for durable digital systems.
+              </p>
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* OPEN TO SELECT REMOTE ROLES */}
+      <section className="py-6 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
+        <div className="rounded-2xl border border-amber-400/20 bg-amber-400/[0.05] p-7 flex flex-col md:flex-row md:items-center md:justify-between gap-6">
+          <div className="flex items-start gap-4">
+            <div className="p-3 rounded-xl bg-amber-400/15 text-amber-300 shrink-0">
+              <Briefcase size={22} />
+            </div>
+            <div>
+              <h2 className="text-xl font-black text-white">
+                Open to Select Remote Builder Roles
+              </h2>
+              <p className="text-sm text-slate-300 mt-1.5 max-w-2xl leading-relaxed">
+                Alongside async client audits and focused engineering sprints, I am open to remote
+                roles in <strong className="text-white">AI SEO, Technical SEO, or AI Product Engineering</strong>{" "}
+                with product-led teams where deep research and shipping real software matter.
               </p>
             </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mt-8">
-              <div className="rounded-2xl border border-emerald-500/20 bg-emerald-950/10 p-6">
-                <div className="flex items-center gap-2 font-bold text-emerald-400 text-sm mb-4">
-                  <CheckCircle2 size={18} /> Ideal Fit
-                </div>
-                <ul className="space-y-3 text-xs text-slate-300">
-                  <li className="flex items-start gap-2">
-                    <span className="text-emerald-400">•</span>
-                    <span>Founders & teams building on Next.js, Headless CMS (Sanity), or modern decoupled web architectures.</span>
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <span className="text-emerald-400">•</span>
-                    <span>Brands seeking to dominate AI-generated search overviews (ChatGPT, Perplexity, Google AI Overviews).</span>
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <span className="text-emerald-400">•</span>
-                    <span>Enterprises with complex multi-site networks suffering from keyword cannibalization and wasted crawl budgets.</span>
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <span className="text-emerald-400">•</span>
-                    <span>Gulf-based enterprises in Dubai, UAE, or Saudi Arabia expanding their regional authority.</span>
-                  </li>
-                </ul>
-              </div>
-
-              <div className="rounded-2xl border border-rose-500/20 bg-rose-950/10 p-6">
-                <div className="flex items-center gap-2 font-bold text-rose-400 text-sm mb-4">
-                  <HelpCircle size={18} /> Poor Fit
-                </div>
-                <ul className="space-y-3 text-xs text-slate-300">
-                  <li className="flex items-start gap-2">
-                    <span className="text-rose-400">•</span>
-                    <span>Businesses seeking low-budget, generic link packages or outsourced cookie-cutter blog spam.</span>
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <span className="text-rose-400">•</span>
-                    <span>Organizations that refuse to touch their codebase or improve technical rendering fundamentals.</span>
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <span className="text-rose-400">•</span>
-                    <span>Clients expecting 24-hour miraculous traffic spikes through shady black-hat manipulation.</span>
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <span className="text-rose-400">•</span>
-                    <span>Teams unwilling to build long-term E-E-A-T topical authority.</span>
-                  </li>
-                </ul>
-              </div>
-            </div>
-          </section>
-
-          {/* FAQs */}
-          <section className="mb-24 max-w-4xl mx-auto">
-            <div className="text-center mb-12">
-              <span className="text-xs font-black uppercase tracking-widest text-amber-400">Frequently Asked Questions</span>
-              <h2 className="text-3xl font-black text-white mt-1">Frequently Asked Questions</h2>
-            </div>
-
-            <div className="space-y-4">
-              {FAQS.map((faq, i) => (
-                <details
-                  key={i}
-                  className="group rounded-2xl border border-white/10 bg-slate-900/60 p-6 [&_summary::-webkit-details-marker]:hidden cursor-pointer"
-                >
-                  <summary className="flex items-center justify-between text-base font-bold text-white group-hover:text-amber-300 transition-colors">
-                    <span>{faq.q}</span>
-                    <span className="ml-4 shrink-0 rounded-full border border-white/10 p-1 text-slate-400 group-open:rotate-180 transition-transform">
-                      <ChevronRight size={16} />
-                    </span>
-                  </summary>
-                  <p className="mt-4 text-sm text-slate-300 leading-relaxed border-t border-white/5 pt-4">
-                    {faq.a}
-                  </p>
-                </details>
-              ))}
-            </div>
-          </section>
-
-          {/* Final Call to Action */}
-          <section className="rounded-3xl border border-amber-400/30 bg-gradient-to-r from-amber-500/10 via-amber-400/20 to-amber-500/10 p-8 sm:p-14 text-center backdrop-blur-xl">
-            <span className="text-xs font-black uppercase tracking-widest text-amber-300">Ready for Structural Compounding?</span>
-            <h2 className="text-3xl sm:text-5xl font-black text-white mt-2 max-w-2xl mx-auto leading-tight">
-              Let's diagnose your system before you waste another quarter.
-            </h2>
-            <p className="mt-4 text-slate-300 max-w-xl mx-auto text-sm sm:text-base leading-relaxed">
-              Inquire about current diagnostic availability or book an initial architecture discovery consultation with Sufian Mustafa.
-            </p>
-            <div className="mt-8 flex flex-wrap justify-center gap-4">
-              <Link
-                href="/contact"
-                className="inline-flex items-center gap-2 rounded-xl bg-amber-400 px-8 py-4 text-base font-bold text-slate-950 shadow-xl shadow-amber-400/20 hover:bg-amber-300 transition-all transform hover:-translate-y-0.5"
-              >
-                Inquire About Engagement <ArrowUpRight size={18} />
-              </Link>
-              <Link
-                href="/about"
-                className="inline-flex items-center gap-2 rounded-xl border border-white/20 bg-white/5 px-8 py-4 text-base font-bold text-white hover:bg-white/10 transition-colors"
-              >
-                Learn More About Sufian
-              </Link>
-            </div>
-          </section>
+          </div>
+          <Link
+            href="/contact?service=remote-role"
+            className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-white/[0.08] hover:bg-white/[0.14] border border-white/[0.12] text-white font-bold text-sm shrink-0 transition-colors duration-200"
+          >
+            Discuss a Role
+            <ArrowUpRight size={15} />
+          </Link>
         </div>
-      </main>
+      </section>
 
-      <Script
-        id="ServicesSchema"
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }}
-      />
-      <Script
-        id="ServicesBreadcrumbSchema"
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
-      />
-    </>
+      {/* FAQ */}
+      <section className="py-16 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto">
+        <div className="text-center mb-10">
+          <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-amber-400">
+            <HelpCircle size={13} />
+            FAQ
+          </span>
+          <h2 className="text-3xl font-black text-white mt-2">
+            Frequently Asked Questions
+          </h2>
+        </div>
+
+        <div className="space-y-4">
+          {FAQS.map((faq) => (
+            <div
+              key={faq.q}
+              className="rounded-2xl border border-white/[0.08] bg-[#0a1122] p-6"
+            >
+              <h3 className="text-base font-bold text-white mb-2">{faq.q}</h3>
+              <p className="text-sm text-slate-300 leading-relaxed">{faq.a}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* FINAL CTA */}
+      <section className="pb-20 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto text-center">
+        <div className="rounded-2xl border border-white/[0.1] bg-[#0a1122] p-10">
+          <h2 className="text-2xl sm:text-4xl font-black text-white leading-tight">
+            Have a Site, Codebase, or AI Idea Worth Fixing?
+          </h2>
+          <p className="text-slate-300 text-sm sm:text-base mt-3 max-w-xl mx-auto leading-relaxed">
+            Send over your URL, goals, and constraints. I&apos;ll reply with an honest assessment
+            and a clear custom quote—no pressure, no sales script.
+          </p>
+          <div className="mt-7 flex flex-wrap items-center justify-center gap-3.5">
+            <Link
+              href="/contact"
+              className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-sm transition-colors duration-200"
+            >
+              Start a Conversation
+              <ArrowUpRight size={16} />
+            </Link>
+            <Link
+              href="/about"
+              className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl border border-white/[0.12] bg-white/[0.04] hover:bg-white/[0.08] text-white font-semibold text-sm transition-colors duration-200"
+            >
+              Read My Story
+            </Link>
+          </div>
+        </div>
+      </section>
+    </div>
   );
 }

@@ -81,7 +81,7 @@ export default async function sitemap() {
                 priority: 0.85,
             },
             {
-                url: `${baseURL}services/fractional-growth-architect`,
+                url: `${baseURL}services/custom-ai-systems`,
                 lastModified: new Date(),
                 changeFrequency: 'weekly',
                 priority: 0.85,

@@ -1,363 +1,740 @@
-// skillData.js
-import { Layers, Search, Globe, PenTool, Megaphone } from "lucide-react";
+// app/skills/skillData.js
+import { Layers, Search, Globe, PenTool, Cpu } from "lucide-react";
 
 export const ACCENT = "#E3B341";
 
-export const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
-export const sk = (name, tier, detail, tags) => ({ id: slug(name), name, tier, detail, tags });
+export const slug = (s) =>
+  s
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/(^-|-$)/g, "");
 
+export const sk = (name, tier, detail, tags) => ({
+  id: slug(name),
+  name,
+  tier,
+  detail,
+  tags,
+});
 
-/* ═══ SKILL EVIDENCE — WITH LIVE DOMAIN HUBS HYPERLINKED ═══ */
+/* ═══ SKILL EVIDENCE — GROUNDED IN REAL SHIPPED PROJECTS ═══ */
 export const SKILL_EVIDENCE = {
-  // 👑 APEX IDENTITY
-  "growth-systems-architecture": {
-    overview: "Growth Systems Architecture is the elite discipline of analyzing, engineering, and expanding digital platforms as single interconnected ecosystems. Rather than viewing engineering, UI/UX, technical SEO, and copywriting as separate operations, this layer evaluates a company's complete digital footprint through the lens of the LIONXE ™ Framework. I investigate the technical foundation, optimize the present execution layer, and structure clear roadmaps for long-term growth and technical performance immunity.",
-    whyMatters: "Most online platforms suffer from severe conversion drops and visibility leaks because developers don't understand crawlability, and marketers don't understand codebase architecture. Approaching an asset as a unified growth system removes this friction entirely.",
-    howApplied: "I analyze and design digital infrastructures using the structural lens of the four LIONXE ™ pillars: Long-Term Logic, Internal Optimization, Non-Negotiable Integrity, and Exceptional Execution.",
+  // APEX CROWN
+  "ai-seo-systems-building": {
+    overview:
+      "AI SEO & Systems Building is my core operating discipline: learning deeply from first principles and shipping real software, search architectures, and AI systems that solve concrete problems. Instead of treating SEO, full-stack engineering, AI workflows, and content as disconnected silos, I design them to reinforce one another.",
+    whyMatters:
+      "Most websites leak organic growth because engineers ignore search architecture and marketers cannot touch the codebase. Combining technical SEO, full-stack product engineering, and applied AI eliminates that gap.",
+    howApplied:
+      "I anchor product architecture in clean crawlability, structured data, fast edge delivery, and honest research—whether building a commercial AI SEO SaaS, a local-first AI agent, or an enterprise diagnostic report.",
     evidence: (
       <span>
-        Proven via the complete zero-to-one brand creation of{" "}
-        <a href="https://doitwithai.tools" target="_blank" rel="noopener noreferrer">Do It With AI Tools</a>
-        , handling everything from hosting configurations and Next.js data flows to topical mapping and monetization strategy. Further validated by authoring comprehensive Enterprise Research & Diagnostic Reports analyzing complex corporate web assets on{" "}
-        <a href="https://sufianmustafa.com" target="_blank" rel="noopener noreferrer">sufianmustafa.com</a>.
+        Proven through solo-building{" "}
+        <a href="https://doitwithai.tools" target="_blank" rel="noopener noreferrer">
+          DoItWithAI.tools
+        </a>{" "}
+        (100+ free SEO tools and AI Content Writer Studio), shipping{" "}
+        <a href="/work/pc-voice-agent">PC Voice Agent (v5.13.0)</a>, and publishing the 190-page{" "}
+        <a href="/work/enterprise-87-site-audit">87-Site Enterprise SEO Audit</a>.
       </span>
     ),
-    related: ["Brand Ecosystem Design", "The LIONXE ™ Framework", "Digital Ecosystem Auditing"],
-    tech: ["Ecosystem Mapping", "System Dependency Analysis", "LIONXE ™ Audit Methodology"],
-    philosophy: "I look beyond the surface level of digital assets. True scale is unlocked when codebase engineering, search visibility, and structured content operate as a single synchronized engine."
+    related: [
+      "Technical SEO & Crawl Architecture",
+      "Next.js, React & TypeScript",
+      "Autonomous AI Agents & Voice Systems",
+    ],
+    tech: ["Next.js", "AI SEO", "Applied AI Systems", "LIONXE™ Standard"],
+    philosophy:
+      "Learn deeply, build real systems, and let shipped work—not inflated titles—do the talking.",
   },
 
-  // 🌿 BRANCH 1: CORE STRATEGY & FRAMEWORKS
-  "systems-thinking-strategy": {
-    overview: "The high-level ability to conceptualize, visualize, and orchestrate large-scale digital platforms by identifying hidden data relationships and bottlenecks across frontend, backend, and organic search indexing channels.",
-    whyMatters: "Without systemic thinking, adding individual features to an application compounds technical debt and fragments brand authority. Systems strategy ensures that every code optimization expands long-term domain equity.",
-    howApplied: "I explicitly blueprint data structures, schema hierarchies, and internal link routing structures inside tools like Sanity CMS before single lines of user interface code are scaffolded.",
+  // GROUP 1: AI SEARCH & TECHNICAL SEO
+  "technical-seo-crawl-architecture": {
+    overview:
+      "Engineering site mechanics so search engine crawlers discover, render, and index every important page cleanly without redirect loops, duplicate URL traps, or server bottlenecks.",
+    whyMatters:
+      "Even strong content fails to rank when crawl budget is wasted on broken routes, bloated client-side bundles, or unindexed dynamic paths.",
+    howApplied:
+      "I build clean XML sitemaps, canonical rules, server-side redirects, SSR/ISR rendering pipelines, and Core Web Vitals optimizations directly in code.",
     evidence: (
       <span>
-        Utilized extensively across my Enterprise Research Reports to break down fragmented networks into clear single-domain consolidation models for corporate leadership, available on{" "}
-        <a href="https://sufianmustafa.com" target="_blank" rel="noopener noreferrer">sufianmustafa.com</a>.
-      </span>
-    ),
-    related: ["Growth Systems Architecture", "Digital Ecosystem Auditing"],
-    tech: ["Data Topology Planning", "System Dependency Mapping"]
-  },
-  "the-lionxe-framework": {
-    overview: "A proprietary, multi-layered digital quality evaluation standard and diagnostic framework that enforces four strict gates of architectural validation: Long-Term Logic, Internal Optimization, Non-Negotiable Integrity, and Exceptional Execution.",
-    whyMatters: "Standard automated website checks miss structural flaws like duplicate content architectures or doorway schemas. LIONXE functions as a strict cascade filter—if an asset fails the Integrity gate, superficial frontend optimization is invalidated.",
-    howApplied: "I use this rubric to run multi-layered evaluations on high-volume digital environments, delivering explicit scores across 16 critical structural criteria.",
-    evidence: (
-      <span>
-        Fully developed and systemized via the independent documentation on{" "}
-        <a href="https://lionxeframework.com" target="_blank" rel="noopener noreferrer">LIONXE ™ Framework</a>
-        , and applied to audit a sprawled 87-site commercial services network, pinpointing critical footprint risks and doorway page patterns.
-      </span>
-    ),
-    related: ["Digital Ecosystem Auditing", "Technical Search Architecture"],
-    tech: ["Quantitative Scoring Engines", "Ecosystem Liability Mapping"]
-  },
-  "brand-ecosystem-design": {
-    overview: "The holistic technical capability to conceptualize, design, host, deploy, and scale a new digital brand property completely from scratch with absolute technical and strategic independence.",
-    whyMatters: "Launching a modern web platform requires a founder-level alignment of domain authority rules, hosting reliability, UI/UX aesthetics, and precise monetization schemas.",
-    howApplied: "I coordinate niche targeting parameters, design responsive UI layouts, write efficient database queries, and plan long-term search index routing loops.",
-    evidence: (
-      <span>
-        Single-handedly executed for{" "}
-        <a href="https://doitwithai.tools" target="_blank" rel="noopener noreferrer">Do It With AI Tools</a>
-        , navigating the platform from an abstract concept into a fully functional, highly ranked authority resource built completely onto the parent blueprints of the{" "}
-        <a href="https://lionxeframework.com" target="_blank" rel="noopener noreferrer">LIONXE ™ Standard</a>.
-      </span>
-    ),
-    related: ["Growth Systems Architecture", "Advanced 3-Tier Caching Systems"],
-    tech: ["Hosting Optimization", "Revenue Schema Engineering", "Niche Validation Models"]
-  },
-  "digital-ecosystem-auditing": {
-    overview: "Independent structural deep-dives into complex corporate web properties, programmatic content footprints, search indexing barriers, and architectural liabilities.",
-    whyMatters: "Enterprises frequently waste capital trying to fix visibility loss with surface-level marketing when the root issue is an unmanageable technical footprint or keyword cannibalization cluster.",
-    howApplied: "I trace indexation statuses, extract live data configurations, check hosting infrastructure alignment, and identify configuration vulnerabilities.",
-    evidence: (
-      <span>
-        Successfully diagnosed systemic indexation and spam vulnerabilities across an active network comprising 87 sites and 226,200 near-identical target URLs, using data frameworks detailed on{" "}
-        <a href="https://sufianmustafa.com" target="_blank" rel="noopener noreferrer">sufianmustafa.com</a>.
-      </span>
-    ),
-    related: ["The LIONXE ™ Framework", "Technical Search Architecture"],
-    tech: ["Google Search Console Modeling", "Network Footprint Analysis", "Root-Cause Diagnostics"]
-  },
-
-  // 🌿 BRANCH 2: AI SEARCH & TECH SEO
-  "technical-search-architecture": {
-    overview: "The complete configuration and structural orchestration of a web platform to maximize indexing health and crawler discovery loops while maintaining zero footprint anomalies.",
-    whyMatters: "Crawl efficiency drops drastically under high-latency server environments. I engineer site mechanics so that automated spiders navigate code trees flawlessly, achieving absolute infrastructure immunity.",
-    howApplied: "I manage dynamic server-side redirection, build optimized XML sitemaps, audit crawling bandwidth, and eliminate redirection loops or metadata fragmentation.",
-    evidence: (
-      <span>
-        Engineered into the core directory routing pipelines of{" "}
-        <a href="https://doitwithai.tools" target="_blank" rel="noopener noreferrer">Do It With AI Tools</a>
-        , ensuring all automated dynamic paths maintain perfect technical execution boundaries.
-      </span>
-    ),
-    tags: ["Crawl Budgets", "Indexation Rules", "Server Routing Optimization"]
-  },
-  "holistic-search-optimization": {
-    overview: "An integrated framework that unifies On-Page precision and Off-Page amplification into a single high-impact strategy. My core goal is to engineer an On-Page environment so flawlessly optimized that relying on traditional link building becomes secondary.",
-    whyMatters: "Siloed optimization causes keyword friction and link dilution. Combining deep semantic code architectures with calculated external referral signals builds permanent domain trust.",
-    howApplied: "I code detailed JSON-LD knowledge graphs, establish clean internal links, map structural headlines, and research high-relevance backlink profiles and platform syndication hooks to scale visibility safely.",
-    evidence: (
-      <span>
-        The architectural structural layout powering{" "}
-        <a href="https://doitwithai.tools" target="_blank" rel="noopener noreferrer">Do It With AI Tools</a>
-        , striking a balance between machine parsing clarity and clean user conversion signals.
-      </span>
-    ),
-    tags: ["On-Page Dominance", "Off-Page Growth Loops", "JSON-LD Entity Graphs"]
-  },
-  "topical-intent-blueprinting": {
-    overview: "The non-random, deeply calculated planning of a website's entire topical taxonomy and keyword hierarchy to secure absolute dominance in competitive market fields.",
-    whyMatters: "Targeting disjointed, flat keyword lists results in massive keyword cannibalization. Scale is achieved only by engineering a comprehensive structural map of user intent.",
-    howApplied: "I analyze semantic search landscapes, isolate core industry pillars, map sub-topic clusters, and dictate exact content boundaries before any article lines are scaffolded.",
-    evidence: (
-      <span>
-        Deployed to structure the content architecture of{" "}
-        <a href="https://doitwithai.tools" target="_blank" rel="noopener noreferrer">Do It With AI Tools</a>
-        , avoiding random configurations by asserting high link structural dominance over focused developer keywords.
-      </span>
-    ),
-    tags: ["Topical Hierarchies", "Cannibalization Auditing", "Intent Mapping"]
-  },
-  "multi-engine-optimization-aeo-geo": {
-    overview: "Advanced structural cross-optimization across every emerging digital discovery engine, running parallel optimization pipelines for AEO (Answer Engine Optimization), GEO (Generative Engine Optimization), SGE (Search Generative Experience), and SXO (Search Experience Optimization).",
-    whyMatters: "Traditional search engines are transitioning into zero-click environments. Web assets must be programmatically tailored to satisfy automated scraper bots, LLM retrieval systems, and human decision-makers simultaneously.",
-    howApplied: "I implement answer-first typography layouts, absolute semantic graph definitions, bulleted knowledge hooks, and advanced UX data flows to guarantee real citation visibility inside ChatGPT and Perplexity threads.",
-    evidence: (
-      <span>
-        Architected as a core visibility engine within{" "}
-        <a href="https://doitwithai.tools" target="_blank" rel="noopener noreferrer">Do It With AI Tools</a>
-        , ensuring seamless context delivery for AI scrapers aligned to the strict guidelines of the{" "}
-        <a href="https://lionxeframework.com" target="_blank" rel="noopener noreferrer">LIONXE ™ Standard</a>.
-      </span>
-    ),
-    tags: ["AEO / GEO Parallel Control", "SGE Readiness", "SXO Conversions"]
-  },
-
-  // 🌿 BRANCH 3: AI-AUGMENTED WEB ENGINEERING
-  "next-js-react-architecture": {
-    overview: "Developing fast, scalable, and fully search-optimized frontend user interfaces utilizing modern Next.js React frameworks.",
-    whyMatters: "Traditional client-side React apps send empty HTML targets to search crawlers, damaging indexation potential. Next.js App Router structures allow server components to render complete, metadata-rich semantic layers instantly.",
-    howApplied: "I construct App Router directory maps, handle React Server Components, deploy Incremental Static Regeneration (ISR), and coordinate dynamic route path layouts.",
-    evidence: (
-      <span>
-        The entire frontend execution engine of{" "}
-        <a href="https://sufianmustafa.com" target="_blank" rel="noopener noreferrer">sufianmustafa.com</a>{" "}
+        Implemented across{" "}
+        <a href="https://doitwithai.tools" target="_blank" rel="noopener noreferrer">
+          DoItWithAI.tools
+        </a>{" "}
         and{" "}
-        <a href="https://doitwithai.tools" target="_blank" rel="noopener noreferrer">Do It With AI Tools</a>{" "}
-        is engineered using highly responsive Next.js architectures.
+        <a href="https://sufianmustafa.com" target="_blank" rel="noopener noreferrer">
+          sufianmustafa.com
+        </a>
+        , and audited at scale across 226,200+ URLs in the{" "}
+        <a href="/work/enterprise-87-site-audit">87-Site Enterprise SEO Audit</a>.
       </span>
     ),
-    related: ["Advanced 3-Tier Caching Systems", "Pixel-Perfect UI/UX Architecture"],
-    tech: ["Next.js App Router", "React Server Components", "ISR Data Loops"]
+    related: [
+      "On-Page SEO & JSON-LD Entity Graphs",
+      "Backend, Databases & Edge Caching",
+    ],
+    tech: ["XML Sitemaps", "Canonical Strategy", "Core Web Vitals", "SSR / ISR"],
   },
-  "advanced-3-tier-caching-systems": {
-    overview: "Designing and configuring a robust, multi-layered data caching network to guarantee exceptional edge speeds and total protection for database systems.",
-    whyMatters: "Content-rich directory platforms can crash under sudden traffic spikes if every visitor hits the live database. Client-side caching helps but fails on hard reloads or first-time hits. A multi-tier system eliminates this point of failure.",
-    howApplied: "I engineered a 3-tier caching system: Layer 1 is client-side caching via Stale-While-Revalidate concepts (SWR) for instant tab swapping. Layer 2 is server-side memory caching via Redis to store API responses and protect the database. Layer 3 is edge network caching via Cloudflare CDN to serve content instantly across international data hubs.",
+  "ai-search-visibility-aeo-geo": {
+    overview:
+      "Optimizing web pages and entity profiles so content is accurately parsed, surfaced, and cited inside Google AI Overviews, ChatGPT, Perplexity, and answer engines alongside traditional SERPs.",
+    whyMatters:
+      "Search is shifting rapidly toward synthesized AI answers. Brands that rely on vague filler disappear from AI citations even when they hold legacy rankings.",
+    howApplied:
+      "I structure pages with answer-first sections, explicit entity relationships, verifiable facts, clean semantic markup, and machine-readable JSON-LD graphs.",
     evidence: (
       <span>
-        Independently deployed on{" "}
-        <a href="https://doitwithai.tools" target="_blank" rel="noopener noreferrer">Do It With AI Tools</a>{" "}
-        to protect Sanity CMS GROQ data streams, dropping backend server API latency to near zero.
+        Built into the editorial scoring and content architecture of{" "}
+        <a href="https://doitwithai.tools" target="_blank" rel="noopener noreferrer">
+          DoItWithAI.tools
+        </a>{" "}
+        and the entity schema layer of{" "}
+        <a href="https://sufianmustafa.com" target="_blank" rel="noopener noreferrer">
+          sufianmustafa.com
+        </a>
+        .
       </span>
     ),
-    related: ["Next.js & React Architecture", "Technical Search Architecture"],
-    tech: ["Redis Cluster Config", "Cloudflare Edge Rules", "SWR Client Integration"]
+    related: [
+      "On-Page SEO & JSON-LD Entity Graphs",
+      "Human + AI Search Copy Architecture",
+    ],
+    tech: ["AEO", "GEO", "Google AI Overviews", "Entity Citations"],
   },
-  "pixel-perfect-ui-ux-architecture": {
-    overview: "A meticulous full-stack implementation philosophy dedicated to zero layout shifts, absolute responsive precision, and visual aesthetic perfection across all screen resolutions.",
-    whyMatters: "A single misaligned pixel or jumpy layout shift damages user trust and breaks Core Web Vitals (CLS) parameters. Interfaces must display complete structural balance.",
-    howApplied: "I hand-code clean CSS variables, structure highly responsive layout calculations, remove heavy inline block styles, and debug multi-browser rendering glitches.",
+  "on-page-seo-json-ld-entity-graphs": {
+    overview:
+      "Unifying clean on-page hierarchy—headings, internal links, metadata, and rich JSON-LD structured data—into a coherent knowledge graph for both search engines and readers.",
+    whyMatters:
+      "Structured data removes ambiguity about who built a product, what a page covers, and how pages relate to each other across a domain.",
+    howApplied:
+      "I hand-craft multi-schema JSON-LD graphs (Person, ProfilePage, SoftwareApplication, CreativeWork, FAQPage, BreadcrumbList, ItemList) and intentional internal link paths.",
     evidence: (
       <span>
-        Built directly into my custom portfolio tree map interface and layout structures on{" "}
-        <a href="https://sufianmustafa.com" target="_blank" rel="noopener noreferrer">sufianmustafa.com</a>
-        , managing complex canvas tracking mechanics cleanly.
+        Deployed across 7+ schema types on{" "}
+        <a href="https://doitwithai.tools" target="_blank" rel="noopener noreferrer">
+          DoItWithAI.tools
+        </a>{" "}
+        and across every project and profile route on{" "}
+        <a href="/work">sufianmustafa.com/work</a>.
       </span>
     ),
-    related: ["Next.js & React Architecture", "AI-Augmented Implementation"]
+    related: [
+      "Technical SEO & Crawl Architecture",
+      "Topical Mapping & Intent Architecture",
+    ],
+    tech: ["JSON-LD", "Schema.org", "Internal Linking", "Metadata Architecture"],
   },
-  "ai-augmented-implementation": {
-    overview: "Utilizing advanced artificial intelligence prompting workflows as an extreme velocity multiplier to debug complex code libraries, test data variants, and deploy backend features at elite speeds.",
-    whyMatters: "Traditional development can stall for weeks over complex routing errors or deployment bugs. AI-augmented engineering uses deep structural logic to solve integration blocks instantly.",
-    howApplied: "I author multi-layered prompt frameworks containing exact system parameters and code logic constraints to guide AI generation, followed by rigorous manual code review.",
+  "topical-mapping-intent-architecture": {
+    overview:
+      "Planning site taxonomy, pillar pages, and supporting clusters around real user search intent so pages build cumulative topical authority instead of competing with one another.",
+    whyMatters:
+      "Publishing disconnected posts creates keyword cannibalization and thin-content drag. Clear topical boundaries make every new page strengthen the whole domain.",
+    howApplied:
+      "I map search landscapes by intent tier, define parent pillars and sub-clusters, and assign strict URL and linking rules before writing or building.",
     evidence: (
       <span>
-        Deployed to systematically construct code logic across both my portfolio site at{" "}
-        <a href="https://sufianmustafa.com" target="_blank" rel="noopener noreferrer">sufianmustafa.com</a>{" "}
-        and operational modules within the directory files of{" "}
-        <a href="https://doitwithai.tools" target="_blank" rel="noopener noreferrer">Do It With AI Tools</a>.
+        Used to organize 100+ free SEO tools, guides, and prompt libraries on{" "}
+        <a href="https://doitwithai.tools" target="_blank" rel="noopener noreferrer">
+          DoItWithAI.tools
+        </a>{" "}
+        and diagnose doorway-page cannibalization in the{" "}
+        <a href="/work/enterprise-87-site-audit">87-Site Enterprise Audit</a>.
       </span>
     ),
-    related: ["Next.js & React Architecture", "AI Graphic Systems"],
-    tech: ["Context Tuning", "Logic Prompt Frameworks", "Structural Review Engines"]
+    related: [
+      "Long-Form SEO & Authority Writing",
+      "Enterprise SEO & Network Auditing",
+    ],
+    tech: ["Pillar-Cluster Topology", "Search Intent Mapping", "Cannibalization Audits"],
   },
 
-  // 🌿 BRANCH 4: STRATEGIC CONTENT SYSTEMS
-  "universal-topic-domination": {
-    overview: "The exhaustive strategic capacity to enter any industry niche, completely master its core terminology and concepts through intense research, and outline an unassailable data-driven content strategy.",
-    whyMatters: "Generic content creation yields shallow, unconvincing output. Establishing domain authority requires an absolute conceptual mastery of a topic before a single word is drafted.",
-    howApplied: "I map complex industry frameworks, cross-examine statistical databases, run expert insight extraction loops, and translate raw data into authoritative outlines.",
-    evidence: "The structural foundation behind my multi-regional US service network reports, translating complex carpet cleaning compliance rules into enterprise blueprints.",
-    tags: ["Niche Research Mastery", "Topical Domination Maps", "Expert Insight Synthesis"]
-  },
-  "audience-alignment-matrix": {
-    overview: "A sophisticated content production framework that designs data structures and syntax layouts to simultaneously clear the filters of search ranking spiders, LLM model scrapers, and highly analytical human decision-makers.",
-    whyMatters: "Content written only for humans misses technical reach. Content written only for SEO triggers quality spam blocks. The modern web demands multi-layered alignment formatting.",
-    howApplied: "I embed explicit semantic entities for crawler systems, format data blocks for LLM contextual scrapers, and inject high-end business value for human retention.",
+  // GROUP 2: FULL-STACK AI SAAS ENGINEERING
+  "next-js-react-typescript": {
+    overview:
+      "Building production full-stack web applications and SaaS tools with Next.js App Router, React, and TypeScript—balancing fast server rendering with rich interactive client workspaces.",
+    whyMatters:
+      "Modern AI SEO products require both instant, crawlable public pages and complex client-side editors, analyzers, and dashboards.",
+    howApplied:
+      "I architect modular App Router layouts, Server Components, API routes, credit-metered workflows, and reusable React/TypeScript UI modules.",
     evidence: (
       <span>
-        The formatting strategy used to drive all master tool reviews and platform breakdowns across{" "}
-        <a href="https://doitwithai.tools" target="_blank" rel="noopener noreferrer">Do It With AI Tools</a>.
+        Powers{" "}
+        <a href="/work/doitwithai-tools">DoItWithAI.tools &amp; AI Content Studio</a>,{" "}
+        <a href="/work/bizoveya">Bizoveya</a> (Next.js 15 monorepo), and{" "}
+        <a href="https://sufianmustafa.com" target="_blank" rel="noopener noreferrer">
+          sufianmustafa.com
+        </a>
+        .
       </span>
     ),
-    tags: ["Algorithmic Alignment", "LLM Scraper Readiness", "Human Conversion Logic"]
+    related: [
+      "Backend, Databases & Edge Caching",
+      "Editorial UI/UX & Interactive Interfaces",
+    ],
+    tech: ["Next.js App Router", "React", "TypeScript", "Tailwind CSS"],
   },
-  "cross-disciplinary-content-engineering": {
-    overview: "The complete, professional execution of producing comprehensive, high-depth digital copy assets across all corporate and growth requirements.",
-    whyMatters: "True growth systems require deep cross-disciplinary flexibility—from authoritative 15-chapter investigative reports down to quick short-form hooks, value-focused email marketing flows, and clear headlines.",
-    howApplied: "I allocate multiple days purely to refine title structures, headline hooks, and statement positioning, treating content creation as an act of precision layout engineering.",
+  "backend-databases-edge-caching": {
+    overview:
+      "Designing resilient backend APIs, relational/CMS data layers, and multi-tier caching so high-traffic tools and content platforms stay fast and protected from database overload.",
+    whyMatters:
+      "Unprotected database queries slow down pages and break under traffic spikes. Layered caching keeps response times low while keeping infrastructure costs lean.",
+    howApplied:
+      "I combine client-side SWR caching, server-side Upstash Redis caching, and Cloudflare Workers/CDN edge delivery alongside Supabase, PostgreSQL, and Sanity CMS.",
     evidence: (
       <span>
-        The production behind the multi-thousand word comprehensive tool reviews and industry master guides deployed on{" "}
-        <a href="https://doitwithai.tools" target="_blank" rel="noopener noreferrer">Do It With AI Tools</a>.
+        Engineered as a 3-tier caching stack on{" "}
+        <a href="/work/doitwithai-tools">DoItWithAI.tools</a> (Cloudflare Workers + Upstash Redis + Supabase/Sanity) with live Creem billing integration.
       </span>
     ),
-    tags: ["Long-Form Authority Assets", "Short-Form Hook Engineering", "Conversion Email Copy"]
+    related: [
+      "Next.js, React & TypeScript",
+      "Technical SEO & Crawl Architecture",
+    ],
+    tech: ["Cloudflare Workers", "Upstash Redis", "Supabase", "Sanity CMS", "Node.js"],
   },
-  "omnichannel-copy-architecture": {
-    overview: "The strategic engineering of textual assets tailored specifically for wide distribution nodes, including social media copy, platform-native updates, and audience pipelines.",
-    whyMatters: "Copy-pasting flat text across diverse channels destroys audience retention. Every single digital ecosystem requires native formatting that aligns with that channel's specific psychology.",
-    howApplied: "I craft platform-specific hooks, write concise video captions, script outreach materials, and design text architectures for Medium, Dev.to, Quora, and Substack deployment channels.",
+  "ai-augmented-product-engineering": {
+    overview:
+      "Using structured AI engineering workflows—layered context prompts, verification-first debugging, and manual architectural review—to ship full-stack products solo at team speed.",
+    whyMatters:
+      "AI coding tools produce brittle code without architectural direction. Grounding AI workflows in manual fundamentals lets a solo builder ship complex, maintainable systems.",
+    howApplied:
+      "I define data contracts, file boundaries, and edge cases up front, guide AI implementation step by step, and verify every build against real logs and production constraints.",
     evidence: (
       <span>
-        Funneled systematically to drive engaged platform click-through loops right back into owned ecosystems at{" "}
-        <a href="https://doitwithai.tools" target="_blank" rel="noopener noreferrer">Do It With AI Tools</a>.
+        Enabled solo delivery of 100+ tools and Studio workbenches on{" "}
+        <a href="/work/doitwithai-tools">DoItWithAI.tools</a>,{" "}
+        <a href="/work/pc-voice-agent">PC Voice Agent</a>, and{" "}
+        <a href="/work/personal-pc-control-system">Personal PC Control System</a>.
       </span>
     ),
-    tags: ["Social Caption Architecture", "Syndicated Outreach Scripts", "Platform-Native Hooking"]
+    related: [
+      "Prompt Engineering & LLM Orchestration",
+      "Manual Web Development Foundation",
+    ],
+    tech: ["Verification-First Debugging", "Context Architecture", "Solo SaaS Velocity"],
+  },
+  "editorial-ui-ux-interactive-interfaces": {
+    overview:
+      "Crafting clean, scannable dark and light interfaces with clear visual hierarchy, responsive precision, zero layout shift, and purposeful micro-interactions.",
+    whyMatters:
+      "Users judge technical credibility within seconds. Cluttered layouts, jumpy transitions, and generic templates undermine trust in otherwise strong engineering.",
+    howApplied:
+      "I build custom CSS systems and Tailwind components with uniform borders, calibrated typography, smooth GPU-accelerated transitions, and prefers-reduced-motion accessibility.",
+    evidence: (
+      <span>
+        Demonstrated in the interactive tablet hero, 14-chapter About book, and Aspen Leaf Skill Tree on{" "}
+        <a href="https://sufianmustafa.com" target="_blank" rel="noopener noreferrer">
+          sufianmustafa.com
+        </a>{" "}
+        as well as the Studio workspace on{" "}
+        <a href="/work/doitwithai-tools">DoItWithAI.tools</a>.
+      </span>
+    ),
+    related: [
+      "Next.js, React & TypeScript",
+      "AI-Assisted Visual & Media Workflows",
+    ],
+    tech: ["Design Systems", "Responsive CSS", "Micro-Interactions", "CLS Zero"],
   },
 
-  // 🌿 BRANCH 5: OMNICHANNEL BRAND SCALING
-  "ai-graphic-systems": {
-    overview: "Orchestrating long, detailed structural prompt scripts containing 500 to 700 words to force AI generation engines to deliver precise, on-brand graphic elements.",
-    whyMatters: "Simple prompts produce generic, erratic artwork. Directing an AI with precise grid lines, stylistic guidelines, and specific hex values ensures asset design consistency.",
-    howApplied: "I write comprehensive text layout rules, set precise aspect ratios, output visual assets, and finalize compositions using Canva Pro templates.",
+  // GROUP 3: AI AGENTS, CHATBOTS & APPLIED SYSTEMS
+  "autonomous-ai-agents-voice-systems": {
+    overview:
+      "Architecting local-first, voice-driven autonomous desktop agents capable of multi-step reasoning, tool execution, OS interaction, and real-time voice I/O.",
+    whyMatters:
+      "Moving beyond simple chat wrappers requires solving latency, local state persistence, tool safety, voice pipelines, and cross-process reliability.",
+    howApplied:
+      "I combine Electron desktop interfaces with Python agent runtimes, local/cloud LLM routing, speech pipelines, and modular tool executors.",
     evidence: (
       <span>
-        Every custom layout graphic, featured banner, and article hero icon across{" "}
-        <a href="https://doitwithai.tools" target="_blank" rel="noopener noreferrer">Do It With AI Tools</a>{" "}
-        is engineered using this system.
+        Core engineering behind{" "}
+        <a href="/work/pc-voice-agent">PC Voice Agent (v5.13.0)</a>—my flagship local-first Windows Electron + Python Agent OS—and{" "}
+        <a href="/work/voxfolio-3d">Voxfolio 3D</a> (AssemblyAI Voice Agent Hackathon).
       </span>
     ),
-    related: ["AI-Augmented Implementation", "AI Multimedia Production"],
-    tech: ["Midjourney Scripting", "Canva Pro Production Layers", "Visual Parameter Optimization"]
+    related: [
+      "Prompt Engineering & LLM Orchestration",
+      "Personal Systems & Cross-Device Automation",
+    ],
+    tech: ["Electron", "Python", "Voice Pipelines", "Tool-Calling Agents"],
   },
-  "ai-multimedia-production": {
-    overview: "Constructing engaging video scripts from complex article data and utilizing AI generation platforms to deploy high-retention educational multimedia layers.",
-    whyMatters: "Modern target demographics engage deeply with short-form media. Converting text assets into rapid video summaries maximizes platform dwelling times and domain authority signals.",
-    howApplied: "I outline video scripts, generate accurate scene assets with Canva AI, edit workflows, and deploy content onto social platforms.",
-    evidence: "The visual asset loops and short video reviews built to scale outreach pipelines across my digital media footprints.",
-    related: ["AI Graphic Systems", "Social Scaling Syndication"],
-    tech: ["Canva AI Video Engines", "Script-to-Video Pipelines"]
-  },
-  "social-scaling-syndication": {
-    overview: "Deploying and maintaining highly coordinated syndication architectures across major platforms to drive massive referral user flows back to owned web assets.",
-    whyMatters: "Relying on a single acquisition channel introduces platform dependency risk. Spreading native content footprints across multiple hubs builds a highly resilient traffic ecosystem.",
-    howApplied: "I establish synchronized presence networks across Pinterest, TikTok, Facebook, Instagram, LinkedIn, Medium, Dev.to, Quora, Reddit, and Substack.",
+  "prompt-engineering-llm-orchestration": {
+    overview:
+      "Designing multi-step prompt architectures, system instructions, structured JSON output contracts, and quality-scoring pipelines that keep LLM outputs reliable at scale.",
+    whyMatters:
+      "One-shot prompts produce inconsistent, generic output. Production AI software requires deterministic schemas, role separation, and verification loops.",
+    howApplied:
+      "I build layered prompt chains with strict editorial constraints, brand-voice controls, fallback logic, and multi-model routing tailored to each task.",
     evidence: (
       <span>
-        Managed to drive high-intent, targeted developer and enthusiast traffic patterns back into my primary platform hubs at{" "}
-        <a href="https://doitwithai.tools" target="_blank" rel="noopener noreferrer">Do It With AI Tools</a>
-        , completely aligned to policies hosted on the main framework profile at{" "}
-        <a href="https://lionxeframework.com" target="_blank" rel="noopener noreferrer">lionxeframework.com</a>.
+        Powers the Content Writer Studio, editorial scoring workflows, and 950+ curated prompts on{" "}
+        <a href="/work/doitwithai-tools">DoItWithAI.tools</a>, plus the reasoning loops inside{" "}
+        <a href="/work/pc-voice-agent">PC Voice Agent</a>.
       </span>
     ),
-    related: ["Brand Ecosystem Design", "Audience-Specific Tailoring"]
+    related: [
+      "Autonomous AI Agents & Voice Systems",
+      "AI-Augmented Product Engineering",
+    ],
+    tech: ["Structured Prompts", "Multi-Step Pipelines", "LLM Routing", "Output Guardrails"],
   },
-  "audience-specific-tailoring": {
-    overview: "The strategic reformatting of a central content asset's tone, syntax, and presentation layout to naturally match the unique culture of individual communication networks.",
-    whyMatters: "Copy-pasting identical links across different networks alienates communities. Content must be natively reformatted to appear organic to the specific platform.",
-    howApplied: "I translate structured technical articles into long-form text posts for LinkedIn, quick answers for Quora, developer discussions for Dev.to, and clean newsletters for Substack.",
-    evidence: "Executed daily across my syndication matrices to scale the brand authority of my platform properties safely.",
-    related: ["Social Scaling Syndication", "Audience-Alignment Matrix"]
-  }
+  "custom-ai-chatbots-mcp-integrations": {
+    overview:
+      "Building domain-specific AI chatbots, agent governance interfaces, and Model Context Protocol (MCP) servers that connect LLMs cleanly to real business tools and data.",
+    whyMatters:
+      "Businesses need AI assistants that respect brand rules, access live structured data safely, and plug into existing workflows instead of hallucinating answers.",
+    howApplied:
+      "I build multi-app workspaces using Vercel AI SDK, custom MCP tool definitions, and Supabase-backed knowledge and governance layers.",
+    evidence: (
+      <span>
+        Shipped in{" "}
+        <a href="/work/bizoveya">Bizoveya &amp; Custom AI Chatbots</a> (Next.js 15 pnpm monorepo with Vercel AI SDK and MCP server) and{" "}
+        <a href="/work/voxfolio-3d">Voxfolio 3D</a>.
+      </span>
+    ),
+    related: [
+      "Autonomous AI Agents & Voice Systems",
+      "Next.js, React & TypeScript",
+    ],
+    tech: ["MCP Servers", "Vercel AI SDK", "Custom Chatbots", "pnpm Monorepos"],
+  },
+  "personal-systems-cross-device-automation": {
+    overview:
+      "Designing practical personal control systems that bridge mobile devices, browser extensions, and desktop operating systems for fast, low-friction remote control.",
+    whyMatters:
+      "Not every automation problem needs a heavy autonomous agent—sometimes a deterministic, responsive remote control system is faster, safer, and far more reliable.",
+    howApplied:
+      "I build lightweight real-time web dashboards, Chrome extensions, and local PC bridge services with clean command routing and strict scope control.",
+    evidence: (
+      <span>
+        Built and iterated through v3.20 in{" "}
+        <a href="/work/personal-pc-control-system">Personal PC Control System</a>—a dedicated mobile-to-PC remote control web dashboard and Chrome extension, kept strictly distinct from AI agents.
+      </span>
+    ),
+    related: [
+      "Autonomous AI Agents & Voice Systems",
+      "Backend, Databases & Edge Caching",
+    ],
+    tech: ["Mobile-to-PC Control", "Chrome Extensions", "Real-Time Web Dashboards", "Desktop Bridges"],
+  },
+
+  // GROUP 4: DEEP RESEARCH, AUDITS & FRAMEWORKS
+  "enterprise-seo-network-auditing": {
+    overview:
+      "Conducting forensic, root-cause diagnostics of large multi-site networks—uncovering doorway-page footprints, indexation bloat, compliance gaps, and architectural debt.",
+    whyMatters:
+      "Automated SEO checklists flag surface symptoms while missing structural risks that can trigger network-wide penalties or waste years of team effort.",
+    howApplied:
+      "I inspect live URL patterns, Search Console data, content duplication matrices, team workflows, and compliance standards to deliver prioritized consolidation roadmaps.",
+    evidence: (
+      <span>
+        Demonstrated in the 190-page, 15-chapter{" "}
+        <a href="/work/enterprise-87-site-audit">87-Site Enterprise SEO Audit</a> analyzing 226,200+ URLs across architecture, content, operations, and compliance.
+      </span>
+    ),
+    related: [
+      "LIONXE™ Quality Framework Design",
+      "Technical SEO & Crawl Architecture",
+    ],
+    tech: ["Forensic Site Audits", "Footprint Analysis", "GSC Diagnostics", "Consolidation Roadmaps"],
+  },
+  "lionxe-quality-framework-design": {
+    overview:
+      "Creating structured, repeatable quality standards—exemplified by the LIONXE™ 4-gate, 16-criterion evaluation blueprint—to measure whether digital assets are built to last.",
+    whyMatters:
+      "Without explicit quality gates, teams optimize surface metrics while shipping structurally fragile work. Sequential gates force integrity and fundamentals first.",
+    howApplied:
+      "I codify governing principles, weighted scoring rubrics, and failure thresholds across Logic & Longevity, Internal Optimization, Non-Negotiable Integrity, and Exceptional Execution.",
+    evidence: (
+      <span>
+        Documented as a complete evaluation blueprint in{" "}
+        <a href="/work/lionxe-framework">LIONXE™ Quality Framework</a> and applied directly to real commercial site audits.
+      </span>
+    ),
+    related: [
+      "Enterprise SEO & Network Auditing",
+      "First-Principles Systems Thinking",
+    ],
+    tech: ["4-Gate Rubric", "16-Criterion Scoring", "Quality Standards", "Audit Blueprints"],
+  },
+  "first-principles-systems-thinking": {
+    overview:
+      "Deconstructing unfamiliar technical or strategic domains down to their underlying mechanics, mapping dependencies, and designing coherent systems from scratch.",
+    whyMatters:
+      "Tools and frameworks change every year. First-principles reasoning lets you enter a new domain—from enterprise SEO to Electron/Python voice agents—and ship working systems quickly.",
+    howApplied:
+      "I trace root causes instead of copying templates, document system boundaries clearly, and iterate based on real production feedback.",
+    evidence: (
+      <span>
+        Reflected across my entire progression from manual web dev and enterprise SEO research to AI SaaS and local-first AI agents on{" "}
+        <a href="/about">sufianmustafa.com/about</a>.
+      </span>
+    ),
+    related: [
+      "AI SEO & Systems Building",
+      "Zero-to-One Product & Brand Ownership",
+    ],
+    tech: ["Root-Cause Analysis", "System Modeling", "Cross-Domain Learning"],
+  },
+  "zero-to-one-product-brand-ownership": {
+    overview:
+      "Taking a digital product from a blank sheet to live commercial launch—handling positioning, domain architecture, engineering, SEO distribution, and billing solo.",
+    whyMatters:
+      "Ideas fail in the handoff between strategy, code, and distribution. End-to-end ownership ensures product decisions stay tightly aligned with real user demand.",
+    howApplied:
+      "I validate user problems, ship lean production MVPs, instrument real analytics and Search Console data, and iterate rapidly toward sustainable monetization.",
+    evidence: (
+      <span>
+        Solo founder execution behind{" "}
+        <a href="https://doitwithai.tools" target="_blank" rel="noopener noreferrer">
+          DoItWithAI.tools
+        </a>{" "}
+        and its long-term evolution toward ContentGrit.
+      </span>
+    ),
+    related: [
+      "AI SEO & Systems Building",
+      "Next.js, React & TypeScript",
+    ],
+    tech: ["Product Positioning", "Solo Founder Execution", "SaaS Monetization", "Creem Billing"],
+  },
+
+  // GROUP 5: CONTENT ENGINEERING & DISTRIBUTION
+  "long-form-seo-authority-writing": {
+    overview:
+      "Researching and writing deep, structured long-form guides, technical breakdowns, and tool reviews built to earn reader trust and long-term organic rankings.",
+    whyMatters:
+      "Thin AI-generated filler is easy to spot and quick to lose rankings. Depth, original research, and clear structure remain durable moats.",
+    howApplied:
+      "I research source documentation and real product workflows first, build clear outlines around search intent, and write concise, evidence-backed copy.",
+    evidence: (
+      <span>
+        Published across multi-thousand-word guides and tool breakdowns on{" "}
+        <a href="https://doitwithai.tools" target="_blank" rel="noopener noreferrer">
+          DoItWithAI.tools
+        </a>{" "}
+        and the 190-page{" "}
+        <a href="/work/enterprise-87-site-audit">87-Site Enterprise SEO Audit</a>.
+      </span>
+    ),
+    related: [
+      "Topical Mapping & Intent Architecture",
+      "Human + AI Search Copy Architecture",
+    ],
+    tech: ["Long-Form Guides", "E-E-A-T Standards", "Technical Writing"],
+  },
+  "human-ai-search-copy-architecture": {
+    overview:
+      "Formatting headlines, summaries, comparison tables, and section flows so copy reads naturally for human decision-makers while remaining clean for crawlers and LLMs.",
+    whyMatters:
+      "Writing solely for bots kills conversions; ignoring search structure hides great insights. Balanced copy architecture serves both without sounding robotic.",
+    howApplied:
+      "I pair scannable headings, concrete metrics, and clear takeaways with semantic HTML and direct answers to high-intent questions.",
+    evidence: (
+      <span>
+        Applied across landing pages, tool hubs, and editorial guides on{" "}
+        <a href="https://doitwithai.tools" target="_blank" rel="noopener noreferrer">
+          DoItWithAI.tools
+        </a>{" "}
+        and{" "}
+        <a href="https://sufianmustafa.com" target="_blank" rel="noopener noreferrer">
+          sufianmustafa.com
+        </a>
+        .
+      </span>
+    ),
+    related: [
+      "AI Search Visibility (AEO & GEO)",
+      "Long-Form SEO & Authority Writing",
+    ],
+    tech: ["Editorial Structure", "Conversion Copy", "Semantic Formatting"],
+  },
+  "ai-assisted-visual-media-workflows": {
+    overview:
+      "Using structured visual prompts, brand-consistent design rules, and Canva/media pipelines to produce clean featured graphics, carousels, and short educational videos.",
+    whyMatters:
+      "Consistent visual assets improve click-through rates, social retention, and product polish without requiring a full-time design studio.",
+    howApplied:
+      "I maintain repeatable visual prompt templates, aspect-ratio rules, and script-to-visual workflows tailored for articles, Pinterest pins, and short-form social clips.",
+    evidence: (
+      <span>
+        Drives the visual banners, Pinterest 3D visual system, and educational media assets for{" "}
+        <a href="https://doitwithai.tools" target="_blank" rel="noopener noreferrer">
+          DoItWithAI.tools
+        </a>
+        .
+      </span>
+    ),
+    related: [
+      "Multi-Platform Content Distribution",
+      "Editorial UI/UX & Interactive Interfaces",
+    ],
+    tech: ["Structured Visual Prompts", "Canva Production", "Short-Form Scripting"],
+  },
+  "multi-platform-content-distribution": {
+    overview:
+      "Adapting core research and product insights into native formats across developer, founder, and visual discovery channels to build resilient referral traffic.",
+    whyMatters:
+      "Relying on a single traffic source creates platform risk, while copy-pasting identical links across networks fails to engage native communities.",
+    howApplied:
+      "I reformat core guides into platform-native threads, developer articles, newsletters, and visual pins that funnel interested readers back to owned properties.",
+    evidence: (
+      <span>
+        Active distribution across LinkedIn, X, Dev.to, Medium, Substack, Pinterest, and YouTube supporting{" "}
+        <a href="https://doitwithai.tools" target="_blank" rel="noopener noreferrer">
+          DoItWithAI.tools
+        </a>
+        .
+      </span>
+    ),
+    related: [
+      "AI-Assisted Visual & Media Workflows",
+      "Zero-to-One Product & Brand Ownership",
+    ],
+    tech: ["LinkedIn & X", "Dev.to & Medium", "Substack", "Pinterest & YouTube"],
+  },
+
+  // FOUNDATIONAL ROOTS
+  "manual-web-development-foundation": {
+    overview:
+      "Hands-on grounding in HTML5, CSS3, core JavaScript, and full-stack MERN development—learned manually before AI coding tools became mainstream.",
+    whyMatters:
+      "Knowing how the DOM, HTTP, state, and databases actually work is what separates reliable AI-augmented engineering from fragile copy-paste code.",
+    howApplied:
+      "Serves as the daily verification layer when reviewing AI-generated code, debugging production builds, and designing clean architectures.",
+    evidence: (
+      <span>
+        Documented in my early engineering chapters on{" "}
+        <a href="/about">sufianmustafa.com/about</a> and reflected across my GitHub repositories at{" "}
+        <a href="https://github.com/sufi0900" target="_blank" rel="noopener noreferrer">
+          github.com/sufi0900
+        </a>
+        .
+      </span>
+    ),
+    related: ["Next.js, React & TypeScript", "AI-Augmented Product Engineering"],
+    tech: ["HTML5 & CSS3", "JavaScript (ES6+)", "MERN Baseline", "Git & Debugging"],
+  },
+  "computer-science-analytical-logic": {
+    overview:
+      "Formal postgraduate training in Computer Science—algorithms, data structures, software engineering fundamentals, and structured analytical problem-solving.",
+    whyMatters:
+      "Strong CS fundamentals provide the mental models needed to reason about performance, caching, state machines, and system trade-offs.",
+    howApplied:
+      "Guides how I decompose complex systems, debug subtle race conditions, and evaluate architectural decisions objectively.",
+    evidence: (
+      <span>
+        Master of Computer Science (MSc) from Abdul Wali Khan University Mardan (AWKUM), featured in my{" "}
+        <a href="/success-journey">Journey</a> and <a href="/about">About</a> story.
+      </span>
+    ),
+    related: [
+      "First-Principles Systems Thinking",
+      "Manual Web Development Foundation",
+    ],
+    tech: ["MSc Computer Science", "Algorithms & Data Structures", "Systems Logic"],
+  },
 };
 
 export const CROWN = [
-  sk("Growth Systems Architecture", "core", "The discipline that best represents how I think about building digital products—designing interconnected systems that compound long-term value.", ["System Design", "4-Layer Model", "Ecosystems"]),
+  sk(
+    "AI SEO & Systems Building",
+    "core",
+    "My core discipline as a Founder & AI SEO Builder — learning deeply from first principles and shipping real software, search architectures, and AI systems.",
+    ["Founder Craft", "AI SEO", "Systems Building"]
+  ),
 ];
 
 export const BRANCHES = [
   {
-    name: "Core Strategy & Frameworks", color: "#E3B341", tier: "core",
-    blurb: "The strategic foundation: Systems design, zero-to-one brand creation, proprietary LIONXE standards, and independent ecosystem diagnostics.",
+    name: "AI Search & Technical SEO",
+    color: "#E3B341",
+    tier: "core",
+    blurb:
+      "Engineering websites for clean crawlability, structured entity graphs, topical authority, and visibility across Google, AI Overviews, ChatGPT, and Perplexity.",
     skills: [
-      sk("Systems Thinking & Strategy", "core", "Designing interconnected digital platforms.", ["Long-Term Architecture", "Data Loops"]),
-      sk("The LIONXE ™ Framework", "core", "Proprietary 4-gate evaluation methodology.", ["Audit Standard", "Quality Engine"]),
-      sk("Brand Ecosystem Design", "core", "End-to-end brand and platform creation from scratch.", ["Platform Ownership", "Brand Genesis"]),
-      sk("Digital Ecosystem Auditing", "expert", "Independent technical diagnostics of complex enterprise setups.", ["Root-Cause Diagnostics", "Risk Mapping"]),
+      sk(
+        "Technical SEO & Crawl Architecture",
+        "expert",
+        "Indexation control, XML sitemaps, Core Web Vitals, and clean dynamic routing.",
+        ["Crawlability", "Core Web Vitals"]
+      ),
+      sk(
+        "AI Search Visibility (AEO & GEO)",
+        "expert",
+        "Structuring content for citations in Google AI Overviews, ChatGPT, and Perplexity.",
+        ["AEO / GEO", "AI Citations"]
+      ),
+      sk(
+        "On-Page SEO & JSON-LD Entity Graphs",
+        "expert",
+        "7+ structured data schemas, semantic HTML, and intentional internal linking.",
+        ["JSON-LD", "Entity SEO"]
+      ),
+      sk(
+        "Topical Mapping & Intent Architecture",
+        "expert",
+        "Pillar-cluster content hierarchies and cannibalization prevention.",
+        ["Pillar-Cluster", "Search Intent"]
+      ),
     ],
   },
   {
-    name: "AI Search & Tech SEO", color: "#E3B341", tier: "core",
-    blurb: "Building visibility frameworks optimized for absolute crawl immunity, holistic on/off-page synchronization, and dynamic multi-engine dominance.",
+    name: "Full-Stack AI SaaS Engineering",
+    color: "#E3B341",
+    tier: "core",
+    blurb:
+      "Building and shipping production AI web software solo—from Next.js App Router frontends and 3-tier edge caching to polished, responsive interfaces.",
     skills: [
-      sk("Technical SEO & Performance Architecture", "expert", "Crawler discovery optimization and dynamic indexation controls.", ["Crawl Budget", "Server Rules"]),
-      sk("Holistic Search Optimization", "expert", "Unifying flawless On-Page entity graphs and strategic Off-Page authority loops.", ["On-Page Dominance", "Off-Page Loops"]),
-      sk("Topical Intent Blueprinting", "expert", "Mapping calculated niche taxonomies to eliminate keyword cannibalization.", ["Taxonomies", "Intent Blueprints"]),
-      sk("Multi-Engine Optimization (AEO/GEO)", "expert", "Parallel optimization pipelines targeting ChatGPT, Perplexity, SGE, and SXO.", ["AEO / GEO", "SXO Frameworks"]),
+      sk(
+        "Next.js, React & TypeScript",
+        "expert",
+        "App Router, React Server Components, ISR, and 100+ production tools on DoItWithAI.tools.",
+        ["Next.js", "TypeScript"]
+      ),
+      sk(
+        "Backend, Databases & Edge Caching",
+        "expert",
+        "3-tier caching (SWR + Upstash Redis + Cloudflare Workers/CDN), Supabase, and Sanity CMS.",
+        ["Redis", "Cloudflare", "Supabase"]
+      ),
+      sk(
+        "AI-Augmented Product Engineering",
+        "core",
+        "Shipping and debugging complex full-stack systems using structured AI workflows on manual fundamentals.",
+        ["AI Workflows", "Debugging"]
+      ),
+      sk(
+        "Editorial UI/UX & Interactive Interfaces",
+        "expert",
+        "Responsive dark/light design systems, zero layout shift, and interactive workspaces.",
+        ["UI/UX Craft", "Zero CLS"]
+      ),
     ],
   },
   {
-    name: "AI-Augmented Engineering", color: "#C9952C", tier: "expert",
-    blurb: "Frontend UI perfectionism and highly complex server-side data pipelines deployed at elite speeds via AI acceleration frameworks.",
+    name: "AI Agents, Chatbots & Applied Systems",
+    color: "#C9952C",
+    tier: "core",
+    blurb:
+      "Shipping real applied AI beyond chat wrappers—from a local-first Windows Electron + Python Voice Agent OS to MCP servers, chatbots, and mobile-to-PC control.",
     skills: [
-      sk("Next.js & React Architecture", "expert", "Component-driven, search-ready frontends.", ["Next.js", "React"]),
-      sk("Advanced 3-Tier Caching Systems", "expert", "Engineering low-latency routes: SWR Client-side -> Redis Server-side -> Cloudflare CDN.", ["Redis", "Cloudflare Edge", "SWR"]),
-      sk("Pixel-Perfect UI/UX Architecture", "expert", "Flawless responsive coding resulting in zero layout shifts or frontend layout friction.", ["Interface Precision", "Frictionless UX"]),
-      sk("AI-Augmented Implementation", "core", "Advanced context prompt chains to build and debug enterprise systems with high efficiency.", ["Logic Debugging", "Prompt Architecture"]),
+      sk(
+        "Autonomous AI Agents & Voice Systems",
+        "core",
+        "Local-first Electron + Python Agent OS architecture powering PC Voice Agent (v5.13.0).",
+        ["PC Voice Agent", "Electron + Python"]
+      ),
+      sk(
+        "Prompt Engineering & LLM Orchestration",
+        "expert",
+        "Multi-step prompt systems, structured outputs, editorial scoring, and quality guardrails.",
+        ["Prompt Systems", "LLM Pipelines"]
+      ),
+      sk(
+        "Custom AI Chatbots & MCP Integrations",
+        "expert",
+        "Bizoveya monorepo, Vercel AI SDK, Model Context Protocol servers, and Voxfolio 3D.",
+        ["MCP Servers", "AI Chatbots"]
+      ),
+      sk(
+        "Personal Systems & Cross-Device Automation",
+        "expert",
+        "Personal PC Control System — mobile-to-PC remote control web dashboard and Chrome extension.",
+        ["Mobile-to-PC", "Chrome Extension"]
+      ),
     ],
   },
   {
-    name: "Strategic Content Systems", color: "#C9952C", tier: "expert",
-    blurb: "Cross-disciplinary content architectures engineered to dominate any niche, balancing multi-audience copy layouts from audits to funnel assets.",
+    name: "Deep Research, Audits & Frameworks",
+    color: "#C9952C",
+    tier: "core",
+    blurb:
+      "Forensic diagnostics and first-principles product ownership—proven by an 87-site enterprise audit, the LIONXE™ 4-gate blueprint, and solo brand building.",
     skills: [
-      sk("Universal Topic Domination", "expert", "Exhaustive research blueprints to master and command any complex niche layout.", ["Niche Mastery", "Topic Research"]),
-      sk("Audience Alignment Matrix", "expert", "Syntactically balancing document structures for Google, AI scrapers, and Humans.", ["Algorithmic Alignment", "Conversions"]),
-      sk("Cross-Disciplinary Content Engineering", "expert", "Orchestrating high-value text copy across long-form reports, hooks, headlines, and email assets.", ["Content Engineering", "Copy Systems"]),
-      sk("Omnichannel Copy Architecture", "expert", "Designing custom hooks and native text formatting across specialized syndication channels.", ["Social Copy", "Outreach Scripts"]),
+      sk(
+        "Enterprise SEO & Network Auditing",
+        "expert",
+        "190-page, 15-chapter forensic audit of an 87-site (226,200+ URL) network.",
+        ["87-Site Audit", "Root-Cause"]
+      ),
+      sk(
+        "LIONXE™ Quality Framework Design",
+        "core",
+        "Proprietary 4-gate, 16-criterion evaluation blueprint and scoring methodology.",
+        ["LIONXE™", "4-Gate Standard"]
+      ),
+      sk(
+        "First-Principles Systems Thinking",
+        "core",
+        "Deconstructing unfamiliar technical domains from scratch to architect durable solutions.",
+        ["First Principles", "System Design"]
+      ),
+      sk(
+        "Zero-to-One Product & Brand Ownership",
+        "core",
+        "Solo founder execution from positioning and architecture through launch and billing.",
+        ["Zero-to-One", "SaaS Ownership"]
+      ),
     ],
   },
   {
-    name: "Omnichannel Brand Scaling", color: "#9A8B6E", tier: "proficient",
-    blurb: "Massive digital footprint syndication leveraging heavy prompt text scripts, video timeline setups, and audience reformatting.",
+    name: "Content Engineering & Distribution",
+    color: "#9A8B6E",
+    tier: "proficient",
+    blurb:
+      "Research-backed SEO writing, balanced human + AI copy formatting, structured visual workflows, and platform-native distribution across owned and social channels.",
     skills: [
-      sk("AI Graphic Systems", "working", "Structural prompt engineering for visual assets.", ["Midjourney", "Design"]),
-      sk("AI Multimedia Production", "working", "Script-to-scene video generation.", ["Video", "Editing"]),
-      sk("Social Scaling Syndication", "working", "Multi-channel traffic routing.", ["Outreach", "Social"]),
-      sk("Audience-Native Tailoring", "working", "Platform-specific messaging and reformatting.", ["Tailoring", "Psychology"]),
+      sk(
+        "Long-Form SEO & Authority Writing",
+        "expert",
+        "Research-backed guides, tool breakdowns, and E-E-A-T editorial standards.",
+        ["SEO Writing", "E-E-A-T"]
+      ),
+      sk(
+        "Human + AI Search Copy Architecture",
+        "expert",
+        "Formatting copy so it converts human readers while remaining clean for crawlers and LLMs.",
+        ["Copy Systems", "Search Clarity"]
+      ),
+      sk(
+        "AI-Assisted Visual & Media Workflows",
+        "working",
+        "Structured visual prompting, Canva production layouts, and short-form video scripting.",
+        ["Visual Systems", "Canva / Video"]
+      ),
+      sk(
+        "Multi-Platform Content Distribution",
+        "working",
+        "Platform-native adaptation across LinkedIn, X, Dev.to, Medium, Substack, Pinterest, and YouTube.",
+        ["Distribution", "Multi-Channel"]
+      ),
     ],
   },
 ];
 
 export const BRANCH_ICONS = {
-  "Core Strategy & Frameworks": Layers,
-  "AI Search & Tech SEO": Search,
-  "AI-Augmented Engineering": Globe,
-  "Strategic Content Systems": PenTool,
-  "Omnichannel Brand Scaling": Megaphone
+  "AI Search & Technical SEO": Search,
+  "Full-Stack AI SaaS Engineering": Globe,
+  "AI Agents, Chatbots & Applied Systems": Cpu,
+  "Deep Research, Audits & Frameworks": Layers,
+  "Content Engineering & Distribution": PenTool,
 };
 
 export const ROOTS = [
-  sk("Manual Web Development Foundation", "proficient", "The critical manual bedrock of HTML5, CSS3, core JavaScript, and full-stack MERN engineering that makes safe AI acceleration possible.", ["HTML/CSS/JS", "MERN Baseline"]),
-  sk("Academic Systems Logic", "proficient", "Master of Computer Science (MSc) foundation. The logical and analytical algorithmic processing that birthed the digital journey.", ["Algorithms", "Problem Solving"]),
+  sk(
+    "Manual Web Development Foundation",
+    "proficient",
+    "Hands-on bedrock in HTML5, CSS3, core JavaScript, and MERN full-stack engineering that makes reliable AI-augmented development possible.",
+    ["HTML/CSS/JS", "MERN Baseline"]
+  ),
+  sk(
+    "Computer Science & Analytical Logic",
+    "proficient",
+    "Master of Computer Science (MSc, AWKUM) foundation — algorithms, data structures, and structured analytical problem-solving.",
+    ["MSc CS", "Problem Solving"]
+  ),
 ];
 
 export const BG_BOLTS = [
@@ -371,5 +748,5 @@ export const BG_BOLTS = [
   "M 432 420 L 462 500 L 420 530 L 472 618 L 440 648 L 484 730 M 462 500 L 518 524",
   "M 320 1000 L 356 912 L 314 880 L 372 786 L 336 754 L 392 662 M 356 912 L 422 892 M 336 754 L 280 732",
   "M 700 1000 L 662 908 L 710 876 L 644 780 L 688 748 L 632 660 M 662 908 L 596 888 M 688 748 L 744 726",
-  "M 520 1000 L 556 918 L 510 888 L 566 800 L 532 770 L 588 690 M 556 918 L 620 944"
+  "M 520 1000 L 556 918 L 510 888 L 566 800 L 532 770 L 588 690 M 556 918 L 620 944",
 ];

@@ -23,33 +23,30 @@ function generateOGImageURL(params) {
    METADATA — Next.js App Router export
    ═══════════════════════════════════════════════════════════════════════ */
 export const metadata = {
-  title:
-    "Skills & Expertise — Sufian Mustafa | Growth Systems Architect",
+  title: "Skills & Capabilities — Sufian Mustafa | Founder & AI SEO Builder",
   description:
-
-    "Explore Sufian Mustafa’s core skills across growth systems architecture, technical SEO, web engineering, content platforms, LIONXE audits, & more." ,
-     keywords: [
-   
-      "Sufian Mustafa",
-    "Growth Systems Architect",
+    "Explore Sufian Mustafa’s honest, proof-backed skills across AI SEO, full-stack Next.js SaaS engineering, AI agents & voice systems, enterprise auditing, LIONXE™, and content systems.",
+  keywords: [
+    "Sufian Mustafa",
+    "Founder & AI SEO Builder",
     "Technical SEO",
     "AI SEO",
     "GEO Optimization",
     "AEO Strategy",
     "Next.js Developer",
-    "AI-Augmented Web Engineering",
-    "Content Architecture",
+    "Full-Stack AI SaaS",
+    "PC Voice Agent",
+    "AI Agents",
+    "MCP Server",
+    "Prompt Engineering",
     "LIONXE Framework",
     "Schema Markup",
     "JSON-LD",
-    "Enterprise Digital Auditing",
+    "Enterprise SEO Auditing",
+    "Cloudflare Workers",
+    "Upstash Redis",
+    "Supabase",
     "Sanity CMS",
-    "Core Web Vitals",
-    "Pillar Cluster Architecture",
-    "Prompt Engineering",
-    "Dubai Tech",
-    "GCC Digital",
-    "Full Stack Web Engineering",
   ].join(", "),
   authors: [{ name: "Sufian Mustafa", url: "https://sufianmustafa.com" }],
   creator: "Sufian Mustafa",
@@ -57,25 +54,24 @@ export const metadata = {
   formatDetection: { email: false, address: false, telephone: false },
 
   openGraph: {
-    title:
-      "Skills & Expertise — Sufian Mustafa | Growth Systems Architect",
+    title: "Skills & Capabilities — Sufian Mustafa | Founder & AI SEO Builder",
     description:
-      "An interactive skill hierarchy spanning systems architecture, technical SEO, AI search visibility, AI-augmented web engineering, content systems, and the LIONXE™ quality framework.",
+      "An interactive capability tree spanning AI SEO, full-stack AI SaaS engineering, autonomous AI agents & chatbots, enterprise SEO auditing, LIONXE™, and content engineering.",
     url: `${getBaseUrl()}/skills`,
     siteName: "Sufian Mustafa",
-    locale: "en_AE",
+    locale: "en_US",
     type: "profile",
     images: [
       {
         url: generateOGImageURL({
-          title: "Growth Systems Architect",
-          subtitle: "Technical SEO · AI Search · Web Engineering · LIONXE™",
-          category: "Skills & Expertise",
+          title: "Founder & AI SEO Builder",
+          subtitle: "AI SEO · Full-Stack SaaS · AI Agents · Audits · LIONXE™",
+          category: "Skills & Capabilities",
           theme: "gold",
         }),
         width: 1200,
         height: 630,
-        alt: "Sufian Mustafa — Growth Systems Architect skill hierarchy",
+        alt: "Sufian Mustafa — Founder & AI SEO Builder skill hierarchy",
         type: "image/png",
       },
     ],
@@ -83,19 +79,18 @@ export const metadata = {
 
   twitter: {
     card: "summary_large_image",
-    title:
-      "Skills & Expertise — Sufian Mustafa | Growth Systems Architect",
+    title: "Skills & Capabilities — Sufian Mustafa | Founder & AI SEO Builder",
     description:
-      "Interactive capability map: systems architecture at the apex, with technical SEO, AI search, web engineering, content systems, and the LIONXE™ framework branching below.",
+      "Interactive capability map: AI SEO & Systems Building at the crown, branching across Technical SEO, Full-Stack AI SaaS, AI Agents & Applied Systems, Deep Audits, and Content Engineering.",
     images: [
       generateOGImageURL({
-        title: "Growth Systems Architect",
-        subtitle: "Technical SEO · AI Search · Web Engineering · LIONXE™",
-        category: "Skills & Expertise",
+        title: "Founder & AI SEO Builder",
+        subtitle: "AI SEO · Full-Stack SaaS · AI Agents · Audits · LIONXE™",
+        category: "Skills & Capabilities",
         theme: "gold",
       }),
     ],
-    creator: "@sufianmustafa",
+    creator: "@SufianWebDev",
   },
 
   alternates: {
@@ -126,19 +121,22 @@ export default function SkillsPage() {
     "@context": "https://schema.org",
     "@type": "ProfilePage",
     url: `${getBaseUrl()}/skills`,
-    name: "Skills & Expertise — Sufian Mustafa",
+    name: "Skills & Capabilities — Sufian Mustafa",
     description:
-      "A hierarchical capability map: Growth Systems Architecture at the apex, supported by technical SEO, AI search visibility, AI-augmented web engineering, content systems, the LIONXE™ framework, and enterprise digital auditing.",
+      "A hierarchical capability map grounded in shipped projects: AI SEO & Systems Building at the crown, supported by Technical SEO, Full-Stack AI SaaS Engineering, AI Agents & Applied Systems, Deep Research & Audits, and Content Engineering.",
     mainEntity: {
       "@type": "Person",
       name: "Sufian Mustafa",
-      jobTitle: "Growth Systems Architect",
+      jobTitle: "Founder & AI SEO Builder",
       url: "https://sufianmustafa.com",
       sameAs: [
         "https://doitwithai.tools",
-        "https://lionxeframework.com",
-        "https://www.linkedin.com/in/sufianmustafa",
-        "https://github.com/sufianmustafa",
+        "https://github.com/sufi0900",
+        "https://www.linkedin.com/in/sufian-mustafa/",
+        "https://x.com/SufianWebDev",
+        "https://dev.to/sufian",
+        "https://medium.com/@sufianmustafa0900",
+        "https://substack.com/@sufianai",
       ],
       alumniOf: {
         "@type": "EducationalOrganization",
@@ -153,107 +151,108 @@ export default function SkillsPage() {
       knowsAbout: [
         {
           "@type": "Thing",
-          name: "Growth Systems Architecture",
+          name: "AI SEO & Systems Building",
           description:
-            "Designing interconnected digital ecosystems that combine engineering, AI, technical SEO, research, content systems, and business strategy into integrated growth systems.",
+            "Designing and shipping interconnected AI SEO software, search architectures, and applied AI systems from first principles.",
         },
         {
           "@type": "Thing",
-          name: "Technical SEO Architecture",
+          name: "Technical SEO & AI Search Visibility (AEO & GEO)",
           description:
-            "Crawl architecture, indexation control, Core Web Vitals optimization, schema markup (7+ JSON-LD types), and the structural SEO layer that determines content discoverability.",
+            "Crawl architecture, indexation control, Core Web Vitals, 7+ JSON-LD entity schemas, and optimization for Google AI Overviews, ChatGPT, and Perplexity.",
         },
         {
           "@type": "Thing",
-          name: "AI Search Visibility (GEO & AEO)",
+          name: "Full-Stack AI SaaS Engineering",
           description:
-            "Optimizing content to be surfaced and cited inside AI-generated answers from ChatGPT, Perplexity, and Google AI Overviews, alongside traditional featured snippet targeting.",
+            "Production web platforms built with Next.js App Router, React, TypeScript, Cloudflare Workers, Upstash Redis, Supabase, and Sanity CMS.",
         },
         {
           "@type": "Thing",
-          name: "AI-Augmented Web Engineering",
+          name: "Autonomous AI Agents & Voice Systems",
           description:
-            "Building production web platforms using Next.js 14, React, Node.js, Sanity CMS, and Tailwind CSS with AI-assisted development workflows on a manual coding foundation.",
+            "Local-first Windows Electron + Python Agent OS development demonstrated by PC Voice Agent (v5.13.0) and Voxfolio 3D.",
         },
         {
           "@type": "Thing",
-          name: "Content Systems Engineering",
+          name: "Custom AI Chatbots & MCP Integrations",
           description:
-            "Designing content as compounding infrastructure: pillar-cluster topology, E-E-A-T signal engineering, 8,000+ word depth standards, and topical authority architecture.",
+            "Domain-specific chatbots, Vercel AI SDK applications, and Model Context Protocol (MCP) servers demonstrated by Bizoveya.",
         },
         {
           "@type": "Thing",
-          name: "LIONXE™ Framework",
+          name: "Personal Systems & Cross-Device Automation",
           description:
-            "A proprietary four-gate quality standard — Logic & Longevity, Internal Optimization, Non-Negotiable Integrity, Exceptional Execution — with governing laws, sequential evaluation, and a scoring engine.",
+            "Mobile-to-PC remote control web dashboard and Chrome extension engineering demonstrated by Personal PC Control System.",
         },
         {
           "@type": "Thing",
-          name: "Enterprise Digital Auditing",
+          name: "Enterprise SEO & Network Auditing",
           description:
-            "Full-system diagnostic evaluation demonstrated through a 15-chapter audit of an 87-website network (226,200+ URLs) covering architecture, content quality, social media, team capacity, and compliance.",
+            "Forensic diagnostics demonstrated through a 190-page, 15-chapter audit of an 87-website network covering 226,200+ URLs.",
         },
         {
           "@type": "Thing",
-          name: "Prompt Architecture & AI Workflows",
+          name: "LIONXE™ Quality Framework",
           description:
-            "Designing layered, reusable prompt systems and AI-augmented content workflows that produce consistent, humanized output at scale.",
+            "A proprietary 4-gate, 16-criterion quality evaluation blueprint covering Logic & Longevity, Internal Optimization, Non-Negotiable Integrity, and Exceptional Execution.",
         },
         {
           "@type": "Thing",
-          name: "Information Architecture",
+          name: "Prompt Engineering & LLM Orchestration",
           description:
-            "Structuring site taxonomy, URL strategy, internal linking, and content relationships for scalable topical authority and search engine efficiency.",
+            "Multi-step prompt architectures, structured JSON output contracts, editorial scoring pipelines, and quality guardrails.",
         },
         {
           "@type": "Thing",
-          name: "Performance Engineering",
+          name: "Content Engineering & Multi-Platform Distribution",
           description:
-            "Core Web Vitals optimization, Redis server-side caching, React Query client-side state management, and Cloudflare edge delivery for sub-second response times.",
+            "Long-form E-E-A-T SEO guides, human + AI search copy formatting, AI-assisted visual workflows, and platform-native syndication.",
         },
       ],
-      /* Ecosystem proof */
       founder: {
         "@type": "Organization",
-        name: "Do It With AI Tools",
+        name: "DoItWithAI.tools",
         url: "https://doitwithai.tools",
         description:
-          "A solo-built AI SEO platform with 8,000+ word articles, 7+ schema types, and pillar-cluster content architecture.",
+          "A solo-built AI SEO platform featuring 100+ free SEO tools, an AI Content Writer Studio, and structured topical authority architecture.",
       },
     },
   };
 
-  /* ── Schema 2: ItemList (the skill hierarchy itself — helps AI bots understand the ranking) ── */
+  /* ── Schema 2: ItemList (all 23 nodes in the skill tree) ── */
   const skillListSchema = {
     "@context": "https://schema.org",
     "@type": "ItemList",
     name: "Sufian Mustafa — Skill Hierarchy",
     description:
-      "Professional capabilities ranked by strategic importance, from identity-level systems architecture down to implementation technologies.",
-    numberOfItems: 21,
+      "Proof-backed capabilities organized from the Apex Crown through 5 Mega Skill Groups and 2 Foundational Roots.",
+    numberOfItems: 23,
     itemListOrder: "https://schema.org/ItemListOrderDescending",
     itemListElement: [
-      { "@type": "ListItem", position: 1, name: "Growth Systems Architecture", description: "The apex discipline — designing complete digital ecosystems where engineering, AI, SEO, research, and business strategy compound together." },
-      { "@type": "ListItem", position: 2, name: "Systems Thinking & Strategy", description: "Designing interconnected digital ecosystems rather than isolated pages or features." },
-      { "@type": "ListItem", position: 3, name: "AI Search & Technical SEO", description: "Engineering websites for discoverability across traditional search engines and AI answer platforms." },
-      { "@type": "ListItem", position: 4, name: "Research & Strategic Analysis", description: "Enterprise-grade diagnosis — 87-site audits, root-cause diagnostics, and strategic documentation." },
-      { "@type": "ListItem", position: 5, name: "AI-Augmented Web Engineering", description: "Building web platforms using AI-assisted workflows combined with architectural understanding." },
-      { "@type": "ListItem", position: 6, name: "Digital Product Strategy", description: "Planning and developing complete digital platforms from concept through production." },
-      { "@type": "ListItem", position: 7, name: "LIONXE™ Framework", description: "A proprietary four-gate quality standard with governing laws and a scoring engine." },
-      { "@type": "ListItem", position: 8, name: "Technical SEO", description: "Crawl architecture, indexation, schema markup, and Core Web Vitals optimization." },
-      { "@type": "ListItem", position: 9, name: "AI SEO & Search Visibility", description: "GEO optimization, AEO strategy, entity SEO, and keyword architecture." },
-      { "@type": "ListItem", position: 10, name: "Information Architecture", description: "Pillar-cluster topology, content architecture, site taxonomy, and URL strategy." },
-      { "@type": "ListItem", position: 11, name: "Structured Content Systems", description: "Long-form authority content, E-E-A-T engineering, content strategy, and compliance-aware writing." },
-      { "@type": "ListItem", position: 12, name: "Full-Stack Web Engineering", description: "Next.js 14, React, Node.js, Sanity CMS, MongoDB, and Express." },
-      { "@type": "ListItem", position: 13, name: "Performance & UX", description: "Redis caching, edge delivery, responsive design, and Core Web Vitals engineering." },
-      { "@type": "ListItem", position: 14, name: "AI Workflows & Prompt Engineering", description: "Prompt architecture, AI-augmented development, and output quality control." },
-      { "@type": "ListItem", position: 15, name: "Digital Growth Strategy", description: "Authority ecosystem design, metadata strategy, and traffic resilience." },
-      { "@type": "ListItem", position: 16, name: "Schema & Structured Data", description: "7+ JSON-LD schema types for rich results and AI parsing." },
-      { "@type": "ListItem", position: 17, name: "Enterprise Digital Auditing", description: "87-site, 226,200+ URL, 15-chapter enterprise diagnostic audit." },
-      { "@type": "ListItem", position: 18, name: "Next.js 14 App Router", description: "Server-side rendering, incremental static regeneration, and edge deployment." },
-      { "@type": "ListItem", position: 19, name: "Sanity CMS", description: "Structured headless content management with GROQ queries and portable text." },
-      { "@type": "ListItem", position: 20, name: "Graphic Design & AI Visuals", description: "On-brand visual generation through AI tools and Canva." },
-      { "@type": "ListItem", position: 21, name: "Multi-Platform Social Media", description: "Brand presence across 14+ platforms." },
+      { "@type": "ListItem", position: 1, name: "AI SEO & Systems Building", description: "Core discipline combining first-principles learning, AI SEO, full-stack software, and applied AI systems." },
+      { "@type": "ListItem", position: 2, name: "Technical SEO & Crawl Architecture", description: "Indexation control, XML sitemaps, Core Web Vitals, and clean dynamic routing." },
+      { "@type": "ListItem", position: 3, name: "AI Search Visibility (AEO & GEO)", description: "Structuring content for citations in Google AI Overviews, ChatGPT, and Perplexity." },
+      { "@type": "ListItem", position: 4, name: "On-Page SEO & JSON-LD Entity Graphs", description: "7+ structured data schemas, semantic HTML, and intentional internal linking." },
+      { "@type": "ListItem", position: 5, name: "Topical Mapping & Intent Architecture", description: "Pillar-cluster content hierarchies and cannibalization prevention." },
+      { "@type": "ListItem", position: 6, name: "Next.js, React & TypeScript", description: "App Router, React Server Components, ISR, and 100+ production tools on DoItWithAI.tools." },
+      { "@type": "ListItem", position: 7, name: "Backend, Databases & Edge Caching", description: "3-tier caching (SWR + Upstash Redis + Cloudflare Workers/CDN), Supabase, and Sanity CMS." },
+      { "@type": "ListItem", position: 8, name: "AI-Augmented Product Engineering", description: "Shipping and debugging complex full-stack systems using structured AI workflows on manual fundamentals." },
+      { "@type": "ListItem", position: 9, name: "Editorial UI/UX & Interactive Interfaces", description: "Responsive dark/light design systems, zero layout shift, and interactive workspaces." },
+      { "@type": "ListItem", position: 10, name: "Autonomous AI Agents & Voice Systems", description: "Local-first Electron + Python Agent OS architecture powering PC Voice Agent (v5.13.0)." },
+      { "@type": "ListItem", position: 11, name: "Prompt Engineering & LLM Orchestration", description: "Multi-step prompt systems, structured outputs, editorial scoring, and quality guardrails." },
+      { "@type": "ListItem", position: 12, name: "Custom AI Chatbots & MCP Integrations", description: "Bizoveya monorepo, Vercel AI SDK, Model Context Protocol servers, and Voxfolio 3D." },
+      { "@type": "ListItem", position: 13, name: "Personal Systems & Cross-Device Automation", description: "Personal PC Control System — mobile-to-PC remote control web dashboard and Chrome extension." },
+      { "@type": "ListItem", position: 14, name: "Enterprise SEO & Network Auditing", description: "190-page, 15-chapter forensic audit of an 87-site (226,200+ URL) network." },
+      { "@type": "ListItem", position: 15, name: "LIONXE™ Quality Framework Design", description: "Proprietary 4-gate, 16-criterion evaluation blueprint and scoring methodology." },
+      { "@type": "ListItem", position: 16, name: "First-Principles Systems Thinking", description: "Deconstructing unfamiliar technical domains from scratch to architect durable solutions." },
+      { "@type": "ListItem", position: 17, name: "Zero-to-One Product & Brand Ownership", description: "Solo founder execution from positioning and architecture through launch and billing." },
+      { "@type": "ListItem", position: 18, name: "Long-Form SEO & Authority Writing", description: "Research-backed guides, tool breakdowns, and E-E-A-T editorial standards." },
+      { "@type": "ListItem", position: 19, name: "Human + AI Search Copy Architecture", description: "Formatting copy so it converts human readers while remaining clean for crawlers and LLMs." },
+      { "@type": "ListItem", position: 20, name: "AI-Assisted Visual & Media Workflows", description: "Structured visual prompting, Canva production layouts, and short-form video scripting." },
+      { "@type": "ListItem", position: 21, name: "Multi-Platform Content Distribution", description: "Platform-native adaptation across LinkedIn, X, Dev.to, Medium, Substack, Pinterest, and YouTube." },
+      { "@type": "ListItem", position: 22, name: "Manual Web Development Foundation", description: "HTML5, CSS3, core JavaScript, and MERN full-stack engineering baseline." },
+      { "@type": "ListItem", position: 23, name: "Computer Science & Analytical Logic", description: "Master of Computer Science (MSc, AWKUM) — algorithms and structured problem-solving." },
     ],
   };
 
@@ -263,18 +262,18 @@ export default function SkillsPage() {
     "@type": "BreadcrumbList",
     itemListElement: [
       { "@type": "ListItem", position: 1, name: "Home", item: getBaseUrl() },
-      { "@type": "ListItem", position: 2, name: "Skills & Expertise", item: `${getBaseUrl()}/skills` },
+      { "@type": "ListItem", position: 2, name: "Skills & Capabilities", item: `${getBaseUrl()}/skills` },
     ],
   };
 
-  /* ── Schema 4: WebPage (additional signals) ── */
+  /* ── Schema 4: WebPage ── */
   const webPageSchema = {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    name: "Skills & Expertise — Sufian Mustafa",
+    name: "Skills & Capabilities — Sufian Mustafa",
     url: `${getBaseUrl()}/skills`,
     description:
-      "An interactive hierarchical map of professional capabilities spanning systems architecture, technical SEO, AI search visibility, web engineering, and the LIONXE™ quality framework.",
+      "An interactive hierarchical map of proof-backed capabilities spanning AI SEO, Full-Stack AI SaaS, AI Agents & Applied Systems, Deep Audits, LIONXE™, and Content Engineering.",
     isPartOf: {
       "@type": "WebSite",
       name: "Sufian Mustafa",
@@ -283,7 +282,7 @@ export default function SkillsPage() {
     about: {
       "@type": "Person",
       name: "Sufian Mustafa",
-      jobTitle: "Growth Systems Architect",
+      jobTitle: "Founder & AI SEO Builder",
     },
     speakable: {
       "@type": "SpeakableSpecification",

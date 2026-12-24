@@ -22,8 +22,7 @@ const footerLinks = {
     { title: "About", path: "/about" },
     { title: "Skills", path: "/skills" },
     { title: "Work", path: "/work" },
-    { title: "Gulf Vision", path: "/gulf-vision" },
-    { title: "Select Engagements", path: "/contact" },
+    { title: "Work With Me", path: "/contact" },
   ],
   ecosystem: [
     {
@@ -154,8 +153,8 @@ export default function Footer() {
           </Link>
 
           <p className="pf-footer-statement">
-            Architecting digital authority through AI SEO systems, deep
-            research, and the LIONXE ™ framework.
+            Founder &amp; AI SEO Builder — shipping DoItWithAI.tools, autonomous
+            AI agents, and search-driven systems from first principles.
           </p>
 
           <div className="pf-social-row" aria-label="Social links">

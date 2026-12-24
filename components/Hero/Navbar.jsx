@@ -2,8 +2,8 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ArrowUpRight, Menu, X, ChevronDown, AlertTriangle, XCircle } from "lucide-react";
-import { useEffect, useState } from "react";
+import { ArrowUpRight, Menu, X, ChevronDown } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
 
 import "./navbar.css";
 
@@ -16,10 +16,9 @@ const navLinks = [
 ];
 
 const secondaryLinks = [
-  { label: "Blogs", href: "/blogs" },
+  { label: "Blog", href: "/blogs" },
   { label: "Timeline", href: "/timeline" },
   { label: "FAQ", href: "/faq" },
-  { label: "Insights", href: "/insights" },
 ];
 
 const ecosystemLinks = [
@@ -40,10 +39,61 @@ export default function Navbar({ hideOnScroll = false, hideAfter = 90 }) {
   const [hiddenByScroll, setHiddenByScroll] = useState(false);
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const [showConstructionBar, setShowConstructionBar] = useState(true);
-  
-  // State to handle desktop dropdown interaction
+
+  // Desktop "More" dropdown state with hover-intent delay + click toggle
   const [dropdownOpen, setDropdownOpen] = useState(false);
+  const dropdownRef = useRef(null);
+  const closeTimerRef = useRef(null);
+
+  const openDropdown = () => {
+    if (closeTimerRef.current) {
+      clearTimeout(closeTimerRef.current);
+      closeTimerRef.current = null;
+    }
+    setDropdownOpen(true);
+  };
+
+  const scheduleCloseDropdown = () => {
+    if (closeTimerRef.current) clearTimeout(closeTimerRef.current);
+    closeTimerRef.current = setTimeout(() => {
+      setDropdownOpen(false);
+      closeTimerRef.current = null;
+    }, 180);
+  };
+
+  const toggleDropdown = () => {
+    if (closeTimerRef.current) {
+      clearTimeout(closeTimerRef.current);
+      closeTimerRef.current = null;
+    }
+    setDropdownOpen((prev) => !prev);
+  };
+
+  useEffect(() => {
+    return () => {
+      if (closeTimerRef.current) clearTimeout(closeTimerRef.current);
+    };
+  }, []);
+
+  useEffect(() => {
+    const handleOutsideClick = (e) => {
+      if (dropdownRef.current && !dropdownRef.current.contains(e.target)) {
+        setDropdownOpen(false);
+      }
+    };
+    const handleEscape = (e) => {
+      if (e.key === "Escape") {
+        setDropdownOpen(false);
+        setOpen(false);
+      }
+    };
+    document.addEventListener("mousedown", handleOutsideClick);
+    document.addEventListener("keydown", handleEscape);
+    return () => {
+      document.removeEventListener("mousedown", handleOutsideClick);
+      document.removeEventListener("keydown", handleEscape);
+    };
+  }, []);
 
   useEffect(() => {
     const onScroll = () => {
@@ -66,7 +116,7 @@ export default function Navbar({ hideOnScroll = false, hideAfter = 90 }) {
 
   useEffect(() => {
     setOpen(false);
-    setDropdownOpen(false); // Auto-close dropdown on route shift
+    setDropdownOpen(false);
   }, [pathname]);
 
   const handleLogoClick = (e) => {
@@ -79,8 +129,9 @@ export default function Navbar({ hideOnScroll = false, hideAfter = 90 }) {
     }
   };
 
-  // Helper check to see if any items inside the dropdown are currently active
-  const isDropdownActive = secondaryLinks.some((link) => pathname === link.href);
+  const isDropdownActive = secondaryLinks.some((link) =>
+    pathname?.startsWith(link.href)
+  );
 
   return (
     <header
@@ -90,22 +141,6 @@ export default function Navbar({ hideOnScroll = false, hideAfter = 90 }) {
         hiddenByScroll ? "pn-header--hidden" : "",
       ].join(" ")}
     >
-      {/* {showConstructionBar && (
-        <div className="relative z-[9999] w-full bg-amber-500/10 border border-amber-500/20 text-amber-800 dark:text-amber-400 px-4 py-2.5 text-center text-[12.5px] font-bold flex items-center justify-between rounded-xl backdrop-blur-md mt-4 max-w-7xl mx-auto shadow-sm animate-fade-in">
-          <div className="flex-1 flex items-center justify-center gap-2">
-            <AlertTriangle size={15} className="shrink-0 animate-pulse text-amber-500" />
-            <span>Notice: This platform is running optimization cycles under live construction. Core models are being synchronized.</span>
-          </div>
-          <button
-            onClick={() => setShowConstructionBar(false)}
-            className="p-1 text-slate-400 hover:text-slate-900 dark:hover:text-white rounded-lg transition-colors ml-2 focus:outline-none"
-            aria-label="Dismiss notice"
-          >
-            <XCircle size={16} />
-          </button>
-        </div>
-      )} */}
-
       <div className="pn-inner">
         {/* LEFT BRAND */}
         <div className="pn-brand-wrap">
@@ -147,44 +182,58 @@ export default function Navbar({ hideOnScroll = false, hideAfter = 90 }) {
 
           <span className="pn-divider pn-divider--subtle" aria-hidden="true" />
 
-          {/* PREMIUM INTEGRATED DROPDOWN MENU */}
+          {/* STABLE CLICK + HOVER DROPDOWN WITH ZERO-GAP BRIDGE */}
           <div
+            ref={dropdownRef}
             className="relative"
-            onMouseEnter={() => setDropdownOpen(true)}
-            onMouseLeave={() => setDropdownOpen(false)}
+            onMouseEnter={openDropdown}
+            onMouseLeave={scheduleCloseDropdown}
           >
             <button
               type="button"
-              className={`pn-nav-link flex items-center gap-1.5 focus:outline-none transition-all duration-200 ${
+              onClick={toggleDropdown}
+              className={`pn-nav-link flex items-center gap-1.5 focus:outline-none transition-colors duration-200 ${
                 isDropdownActive ? "is-active font-bold" : ""
               }`}
               style={{ background: "none", border: "none", cursor: "pointer" }}
               aria-expanded={dropdownOpen}
+              aria-haspopup="menu"
             >
-              <span>Deep Dive</span>
+              <span>More</span>
               <ChevronDown
                 size={13}
                 strokeWidth={2.5}
-                className={`transition-transform duration-300 ease-out ${
+                className={`transition-transform duration-200 ease-out ${
                   dropdownOpen ? "rotate-180" : ""
                 }`}
                 style={{ color: isDropdownActive ? "var(--pn-gold)" : "inherit" }}
               />
             </button>
 
-            {dropdownOpen && (
-              <div 
-                className="absolute left-1/2 -translate-x-1/2 mt-1 w-44 rounded-xl border border-amber-500/15 bg-white/95 p-1.5 shadow-xl backdrop-blur-xl dark:border-white/10 dark:bg-black/95 animate-fade-in z-50"
-                style={{ transformOrigin: "top center" }}
-              >
+            {/* Zero-gap pt-2 hover bridge prevents accidental mouseleave */}
+            <div
+              role="menu"
+              onMouseEnter={openDropdown}
+              onMouseLeave={scheduleCloseDropdown}
+              className={`absolute left-1/2 -translate-x-1/2 top-full pt-2 w-44 z-50 transition-all duration-200 ease-out ${
+                dropdownOpen
+                  ? "opacity-100 translate-y-0 pointer-events-auto"
+                  : "opacity-0 -translate-y-1 pointer-events-none"
+              }`}
+            >
+              <div className="rounded-xl border border-amber-500/15 bg-white/95 p-1.5 shadow-xl backdrop-blur-xl dark:border-white/10 dark:bg-[#080f22]/95">
                 {secondaryLinks.map((item) => {
-                  const active = pathname === item.href;
+                  const active = pathname?.startsWith(item.href);
                   return (
                     <Link
                       key={item.href}
                       href={item.href}
-                      className={`block rounded-lg px-3 py-2 text-[13px] font-semibold text-slate-600 transition-all hover:bg-slate-900/5 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-white/10 dark:hover:text-white ${
-                        active ? "bg-amber-500/10 !text-amber-600 dark:!text-amber-400" : ""
+                      role="menuitem"
+                      onClick={() => setDropdownOpen(false)}
+                      className={`block rounded-lg px-3 py-2 text-[13px] font-semibold text-slate-600 transition-colors duration-150 hover:bg-slate-900/5 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-white/10 dark:hover:text-white ${
+                        active
+                          ? "bg-amber-500/10 !text-amber-600 dark:!text-amber-400"
+                          : ""
                       }`}
                     >
                       {item.label}
@@ -192,7 +241,7 @@ export default function Navbar({ hideOnScroll = false, hideAfter = 90 }) {
                   );
                 })}
               </div>
-            )}
+            </div>
           </div>
 
           <span className="pn-divider" aria-hidden="true" />

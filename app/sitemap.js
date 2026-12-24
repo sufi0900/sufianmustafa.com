@@ -1,157 +1,116 @@
-// sitemap.js
-import { fetchURLs } from '../app/lib/sanity';
+// app/sitemap.js — 100% Git-native sitemap (Sanity CMS disconnected)
+import { BLOG_POSTS } from './blogs/postsData';
 
 const baseURL = 'https://sufianmustafa.com/';
 
-// Define the correct URL mapping for your schema types
-const SCHEMA_TYPE_TO_URL_PREFIX = {
-    'makemoney': 'ai-learn-earn',
-    'aitool': 'ai-tools', 
-    'coding': 'ai-code',
-    'seo': 'ai-seo',
-    'freeResources': 'free-ai-resource' 
-};
-
 const PROJECT_SLUGS = [
-    'doitwithai-tools',
-    'pc-voice-agent',
-    'personal-pc-control-system',
-    'bizoveya',
-    'voxfolio-3d',
-    'enterprise-87-site-audit',
-    'lionxe-framework',
+  'doitwithai-tools',
+  'pc-voice-agent',
+  'personal-pc-control-system',
+  'bizoveya',
+  'voxfolio-3d',
+  'enterprise-87-site-audit',
+  'lionxe-framework',
 ];
 
 export default async function sitemap() {
-    try {
-        // Fetch all posts from Sanity.io
-        const posts = await fetchURLs();
+  const blogEntries = BLOG_POSTS.map((post) => ({
+    url: `${baseURL}blogs/${post.slug}`,
+    lastModified: new Date(post.publishedAt || Date.now()),
+    changeFrequency: 'monthly',
+    priority: 0.75,
+  }));
 
-        // Map the fetched posts to the sitemap format with correct URL prefixes
-        const sitemapEntries = posts.map(post => {
-            const urlPrefix = SCHEMA_TYPE_TO_URL_PREFIX[post._type] || post._type;
-            
-            return {
-                url: `${baseURL}${urlPrefix}/${post.slug}`,
-                lastModified: new Date(post._updatedAt || Date.now()),
-                changeFrequency: 'weekly',
-                priority: 0.7,
-            };
-        });
+  const staticRoutes = [
+    {
+      url: baseURL,
+      lastModified: new Date(),
+      changeFrequency: 'daily',
+      priority: 1.0,
+    },
+    // Flagship Projects Hub & Deep-Dive Pages
+    {
+      url: `${baseURL}work`,
+      lastModified: new Date(),
+      changeFrequency: 'weekly',
+      priority: 0.95,
+    },
+    ...PROJECT_SLUGS.map((slug) => ({
+      url: `${baseURL}work/${slug}`,
+      lastModified: new Date(),
+      changeFrequency: 'weekly',
+      priority: 0.9,
+    })),
+    // Services
+    {
+      url: `${baseURL}services`,
+      lastModified: new Date(),
+      changeFrequency: 'weekly',
+      priority: 0.9,
+    },
+    {
+      url: `${baseURL}services/lionxe-audit`,
+      lastModified: new Date(),
+      changeFrequency: 'weekly',
+      priority: 0.85,
+    },
+    {
+      url: `${baseURL}services/ai-search-architecture`,
+      lastModified: new Date(),
+      changeFrequency: 'weekly',
+      priority: 0.85,
+    },
+    {
+      url: `${baseURL}services/custom-ai-systems`,
+      lastModified: new Date(),
+      changeFrequency: 'weekly',
+      priority: 0.85,
+    },
+    // Core Identity, Story & Writing
+    {
+      url: `${baseURL}about`,
+      lastModified: new Date(),
+      changeFrequency: 'monthly',
+      priority: 0.85,
+    },
+    {
+      url: `${baseURL}skills`,
+      lastModified: new Date(),
+      changeFrequency: 'monthly',
+      priority: 0.8,
+    },
+    {
+      url: `${baseURL}success-journey`,
+      lastModified: new Date(),
+      changeFrequency: 'monthly',
+      priority: 0.75,
+    },
+    {
+      url: `${baseURL}blogs`,
+      lastModified: new Date(),
+      changeFrequency: 'weekly',
+      priority: 0.8,
+    },
+    {
+      url: `${baseURL}contact`,
+      lastModified: new Date(),
+      changeFrequency: 'monthly',
+      priority: 0.85,
+    },
+    {
+      url: `${baseURL}faq`,
+      lastModified: new Date(),
+      changeFrequency: 'monthly',
+      priority: 0.6,
+    },
+    {
+      url: `${baseURL}timeline`,
+      lastModified: new Date(),
+      changeFrequency: 'monthly',
+      priority: 0.6,
+    },
+  ];
 
-        // Add all high-authority static routes
-        const staticRoutes = [
-            // Homepage
-            {
-                url: baseURL,
-                lastModified: new Date(),
-                changeFrequency: 'daily',
-                priority: 1.0,
-            },
-            // Flagship Projects Hub & Deep-Dive Pages
-            {
-                url: `${baseURL}work`,
-                lastModified: new Date(),
-                changeFrequency: 'weekly',
-                priority: 0.95,
-            },
-            ...PROJECT_SLUGS.map((slug) => ({
-                url: `${baseURL}work/${slug}`,
-                lastModified: new Date(),
-                changeFrequency: 'weekly',
-                priority: 0.9,
-            })),
-            // Services
-            {
-                url: `${baseURL}services`,
-                lastModified: new Date(),
-                changeFrequency: 'weekly',
-                priority: 0.9,
-            },
-            {
-                url: `${baseURL}services/lionxe-audit`,
-                lastModified: new Date(),
-                changeFrequency: 'weekly',
-                priority: 0.85,
-            },
-            {
-                url: `${baseURL}services/ai-search-architecture`,
-                lastModified: new Date(),
-                changeFrequency: 'weekly',
-                priority: 0.85,
-            },
-            {
-                url: `${baseURL}services/custom-ai-systems`,
-                lastModified: new Date(),
-                changeFrequency: 'weekly',
-                priority: 0.85,
-            },
-            // Core Identity & Story
-            {
-                url: `${baseURL}about`,
-                lastModified: new Date(),
-                changeFrequency: 'monthly',
-                priority: 0.85,
-            },
-            {
-                url: `${baseURL}skills`,
-                lastModified: new Date(),
-                changeFrequency: 'monthly',
-                priority: 0.8,
-            },
-            {
-                url: `${baseURL}success-journey`,
-                lastModified: new Date(),
-                changeFrequency: 'monthly',
-                priority: 0.75,
-            },
-            {
-                url: `${baseURL}contact`,
-                lastModified: new Date(),
-                changeFrequency: 'monthly',
-                priority: 0.85,
-            },
-            {
-                url: `${baseURL}faq`,
-                lastModified: new Date(),
-                changeFrequency: 'monthly',
-                priority: 0.6,
-            },
-            {
-                url: `${baseURL}timeline`,
-                lastModified: new Date(),
-                changeFrequency: 'monthly',
-                priority: 0.6,
-            },
-            {
-                url: `${baseURL}insights`,
-                lastModified: new Date(),
-                changeFrequency: 'weekly',
-                priority: 0.7,
-            },
-        ];
-
-        // Combine dynamic and static entries
-        const allEntries = [...sitemapEntries, ...staticRoutes];
-        
-        // Remove duplicates and sort by priority
-        const uniqueEntries = allEntries.filter((entry, index, self) => 
-            index === self.findIndex(e => e.url === entry.url)
-        );
-
-        return uniqueEntries.sort((a, b) => b.priority - a.priority);
-        
-    } catch (error) {
-        console.error('Error generating sitemap:', error);
-        
-        // Return at least static routes if dynamic fetch fails
-        return [
-            {
-                url: baseURL,
-                lastModified: new Date(),
-                changeFrequency: 'daily',
-                priority: 1.0,
-            }
-        ];
-    }
+  const allEntries = [...staticRoutes, ...blogEntries];
+  return allEntries.sort((a, b) => b.priority - a.priority);
 }

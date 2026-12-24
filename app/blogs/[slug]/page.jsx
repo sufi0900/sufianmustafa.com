@@ -1,71 +1,140 @@
-// app/ai-seo/[slug]/page.jsx
+import React from "react";
+import Link from "next/link";
+import Script from "next/script";
+import { notFound } from "next/navigation";
+import { ArrowLeft, ChevronRight, Clock } from "lucide-react";
+import { BLOG_POSTS, getPostBySlug } from "../postsData";
 
-import { getAllArticleSlugs } from "@/app/ai-code/[slug]/articleData";
-
-import { PageCacheProvider } from '@/React_Query_Caching/CacheProvider';
-import ArticleChildComp from "@/app/ai-code/[slug]/ArticleChildComp";
-import SeoAndSchemaWrapper from "@/app/ai-code/[slug]/SeoAndSchemaWrapper"; // NEW IMPORT
-
-
-import ArticleMicrodata from "@/app/ai-code/[slug]/ArticleMicrodata"; // New microdata component
-import { getArticleData, generatePageMetadata } from "@/app/ai-code/[slug]/articleData"; // New utility functions
-
-// --- Revalidation ---
-export const revalidate = 7200;
-
+function getBaseUrl() {
+  if (process.env.NODE_ENV === "production") return "https://sufianmustafa.com";
+  if (process.env.NEXT_PUBLIC_SITE_URL) return process.env.NEXT_PUBLIC_SITE_URL;
+  return "http://localhost:3000";
+}
 
 export async function generateStaticParams() {
-  // Fetch all slugs for the "coding" schema type
-  const slugs = await getAllArticleSlugs("seo");
-
-  // Map the array of objects to the format Next.js expects: [{ slug: '...' }, { slug: '...' }]
-  return slugs.map((item) => ({
-    slug: item.slug,
-  }));
+  return BLOG_POSTS.map((post) => ({ slug: post.slug }));
 }
 
-
-
-// --- Data Fetching (now using reusable utility) ---
-async function getData(slug) {
-  // Use the reusable function, specifying the schema type for this page
-  return getArticleData(slug, "seo");
-}
-
-// --- Metadata Generation (now using reusable utility) ---
 export async function generateMetadata({ params }) {
-  const data = await getData(params.slug);
-  // Use the reusable function, passing the base path and category for this page
-  return generatePageMetadata(data, params, "ai-seo", "AI in SEO & Digital Marketing");
+  const post = getPostBySlug(params.slug);
+  if (!post) {
+    return {
+      title: "Article Not Found — Sufian Mustafa",
+    };
+  }
+
+  return {
+    title: `${post.title} — Sufian Mustafa`,
+    description: post.excerpt,
+    alternates: {
+      canonical: `${getBaseUrl()}/blogs/${post.slug}`,
+    },
+    openGraph: {
+      title: `${post.title} — Sufian Mustafa`,
+      description: post.excerpt,
+      url: `${getBaseUrl()}/blogs/${post.slug}`,
+      siteName: "Sufian Mustafa",
+      locale: "en_US",
+      type: "article",
+      publishedTime: post.publishedAt,
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${post.title} — Sufian Mustafa`,
+      description: post.excerpt,
+      creator: "@SufianWebDev",
+    },
+  };
 }
 
-// --- Main Page Component ---
-export default async function ParentPage({ params }) {
-  const data = await getData(params.slug); // This might be null if server fetch fails
+export default function BlogPostPage({ params }) {
+  const post = getPostBySlug(params.slug);
+  if (!post) notFound();
+
+  const articleSchema = {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: post.title,
+    description: post.excerpt,
+    datePublished: post.publishedAt,
+    author: {
+      "@type": "Person",
+      name: "Sufian Mustafa",
+      jobTitle: "Founder & AI SEO Builder",
+      url: "https://sufianmustafa.com",
+    },
+    mainEntityOfPage: `${getBaseUrl()}/blogs/${post.slug}`,
+  };
 
   return (
-    <>
-      {/* SEO and Schema Tags (reusable component) */}
-      <SeoAndSchemaWrapper
-        data={data}
-        params={params}
-        schemaType="seo"
-        basePath="ai-seo"
-        articleSection="AI in SEO & Digital Marketing"
-        category="AI in SEO & Digital Marketing"
+    <div className="min-h-screen bg-[#050a18] text-slate-200 selection:bg-amber-500/30">
+      <Script
+        id={`schema-article-${post.slug}`}
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }}
+        strategy="afterInteractive"
       />
 
-      {/* Page Content Provider */}
-      <PageCacheProvider pageType={data?._type || 'seo'} pageId={params.slug}>
-        {/* Main Content Area */}
-        <main role="main" itemScope itemType="https://schema.org/Article">
-          {/* Microdata properties (reusable component) */}
-          <ArticleMicrodata data={data} />
+      <article className="pt-14 pb-20 px-4 sm:px-6 lg:px-8 max-w-3xl mx-auto">
+        <nav
+          aria-label="Breadcrumb"
+          className="flex items-center gap-2 text-xs font-semibold text-slate-400 mb-6"
+        >
+          <Link href="/" className="hover:text-amber-400 transition-colors">
+            Home
+          </Link>
+          <ChevronRight size={13} />
+          <Link href="/blogs" className="hover:text-amber-400 transition-colors">
+            Blog
+          </Link>
+          <ChevronRight size={13} />
+          <span className="text-amber-400 truncate">{post.title}</span>
+        </nav>
 
-          {/* The actual client component that renders the article content */}
-          <ArticleChildComp serverData={data} params={params} schemaType="seo" />
-        </main>
-      </PageCacheProvider>
-    </>
+        <div className="flex flex-wrap items-center gap-3 text-xs font-semibold text-slate-400 mb-4">
+          <span className="px-2.5 py-1 rounded-full bg-amber-400/10 text-amber-300 border border-amber-400/20">
+            {post.category}
+          </span>
+          <span>{post.publishedAt}</span>
+          <span className="inline-flex items-center gap-1">
+            <Clock size={13} />
+            {post.readTime}
+          </span>
+        </div>
+
+        <h1 className="text-3xl sm:text-4xl font-black text-white tracking-tight leading-[1.15] mb-5">
+          {post.title}
+        </h1>
+
+        <p className="text-base sm:text-lg text-slate-300 leading-relaxed mb-10 pb-8 border-b border-white/[0.08]">
+          {post.excerpt}
+        </p>
+
+        <div className="space-y-8">
+          {(post.sections || []).map((section) => (
+            <section key={section.heading}>
+              <h2 className="text-xl sm:text-2xl font-bold text-white mb-3">
+                {section.heading}
+              </h2>
+              <div className="space-y-4 text-slate-300 leading-relaxed">
+                {section.paragraphs.map((p, idx) => (
+                  <p key={idx}>{p}</p>
+                ))}
+              </div>
+            </section>
+          ))}
+        </div>
+
+        <div className="mt-12 pt-8 border-t border-white/[0.08]">
+          <Link
+            href="/blogs"
+            className="inline-flex items-center gap-2 text-sm font-bold text-amber-300 hover:text-amber-200 transition-colors"
+          >
+            <ArrowLeft size={15} />
+            Back to all posts
+          </Link>
+        </div>
+      </article>
+    </div>
   );
 }

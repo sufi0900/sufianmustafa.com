@@ -1,256 +1,232 @@
-
 /* eslint-disable @next/next/no-img-element */
 /* eslint-disable react/no-unescaped-entities */
 "use client";
 
 import React, { useState } from "react";
+import Link from "next/link";
 import {
-  Globe2, Layers, Search, FileText, ArrowUpRight, Zap,
-  CheckCircle2, Code2, Database, Shield, TrendingUp,
-  BarChart2, BookOpen, ChevronRight,
+  ArrowRight,
+  ArrowUpRight,
+  ChevronDown,
+  Globe2,
+  Layers,
+  Shield,
+  Sparkles,
+  Zap,
 } from "lucide-react";
+import { PROJECT_CATEGORIES, PROJECTS } from "./projectsData";
 import "./work.css";
 
-/* ═══════════════════════════════════════════════════════════════════════
-   CASE STUDY DATA
-   ═══════════════════════════════════════════════════════════════════════ */
-
-const CASES = [
-  {
-    id: "doitwithai",
-    num: "01",
-    badge: "Live Platform",
-    title: "DoItWithAI.tools",
-    subtitle: "AI SEO platform — solo-built, live, compounding.",
-    color: "#5271FF",
-    url: "https://doitwithai.tools",
-    what: "A full AI SEO and AI tools platform — not a blog, but a structured digital asset with content architecture, schema systems, and a quality standard built into every article.",
-    why: "To prove that every skill ships in production. Writing about SEO is one thing. Building a live platform that practices it — with 8,000+ word articles, 7+ schema types, and pillar-cluster topology — is evidence that can't be faked.",
-    how: [
-      "Architected on Next.js 14 App Router with server-side rendering and incremental static regeneration for SEO performance.",
-      "Sanity CMS as the structured content backend — GROQ queries, portable text, real-time preview, and a content model designed to scale without architectural entropy.",
-      "Tailwind CSS design system with consistent tokens across every page.",
-      "7+ JSON-LD schema types deployed: Article, FAQ, Organization, Person, BreadcrumbList, HowTo, and custom schemas for AI search citation eligibility.",
-      "AI-augmented content workflow: research → outline → AI-assisted draft → human editing → LIONXE™ quality check → publish.",
-      "Pillar-cluster content architecture for topical authority across AI tools, AI SEO, and digital growth topics.",
-    ],
-    evidence: [
-      { label: "Status", value: "Live and operational" },
-      { label: "Avg article depth", value: "8,000+ words" },
-      { label: "Schema types", value: "7+" },
-      { label: "Architecture", value: "Pillar-cluster topology" },
-      { label: "Content model", value: "Sanity CMS structured content" },
-      { label: "Rendering", value: "SSR + ISR edge deployment" },
-    ],
-    stack: ["Next.js 14", "React", "Sanity CMS", "Tailwind CSS", "Vercel", "JSON-LD", "GROQ"],
-    proves: "Full-stack founder-level execution — from architecture decisions through CMS, content systems, SEO, and deployment. Not a tutorial project; a live, compounding digital asset.",
-  },
-  {
-    id: "lionxe",
-    num: "02",
-    badge: "Proprietary Framework",
-    title: "LIONXE™ Framework",
-    subtitle: "A quality standard — created, documented, enterprise-applied.",
-    color: "#4D7BFF",
-    url: "https://lionxe.com",
-    what: "A proprietary four-gate digital quality and auditing standard with sequential evaluation logic, governing laws, and a scoring engine. Not a checklist — a system where failure at any gate voids the entire assessment.",
-    why: "Existing audit tools check surface metrics — rankings, backlinks, speed scores. LIONXE™ was created because no standard evaluated whether a digital asset is structurally built to survive. It emerged from the pattern recognition that crystallized during the 87-site enterprise audit.",
-    how: [
-      "Four sequential gates: Logic & Longevity → Internal Optimization → Non-Negotiable Integrity → Exceptional Execution.",
-      "Each gate governed by a law: Post-Flood Collapse Rule, Weakest Link Axiom, Cost-Indifferent Mandate, Commodity Threshold Law.",
-      "Binary pass/fail at each gate — no partial credit, no compensating a weak foundation with strong execution.",
-      "A quantitative scoring engine for structured, repeatable evaluation.",
-      "Three operating modes: Audit Mode (evaluate existing assets), Architect Mode (design new ones), Lens Mode (evaluate any decision).",
-      "Documented and published at lionxeframework.com.",
-    ],
-    evidence: [
-      { label: "Gates", value: "4 sequential" },
-      { label: "Governing laws", value: "4 defined" },
-      { label: "Applied on", value: "87-site enterprise audit" },
-      { label: "Modes", value: "Audit · Architect · Lens" },
-      { label: "Status", value: "Trademark pending" },
-      { label: "Documentation", value: "lionxeframework.com" },
-    ],
-    stack: ["Original methodology", "Audit scoring engine", "Sequential gate logic", "Next.js (site)"],
-    proves: "Original systems thinking. Very few professionals create their own evaluation methodology. This is the difference between a practitioner who follows frameworks and an architect who builds them.",
-  },
-  {
-    id: "research",
-    num: "03",
-    badge: "Enterprise Audit",
-    title: "Enterprise Research Report",
-    subtitle: "87 sites. 226,200+ URLs. 15 chapters. One diagnosis.",
-    color: "#E3B341",
-    url: "/report",
-    what: "A 15-chapter strategic audit of a US-based carpet cleaning and restoration company's digital ecosystem — analyzing an 87-website network that had been duplicated across locations, generating 226,200+ indexed URLs through automated content swapping.",
-    why: "The company was running 87 near-identical sites targeting overlapping keywords in the same market. The sites were competing against each other, cannibalizing traffic, and producing negative-sum results. The audit was commissioned to diagnose the root causes and propose a consolidation architecture.",
-    how: [
-      "Chapter 1–3: Company overview, digital footprint mapping, and the 87-site network discovery.",
-      "Chapter 4–6: Content quality analysis, automated production pipeline diagnosis, and duplication pattern mapping.",
-      "Chapter 7–8: Social media fragmentation audit (261 accounts across platforms) and team capacity analysis.",
-      "Chapter 9–10: Competitive landscape mapping and search trajectory analysis.",
-      "Chapter 11–12: Business model comparison (franchise vs. hub-and-spoke vs. single-brand) with five-phase transition plan.",
-      "Chapter 13: LIONXE™ framework applied as the unifying diagnostic lens across all findings.",
-      "Chapter 14–15: Consolidated recommendations, implementation roadmap, and 12-month execution timeline.",
-    ],
-    evidence: [
-      { label: "Sites analyzed", value: "87" },
-      { label: "URLs indexed", value: "226,200+" },
-      { label: "Chapters", value: "15" },
-      { label: "Social accounts", value: "261 audited" },
-      { label: "Root causes identified", value: "14" },
-      { label: "Transition phases", value: "5-phase plan" },
-    ],
-    stack: ["LIONXE™ Framework", "SEO auditing tools", "Competitive intelligence", "Strategic documentation", "AI-augmented research"],
-    proves: "Enterprise-grade analytical capability — the kind of deliverable Big Four consultancies produce. Root-cause diagnosis, business model analysis, operational recommendations, and a phased implementation plan, executed by one person with AI-augmented research methodology.",
-  },
-];
-
-/* ═══════════════════════════════════════════════════════════════════════
-   COMPONENT
-   ═══════════════════════════════════════════════════════════════════════ */
 export default function WorkClient() {
-  const [expanded, setExpanded] = useState(null);
+  const [activeCategory, setActiveCategory] = useState("all");
+  const [previewSlug, setPreviewSlug] = useState(null);
+
+  const visibleProjects =
+    activeCategory === "all"
+      ? PROJECTS
+      : PROJECTS.filter((p) => p.categoryId === activeCategory);
+
+  const togglePreview = (slug) => {
+    setPreviewSlug((prev) => (prev === slug ? null : slug));
+  };
 
   return (
     <div className="work-root">
       {/* ── Hero ── */}
       <header className="work-hero">
         <div className="work-eyebrow">
-          <Zap size={13} /> Proof of Execution
+          <Zap size={13} aria-hidden="true" /> Flagship Projects &amp; Systems
         </div>
-        <h1 className="work-h1">The work speaks.</h1>
+        <h1 className="work-h1">Real systems, built from first principles.</h1>
         <p className="work-lede">
-          Three systems. Each one built to solve a real problem, not to demonstrate a technology. 
-          Together they prove that Growth Systems Architecture is not a title — it is a practice.
+          Seven flagship builds spanning commercial AI SEO SaaS, local-first desktop AI agents,
+          mobile-to-PC systems, enterprise research, and original frameworks. Every card groups
+          its full sub-system architecture and opens into a dedicated deep-dive page.
         </p>
+
+        {/* Category Filter Tabs */}
+        <div className="work-filters" role="tablist" aria-label="Filter projects by category">
+          {PROJECT_CATEGORIES.map((cat) => {
+            const count =
+              cat.id === "all"
+                ? PROJECTS.length
+                : PROJECTS.filter((p) => p.categoryId === cat.id).length;
+            const isActive = activeCategory === cat.id;
+
+            return (
+              <button
+                key={cat.id}
+                type="button"
+                role="tab"
+                aria-selected={isActive}
+                onClick={() => setActiveCategory(cat.id)}
+                className={`work-filter-btn ${isActive ? "work-filter-btn--active" : ""}`}
+              >
+                <span>{cat.label}</span>
+                <span className="work-filter-count">{count}</span>
+              </button>
+            );
+          })}
+        </div>
       </header>
 
-      {/* ── Case Studies ── */}
-      <div className="work-cases">
-        {CASES.map((c) => {
-          const isOpen = expanded === c.id;
-          return (
-            <article
-              key={c.id}
-              className={`work-case ${isOpen ? "work-case--open" : ""}`}
-              style={{ "--case-color": c.color }}
-            >
-              {/* Summary card — always visible */}
-              <button
-                className="work-case-header"
-                onClick={() => setExpanded(isOpen ? null : c.id)}
-                aria-expanded={isOpen}
+      {/* ── Flagship Project Cards Grid ── */}
+      <main className="work-grid-wrap">
+        <div className="work-grid">
+          {visibleProjects.map((project) => {
+            const isOpen = previewSlug === project.slug;
+            const isExternal = project.liveUrl?.startsWith("http");
+
+            return (
+              <article
+                key={project.slug}
+                className={`work-card ${project.featured ? "work-card--featured" : ""}`}
+                style={{ "--case-color": project.color }}
               >
-                <div className="work-case-num">{c.num}</div>
-                <div className="work-case-meta">
-                  <span className="work-case-badge">{c.badge}</span>
-                  <h2 className="work-case-title">{c.title}</h2>
-                  <p className="work-case-subtitle">{c.subtitle}</p>
+                {/* Top Meta Row */}
+                <div className="work-card-top">
+                  <div className="work-card-badges">
+                    <span className="work-card-num">{project.num}</span>
+                    <span className="work-card-category">{project.category}</span>
+                  </div>
+                  <span className="work-card-status">{project.status}</span>
                 </div>
-                <ChevronRight
-                  size={20}
-                  className={`work-case-arrow ${isOpen ? "work-case-arrow--open" : ""}`}
-                />
-              </button>
 
-              {/* Expanded detail */}
-              {isOpen && (
-                <div className="work-case-body">
-                  {/* What */}
-                  <section className="work-section">
-                    <h3 className="work-section-label">What it is</h3>
-                    <p className="work-section-text">{c.what}</p>
-                  </section>
+                {/* Title & Summary */}
+                <div className="work-card-head">
+                  <h2 className="work-card-title">
+                    <Link href={`/work/${project.slug}`} className="work-card-title-link">
+                      {project.title}
+                    </Link>
+                  </h2>
+                  <p className="work-card-tagline">{project.tagline}</p>
+                  <p className="work-card-summary">{project.summary}</p>
+                </div>
 
-                  {/* Why */}
-                  <section className="work-section">
-                    <h3 className="work-section-label">Why it was built</h3>
-                    <p className="work-section-text">{c.why}</p>
-                  </section>
+                {/* Grouped Sub-Systems ("What's Inside") */}
+                <div className="work-card-inside">
+                  <span className="work-card-inside-label">What&apos;s inside</span>
+                  <div className="work-card-chips">
+                    {project.whatsInside.map((item) => (
+                      <span key={item.name} className="work-card-chip">
+                        {item.name}
+                      </span>
+                    ))}
+                  </div>
+                </div>
 
-                  {/* How */}
-                  <section className="work-section">
-                    <h3 className="work-section-label">How it works</h3>
-                    <ul className="work-how-list">
-                      {c.how.map((step, i) => (
-                        <li key={i}>
-                          <CheckCircle2 size={14} className="work-how-icon" />
-                          <span>{step}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </section>
-
-                  {/* Evidence */}
-                  <section className="work-section">
-                    <h3 className="work-section-label">Evidence</h3>
-                    <div className="work-evidence-grid">
-                      {c.evidence.map((e) => (
-                        <div key={e.label} className="work-evidence-card">
-                          <span className="work-evidence-label">{e.label}</span>
-                          <strong className="work-evidence-value">{e.value}</strong>
-                        </div>
-                      ))}
+                {/* Proof Metrics Row */}
+                <div className="work-card-metrics">
+                  {project.metrics.map((m) => (
+                    <div key={m.label} className="work-metric-tile">
+                      <span className="work-metric-val">{m.value}</span>
+                      <span className="work-metric-lbl">{m.label}</span>
                     </div>
-                  </section>
+                  ))}
+                </div>
 
-                  {/* Stack */}
-                  <section className="work-section">
-                    <h3 className="work-section-label">Stack & tools</h3>
-                    <div className="work-stack">
-                      {c.stack.map((t) => (
-                        <span key={t} className="work-stack-chip">{t}</span>
-                      ))}
+                {/* Smooth CSS-Grid Quick Preview Accordion */}
+                <div
+                  className={`work-preview-collapse ${
+                    isOpen ? "work-preview-collapse--open" : ""
+                  }`}
+                  aria-hidden={!isOpen}
+                >
+                  <div className="work-preview-inner">
+                    <div className="work-preview-block">
+                      <span className="work-preview-label">Why it was built</span>
+                      <p className="work-preview-text">{project.why}</p>
                     </div>
-                  </section>
+                    <div className="work-preview-block">
+                      <span className="work-preview-label">Core stack</span>
+                      <div className="work-stack">
+                        {project.stack.map((t) => (
+                          <span key={t} className="work-stack-chip">
+                            {t}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+                </div>
 
-                  {/* What it proves */}
-                  <section className="work-section work-proves">
-                    <h3 className="work-section-label">What it proves</h3>
-                    <p className="work-proves-text">{c.proves}</p>
-                  </section>
+                {/* Card Actions Footer */}
+                <div className="work-card-actions">
+                  <Link href={`/work/${project.slug}`} className="work-btn-primary">
+                    <span>Read Deep Dive</span>
+                    <ArrowRight size={14} aria-hidden="true" />
+                  </Link>
 
-                  {/* Link */}
-                  {c.url && (
-                    <a
-                      href={c.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="work-case-link"
+                  <div className="work-card-secondary-actions">
+                    <button
+                      type="button"
+                      onClick={() => togglePreview(project.slug)}
+                      className="work-btn-ghost"
+                      aria-expanded={isOpen}
                     >
-                      Visit {c.title} <ArrowUpRight size={15} />
-                    </a>
-                  )}
-                </div>
-              )}
-            </article>
-          );
-        })}
-      </div>
+                      <span>{isOpen ? "Hide Preview" : "Quick Preview"}</span>
+                      <ChevronDown
+                        size={14}
+                        className={`work-chevron ${isOpen ? "work-chevron--open" : ""}`}
+                        aria-hidden="true"
+                      />
+                    </button>
 
-      {/* ── Ecosystem summary ── */}
+                    {project.liveUrl && (
+                      <a
+                        href={project.liveUrl}
+                        target={isExternal ? "_blank" : undefined}
+                        rel={isExternal ? "noopener noreferrer" : undefined}
+                        className="work-btn-icon"
+                        aria-label={project.liveLabel || `Open ${project.title}`}
+                        title={project.liveLabel || `Open ${project.title}`}
+                      >
+                        <ArrowUpRight size={15} aria-hidden="true" />
+                      </a>
+                    )}
+                  </div>
+                </div>
+              </article>
+            );
+          })}
+        </div>
+      </main>
+
+      {/* ── Ecosystem Summary ── */}
       <section className="work-ecosystem">
-        <h2 className="work-ecosystem-title">Three platforms. One system.</h2>
+        <div className="work-eco-badge">
+          <Sparkles size={13} aria-hidden="true" /> Connected Builder Ecosystem
+        </div>
+        <h2 className="work-ecosystem-title">One builder. Seven compounding systems.</h2>
         <p className="work-ecosystem-body">
-          Each platform was built independently, but they reinforce each other: 
-          DoItWithAI.tools proves the engineering and SEO capability. 
-          The LIONXE™ framework provides the quality standard everything is measured against. 
-          The enterprise audit proves the diagnostic methodology works at scale. 
-          Together, they form the evidence that Growth Systems Architecture is not a theory — it ships.
+          SEO drives distribution. Full-stack engineering turns strategy into software. Applied AI
+          agents expand what one builder can ship. Click any project above to explore its
+          architecture, sub-systems, and engineering build log.
         </p>
         <div className="work-ecosystem-links">
-          <a href="/services" className="work-eco-link" style={{ "--eco-color": "#E3B341" }}>
-            <Zap size={16} /> Services & Advisory <ArrowUpRight size={13} />
+          <Link href="/about" className="work-eco-link" style={{ "--eco-color": "#E3B341" }}>
+            <Layers size={15} aria-hidden="true" /> Read the 14-Chapter Story{" "}
+            <ArrowUpRight size={13} aria-hidden="true" />
+          </Link>
+          <a
+            href="https://doitwithai.tools"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="work-eco-link"
+            style={{ "--eco-color": "#38BDF8" }}
+          >
+            <Globe2 size={15} aria-hidden="true" /> DoItWithAI.tools{" "}
+            <ArrowUpRight size={13} aria-hidden="true" />
           </a>
-          <a href="/case-studies" className="work-eco-link" style={{ "--eco-color": "#5271FF" }}>
-            <Layers size={16} /> Detailed Case Studies <ArrowUpRight size={13} />
-          </a>
-          <a href="https://doitwithai.tools" target="_blank" rel="noopener noreferrer" className="work-eco-link" style={{ "--eco-color": "#00D9FF" }}>
-            <Globe2 size={16} /> DoItWithAI.tools <ArrowUpRight size={13} />
-          </a>
-          <a href="https://lionxeframework.com" target="_blank" rel="noopener noreferrer" className="work-eco-link" style={{ "--eco-color": "#4D7BFF" }}>
-            <Shield size={16} /> LIONXE™ <ArrowUpRight size={13} />
+          <a
+            href="https://lionxe.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="work-eco-link"
+            style={{ "--eco-color": "#60A5FA" }}
+          >
+            <Shield size={15} aria-hidden="true" /> LIONXE™ Blueprint{" "}
+            <ArrowUpRight size={13} aria-hidden="true" />
           </a>
         </div>
       </section>

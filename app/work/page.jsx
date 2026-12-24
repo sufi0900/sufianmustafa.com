@@ -1,7 +1,8 @@
-// app/work/page.jsx — Server Component (SEO + Schema Layer)
+// app/work/page.jsx — Server Component (SEO + Schema Layer for Flagship Projects)
 import React from "react";
 import Script from "next/script";
 import WorkClient from "./WorkClient";
+import { PROJECTS } from "./projectsData";
 
 function getBaseUrl() {
   if (process.env.NODE_ENV === "production") return "https://sufianmustafa.com";
@@ -16,22 +17,20 @@ function generateOGImageURL(params) {
 }
 
 export const metadata = {
-  title: "Work — Sufian Mustafa | Systems, Platforms, Research",
+  title: "Projects — Sufian Mustafa | Founder & AI SEO Builder",
   description:
-    "Three proof-of-execution case studies: DoItWithAI.tools (live AI SEO platform), LIONXE™ (proprietary quality framework), and a 15-chapter enterprise audit of 87 sites.",
+    "Seven flagship projects by Sufian Mustafa: DoItWithAI.tools Studio, PC Voice Agent (v5.13.0), Personal PC Control System, Bizoveya MCP, Voxfolio 3D, 87-Site Enterprise SEO Audit, and LIONXE™.",
   keywords: [
-    "Sufian Mustafa Work",
-    "Case Studies",
+    "Sufian Mustafa Projects",
+    "Founder & AI SEO Builder",
     "DoItWithAI Tools",
+    "PC Voice Agent",
+    "Personal PC Control System",
+    "Bizoveya MCP",
+    "Voxfolio 3D",
+    "Enterprise SEO Audit",
     "LIONXE Framework",
-    "Enterprise Digital Audit",
-    "Growth Systems Architect",
-    "Technical SEO",
-    "Next.js Platform",
-    "AI SEO Platform",
-    "Portfolio Projects",
-    "87 Site Audit",
-    "Content Architecture",
+    "AI SaaS Portfolio",
   ].join(", "),
   authors: [{ name: "Sufian Mustafa", url: "https://sufianmustafa.com" }],
   creator: "Sufian Mustafa",
@@ -39,24 +38,24 @@ export const metadata = {
   formatDetection: { email: false, address: false, telephone: false },
 
   openGraph: {
-    title: "Work — Sufian Mustafa | Systems, Platforms, Research",
+    title: "Projects — Sufian Mustafa | Founder & AI SEO Builder",
     description:
-      "Proof of execution: a live AI SEO platform, a proprietary quality framework, and a 15-chapter enterprise audit.",
+      "Seven flagship systems spanning AI SEO SaaS, local-first desktop AI agents, mobile-to-PC control, enterprise research, and original frameworks.",
     url: `${getBaseUrl()}/work`,
     siteName: "Sufian Mustafa",
-    locale: "en_AE",
+    locale: "en_US",
     type: "website",
     images: [
       {
         url: generateOGImageURL({
-          title: "The Work",
-          subtitle: "DoItWithAI.tools · LIONXE™ · Enterprise Audit",
-          category: "Case Studies",
+          title: "Flagship Projects",
+          subtitle: "DoItWithAI.tools · PC Voice Agent · Applied AI & SEO Systems",
+          category: "Projects",
           theme: "gold",
         }),
         width: 1200,
         height: 630,
-        alt: "Sufian Mustafa — work and case studies",
+        alt: "Sufian Mustafa — Flagship AI SEO & Applied AI Projects",
         type: "image/png",
       },
     ],
@@ -64,100 +63,111 @@ export const metadata = {
 
   twitter: {
     card: "summary_large_image",
-    title: "Work — Sufian Mustafa | Systems, Platforms, Research",
+    title: "Projects — Sufian Mustafa | Founder & AI SEO Builder",
     description:
-      "Three case studies proving execution: a live platform, a proprietary framework, and a 15-chapter enterprise audit.",
+      "Seven flagship builds: DoItWithAI.tools Studio, PC Voice Agent (v5.13.0), Personal PC Control System, Bizoveya, Voxfolio 3D, 87-Site Audit & LIONXE™.",
     images: [
       generateOGImageURL({
-        title: "The Work",
-        subtitle: "DoItWithAI.tools · LIONXE™ · Enterprise Audit",
-        category: "Case Studies",
+        title: "Flagship Projects",
+        subtitle: "DoItWithAI.tools · PC Voice Agent · Applied AI & SEO Systems",
+        category: "Projects",
         theme: "gold",
       }),
     ],
-    creator: "@sufianmustafa",
+    creator: "@SufianWebDev",
   },
 
   alternates: { canonical: `${getBaseUrl()}/work` },
 
   robots: {
-    index: true, follow: true, nocache: false,
-    googleBot: { index: true, follow: true, noimageindex: false, "max-video-preview": -1, "max-image-preview": "large", "max-snippet": -1 },
+    index: true,
+    follow: true,
+    nocache: false,
+    googleBot: {
+      index: true,
+      follow: true,
+      noimageindex: false,
+      "max-video-preview": -1,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+    },
   },
 };
 
 export default function WorkPage() {
-  const caseStudySchema = {
+  const baseUrl = getBaseUrl();
+
+  const projectsListSchema = {
     "@context": "https://schema.org",
     "@type": "ItemList",
-    name: "Sufian Mustafa — Proof of Execution",
-    description: "Three case studies demonstrating Growth Systems Architecture in practice.",
-    numberOfItems: 3,
-    itemListOrder: "https://schema.org/ItemListOrderDescending",
-    itemListElement: [
-      {
-        "@type": "ListItem", position: 1,
-        item: {
-          "@type": "CreativeWork",
-          name: "DoItWithAI.tools",
-          url: "https://doitwithai.tools",
-          author: { "@type": "Person", name: "Sufian Mustafa" },
-          description: "A solo-built AI SEO platform with 8,000+ word articles, 7+ schema types, pillar-cluster architecture, and AI-augmented content workflows. Live and compounding.",
-          genre: "Web Platform",
-          dateCreated: "2025",
-        },
+    name: "Sufian Mustafa — Flagship Projects",
+    description:
+      "Seven flagship software, AI agent, research, and framework projects built by Sufian Mustafa.",
+    numberOfItems: PROJECTS.length,
+    itemListOrder: "https://schema.org/ItemListOrderAscending",
+    itemListElement: PROJECTS.map((project, idx) => ({
+      "@type": "ListItem",
+      position: idx + 1,
+      item: {
+        "@type": "CreativeWork",
+        name: project.title,
+        url: `${baseUrl}/work/${project.slug}`,
+        author: { "@type": "Person", name: "Sufian Mustafa", url: baseUrl },
+        description: project.summary,
+        genre: project.genre,
+        dateCreated: project.dateCreated,
       },
-      {
-        "@type": "ListItem", position: 2,
-        item: {
-          "@type": "CreativeWork",
-          name: "LIONXE™ Framework",
-          url: "https://lionxeframework.com",
-          author: { "@type": "Person", name: "Sufian Mustafa" },
-          description: "A proprietary four-gate quality standard with governing laws, sequential evaluation, and a scoring engine. Applied at enterprise scale.",
-          genre: "Quality Framework",
-          dateCreated: "2025",
-        },
-      },
-      {
-        "@type": "ListItem", position: 3,
-        item: {
-          "@type": "CreativeWork",
-          name: "Enterprise Research Report",
-          author: { "@type": "Person", name: "Sufian Mustafa" },
-          description: "A 15-chapter strategic audit of an 87-website network (226,200+ URLs) covering content quality, automated pipelines, architecture, social media, team capacity, and compliance.",
-          genre: "Enterprise Audit",
-          dateCreated: "2026",
-        },
-      },
-    ],
+    })),
   };
 
   const breadcrumbSchema = {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     itemListElement: [
-      { "@type": "ListItem", position: 1, name: "Home", item: getBaseUrl() },
-      { "@type": "ListItem", position: 2, name: "Work", item: `${getBaseUrl()}/work` },
+      { "@type": "ListItem", position: 1, name: "Home", item: baseUrl },
+      { "@type": "ListItem", position: 2, name: "Projects", item: `${baseUrl}/work` },
     ],
   };
 
   const webPageSchema = {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    name: "Work — Sufian Mustafa",
-    url: `${getBaseUrl()}/work`,
-    description: "Three proof-of-execution case studies demonstrating Growth Systems Architecture in practice.",
-    isPartOf: { "@type": "WebSite", name: "Sufian Mustafa", url: getBaseUrl() },
-    about: { "@type": "Person", name: "Sufian Mustafa", jobTitle: "Growth Systems Architect" },
-    speakable: { "@type": "SpeakableSpecification", cssSelector: ["h1", ".work-lede"] },
+    name: "Projects — Sufian Mustafa",
+    url: `${baseUrl}/work`,
+    description:
+      "Seven flagship builds spanning AI SEO SaaS, local desktop AI agents, mobile-to-PC systems, enterprise research, and frameworks.",
+    isPartOf: { "@type": "WebSite", name: "Sufian Mustafa", url: baseUrl },
+    about: {
+      "@type": "Person",
+      name: "Sufian Mustafa",
+      jobTitle: "Founder & AI SEO Builder",
+    },
+    speakable: {
+      "@type": "SpeakableSpecification",
+      cssSelector: ["h1", ".work-lede"],
+    },
   };
 
   return (
     <>
-      <Script id="schema-work-list" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(caseStudySchema) }} strategy="afterInteractive" />
-      <Script id="schema-work-breadcrumb" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} strategy="afterInteractive" />
-      <Script id="schema-work-webpage" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(webPageSchema) }} strategy="afterInteractive" />
+      <Script
+        id="schema-work-list"
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(projectsListSchema) }}
+        strategy="afterInteractive"
+      />
+      <Script
+        id="schema-work-breadcrumb"
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+        strategy="afterInteractive"
+      />
+      <Script
+        id="schema-work-webpage"
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(webPageSchema) }}
+        strategy="afterInteractive"
+      />
       <WorkClient />
     </>
   );

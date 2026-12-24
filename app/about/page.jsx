@@ -1,4 +1,4 @@
-// app/about/page.jsx — Server Component (SEO + Schema Layer of sufianmustafa.com/about for refrence)
+// app/about/page.jsx — Server Component (SEO + Schema Layer of sufianmustafa.com/about)
 // The client-side interactive book lives in ./AboutBookClient.jsx
 import React from "react";
 import Script from "next/script";
@@ -18,27 +18,27 @@ function generateOGImageURL(params) {
 
 export const metadata = {
   title:
-    "About Sufian Mustafa: From First HTML Tag to Systems Architect",
+    "About Sufian Mustafa — Founder & AI SEO Builder",
   description:
-    "The journey of Sufian Mustafa: From a first HTML tag in Notepad to building DoItWithAI.tools, elite enterprise audits, & the LIONXE quality framework.",
+    "The journey of Sufian Mustafa: from a first HTML tag in Notepad to enterprise audits, LIONXE™, Personal PC Control System, PC Voice Agent (v5.13.0), and DoItWithAI.tools Studio.",
   keywords: [
     "Sufian Mustafa",
-    "Growth Systems Architect",
+    "Founder & AI SEO Builder",
     "About",
     "Journey",
-    "LIONXE Framework",
     "DoItWithAI Tools",
+    "ContentGrit",
+    "PC Voice Agent",
+    "Personal PC Control System",
+    "Voxfolio",
+    "Bizoveya",
+    "LIONXE Framework",
     "Technical SEO",
     "AI-Augmented Web Engineering",
     "MCS Computer Science",
     "Next.js Developer",
     "Enterprise Digital Audit",
     "Content Architecture",
-    "Dubai Tech",
-    "GCC Digital",
-    "Think Higher Consultants",
-    "WAYWE Gaming",
-    "Sanity CMS",
     "AI SEO",
   ].join(", "),
   authors: [{ name: "Sufian Mustafa", url: "https://sufianmustafa.com" }],
@@ -48,24 +48,24 @@ export const metadata = {
 
   openGraph: {
     title:
-      "About Sufian Mustafa — From First HTML Tag to Growth Systems Architecture",
+      "About Sufian Mustafa — Founder & AI SEO Builder",
     description:
-      "The complete professional journey: academic foundation, manual web development, AI as catalyst, an 18-month isolation grind, a live AI SEO platform, enterprise-grade research, and the LIONXE™ framework.",
+      "Fourteen chapters from a first HTML tag in Notepad to enterprise SEO audits, LIONXE™, Personal PC Control System, PC Voice Agent (v5.13.0), and DoItWithAI.tools Studio.",
     url: `${getBaseUrl()}/about`,
     siteName: "Sufian Mustafa",
-    locale: "en_AE",
+    locale: "en_US",
     type: "profile",
     images: [
       {
         url: generateOGImageURL({
           title: "About Sufian Mustafa",
-          subtitle: "BCS → MCS → Web Dev → AI → SEO → Platform → LIONXE™",
+          subtitle: "Founder & AI SEO Builder · DoItWithAI.tools · Applied AI Systems",
           category: "The Journey",
           theme: "gold",
         }),
         width: 1200,
         height: 630,
-        alt: "Sufian Mustafa — professional journey from academic foundation to Growth Systems Architecture",
+        alt: "Sufian Mustafa — Founder & AI SEO Builder journey from first HTML tag to AI systems and SaaS",
         type: "image/png",
       },
     ],
@@ -74,18 +74,18 @@ export const metadata = {
   twitter: {
     card: "summary_large_image",
     title:
-      "About Sufian Mustafa — From First HTML Tag to Growth Systems Architecture",
+      "About Sufian Mustafa — Founder & AI SEO Builder",
     description:
-      "How a first HTML tag in Notepad became a live AI SEO platform, a proprietary quality framework, and a 15-chapter enterprise audit.",
+      "How a first HTML tag in Notepad evolved into enterprise audits, LIONXE™, PC Voice Agent (v5.13.0), and the commercial DoItWithAI.tools Studio.",
     images: [
       generateOGImageURL({
         title: "About Sufian Mustafa",
-        subtitle: "BCS → MCS → Web Dev → AI → SEO → Platform → LIONXE™",
+        subtitle: "Founder & AI SEO Builder · DoItWithAI.tools · Applied AI Systems",
         category: "The Journey",
         theme: "gold",
       }),
     ],
-    creator: "@sufianmustafa",
+    creator: "@SufianWebDev",
   },
 
   alternates: {
@@ -113,21 +113,26 @@ export default function AboutPage() {
     "@context": "https://schema.org",
     "@type": "ProfilePage",
     url: `${getBaseUrl()}/about`,
-    name: "About Sufian Mustafa — Growth Systems Architect",
+    name: "About Sufian Mustafa — Founder & AI SEO Builder",
     description:
-      "The professional journey, mindset, and execution record of Sufian Mustafa — from academic foundations in computer science through platform building, enterprise auditing, and framework creation.",
+      "The professional journey, first-principles mindset, and execution record of Sufian Mustafa — from computer science foundations through enterprise SEO auditing, applied AI systems, and commercial SaaS.",
     mainEntity: {
       "@type": "Person",
       name: "Sufian Mustafa",
-      jobTitle: "Growth Systems Architect",
+      jobTitle: "Founder & AI SEO Builder",
       url: "https://sufianmustafa.com",
       description:
-        "A systems-focused builder combining technical SEO, AI-augmented web engineering, structured content systems, and the LIONXE™ evaluation framework to build digital authority that compounds.",
+        "Sufian Mustafa learns deeply and builds real systems with AI — combining technical SEO, full-stack web engineering, applied AI agents, and structured content workflows.",
       sameAs: [
         "https://doitwithai.tools",
-        "https://lionxeframework.com",
-        "https://www.linkedin.com/in/sufianmustafa",
-        "https://github.com/sufianmustafa",
+        "https://github.com/sufi0900",
+        "https://www.linkedin.com/in/sufian-mustafa/",
+        "https://x.com/SufianWebDev",
+        "https://dev.to/sufian",
+        "https://medium.com/@sufianmustafa0900",
+        "https://substack.com/@sufianai",
+        "https://www.youtube.com/@doitwithaitools",
+        "https://www.instagram.com/doitwithaitools/",
       ],
       alumniOf: {
         "@type": "EducationalOrganization",
@@ -148,38 +153,42 @@ export default function AboutPage() {
         },
       ],
       knowsAbout: [
-        "Growth Systems Architecture",
+        "AI SEO",
         "Technical SEO",
         "AI Search Visibility",
-        "AI-Augmented Web Engineering",
+        "Full-Stack SaaS Engineering",
+        "Applied AI Systems",
+        "Desktop AI Agents",
         "Content Architecture",
         "LIONXE™ Framework",
         "Enterprise Digital Auditing",
         "Next.js",
         "React",
-        "Sanity CMS",
+        "Supabase",
+        "Cloudflare Workers",
         "Prompt Engineering",
       ],
       hasOccupation: [
         {
           "@type": "Occupation",
-          name: "Growth Systems Architect",
+          name: "Founder & AI SEO Builder",
           description:
-            "Designing interconnected digital ecosystems that combine engineering, AI, technical SEO, research, and long-term strategy.",
+            "Building commercial AI SEO software, structured content systems, and applied AI tools from first principles.",
         },
       ],
       worksFor: {
         "@type": "Organization",
-        name: "WAYWE Gaming",
+        name: "DoItWithAI.tools",
+        url: "https://doitwithai.tools",
         description:
-          "Carpet cleaning sector SEO for UK/US markets — service pages, local SEO, compliance-aware content, and multi-location architecture.",
+          "Commercial AI SEO SaaS featuring 100+ free SEO tools, 950+ prompts, and the AI Content Writer & SEO Studio.",
       },
       founder: {
         "@type": "Organization",
-        name: "Do It With AI Tools",
+        name: "DoItWithAI.tools",
         url: "https://doitwithai.tools",
         description:
-          "A solo-built AI SEO platform with 8,000+ word articles, 7+ schema types, and pillar-cluster content architecture.",
+          "Solo-built AI SEO platform and Content Writer Studio evolving toward ContentGrit.",
       },
     },
   };
@@ -188,10 +197,10 @@ export default function AboutPage() {
   const journeySchema = {
     "@context": "https://schema.org",
     "@type": "ItemList",
-    name: "Sufian Mustafa — Professional Journey",
+    name: "Sufian Mustafa — Builder Journey",
     description:
-      "The chronological journey from academic foundation to Growth Systems Architecture, told through the milestones that permanently changed how Sufian thinks, builds, and architects digital systems.",
-    numberOfItems: 12,
+      "The chronological journey from computer science foundations to applied AI systems and commercial AI SEO SaaS.",
+    numberOfItems: 16,
     itemListOrder: "https://schema.org/ItemListOrderAscending",
     itemListElement: [
       { "@type": "ListItem", position: 1, name: "BCS Computer Science", description: "Academic foundation in logic, mathematics, and structured problem-solving." },
@@ -199,13 +208,17 @@ export default function AboutPage() {
       { "@type": "ListItem", position: 3, name: "Manual Web Development", description: "Hand-coded HTML, CSS, JavaScript, then React, MERN stack, and Next.js + Sanity CMS." },
       { "@type": "ListItem", position: 4, name: "AI as Catalyst", description: "AI entered after the manual foundation — multiplying execution speed without replacing architectural understanding." },
       { "@type": "ListItem", position: 5, name: "Content Writing & SEO", description: "Discovered that search engines are systems. Technical SEO, schema, keyword architecture, and content depth." },
-      { "@type": "ListItem", position: 6, name: "18-Month Isolation Grind", description: "Intense focused building — the most defining stretch. Skills, platforms, and professional identity forged under pressure." },
-      { "@type": "ListItem", position: 7, name: "Do It With AI Tools", description: "A solo-built AI SEO platform — Next.js 14, Sanity CMS, 8K+ word articles, 7+ schema types." },
-      { "@type": "ListItem", position: 8, name: "Think Higher Consultants", description: "First professional role — Australian immigration/education niche, corporate pressure, reporting discipline." },
-      { "@type": "ListItem", position: 9, name: "WAYWE Gaming", description: "Enterprise-level SEO for UK/US carpet cleaning sector — the 87-site network research and 15-chapter audit." },
-      { "@type": "ListItem", position: 10, name: "LIONXE™ Framework", description: "A proprietary four-gate quality standard with governing laws, sequential evaluation, and a scoring engine." },
-      { "@type": "ListItem", position: 11, name: "sufianmustafa.com", description: "The authority hub — personal portfolio connecting the three-platform ecosystem." },
-      { "@type": "ListItem", position: 12, name: "Gulf Vision", description: "Strategic positioning for enterprise-scale digital environments in Dubai, UAE, Saudi Arabia, and the wider GCC." },
+      { "@type": "ListItem", position: 6, name: "18-Month Isolation Grind", description: "Intense focused building — skills, platforms, and builder identity forged under pressure." },
+      { "@type": "ListItem", position: 7, name: "DoItWithAI.tools v1", description: "Solo-built AI SEO platform — Next.js 14, Sanity CMS, 8K+ word articles, and pillar-cluster architecture." },
+      { "@type": "ListItem", position: 8, name: "Think Higher Consultants", description: "First professional role — Australian immigration/education niche, corporate discipline, and reporting." },
+      { "@type": "ListItem", position: 9, name: "WAYWE Gaming Enterprise Audit", description: "Enterprise SEO for UK/US service markets — 87-site network research and 15-chapter diagnostic audit." },
+      { "@type": "ListItem", position: 10, name: "LIONXE™ Framework", description: "Documented four-gate quality blueprint with governing laws, sequential evaluation, and scoring logic." },
+      { "@type": "ListItem", position: 11, name: "Voxfolio 3D", description: "First standalone AI build — Voice-Directed 3D Portfolio Builder for the AssemblyAI Voice Agent Hackathon." },
+      { "@type": "ListItem", position: 12, name: "Bizoveya & Custom AI Chatbots", description: "Dual-app pnpm monorepo business builder, AI agent governance platform, MCP server, and custom chatbots." },
+      { "@type": "ListItem", position: 13, name: "Personal PC Control System", description: "Dedicated mobile-to-PC remote control system built through hands-on AI engineering and systems learning." },
+      { "@type": "ListItem", position: 14, name: "PC Voice Agent (v5.13.0)", description: "Core AI mega-project — local-first Windows Electron + Python desktop AI Agent OS with voice, chat, autonomous research, and OS execution." },
+      { "@type": "ListItem", position: 15, name: "DoItWithAI.tools Mega Upgrade & Studio", description: "100+ free SEO tools, 950+ prompts, and full-stack commercial AI Content Writer & SEO Studio with credits and billing." },
+      { "@type": "ListItem", position: 16, name: "Scaling the Studio → ContentGrit", description: "Growing DoItWithAI.tools Studio into ContentGrit while continuing to build next-frontier AI software and future hardware." },
     ],
   };
 
@@ -226,7 +239,7 @@ export default function AboutPage() {
     name: "About Sufian Mustafa",
     url: `${getBaseUrl()}/about`,
     description:
-      "The complete professional journey from academic foundations through platform building, enterprise auditing, and framework creation — told as an interactive book.",
+      "The complete builder journey from computer science foundations through enterprise SEO audits, applied AI systems, and commercial SaaS — told as an interactive book.",
     isPartOf: {
       "@type": "WebSite",
       name: "Sufian Mustafa",
@@ -235,7 +248,7 @@ export default function AboutPage() {
     about: {
       "@type": "Person",
       name: "Sufian Mustafa",
-      jobTitle: "Growth Systems Architect",
+      jobTitle: "Founder & AI SEO Builder",
     },
     speakable: {
       "@type": "SpeakableSpecification",
@@ -248,14 +261,14 @@ export default function AboutPage() {
     "@context": "https://schema.org",
     "@type": "CreativeWork",
     name: "LIONXE™ Framework",
-    url: "https://lionxeframework.com",
+    url: "https://lionxe.com",
     author: {
       "@type": "Person",
       name: "Sufian Mustafa",
       url: "https://sufianmustafa.com",
     },
     description:
-      "A proprietary four-gate digital quality and auditing standard — Logic & Longevity, Internal Optimization, Non-Negotiable Integrity, Exceptional Execution — with governing laws, sequential evaluation logic, and a scoring engine.",
+      "A proprietary four-gate digital quality and auditing blueprint — Logic & Longevity, Internal Optimization, Non-Negotiable Integrity, Exceptional Execution.",
     genre: "Quality Framework",
     inLanguage: "en",
   };

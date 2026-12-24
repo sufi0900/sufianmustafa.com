@@ -168,7 +168,7 @@ export default function RootLayout({ children }) {
     pathname.startsWith("/free-ai-resources/") ||
     (pathname.startsWith("/ai-news/") && pathname.split("/").length === 3);
 
-  const shouldHidePortfolioNavbar = isHomePage || isSelectEngagementPage;
+  const shouldHidePortfolioNavbar = isSelectEngagementPage;
   const shouldShowSlugHeader = isSlugPage && !shouldHidePortfolioNavbar;
   const shouldShowPortfolioNavbar = !isSlugPage && !shouldHidePortfolioNavbar;
   const shouldAddTopPadding = shouldShowSlugHeader || shouldShowPortfolioNavbar;
@@ -325,7 +325,7 @@ export default function RootLayout({ children }) {
               <div
                 className={[
                   "construction-notice bg-amber-500/10 border border-amber-500/20 text-amber-800 dark:text-amber-400 px-3 py-2 sm:px-4 sm:py-2.5 text-center text-[11px] sm:text-[12.5px] font-bold flex items-center justify-between shadow-sm sm:backdrop-blur-md animate-fade-in",
-                  isHomePage
+                  isSelectEngagementPage
                     ? "relative z-[9999] rounded-xl mt-3 sm:mt-4 max-w-[calc(100%-24px)] sm:max-w-7xl mx-auto w-full"
                     : "fixed top-0 left-0 right-0 w-full z-[10000] border-x-0 border-t-0 rounded-none"
                 ].join(" ")}
@@ -352,8 +352,8 @@ export default function RootLayout({ children }) {
                 </button>
               </div>
 
-              {/* AUTOMATED LAYOUT OVERRIDES WHEN THE BAR IS RENDERED ON SUBPAGES */}
-              {!isHomePage && (
+              {/* AUTOMATED LAYOUT OVERRIDES WHEN THE BAR IS RENDERED WITH FIXED NAVBAR */}
+              {!isSelectEngagementPage && (
                 <style>{`
                   /* Shift fixed navigation structures downward matching the bar size */
                   .pn-header {
@@ -364,10 +364,14 @@ export default function RootLayout({ children }) {
                     top: 45px !important;
                   }
 
-                  /* SMART EXCEPTION: Balanced container normalization specifically calibrated for the contact grid */
+                  /* Balanced container normalization across homepage, contact, and inner pages */
                   ${pathname === '/contact' ? `
                     main {
                       padding-top: 45px !important;
+                    }
+                  ` : isHomePage ? `
+                    main {
+                      padding-top: 117px !important;
                     }
                   ` : `
                     main {
@@ -375,7 +379,7 @@ export default function RootLayout({ children }) {
                     }
                   `}
 
-                  /* UPDATED: Slimmer offsets for mobile since the text no longer wraps onto multiple lines */
+                  /* Slimmer offsets for mobile since the text no longer wraps onto multiple lines */
                   @media (max-width: 640px) {
                     .pn-header, .fixed.top-0.left-0.w-full.z-40 {
                       top: 36px !important;
@@ -384,6 +388,10 @@ export default function RootLayout({ children }) {
                     ${pathname === '/contact' ? `
                       main {
                         padding-top: 36px !important;
+                      }
+                    ` : isHomePage ? `
+                      main {
+                        padding-top: 108px !important;
                       }
                     ` : `
                       main {
@@ -403,7 +411,7 @@ export default function RootLayout({ children }) {
           ) : null}
 
           <CacheProvider>
-            <main className={shouldAddTopPadding && !showConstructionBar ? "pt-[80px]" : ""}>
+            <main className={shouldAddTopPadding && !showConstructionBar ? (isHomePage ? "pt-[72px]" : "pt-[80px]") : ""}>
               {children}
             </main>
 

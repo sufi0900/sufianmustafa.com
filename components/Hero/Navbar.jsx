@@ -8,11 +8,11 @@ import { useEffect, useState } from "react";
 import "./navbar.css";
 
 const navLinks = [
-  { label: "Projects", href: "/work" },
-  { label: "Services", href: "/services" },
   { label: "About", href: "/about" },
+  { label: "Projects", href: "/work" },
   { label: "Skills", href: "/skills" },
   { label: "Journey", href: "/success-journey" },
+  { label: "Services", href: "/services" },
 ];
 
 const secondaryLinks = [

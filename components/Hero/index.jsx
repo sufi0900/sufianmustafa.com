@@ -17,10 +17,8 @@ import {
   Shield,
   Users,
   Mail,
-   Menu,
-  X,
 } from "lucide-react";
-import { NAV_LINKS, ROLES, ACCENT_THEMES } from "./heroData";
+import { ROLES, ACCENT_THEMES } from "./heroData";
 import ParticleField from "./ParticleField";
 import "./hero.css";
 
@@ -42,7 +40,6 @@ export default function Hero() {
   const reducedEffectsQueryRef = useRef(null);
   const roleTransitionTimerRef = useRef(null);
   const tabletRef     = useRef(null);
-  const [mobileNavOpen, setMobileNavOpen] = useState(false);
   const [accent, setAccent] = useState(ACCENT_THEMES[0].value);
   const accentInk = useMemo(
     () => (ACCENT_THEMES.find((t) => t.value === accent) || ACCENT_THEMES[0]).ink,
@@ -195,7 +192,7 @@ export default function Hero() {
       ref={sectionRef}
       style={cssVars}
       aria-label="Sufian Mustafa — Founder & AI SEO Builder"
-      className={`hero-root relative isolate flex min-h-[740px] flex-col bg-[#f6f3ea] px-4 text-slate-950 dark:bg-[#040c1e] dark:text-white sm:px-6 lg:px-8 ${!isHeroVisible ? "hero-offscreen" : ""}`}
+      className={`hero-root relative isolate flex min-h-[740px] flex-col bg-[#f6f3ea] px-4 pt-6 text-slate-950 dark:bg-[#040c1e] dark:text-white sm:px-6 lg:px-8 ${!isHeroVisible ? "hero-offscreen" : ""}`}
     >
       <ParticleField accent={accent} isDesktop={isDesktop} />
 
@@ -218,59 +215,6 @@ export default function Hero() {
           <polygon points="450,80 820,450 450,820 80,450" stroke="var(--accent)" strokeOpacity="0.08" strokeWidth="1" fill="none" />
         </svg>
       </div>
-
-      {/* HEADER */}
- {/* HEADER */}
-<header className="relative z-20 mx-auto flex w-full max-w-7xl shrink-0 items-center justify-between py-4">
-  <a href="/" className="group flex items-center gap-2.5" aria-label="Sufian Mustafa — Home">
-    <span className="grid h-9 w-9 place-items-center rounded-xl shadow-lg" style={{ background: "var(--accent)", color: "var(--accent-ink)", boxShadow: "0 0 24px color-mix(in srgb, var(--accent) 50%, transparent)" }}><span className="text-[15px] font-black">SM</span></span>
-    <span className="text-[15px] font-black tracking-tight text-slate-900 dark:text-white">Sufian {""} <span style={{ color: "var(--accent)" }}>Mustafa</span></span>
-  </a>
-  <nav className="hidden items-center gap-1 md:flex" aria-label="Primary">
-    {NAV_LINKS.map((l) => (<a key={l.label} href={l.href} className="rounded-lg px-3.5 py-2 text-[13.5px] font-semibold text-slate-600 transition-colors hover:bg-slate-900/5 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-white/10 dark:hover:text-white">{l.label}</a>))}
-  </nav>
-  <a href="/contact" className="hidden items-center gap-1.5 rounded-xl px-4 py-2 text-[13.5px] font-bold transition-all hover:-translate-y-0.5 md:inline-flex" style={{ background: "var(--accent)", color: "var(--accent-ink)", boxShadow: "0 8px 28px color-mix(in srgb, var(--accent) 38%, transparent)" }}>Work With Me <ArrowUpRight size={15} aria-hidden /></a>
-
-  {/* Mobile menu toggle — the nav and CTA above are md:flex only */}
-  <button
-    type="button"
-    onClick={() => setMobileNavOpen((v) => !v)}
-    className="grid h-10 w-10 place-items-center rounded-xl border border-slate-200 text-slate-700 transition-colors hover:bg-slate-900/5 dark:border-white/15 dark:text-slate-200 dark:hover:bg-white/10 md:hidden"
-    aria-label={mobileNavOpen ? "Close menu" : "Open menu"}
-    aria-expanded={mobileNavOpen}
-    aria-controls="mobile-nav-panel"
-  >
-    {mobileNavOpen ? <X size={20} aria-hidden /> : <Menu size={20} aria-hidden />}
-  </button>
-</header>
-
-{/* MOBILE NAV PANEL */}
-{mobileNavOpen && (
-  <div
-    id="mobile-nav-panel"
-    className="hero-mobile-nav relative z-20 mx-auto mb-2 flex w-full max-w-7xl flex-col gap-1 rounded-2xl border border-slate-200 bg-white/95 p-3 shadow-xl dark:border-white/10 dark:bg-[#0a1224]/95 md:hidden"
-  >
-    {NAV_LINKS.map((l) => (
-      <a
-        key={l.label}
-        href={l.href}
-        onClick={() => setMobileNavOpen(false)}
-        className="rounded-lg px-3.5 py-2.5 text-[14px] font-semibold text-slate-700 transition-colors hover:bg-slate-900/5 dark:text-slate-200 dark:hover:bg-white/10"
-      >
-        {l.label}
-      </a>
-    ))}
-
-    <a
-      href="/contact"
-      onClick={() => setMobileNavOpen(false)}
-      className="mt-1 inline-flex items-center justify-center gap-1.5 rounded-xl px-4 py-2.5 text-[13.5px] font-bold"
-      style={{ background: "var(--accent)", color: "var(--accent-ink)" }}
-    >
-      Work With Me <ArrowUpRight size={15} aria-hidden />
-    </a>
-  </div>
-)}
 
       {/* MAIN GRID */}
       <div className={`relative z-10 mx-auto grid w-full max-w-7xl flex-1 items-center gap-10 overflow-visible py-2 transition-[opacity,transform] duration-700 ease-out lg:grid-cols-[1.05fr_0.95fr] lg:overflow-hidden ${mounted ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"}`}>

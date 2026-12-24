@@ -1,9 +1,8 @@
 // app/contact/page.jsx — Server Component (SEO + Schema Layer)
-// The client-side contact interface lives in ./ContactClient.jsx
+// The client-side contact interface lives in @/components/Contact
 import React from "react";
 import Script from "next/script";
 import ContactClient from "@/components/Contact";
-// import ContactClient from "./ContactClient";
 
 function getBaseUrl() {
   if (process.env.NODE_ENV === "production") return "https://sufianmustafa.com";
@@ -18,20 +17,19 @@ function generateOGImageURL(params) {
 }
 
 export const metadata = {
-  title: "Contact — Sufian Mustafa | Growth Systems Architect",
+  title: "Contact — Sufian Mustafa | Founder & AI SEO Builder",
   description:
-    "Reach Sufian Mustafa for select engagements, advisory, and strategic consulting in technical SEO, AI search, web architecture, and digital growth systems.",
+    "Reach Sufian Mustafa for async technical & AI SEO audits, Next.js search architecture sprints, custom AI chatbots & MCP builds, or select remote builder roles.",
   keywords: [
     "Contact Sufian Mustafa",
-    "Growth Systems Architect",
-    "Technical SEO Consulting",
-    "AI SEO Advisory",
+    "Founder & AI SEO Builder",
+    "Technical SEO Audit",
+    "AI SEO Consulting",
     "LIONXE Framework",
-    "Dubai Digital Consultant",
-    "GCC Tech",
-    "Web Architecture Consulting",
+    "Next.js SEO Architecture",
+    "Custom AI Chatbots",
+    "MCP Server Development",
     "DoItWithAI Tools",
-    "Digital Growth Strategy",
   ].join(", "),
   authors: [{ name: "Sufian Mustafa", url: "https://sufianmustafa.com" }],
   creator: "Sufian Mustafa",
@@ -39,24 +37,24 @@ export const metadata = {
   formatDetection: { email: false, address: false, telephone: false },
 
   openGraph: {
-    title: "Contact — Sufian Mustafa | Growth Systems Architect",
+    title: "Contact — Sufian Mustafa | Founder & AI SEO Builder",
     description:
-      "Select engagements, advisory, and strategic consulting — technical SEO, AI search, digital growth systems, and LIONXE™ framework evaluation.",
+      "Async technical & AI SEO audits, Next.js search architecture sprints, custom AI systems, and select remote builder collaborations.",
     url: `${getBaseUrl()}/contact`,
     siteName: "Sufian Mustafa",
-    locale: "en_AE",
+    locale: "en_US",
     type: "website",
     images: [
       {
         url: generateOGImageURL({
           title: "Get in Touch",
-          subtitle: "Select Engagements · Advisory · Strategy",
+          subtitle: "Async Audits · Next.js AI SEO · Custom AI Builds",
           category: "Contact",
           theme: "gold",
         }),
         width: 1200,
         height: 630,
-        alt: "Contact Sufian Mustafa — Growth Systems Architect",
+        alt: "Contact Sufian Mustafa — Founder & AI SEO Builder",
         type: "image/png",
       },
     ],
@@ -64,18 +62,18 @@ export const metadata = {
 
   twitter: {
     card: "summary_large_image",
-    title: "Contact — Sufian Mustafa | Growth Systems Architect",
+    title: "Contact — Sufian Mustafa | Founder & AI SEO Builder",
     description:
-      "For select engagements, advisory, and strategic consulting in digital growth systems and technical SEO architecture.",
+      "Reach out for async technical & AI SEO audits, Next.js search architecture sprints, custom AI builds, or remote builder roles.",
     images: [
       generateOGImageURL({
         title: "Get in Touch",
-        subtitle: "Select Engagements · Advisory · Strategy",
+        subtitle: "Async Audits · Next.js AI SEO · Custom AI Builds",
         category: "Contact",
         theme: "gold",
       }),
     ],
-    creator: "@sufianmustafa",
+    creator: "@SufianWebDev",
   },
 
   alternates: {
@@ -98,36 +96,34 @@ export const metadata = {
 };
 
 export default function ContactPage() {
-  /* ── Schema 1: ContactPage (Person with contactPoint) ── */
+  /* ── Schema 1: Person with contactPoint ── */
   const personSchema = {
     "@context": "https://schema.org",
     "@type": "Person",
     name: "Sufian Mustafa",
-    jobTitle: "Growth Systems Architect",
+    jobTitle: "Founder & AI SEO Builder",
     url: "https://sufianmustafa.com",
-    email: "hello@sufianmustafa.com",
+    email: "contact@sufianmustafa.com",
     description:
-      "Growth Systems Architect combining technical SEO, AI-augmented web engineering, content systems, and the LIONXE™ framework.",
+      "Founder & AI SEO Builder shipping full-stack AI SEO software (DoItWithAI.tools), autonomous AI agents, custom chatbots, and forensic SEO audits.",
     sameAs: [
       "https://doitwithai.tools",
-      "https://lionxeframework.com",
-      "https://www.linkedin.com/in/sufianmustafa",
-      "https://github.com/sufianmustafa",
-      "https://dev.to/sufianmustafa",
+      "https://github.com/sufi0900",
+      "https://www.linkedin.com/in/sufian-mustafa/",
+      "https://x.com/SufianWebDev",
+      "https://dev.to/sufian",
+      "https://medium.com/@sufianmustafa0900",
+      "https://substack.com/@sufianai",
     ],
-    address: {
-      "@type": "PostalAddress",
-      addressLocality: "Rawalpindi",
-      addressCountry: "PK",
-    },
     contactPoint: [
       {
         "@type": "ContactPoint",
         contactType: "Professional inquiries",
-        email: "hello@sufianmustafa.com",
+        email: "contact@sufianmustafa.com",
         url: `${getBaseUrl()}/contact`,
         availableLanguage: "English",
-        description: "Select engagements, advisory, and strategic consulting.",
+        description:
+          "Async technical & AI SEO audits, Next.js search architecture sprints, custom AI builds, and remote builder roles.",
       },
       {
         "@type": "ContactPoint",
@@ -135,49 +131,12 @@ export default function ContactPage() {
         email: "contact@doitwithai.tools",
         url: "https://doitwithai.tools",
         availableLanguage: "English",
-        description: "DoItWithAI.tools — AI SEO platform partnerships and content.",
-      },
-      {
-        "@type": "ContactPoint",
-        contactType: "Framework inquiries",
-        email: "audit@lionxeframework.com",
-        url: "https://lionxeframework.com",
-        availableLanguage: "English",
-        description: "LIONXE™ framework — audit licensing and enterprise evaluation.",
+        description: "DoItWithAI.tools — AI SEO tools & Content Writer Studio inquiries.",
       },
     ],
   };
 
-  /* ── Schema 2: Organization (ecosystem with 3 contact surfaces) ── */
-  const ecosystemSchema = {
-    "@context": "https://schema.org",
-    "@type": "Organization",
-    name: "Sufian Mustafa Digital Ecosystem",
-    url: "https://sufianmustafa.com",
-    email: "hello@sufianmustafa.com",
-    founder: {
-      "@type": "Person",
-      name: "Sufian Mustafa",
-    },
-    subOrganization: [
-      {
-        "@type": "Organization",
-        name: "Do It With AI Tools",
-        url: "https://doitwithai.tools",
-        email: "contact@doitwithai.tools",
-        description: "AI SEO and AI tools platform.",
-      },
-      {
-        "@type": "Organization",
-        name: "LIONXE™ Framework",
-        url: "https://lionxeframework.com",
-        email: "audit@lionxeframework.com",
-        description: "Proprietary four-gate quality and auditing standard.",
-      },
-    ],
-  };
-
-  /* ── Schema 3: BreadcrumbList ── */
+  /* ── Schema 2: BreadcrumbList ── */
   const breadcrumbSchema = {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
@@ -187,14 +146,14 @@ export default function ContactPage() {
     ],
   };
 
-  /* ── Schema 4: WebPage ── */
+  /* ── Schema 3: WebPage ── */
   const webPageSchema = {
     "@context": "https://schema.org",
     "@type": "WebPage",
     name: "Contact — Sufian Mustafa",
     url: `${getBaseUrl()}/contact`,
     description:
-      "Reach Sufian Mustafa for select engagements, advisory, and strategic consulting across three connected platforms.",
+      "Reach Sufian Mustafa for async technical & AI SEO audits, Next.js search architecture sprints, custom AI builds, and select remote builder roles.",
     isPartOf: {
       "@type": "WebSite",
       name: "Sufian Mustafa",
@@ -203,7 +162,7 @@ export default function ContactPage() {
     about: {
       "@type": "Person",
       name: "Sufian Mustafa",
-      jobTitle: "Growth Systems Architect",
+      jobTitle: "Founder & AI SEO Builder",
     },
     speakable: {
       "@type": "SpeakableSpecification",
@@ -213,7 +172,7 @@ export default function ContactPage() {
       "@type": "CommunicateAction",
       target: {
         "@type": "EntryPoint",
-        urlTemplate: "mailto:hello@sufianmustafa.com",
+        urlTemplate: "mailto:contact@sufianmustafa.com",
         actionPlatform: "http://schema.org/DesktopWebPlatform",
       },
       description: "Email Sufian Mustafa for professional inquiries.",
@@ -226,12 +185,6 @@ export default function ContactPage() {
         id="schema-contact-person"
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(personSchema) }}
-        strategy="afterInteractive"
-      />
-      <Script
-        id="schema-contact-ecosystem"
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(ecosystemSchema) }}
         strategy="afterInteractive"
       />
       <Script

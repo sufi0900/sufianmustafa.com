@@ -1,4 +1,4 @@
-// page.jsx
+// app/faq/page.jsx
 import React from 'react';
 import Script from 'next/script';
 import { NextSeo } from "next-seo";
@@ -23,38 +23,39 @@ function generateOGImageURL(params) {
 }
 
 export const metadata = {
-  title: "Frequently Asked Questions | Sufian Mustafa - Growth Systems Architect",
-  description: "Get transparent answers about Sufian Mustafa's full-stack capabilities, the LIONXE™ quality framework, professional background, and availability for roles in Dubai & the GCC.",
+  title: "Frequently Asked Questions | Sufian Mustafa — Founder & AI SEO Builder",
+  description: "Clear, transparent answers about Sufian Mustafa's work across AI SEO, DoItWithAI.tools, PC Voice Agent, the LIONXE™ framework, and async collaboration.",
   author: "Sufian Mustafa",
-  keywords: "Growth Systems Architect, Sufian Mustafa, LIONXE framework, Technical SEO Specialist, Next.js Web Systems, Dubai AI SEO Expert",
+  keywords: "Founder & AI SEO Builder, Sufian Mustafa, DoItWithAI.tools, LIONXE framework, Technical SEO, Next.js SaaS, PC Voice Agent, AI Chatbots",
   openGraph: {
-    title: "Frequently Asked Questions | Sufian Mustafa - Growth Systems Architect",
-    description: "Clear and transparent answers to questions regarding engineering capabilities, technical search metrics, and team integration workflows.",
+    title: "Frequently Asked Questions | Sufian Mustafa — Founder & AI SEO Builder",
+    description: "Transparent answers on engineering capabilities, AI SEO workflows, flagship builds, and how we can collaborate.",
     images: [{
       url: generateOGImageURL({
-        title: 'Sufian Mustafa Portfolio — Comprehensive Evaluation & Technical FAQ Core',
+        title: 'Sufian Mustafa — Technical & Collaboration FAQ',
         category: 'FAQ',
         ctaText: 'View Answers',
-        features: 'Systems Architecture,LIONXE Framework,Full-Stack Web,Technical SEO',
+        features: 'AI SEO,Full-Stack SaaS,AI Agents,LIONXE Framework',
       }),
       width: 1200,
       height: 630,
-      alt: 'Sufian Mustafa FAQ Page Index Blueprint',
+      alt: 'Sufian Mustafa FAQ — Founder & AI SEO Builder',
     }],
     url: `${getBaseUrl()}/faq`,
     type: 'website',
-    siteName: 'Sufian Mustafa Portfolio',
+    siteName: 'Sufian Mustafa',
     locale: 'en_US',
   },
   twitter: {
     card: 'summary_large_image',
-    title: "Frequently Asked Questions | Sufian Mustafa - Growth Systems Architect",
-    description: "Clear, systems-level breakdown answering queries on development stack execution and strategic frameworks.",
+    title: "Frequently Asked Questions | Sufian Mustafa — Founder & AI SEO Builder",
+    description: "Direct answers on AI SEO, full-stack Next.js builds, AI agents, LIONXE™ audits, and async collaboration.",
+    creator: "@SufianWebDev",
     image: generateOGImageURL({
-      title: 'Sufian Mustafa Portfolio — Comprehensive Evaluation & Technical FAQ Core',
+      title: 'Sufian Mustafa — Technical & Collaboration FAQ',
       category: 'FAQ',
       ctaText: 'View Answers',
-      features: 'Systems Architecture,LIONXE Framework,Full-Stack Web,Technical SEO',
+      features: 'AI SEO,Full-Stack SaaS,AI Agents,LIONXE Framework',
     }),
   },
   robots: "index, follow",

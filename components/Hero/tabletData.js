@@ -48,42 +48,41 @@ export const QUOTES = [
 ];
 
 export const BUILDING_STATUS = [
-  "Scaling DoItWithAI.tools authority content",
-  "Refining LIONXE™ pillar documentation",
-  "sufianmustafa.com portfolio system",
-  "Engineering GEO-aligned content clusters",
+  "Scaling DoItWithAI.tools AI Content & SEO Studio",
+  "Architecting ContentGrit — next-gen Content OS",
+  "Building autonomous AI voice & task agents",
+  "Writing deep-dive build logs on sufianmustafa.com",
 ];
 
 export const SHOWCASE_SLIDES = [
-  { eyebrow: "Live Platform",       title: "DoItWithAI.tools",  body: "An AI SEO authority hub for the AI-search era — every article engineered to compound in search value over years.", color: "#00D9FF", icon: Globe       },
-  { eyebrow: "Proprietary Framework",title: "LIONXE™ Standard", body: "A four-pillar architectural audit that certifies only what is built to survive decades.",                          color: "#4D7BFF", icon: Shield      },
-  { eyebrow: "Discipline",           title: "Deep Research",     body: "Full-system audits that expose the root cause others overlook — then re-architect it.",                          color: GOLD,      icon: BrainCircuit },
+  { eyebrow: "Live AI SaaS",        title: "DoItWithAI.tools Studio", body: "Full-stack AI Content Writer & SEO Studio with 100+ free tools, credit-metered workflows, and editorial scoring.", color: "#00D9FF", icon: Globe        },
+  { eyebrow: "AI Agents & Lab",     title: "Autonomous AI Agents",    body: "Local PC voice agents, mobile task assistants, MCP servers (Bizoveya), and custom AI chatbots built from scratch.", color: "#f97316", icon: Cpu          },
+  { eyebrow: "Deep Research",       title: "Forensic System Audits",  body: "190-page, 15-chapter architectural audit across an 87-website network covering 226,200+ URLs.",                    color: GOLD,      icon: BrainCircuit },
+  { eyebrow: "Research Blueprint",  title: "LIONXE™ Standard",        body: "A four-gate quality and integrity framework distilled from enterprise auditing — documented as a blueprint.",      color: "#4D7BFF", icon: Shield       },
 ];
 
 /* ═══════════════════════════════════════════════════════════════════════
-   CATEGORIES — 15 apps  (new: Skills + Gulf Vision from Golden)
-   Design fix: each icon restored to its own distinct color.
+   CATEGORIES — 14 active apps (Gulf Vision removed; AI Agents view next)
    ═══════════════════════════════════════════════════════════════════════ */
 export const PHONE_CATEGORIES = [
   { id: "sufian",     label: "Sufian",     icon: Users,      color: "#5271ff" },
-  { id: "lionxe",    label: "LIONXE™",    icon: Shield,     color: "#a78bfa" },
-  { id: "doitwithai",label: "DoItWithAI", icon: Globe,      color: "#00D9FF" },
-  { id: "terminal",  label: "Terminal",   icon: Terminal,   color: "#facc15" },
-  { id: "analytics", label: "Ecosystem",  icon: BarChart2,  color: "#34d399" },
-  { id: "timeline",  label: "Timeline",   icon: Activity,   color: "#fb923c" },
-  { id: "manifesto", label: "Manifesto",  icon: BookOpen,   color: "#a78bfa" },
-  { id: "gallery",   label: "Gallery",    icon: ImageIcon,  color: "#f472b6" },
-  { id: "faq",       label: "FAQ",        icon: HelpCircle, color: "#facc15" },
-  { id: "contact",   label: "Contact",    icon: Mail,       color: "#fb923c" },
-  { id: "system",    label: "System Info",icon: Smartphone, color: "#38bdf8" },
-  { id: "social",    label: "Social",     icon: Linkedin,   color: "#34d399" },
-  { id: "skills",    label: "Skills",     icon: Layers,     color: "#34d399" },
-  { id: "gulfvision",label: "Gulf Vision",icon: TrendingUp, color: "#fb923c" },
-  { id: "settings",  label: "Settings",   icon: Settings,   color: "#94a3b8" },
+  { id: "doitwithai", label: "DoItWithAI", icon: Globe,      color: "#00D9FF" },
+  { id: "lionxe",     label: "LIONXE™",    icon: Shield,     color: "#a78bfa" },
+  { id: "terminal",   label: "Terminal",   icon: Terminal,   color: "#facc15" },
+  { id: "analytics",  label: "Ecosystem",  icon: BarChart2,  color: "#34d399" },
+  { id: "timeline",   label: "Timeline",   icon: Activity,   color: "#fb923c" },
+  { id: "manifesto",  label: "Manifesto",  icon: BookOpen,   color: "#a78bfa" },
+  { id: "gallery",    label: "Gallery",    icon: ImageIcon,  color: "#f472b6" },
+  { id: "faq",        label: "FAQ",        icon: HelpCircle, color: "#facc15" },
+  { id: "contact",    label: "Contact",    icon: Mail,       color: "#fb923c" },
+  { id: "system",     label: "System Info",icon: Smartphone, color: "#38bdf8" },
+  { id: "social",     label: "Social",     icon: Linkedin,   color: "#34d399" },
+  { id: "skills",     label: "Skills",     icon: Layers,     color: "#34d399" },
+  { id: "settings",   label: "Settings",   icon: Settings,   color: "#94a3b8" },
 ];
 
 /* ═══════════════════════════════════════════════════════════════════════
-   DATA OBJECTS  (all content from Golden version)
+   DATA OBJECTS
    ═══════════════════════════════════════════════════════════════════════ */
 
 export const SYSTEM_INFO_DATA = {
@@ -112,8 +111,44 @@ export const SYSTEM_INFO_DATA = {
   ],
 };
 
+export const AGENTS_DATA = {
+  header: {
+    title: "AI Agents & Lab",
+    subtitle: "Autonomous Systems, Voice Interfaces & MCP",
+    badge: "Applied AI · R&D",
+  },
+  overview:
+    "Beyond SEO SaaS, I build hands-on AI agents and experimental software to explore new domains from first principles — from local desktop voice control to multi-agent MCP workflows.",
+  projects: [
+    {
+      name: "PC Voice Agent (v5.13.0)",
+      tag: "Local 9B LLM · Voice OS",
+      desc: "Local desktop voice assistant for hands-free OS automation, coding support, and real-time task execution.",
+      color: "#f97316",
+    },
+    {
+      name: "PC Assistant Mobile Agent",
+      tag: "Mobile-to-Desktop Bridge",
+      desc: "Companion mobile interface enabling remote command execution and monitoring of local PC agent workflows.",
+      color: "#00D9FF",
+    },
+    {
+      name: "Bizoveya Platform",
+      tag: "Next.js 15 · MCP · AI SDK",
+      desc: "Dual-app pnpm monorepo business site builder, AI campaign/agent governance engine, and custom MCP server.",
+      color: "#a78bfa",
+    },
+    {
+      name: "Voxfolio 3D",
+      tag: "AssemblyAI Voice Hackathon",
+      desc: "Voice-directed 3D portfolio builder translating spoken natural language into interactive web scenes.",
+      color: "#22c55e",
+    },
+  ],
+};
+
 export const LIONXE_DATA = {
-  header: { title: "LIONXE™ Framework", subtitle: "Multi-layer Architectural Audit Standard", badge: "Proprietary · Est. 2024" },
+  header: { title: "LIONXE™ Framework", subtitle: "Multi-layer Architectural Audit Standard", badge: "Blueprint · Est. 2024" },
   overview: "An elite auditing system engineered to eliminate volatility and anchor digital assets in permanent, compounding value. Built on four non-negotiable pillars.",
   pillars: [
     { code: "L",  name: "Logic & Longevity",          desc: "Long-term structural integrity over short-term gains", color: "#4D7BFF" },
@@ -142,13 +177,13 @@ export const LIONXE_DOCTRINE = [
 ];
 
 export const DOITWITHAI_DATA = {
-  header: { title: "DoItWithAI.tools", subtitle: "AI SEO Authority · Built for the AI-Search Era", badge: "Live · Est. 2025" },
-  overview: "A live AI SEO authority platform where every article is engineered for long-term search compounding — not clicks, not trends, but permanent visibility.",
+  header: { title: "DoItWithAI.tools", subtitle: "Live AI Content & SEO Studio · Evolving into ContentGrit", badge: "Live SaaS · Est. 2025" },
+  overview: "A solo-built AI Content Writer & SEO Studio SaaS combining 100+ free SEO tools, credit-metered AI workflows, and search-engineered editorial systems — laying the foundation for ContentGrit.",
   stats: [
-    { label: "Avg Word Count", value: "8,000+" },
-    { label: "Schema Types",   value: "7+"      },
-    { label: "Stack",          value: "Next.js 14" },
-    { label: "CMS",            value: "Sanity"  },
+    { label: "Free SEO Tools", value: "100+" },
+    { label: "Flagship",       value: "AI Studio" },
+    { label: "Edge Stack",     value: "Cloudflare" },
+    { label: "Monetization",   value: "Credits SaaS" },
   ],
   subcategories: [
     { id: "what",       label: "What is it?",         icon: Info       },
@@ -161,76 +196,77 @@ export const DOITWITHAI_DATA = {
 };
 
 export const SUFIAN_DATA = {
-  header: { title: "Sufian Mustafa", subtitle: "Growth Systems Architect · Digital Ecosystem Founder", badge: "Rawalpindi, PK · MSc Computer Science" },
-  overview: "A systems-focused architect combining search visibility, AI-augmented engineering, structured content, and the LIONXE™ framework to build scalable digital ecosystems engineered for long-term authority, trust, and sustainable growth.",
+  header: { title: "Sufian Mustafa", subtitle: "Founder & AI SEO Builder · First-Principles Technologist", badge: "Founder · DoItWithAI.tools" },
+  overview: "Primary craft: AI SEO and full-stack content software — founder of DoItWithAI.tools. Beyond search, I use AI and first-principles thinking to explore new domains from scratch, shipping autonomous agents, research frameworks, and whatever comes next.",
   expertise: [
-    { label: "AI SEO Strategy",    icon: SearchCheck, color: GOLD, detail: "GEO, AEO, technical SEO, and long-form content architecture — building search authority through AI-native workflows and structured data systems.",                                               tags: ["GEO Alignment", "AEO Indexing", "Semantic Clustering", "E-E-A-T Optimization"] },
-    { label: "Content Architecture",icon: PenTool,    color: GOLD, detail: "8,000+ word deep-dive articles, semantic keyword clustering, content gap analysis, pillar-cluster models, and EEAT optimization. Rooted in a former content-lead background applied at scale.", tags: ["8K+ Word Count", "Pillar-Cluster Model", "Zero AI Detection", "Legal Compliance"] },
-    { label: "Deep Research",       icon: BrainCircuit,color: GOLD,detail: "Comprehensive organizational audits, competitive analysis, multi-factor diagnostic reporting, and research synthesis for strategic decisions.",                                                  tags: ["Competitive Analysis", "Multi-factor Diagnostics", "Strategic Synthesis", "Research Reporting"] },
-    { label: "Framework Design",    icon: Layers,      color: GOLD, detail: "Creator of LIONXE™ — a four-pillar auditing methodology for evaluating digital asset longevity, integrity, and market authority.",                                                             tags: ["LIONXE™ Creator", "4-Pillar Methodology", "Institutional Doctrine", "Multi-decade Strategy"] },
-    { label: "Prompt Architecture", icon: Terminal,    color: GOLD, detail: "Designs reusable, layered prompt systems for content generation, research, and auditing — engineering AI workflows that produce consistent, on-brand, humanized output at scale.",               tags: ["Layered Prompts", "AI Model Training", "Workflow Systems", "Output Control"] },
-    { label: "Platform Building",   icon: Globe,       color: GOLD, detail: "Founder of DoItWithAI.tools, built on Next.js 14 + Sanity CMS — designed for performance, SEO, and long-term compounding authority.",                                                           tags: ["Next.js 14", "Sanity CMS", "Core Web Vitals", "Schema Markup 7+"] },
-    { label: "Digital Strategy",    icon: Target,      color: GOLD, detail: "Long-term digital asset strategy, keyword architecture, competitive positioning, business-model design, and authority-first content ecosystems.",                                                 tags: ["Keyword Architecture", "Authority Stacking", "Traffic Diversification", "Monetization Systems"] },
+    { label: "AI SEO Strategy",     icon: SearchCheck, color: GOLD, detail: "GEO, AEO, technical SEO, and entity schema architecture — building search authority through AI-native workflows and structured data systems.",                                                tags: ["GEO Alignment", "AEO Indexing", "Entity SEO", "E-E-A-T Optimization"] },
+    { label: "Full-Stack AI SaaS",  icon: Globe,       color: GOLD, detail: "Founder of DoItWithAI.tools — built end-to-end on Next.js, TypeScript, Cloudflare Workers, Supabase, Sanity CMS, and Creem credit billing.",                                                 tags: ["Next.js", "Cloudflare Workers", "Supabase", "Credit Metering"] },
+    { label: "AI Agents & Chatbots",icon: Cpu,         color: GOLD, detail: "Designs and ships local voice agents, mobile task bridges, custom chatbots, and MCP servers using modern LLM SDKs.",                                                                         tags: ["PC Voice Agent", "MCP Servers", "Vercel AI SDK", "Custom Chatbots"] },
+    { label: "Content Architecture",icon: PenTool,     color: GOLD, detail: "8,000+ word deep-dive articles, semantic keyword clustering, content gap analysis, pillar-cluster models, and editorial scoring workflows.",                                                 tags: ["Content Studio", "Pillar-Cluster Model", "Editorial Scoring", "Organic Growth"] },
+    { label: "Deep Research",       icon: BrainCircuit,color: GOLD, detail: "Comprehensive organizational audits, competitive analysis, multi-factor diagnostic reporting, and research synthesis for strategic decisions.",                                               tags: ["190-Page Audit", "87-Site Network", "Strategic Synthesis", "Root-Cause Analysis"] },
+    { label: "Prompt Architecture", icon: Terminal,    color: GOLD, detail: "Designs reusable, layered prompt systems for content generation, research, and auditing — engineering AI workflows with deterministic output control.",                                       tags: ["Layered Prompts", "Workflow Systems", "Evaluation", "Output Control"] },
+    { label: "Framework Design",    icon: Layers,      color: GOLD, detail: "Creator of LIONXE™ — a four-pillar auditing methodology for evaluating digital asset longevity, integrity, and market authority.",                                                          tags: ["LIONXE™ Creator", "4-Pillar Methodology", "Systems Doctrine", "Long-Term Design"] },
   ],
   methodology: [
-    { title: "Diagnose First",      body: "Every engagement begins with a root-cause audit, not a strategy proposal.",                                icon: SearchCheck, color: GOLD },
-    { title: "Systems Over Tactics",body: "A single system that compounds outperforms 100 isolated tactics.",                                         icon: Layers,      color: GOLD },
-    { title: "Authority Over Traffic",body: "Traffic metrics are vanity. Authority metrics are the only ones worth engineering toward.",               icon: TrendingUp,  color: GOLD },
+    { title: "Diagnose First",       body: "Every build or audit begins with first-principles diagnosis, not guesswork.",                          icon: SearchCheck, color: GOLD },
+    { title: "Systems Over Tactics", body: "A single system that compounds outperforms 100 isolated tactics.",                                     icon: Layers,      color: GOLD },
+    { title: "Ship Real Proof",      body: "Ideas are cheap — live software, audits, and working agents are the only real proof.",                icon: TrendingUp,  color: GOLD },
   ],
   availableFor: [
-    "AI SEO Consultation",
-    "Content Ecosystem Audits",
-    "LIONXE™ Framework Reviews",
-    "Semantic Architecture Projects",
+    "Async Technical & AI SEO Audits",
+    "AI Agent & Workflow Prototyping",
+    "Growth Engineering & Advisory",
+    "AI Product & SaaS Collaboration",
   ],
 };
 
 export const FAQ_DATA = [
-  { q: "What does a Growth Systems Architect actually do?",                   a: "Designs the complete digital system — technical SEO architecture, content structure, AI search positioning, platform engineering, and quality auditing — so that every layer works together and compounds authority over time." },
-  { q: "What is the LIONXE™ framework and why was it created?",              a: "LIONXE™ is a proprietary four-gate quality standard (Logic & Longevity → Internal Optimization → Non-Negotiable Integrity → Exceptional Execution). It was created because existing audit tools check surface metrics, not structural integrity. LIONXE™ evaluates whether a digital asset is built to survive — not just rank today." },
-  { q: "How does this work differ from typical SEO or web development?",      a: "Most SEO work optimizes pages. Most development builds features. This work architects the system underneath both — the structure that determines whether a site compounds authority or slowly decays. The 87-site enterprise audit is a concrete example of that depth." },
-  { q: "What are the three platforms in the ecosystem?",                      a: "DoItWithAI.tools (a live AI SEO platform with 8,000+ word articles, 7+ schema types, and a content architecture designed for AI search), the LIONXE™ framework (a proprietary audit standard with governing laws and a scoring engine), and sufianmustafa.com (this authority hub)." },
-  { q: "What was the enterprise research report?",                            a: "A 15-chapter strategic audit of a US carpet cleaning company's 87-website network (226,200+ URLs). It covered site architecture, content quality, automated pipelines, social media fragmentation, team capacity, legal compliance, and proposed a complete hub-and-spoke consolidation plan." },
-  { q: "What technical stack does this ecosystem run on?",                    a: "Next.js 14 (App Router, SSR, ISR), React, Tailwind CSS, Sanity CMS for structured content, Node.js backend, JSON-LD schema (7+ types), and Vercel edge deployment. AI-augmented development workflow on top of a manual coding foundation." },
-  { q: "Is location a constraint for this type of work?",                     a: "No. The work is digital-first and remote by design. Strategic consulting, auditing, and architecture can be delivered anywhere — the deliverables are systems, frameworks, and structured documentation, not on-site presence." },
-  { q: "How does the LIONXE™ audit differ from standard SEO audits?",        a: "Standard audits check rankings, backlinks, and speed scores. LIONXE™ evaluates vertically across four gates: foundational logic, internal optimization completeness, ethical integrity, and whether the asset achieves exceptional distinction. Failure at any gate voids the entire assessment." },
-  { q: "What does a typical engagement look like?",                           a: "Every engagement is scoped around a diagnosis — not an open-ended retainer. The goal is to deliver a self-sustaining system: the architecture, the documentation, and the audit. The system should run without creating a dependency." },
-  { q: "Where can the LIONXE™ framework be explored further?",               a: "The full doctrine, four pillars, governing laws, and audit methodology are documented at lionxeframework.com. Enterprise licensing and evaluation inquiries can be made through the contact page." },
+  { q: "What does a Founder & AI SEO Builder actually do?",                  a: "Combines hands-on SEO mastery (technical SEO, entity schema, GEO/AEO, content systems) with full-stack AI product building — shipping live software like DoItWithAI.tools alongside autonomous AI agents." },
+  { q: "What is the LIONXE™ framework and why was it created?",              a: "LIONXE™ is a proprietary four-gate quality standard (Logic & Longevity → Internal Optimization → Non-Negotiable Integrity → Exceptional Execution). It was created because existing audit tools check surface metrics, not structural integrity." },
+  { q: "How does this work differ from typical SEO or web development?",      a: "Most SEO work optimizes pages. Most development builds features. I build the software and search architecture together — proven by shipping DoItWithAI.tools solo and delivering a 190-page, 87-site forensic audit." },
+  { q: "What are the core pillars of your work?",                            a: "DoItWithAI.tools (a live AI Content Writer & SEO Studio SaaS with 100+ free tools evolving into ContentGrit), my AI Agents Lab (local voice agents, mobile assistants, Bizoveya MCP, Voxfolio), and deep research blueprints like LIONXE™." },
+  { q: "What was the enterprise research report?",                            a: "A 15-chapter, 190-page visual strategic audit of a US carpet cleaning company's 87-website network (226,200+ URLs). It covered site architecture, content quality, automated pipelines, team capacity, and a hub-and-spoke consolidation plan." },
+  { q: "What technical stack do you build with?",                            a: "Next.js, React, TypeScript, Tailwind CSS, Cloudflare Workers, Supabase, Sanity CMS, Vercel AI SDK, and MCP servers — combining a real manual coding foundation with AI-native product orchestration." },
+  { q: "Is location a constraint for this type of work?",                     a: "No. Everything is digital-first and remote by design. Audits, software builds, AI agents, and advisory are delivered globally through async documentation, code, and live deployments." },
+  { q: "How does the LIONXE™ audit differ from standard SEO audits?",        a: "Standard audits check rankings, backlinks, and speed scores. LIONXE™ evaluates vertically across four gates: foundational logic, internal optimization completeness, ethical integrity, and whether the asset achieves exceptional distinction." },
+  { q: "What does a typical engagement look like?",                           a: "Every engagement is scoped around clear deliverables — a forensic audit, an AI SEO system, or a working AI workflow/agent — engineered to run cleanly without creating permanent dependency." },
+  { q: "Where can I see your code and build logs?",                          a: "Open-source experiments and architecture repos live on GitHub (github.com/sufi0900), technical write-ups on dev.to/sufian, and live commercial tools at doitwithai.tools." },
 ];
 
 export const CONTACT_DATA = [
-  { label: "Strategic Advisory",   value: "Inquire about engagement",  icon: Target, href: "/contact" },
-  { label: "LIONXE™ Licensing",   value: "Enterprise audit inquiry",   icon: Shield, href: "/contact" },
-  { label: "Email",                value: "hello@sufianmustafa.com",    icon: Mail,   href: "mailto:hello@sufianmustafa.com" },
-  { label: "DoItWithAI.tools",     value: "Visit the platform",         icon: Globe,  href: "https://doitwithai.tools" },
+  { label: "Async Audits & AI SEO", value: "Inquire about engagement",   icon: Target, href: "/contact" },
+  { label: "AI Agents & Builds",    value: "Discuss a custom workflow",  icon: Cpu,    href: "/contact" },
+  { label: "Email",                 value: "contact@sufianmustafa.com",  icon: Mail,   href: "mailto:contact@sufianmustafa.com" },
+  { label: "DoItWithAI.tools",      value: "Visit the live SaaS studio", icon: Globe,  href: "https://doitwithai.tools" },
 ];
 
 export const SOCIAL_DATA = [
-  { label: "LinkedIn", handle: "/in/sufianmustafa",   icon: Linkedin, color: "#0a66c2", href: "#" },
-  { label: "GitHub",   handle: "/sufianmustafa",      icon: Github,   color: "#6e7681", href: "#" },
-  { label: "X",        handle: "@sufianmustafa",      icon: Twitter,  color: "#EDE9DC", href: "#" },
-  { label: "YouTube",  handle: "Do It With AI",       icon: Youtube,  color: "#ff0000", href: "#" },
-  { label: "Email",    handle: "hello@sufianmustafa", icon: Mail,     color: GOLD,      href: "mailto:hello@sufianmustafa.com" },
+  { label: "LinkedIn", handle: "/in/sufian-mustafa",    icon: Linkedin, color: "#0a66c2", href: "https://www.linkedin.com/in/sufian-mustafa/" },
+  { label: "GitHub",   handle: "/sufi0900",             icon: Github,   color: "#6e7681", href: "https://github.com/sufi0900" },
+  { label: "X",        handle: "@SufianWebDev",         icon: Twitter,  color: "#EDE9DC", href: "https://x.com/SufianWebDev" },
+  { label: "Dev.to",   handle: "/sufian",               icon: FileText, color: "#38bdf8", href: "https://dev.to/sufian" },
+  { label: "YouTube",  handle: "@doitwithaitools",      icon: Youtube,  color: "#ff0000", href: "https://www.youtube.com/@doitwithaitools" },
+  { label: "Email",    handle: "contact@sufianmustafa", icon: Mail,     color: GOLD,      href: "mailto:contact@sufianmustafa.com" },
 ];
 
 export const GALLERY_DATA = [
-  { title: "DoItWithAI.tools Platform",      subtitle: "Live AI SEO authority hub",      src: "/gallery/doitwithai-01.jpg", alt: "DoItWithAI.tools platform preview",     status: "Live & Compounding",  statusColor: "#00D9FF" },
-  { title: "LIONXE™ Framework v1.0",        subtitle: "Proprietary audit standard",      src: "/do.png",                   alt: "LIONXE framework visual preview",        status: "Active & Documented", statusColor: "#4D7BFF" },
-  { title: "Organizational Research Report", subtitle: "Deep research & strategy",        src: "/gallery/research-01.jpg",  alt: "Research workspace preview",             status: "Delivered",           statusColor: GOLD      },
-  { title: "sufianmustafa.com",             subtitle: "Authority layer — personal hub",   src: "/ss.png",                   alt: "Sufian Mustafa portfolio gallery image",  status: "Building",            statusColor: GOLD      },
-  { title: "LIONXE™ Audit Simulator",      subtitle: "Interactive framework demo",        src: "/gallery/content-system-01.jpg",alt: "Audit simulator preview",            status: "Interactive Demo",    statusColor: "#4D7BFF" },
+  { title: "DoItWithAI.tools Studio",        subtitle: "Live AI Content & SEO SaaS",       src: "/gallery/doitwithai-01.jpg", alt: "DoItWithAI.tools platform preview",      status: "Live SaaS",           statusColor: "#00D9FF" },
+  { title: "LIONXE™ Framework v1.0",        subtitle: "Four-gate audit blueprint",         src: "/do.png",                    alt: "LIONXE framework visual preview",        status: "Documented Blueprint",statusColor: "#4D7BFF" },
+  { title: "Organizational Research Report", subtitle: "190-page / 87-site forensic audit", src: "/gallery/research-01.jpg",   alt: "Research workspace preview",             status: "Delivered",           statusColor: GOLD      },
+  { title: "sufianmustafa.com",             subtitle: "Founder & AI SEO Builder hub",      src: "/ss.png",                    alt: "Sufian Mustafa portfolio gallery image", status: "Active",              statusColor: GOLD      },
+  { title: "LIONXE™ Audit Simulator",      subtitle: "Interactive framework demo",         src: "/gallery/content-system-01.jpg", alt: "Audit simulator preview",            status: "Interactive Demo",    statusColor: "#4D7BFF" },
 ];
 
 export const TIMELINE_DATA = [
-  { year: "Academic",   text: "BCS in Computer Science — strong academic foundation in systems, logic, and structured problem-solving.",          color: GOLD    },
-  { year: "Academic",   text: "MCS in Computer Science — web fundamentals class sparks the shift to web development.",                           color: GOLD    },
-  { year: "Self-Taught",text: "HTML, CSS, JavaScript, React, MERN stack — manual web development foundation built without AI.",                   color: GOLD    },
-  { year: "Architecture",text: "Shifted to Next.js + Sanity CMS for performance, SEO, and structured content.",                                  color: GOLD    },
-  { year: "Grind",      text: "18-month isolation build phase — DoItWithAI.tools, AI workflows, SEO mastery, platform ownership.",               color: "#00D9FF"},
-  { year: "Platform",   text: "doitwithai.tools reaches live operational status — a solo-built AI SEO authority hub.",                           color: "#00D9FF"},
-  { year: "Corporate",  text: "Think Higher Consultants — first professional market entry and pressure-test.",                                    color: GOLD    },
-  { year: "Enterprise", text: "WAYWE Gaming — 87-site network research, 15-chapter enterprise audit, local SEO architecture.",                   color: GOLD    },
-  { year: "Framework",  text: "LIONXE™ — proprietary four-gate quality standard crystallized from the full journey.",                           color: "#4D7BFF",recent: true },
+  { year: "Foundation",  text: "Built a core computer science foundation in systems, logic, and structured problem-solving.",                           color: GOLD    },
+  { year: "Self-Taught", text: "HTML, CSS, JavaScript, React, MERN stack — manual web development foundation built without AI.",                        color: GOLD    },
+  { year: "Architecture",text: "Shifted to Next.js + Sanity CMS for performance, SEO, and structured content.",                                       color: GOLD    },
+  { year: "Grind",       text: "18-month solo build phase — DoItWithAI.tools, AI workflows, SEO mastery, full-stack ownership.",                      color: "#00D9FF"},
+  { year: "Corporate",   text: "Think Higher Consultants — first professional market entry and SEO/content pressure-test.",                           color: GOLD    },
+  { year: "Enterprise",  text: "WAYWE Gaming — 87-site network research, 190-page / 15-chapter enterprise audit, local SEO architecture.",            color: GOLD    },
+  { year: "Framework",   text: "LIONXE™ — proprietary four-gate quality standard crystallized from enterprise forensic auditing.",                     color: "#4D7BFF"},
+  { year: "AI Lab",      text: "Shipped autonomous AI systems — Voxfolio 3D, local PC Voice Agent, Mobile Assistant Agent, and Bizoveya MCP.",       color: "#f97316"},
+  { year: "SaaS Studio", text: "Upgraded DoItWithAI.tools into a full-stack AI Content & SEO Studio SaaS with 100+ tools — evolving into ContentGrit.", color: "#00D9FF", recent: true },
 ];
 
 export const MANIFESTO_DATA = [
@@ -270,42 +306,41 @@ export const PILLAR_FAILURE_DETAIL = {
 
 export const ANALYTICS_DATA = {
   doitwithai: { name: "DoItWithAI", metrics: [
-    { label: "Status",       value: "Live"                       },
-    { label: "Stack",        value: "Next.js 14 + Sanity CMS"   },
-    { label: "Articles",     value: "8,000+ avg word depth"      },
-    { label: "Schema Types", value: "7+ implemented"             },
-    { label: "Architecture", value: "Pillar-cluster + E-E-A-T"  },
+    { label: "Status",       value: "Live AI SaaS Studio"             },
+    { label: "Stack",        value: "Next.js + Cloudflare + Supabase" },
+    { label: "Tools",        value: "100+ Free SEO Tools + Writer"    },
+    { label: "Billing",      value: "Creem + AI Credit Metering"      },
+    { label: "Next Phase",   value: "ContentGrit (Content OS)"        },
   ]},
-  lionxe: { name: "LIONXE™", metrics: [
-    { label: "Status",         value: "Active"                    },
-    { label: "Standard",       value: "4 sequential gates"        },
-    { label: "Governing Laws", value: "4 defined"                 },
-    { label: "Applied",        value: "15-chapter enterprise audit"},
-    { label: "Scope",          value: "Digital + business + personal"},
+  lionxe: { name: "AI Lab & LIONXE", metrics: [
+    { label: "AI Agents",    value: "Voice, Mobile, Bizoveya MCP" },
+    { label: "Research",     value: "190-page / 87-site audit"    },
+    { label: "LIONXE™",      value: "4-gate documented blueprint" },
+    { label: "Focus",        value: "Applied AI & Systems R&D"    },
+    { label: "Next Frontier",value: "Agents, Tools & AI Hardware" },
   ]},
-  sufian: { name: "Portfolio", metrics: [
-    { label: "Status",      value: "Building"                   },
-    { label: "Ecosystem",   value: "3 interconnected platforms" },
-    { label: "Stack",       value: "Next.js 14 + Tailwind"      },
-    { label: "Positioning", value: "Growth Systems Architect"   },
-    { label: "Target",      value: "Dubai · GCC · Enterprise"   },
+  sufian: { name: "Identity", metrics: [
+    { label: "Title",       value: "Founder & AI SEO Builder"     },
+    { label: "Ecosystem",   value: "SaaS · AI Agents · Research"  },
+    { label: "Stack",       value: "Next.js + Cloudflare Workers" },
+    { label: "Reach",       value: "Global · Remote · Open Web"   },
+    { label: "GitHub",      value: "github.com/sufi0900"          },
   ]},
 };
 
 export const TERMINAL_BOOT = [
-  "Initializing LIONXE_Matrix... [OK]",
-  "Loading content_systems... 8,341 words [OK]",
-  "Authority index: compounding [OK]",
-  "Loading Authority Protocol v2.1... [OK]",
-  "Connecting to search index... [OK]",
-  "System ready. sufianmustafa.com v1.0",
-  "Type a command to begin.",
+  "Loading DoItWithAI_Studio... 100+ tools [OK]",
+  "Mounting AI_Agents_Lab... voice + MCP [OK]",
+  "Syncing Entity_SEO_Graph... [OK]",
+  "Loading LIONXE_Blueprint... [OK]",
+  "System ready. sufianmustafa.com v2.0",
+  "Type /help to begin.",
 ];
 
 export const ECOSYSTEM_STATUS = [
-  { label: "DoItWithAI.tools",  value: "LIVE",                state: "live"   },
-  { label: "LIONXE™ Framework", value: "ACTIVE",              state: "live"   },
-  { label: "Avg article depth", value: "8K+ words",           state: "info"   },
-  { label: "Publishing since",  value: "2025",                state: "info"   },
-  { label: "Brand identity",    value: "Royal Gold · Locked", state: "locked" },
+  { label: "DoItWithAI.tools",  value: "LIVE SAAS",                state: "live"   },
+  { label: "AI Agents Lab",     value: "SHIPPING",                 state: "live"   },
+  { label: "Next Evolution",    value: "ContentGrit",              state: "info"   },
+  { label: "LIONXE™ Standard",  value: "BLUEPRINT",                state: "info"   },
+  { label: "Primary Title",     value: "Founder & AI SEO Builder", state: "locked" },
 ];

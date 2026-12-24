@@ -194,7 +194,7 @@ export default function Hero() {
     <section
       ref={sectionRef}
       style={cssVars}
-      aria-label="Sufian Mustafa — Growth Systems Architect"
+      aria-label="Sufian Mustafa — Founder & AI SEO Builder"
       className={`hero-root relative isolate flex min-h-[740px] flex-col bg-[#f6f3ea] px-4 text-slate-950 dark:bg-[#040c1e] dark:text-white sm:px-6 lg:px-8 ${!isHeroVisible ? "hero-offscreen" : ""}`}
     >
       <ParticleField accent={accent} isDesktop={isDesktop} />
@@ -229,7 +229,7 @@ export default function Hero() {
   <nav className="hidden items-center gap-1 md:flex" aria-label="Primary">
     {NAV_LINKS.map((l) => (<a key={l.label} href={l.href} className="rounded-lg px-3.5 py-2 text-[13.5px] font-semibold text-slate-600 transition-colors hover:bg-slate-900/5 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-white/10 dark:hover:text-white">{l.label}</a>))}
   </nav>
-  <a href="/contact" className="hidden items-center gap-1.5 rounded-xl px-4 py-2 text-[13.5px] font-bold transition-all hover:-translate-y-0.5 md:inline-flex" style={{ background: "var(--accent)", color: "var(--accent-ink)", boxShadow: "0 8px 28px color-mix(in srgb, var(--accent) 38%, transparent)" }}>Select Engagements <ArrowUpRight size={15} aria-hidden /></a>
+  <a href="/contact" className="hidden items-center gap-1.5 rounded-xl px-4 py-2 text-[13.5px] font-bold transition-all hover:-translate-y-0.5 md:inline-flex" style={{ background: "var(--accent)", color: "var(--accent-ink)", boxShadow: "0 8px 28px color-mix(in srgb, var(--accent) 38%, transparent)" }}>Work With Me <ArrowUpRight size={15} aria-hidden /></a>
 
   {/* Mobile menu toggle — the nav and CTA above are md:flex only */}
   <button
@@ -267,7 +267,7 @@ export default function Hero() {
       className="mt-1 inline-flex items-center justify-center gap-1.5 rounded-xl px-4 py-2.5 text-[13.5px] font-bold"
       style={{ background: "var(--accent)", color: "var(--accent-ink)" }}
     >
-      Select Engagements <ArrowUpRight size={15} aria-hidden />
+      Work With Me <ArrowUpRight size={15} aria-hidden />
     </a>
   </div>
 )}
@@ -281,22 +281,22 @@ export default function Hero() {
           {/* Badge */}
           <div className="hero-badge hero-fade-in mb-5 inline-flex w-fit items-center gap-2.5 rounded-full border border-[var(--accent)]/30 bg-white/80 px-4 py-1.5 text-[12.5px] font-semibold text-slate-700 shadow-sm backdrop-blur-xl dark:border-white/10 dark:bg-white/[0.07] dark:text-blue-100" style={{ animationDelay: "0ms" }}>
             <span className="relative flex h-2.5 w-2.5 shrink-0"><span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[var(--accent)] opacity-75" /><span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-[var(--accent)]" /></span>
-            LIONXE™ Creator · Founder, DoItWithAI.tools · Growth Systems Architect
+            Founder, DoItWithAI.tools · AI SEO Builder · AI Agents &amp; Systems
           </div>
 
           {/* H1 */}
           <h1 className="hero-fade-in max-w-2xl text-balance font-black tracking-[-0.04em] text-slate-950 dark:text-white" style={{ fontSize: "clamp(2.3rem, 4.6vw, 3.7rem)", lineHeight: 1.05, animationDelay: "70ms" }}>
-            Sufian Mustafa architects{" "}
+            Sufian Mustafa learns deeply and{" "}
             <span className="relative inline-block">
-              <span className="relative z-10 bg-clip-text text-transparent" style={{ backgroundImage: `linear-gradient(120deg, color-mix(in srgb, var(--accent) 80%, #F2CC6B) 0%, var(--accent) 50%, color-mix(in srgb, var(--accent) 70%, #C9952C) 100%)` }}>growth systems</span>
+              <span className="relative z-10 bg-clip-text text-transparent" style={{ backgroundImage: `linear-gradient(120deg, color-mix(in srgb, var(--accent) 80%, #F2CC6B) 0%, var(--accent) 50%, color-mix(in srgb, var(--accent) 70%, #C9952C) 100%)` }}>builds real systems</span>
               <span aria-hidden className="absolute -bottom-1 left-0 h-[6px] w-full rounded-full blur-sm" style={{ background: `color-mix(in srgb, var(--accent) 40%, transparent)` }} />
             </span>{" "}
-            that compound.
+            with AI.
           </h1>
 
           {/* Title with pencil-underline effect */}
           <h2 className="hero-fade-in mt-3 relative inline-block text-[1.05rem] font-black uppercase tracking-[0.12em]" style={{ color: "var(--accent)", margin: 0, animationDelay: "100ms" }}>
-            Growth Systems Architect
+            Founder &amp; AI SEO Builder
             <svg className="absolute -bottom-1 left-0 w-full" viewBox="0 0 200 8" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden style={{ height: "6px" }}>
               <path d="M2 5.5C30 2.5 60 6 100 3.5C140 1 170 5.5 198 3" stroke="var(--accent)" strokeWidth="1.8" strokeLinecap="round" opacity="0.55" />
               <path d="M4 6.5C35 4 65 7 105 4.5C145 2 172 6 196 4.2" stroke="var(--accent)" strokeWidth="1.2" strokeLinecap="round" opacity="0.35" />
@@ -305,7 +305,7 @@ export default function Hero() {
 
           {/* Description */}
           <p className="hero-fade-in mt-3 max-w-xl text-[1.05rem] leading-[1.7] text-slate-600 dark:text-slate-300" style={{ animationDelay: "150ms" }}>
-A systems-focused architect combining search visibility, AI-augmented engineering, structured content, and the <strong className="font-bold" style={{ color: "var(--accent)" }}>LIONXE™</strong> framework to build scalable digital ecosystems engineered for long-term authority, trust, and sustainable growth.
+Primary craft: AI SEO and full-stack content software — founder of <strong className="font-bold" style={{ color: "var(--accent)" }}>DoItWithAI.tools</strong>. Beyond search, I use AI and first-principles thinking to explore new domains from scratch, shipping autonomous agents, research frameworks, and whatever I&apos;m learning to build next.
 
           </p>
 
@@ -343,8 +343,8 @@ A systems-focused architect combining search visibility, AI-augmented engineerin
 
           {/* CTAs */}
           <div className="hero-fade-in mt-7 flex flex-col gap-2.5 sm:flex-row sm:flex-wrap" style={{ animationDelay: "320ms" }}>
-            <a href="/services" className="hero-cta hero-cta--services group">
-              <span className="hero-cta-bg" /><span className="hero-cta-icon"><Shield size={16} aria-hidden /></span>Services & Advisory<ArrowUpRight size={15} className="hero-cta-arrow" aria-hidden />
+            <a href="/work" className="hero-cta hero-cta--services group">
+              <span className="hero-cta-bg" /><span className="hero-cta-icon"><Shield size={16} aria-hidden /></span>Explore Projects<ArrowUpRight size={15} className="hero-cta-arrow" aria-hidden />
             </a>
             <a href="/case-studies" className="hero-cta hero-cta--about group">
               <span className="hero-cta-bg" /><span className="hero-cta-icon"><Users size={16} aria-hidden /></span>Case Studies<ChevronRight size={15} className="hero-cta-arrow-r" aria-hidden />
@@ -352,20 +352,10 @@ A systems-focused architect combining search visibility, AI-augmented engineerin
             <a href="https://doitwithai.tools" target="_blank" rel="noopener noreferrer" className="hero-cta hero-cta--doit group">
               <span className="hero-cta-bg" /><span className="hero-cta-icon"><Globe size={16} aria-hidden /></span>DoItWithAI.tools<ArrowUpRight size={15} className="hero-cta-arrow" aria-hidden />
             </a>
-            <a href="https://lionxeframework.com" target="_blank" rel="noopener noreferrer" className="hero-cta hero-cta--lionxe group">
-              <span className="hero-cta-bg" /><span className="hero-cta-icon"><Shield size={16} aria-hidden /></span>LIONXE™ Standard<ArrowUpRight size={15} className="hero-cta-arrow" aria-hidden />
-            </a>
             <a href="/contact" className="hero-cta hero-cta--contact group">
-              <span className="hero-cta-bg" /><span className="hero-cta-icon"><Mail size={16} aria-hidden /></span>Inquire<ChevronRightCircle size={15} className="hero-cta-arrow-r" aria-hidden />
+              <span className="hero-cta-bg" /><span className="hero-cta-icon"><Mail size={16} aria-hidden /></span>Work With Me<ChevronRightCircle size={15} className="hero-cta-arrow-r" aria-hidden />
             </a>
           </div>
-
-          {/* Secondary expertise tags */}
-          {/* <div className="hero-fade-in mt-4 flex flex-wrap gap-2" style={{ animationDelay: "340ms" }}>
-            {["SEO Strategist","AI SEO Specialist","Content Architect","AI-Augmented Web Developer","Technical SEO Engineer","Digital Marketing Architect"].map((tag) => (
-              <span key={tag} className="rounded-full px-3 py-1 text-[11px] font-bold" style={{ background: "color-mix(in srgb, var(--accent) 12%, transparent)", color: "var(--accent)", border: "1px solid color-mix(in srgb, var(--accent) 22%, transparent)" }}>{tag}</span>
-            ))}
-          </div> */}
 
           {/* Theme dots */}
           <div className="hero-fade-in mt-6 flex items-center gap-2.5" style={{ animationDelay: "400ms" }}>
@@ -397,7 +387,7 @@ A systems-focused architect combining search visibility, AI-augmented engineerin
 
       {/* FOOTER */}
       <footer className="relative z-20 mx-auto flex w-full max-w-7xl shrink-0 flex-col items-center justify-between gap-2 border-t border-slate-200/60 py-3.5 text-[12.5px] text-slate-500 dark:border-white/10 dark:text-slate-400 sm:flex-row">
-        <span>© {new Date().getFullYear()} Sufian Mustafa · Built to the LIONXE™ Standard.</span>
+        <span>© {new Date().getFullYear()} Sufian Mustafa · Founder & AI SEO Builder.</span>
         <div className="flex items-center gap-5">
           <a href="/privacy" className="font-semibold transition-colors hover:text-slate-900 dark:hover:text-white">Privacy</a>
           <a href="/terms"   className="font-semibold transition-colors hover:text-slate-900 dark:hover:text-white">Terms</a>

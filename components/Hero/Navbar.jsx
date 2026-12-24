@@ -17,7 +17,7 @@ const navLinks = [
 
 const secondaryLinks = [
   { label: "Work", href: "/work" },
-  { label: "Gulf Vision", href: "/gulf-vision" },
+  { label: "Blogs", href: "/blogs" },
   { label: "Timeline", href: "/timeline" },
   { label: "FAQ", href: "/faq" },
   { label: "Insights", href: "/insights" },
@@ -217,7 +217,7 @@ export default function Navbar({ hideOnScroll = false, hideAfter = 90 }) {
         {/* RIGHT CTA */}
         <div className="pn-cta-wrap">
           <Link href="/contact" className="pn-cta">
-            <span>Select Engagements</span>
+            <span>Work With Me</span>
             <ArrowUpRight size={14} strokeWidth={2.65} />
           </Link>
         </div>
@@ -269,7 +269,7 @@ export default function Navbar({ hideOnScroll = false, hideAfter = 90 }) {
           })}
 
           <Link href="/contact" className="pn-mobile-cta">
-            <span>Select Engagements</span>
+            <span>Work With Me</span>
             <ArrowUpRight size={14} strokeWidth={2.65} />
           </Link>
         </div>

@@ -214,6 +214,7 @@ export default function SuccessJourney() {
                   role={s.kind !== "future" ? "button" : undefined}
                   tabIndex={s.kind !== "future" ? 0 : undefined}
                 >
+                  <div className="sj-step-top" aria-hidden="true" />
                   <div className="sj-tread" />
                   {s.kind === "achieved" && (
                     <div className="sj-step-tag">
@@ -235,41 +236,149 @@ export default function SuccessJourney() {
 
             <div className={`sj-char ${celebrate ? "sj-char--celebrate" : ""}`} ref={charRef} aria-hidden>
               <div className="sj-char-glow" />
-              <svg width="56" height="100" viewBox="0 0 56 100" className="sj-char-svg">
-                <g className="sj-char-feet">
-                  <ellipse className="sj-cfoot" cx="20" cy="95" rx="9" ry="4.5" />
-                  <ellipse className="sj-cfoot" cx="36" cy="95" rx="9" ry="4.5" />
-                </g>
-                <g className="sj-char-legs">
-                  <path className="sj-cleg" d="M24 60 L20 92" />
-                  <path className="sj-cleg" d="M32 60 L36 92" />
-                </g>
-                <g className="sj-upper">
-                  <g className="sj-char-body">
-                    <g className="sj-breathing-group">
-                      <g className="sj-arm sj-arm--l">
-                        <path className="sj-carm" d="M14 30 Q10 38 8 44" />
-                        <path className="sj-carm sj-cforearm" d="M8 44 Q6 50 7 56" />
-                      </g>
-                      <g className="sj-arm sj-arm--r">
-                        <path className="sj-carm" d="M42 30 Q46 38 48 44" />
-                        <path className="sj-carm sj-cforearm" d="M48 44 Q50 50 49 56" />
-                      </g>
-                      <g className="sj-torso">
-                        <path className="sj-ctorso" d="M14 29 Q28 24 42 29 L40 60 Q28 65 16 60 Z" />
-                        <text className="sj-cmark" x="28" y="47" textAnchor="middle">SM</text>
-                      </g>
-                      <g className="sj-char-head">
-                        <circle className="sj-cp" cx="28" cy="14" r="11.5" />
-                        <g className="sj-eyes">
-                          <circle className="sj-eye" cx="24" cy="14" r="1.4" />
-                          <circle className="sj-eye" cx="32" cy="14" r="1.4" />
+              <div className="sj-char-inner">
+                <div className="sj-confetti" aria-hidden="true">
+                  <span className="sj-spark sj-spark--1" />
+                  <span className="sj-spark sj-spark--2" />
+                  <span className="sj-spark sj-spark--3" />
+                  <span className="sj-spark sj-spark--4" />
+                  <span className="sj-spark sj-spark--5" />
+                  <span className="sj-spark sj-spark--6" />
+                </div>
+                <svg width="64" height="100" viewBox="0 0 64 100" className="sj-char-svg">
+                  <defs>
+                    <radialGradient id="sjHead3D" cx="35%" cy="28%" r="68%">
+                      <stop offset="0%" stopColor="#ffffff" />
+                      <stop offset="38%" stopColor="#e4eeff" />
+                      <stop offset="78%" stopColor="#9eb8e6" />
+                      <stop offset="100%" stopColor="#5d78ad" />
+                    </radialGradient>
+                    <linearGradient id="sjTorso3D" x1="12%" y1="6%" x2="88%" y2="94%">
+                      <stop offset="0%" stopColor="#f8fbff" />
+                      <stop offset="36%" stopColor="#d7e6ff" />
+                      <stop offset="76%" stopColor="#89a5d6" />
+                      <stop offset="100%" stopColor="#4f699c" />
+                    </linearGradient>
+                    <linearGradient id="sjTorsoRim" x1="0%" y1="0%" x2="100%" y2="0%">
+                      <stop offset="0%" stopColor="rgba(255,255,255,0.65)" />
+                      <stop offset="45%" stopColor="rgba(255,255,255,0)" />
+                      <stop offset="100%" stopColor="rgba(227,179,65,0.35)" />
+                    </linearGradient>
+                    <linearGradient id="sjLimbL3D" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stopColor="#f5f9ff" />
+                      <stop offset="55%" stopColor="#b9cef2" />
+                      <stop offset="100%" stopColor="#6984b8" />
+                    </linearGradient>
+                    <linearGradient id="sjLimbR3D" x1="100%" y1="0%" x2="0%" y2="100%">
+                      <stop offset="0%" stopColor="#d8e7ff" />
+                      <stop offset="55%" stopColor="#93afe0" />
+                      <stop offset="100%" stopColor="#556fa3" />
+                    </linearGradient>
+                    <linearGradient id="sjLeg3D" x1="0%" y1="0%" x2="100%" y2="0%">
+                      <stop offset="0%" stopColor="#dce8ff" />
+                      <stop offset="50%" stopColor="#9ab4e3" />
+                      <stop offset="100%" stopColor="#4d6596" />
+                    </linearGradient>
+                    <linearGradient id="sjShoe3D" x1="0%" y1="0%" x2="0%" y2="100%">
+                      <stop offset="0%" stopColor="#dbe8ff" />
+                      <stop offset="55%" stopColor="#7a95c7" />
+                      <stop offset="100%" stopColor="#1e2a4a" />
+                    </linearGradient>
+                    <radialGradient id="sjHand3D" cx="35%" cy="30%" r="70%">
+                      <stop offset="0%" stopColor="#ffffff" />
+                      <stop offset="65%" stopColor="#c9dcfa" />
+                      <stop offset="100%" stopColor="#6f8ac0" />
+                    </radialGradient>
+                    <linearGradient id="sjGoldEmblem" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stopColor="#ffe599" />
+                      <stop offset="50%" stopColor="#e3b341" />
+                      <stop offset="100%" stopColor="#b57d18" />
+                    </linearGradient>
+                    <filter id="sjCharDepth" x="-25%" y="-15%" width="150%" height="140%">
+                      <feDropShadow dx="0" dy="3" stdDeviation="2.5" floodColor="#040814" floodOpacity="0.55" />
+                    </filter>
+                  </defs>
+
+                  <g filter="url(#sjCharDepth)">
+                    {/* Sculpted 3D Sneakers */}
+                    <g className="sj-char-feet">
+                      <ellipse className="sj-cfoot-sole" cx="23.5" cy="96.5" rx="9.2" ry="3.2" />
+                      <ellipse className="sj-cfoot" cx="23.5" cy="94.6" rx="8.8" ry="4.4" fill="url(#sjShoe3D)" />
+                      <path className="sj-cfoot-hi" d="M17.5 93.2 Q23.5 91.2 29.2 93.2" />
+
+                      <ellipse className="sj-cfoot-sole" cx="40.5" cy="96.5" rx="9.2" ry="3.2" />
+                      <ellipse className="sj-cfoot" cx="40.5" cy="94.6" rx="8.8" ry="4.4" fill="url(#sjShoe3D)" />
+                      <path className="sj-cfoot-hi" d="M34.8 93.2 Q40.5 91.2 46.5 93.2" />
+                    </g>
+
+                    {/* Cylindrical 3D Legs */}
+                    <g className="sj-char-legs">
+                      <path className="sj-cleg" d="M27.5 60 L23.5 91.5" stroke="url(#sjLeg3D)" />
+                      <path className="sj-cleg-hi" d="M25.6 62 L22 89.5" />
+                      <path className="sj-cleg" d="M36.5 60 L40.5 91.5" stroke="url(#sjLeg3D)" />
+                      <path className="sj-cleg-hi" d="M34.8 62 L38.6 89.5" />
+                    </g>
+
+                    {/* Upper Body (Breathing, Leaning & Hurrah Celebration) */}
+                    <g className="sj-upper">
+                      <g className="sj-char-body">
+                        <g className="sj-breathing-group">
+                          {/* Left Arm — pivots outward & upward (+138deg..+154deg) on celebrate */}
+                          <g className="sj-arm sj-arm--l">
+                            <circle className="sj-shoulder-cap" cx="17" cy="31" r="4.2" fill="url(#sjLimbL3D)" />
+                            <path className="sj-carm" d="M17 31 Q12.5 39 11 45" stroke="url(#sjLimbL3D)" />
+                            <path className="sj-carm sj-cforearm" d="M11 45 Q9.2 51 10 56.5" stroke="url(#sjLimbL3D)" />
+                            <circle className="sj-chand" cx="10" cy="57.2" r="3.4" fill="url(#sjHand3D)" />
+                          </g>
+
+                          {/* Right Arm — pivots outward & upward (-138deg..-154deg) on celebrate */}
+                          <g className="sj-arm sj-arm--r">
+                            <circle className="sj-shoulder-cap" cx="47" cy="31" r="4.2" fill="url(#sjLimbR3D)" />
+                            <path className="sj-carm" d="M47 31 Q51.5 39 53 45" stroke="url(#sjLimbR3D)" />
+                            <path className="sj-carm sj-cforearm" d="M53 45 Q54.8 51 54 56.5" stroke="url(#sjLimbR3D)" />
+                            <circle className="sj-chand" cx="54" cy="57.2" r="3.4" fill="url(#sjHand3D)" />
+                          </g>
+
+                          {/* Sculpted 3D Hoodie Torso */}
+                          <g className="sj-torso">
+                            <path className="sj-ctorso" d="M17 30 Q32 24.5 47 30 L45 61 Q32 66.5 19 61 Z" fill="url(#sjTorso3D)" />
+                            <path className="sj-ctorso-rim" d="M17 30 Q32 24.5 47 30 L45 61 Q32 66.5 19 61 Z" fill="url(#sjTorsoRim)" />
+                            {/* Specular shoulder highlight & hoodie hem */}
+                            <path className="sj-ctorso-spec" d="M20 32.5 Q25.5 29.5 32 29.5" />
+                            <path className="sj-ctorso-hem" d="M19.5 58.8 Q32 63.8 44.5 58.8" />
+                            {/* Subtle ambient occlusion under chin */}
+                            <ellipse className="sj-neck-ao" cx="32" cy="28.2" rx="7.2" ry="2.6" />
+                            <text className="sj-cmark" x="32" y="48.5" textAnchor="middle" fill="url(#sjGoldEmblem)">SM</text>
+                          </g>
+
+                          {/* Sculpted 3D Head with Specular Rim & Expressive Face */}
+                          <g className="sj-char-head">
+                            <circle className="sj-cp" cx="32" cy="15.5" r="11.8" fill="url(#sjHead3D)" />
+                            {/* Glossy 3D top-left specular crescent */}
+                            <ellipse className="sj-head-spec" cx="27.4" cy="10.4" rx="4.2" ry="2.4" transform="rotate(-24 27.4 10.4)" />
+
+                            {/* Normal Climbing Eyes */}
+                            <g className="sj-eyes sj-eyes--normal">
+                              <circle className="sj-eye" cx="27.6" cy="15.4" r="1.65" />
+                              <circle className="sj-eye-glint" cx="27.0" cy="14.7" r="0.55" />
+                              <circle className="sj-eye" cx="36.4" cy="15.4" r="1.65" />
+                              <circle className="sj-eye-glint" cx="35.8" cy="14.7" r="0.55" />
+                              <path className="sj-mouth-calm" d="M29.4 19.6 Q32 21.3 34.6 19.6" />
+                            </g>
+
+                            {/* Joyful Celebration Face (Step 15 Hurrah!) */}
+                            <g className="sj-eyes-happy">
+                              <path className="sj-eye-arc" d="M25.4 15.8 Q27.6 13.0 29.8 15.8" />
+                              <path className="sj-eye-arc" d="M34.2 15.8 Q36.4 13.0 38.6 15.8" />
+                              <path className="sj-mouth-cheer" d="M28.2 18.8 Q32 23.2 35.8 18.8 Z" />
+                            </g>
+                          </g>
                         </g>
                       </g>
                     </g>
                   </g>
-                </g>
-              </svg>
+                </svg>
+              </div>
             </div>
             <div className="sj-shadow" ref={shadowRef} aria-hidden />
           </div>

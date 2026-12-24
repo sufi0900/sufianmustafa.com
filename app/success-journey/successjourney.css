@@ -74,24 +74,99 @@
 /* the staircase world */
 .sj-world { position: absolute; top: 0; left: 0; transform-origin: 0 0; will-change: transform; }
 
-/* steps */
-.sj-step { position: absolute; border-radius: 8px 8px 0 0; overflow: visible;
-  background: linear-gradient(180deg, color-mix(in srgb, var(--pc) 26%, #0c1430) 0%, #0a1026 70%);
-  border: 1px solid color-mix(in srgb, var(--pc) 24%, transparent); border-bottom: none;
-  box-shadow: inset 0 1px 0 rgba(255,255,255,0.05); transition: background 0.4s, border-color 0.4s, box-shadow 0.4s; }
-.sj-tread { position: absolute; top: -3px; left: -1px; right: -1px; height: 6px; border-radius: 6px; background: color-mix(in srgb, var(--pc) 55%, #0c1430); box-shadow: 0 0 8px color-mix(in srgb, var(--pc) 30%, transparent); transition: background 0.4s, box-shadow 0.4s; }
-.sj-step--reached { background: linear-gradient(180deg, color-mix(in srgb, var(--pc) 42%, #0c1430) 0%, color-mix(in srgb, var(--pc) 10%, #0a1026) 75%); border-color: color-mix(in srgb, var(--pc) 50%, transparent); }
-.sj-step--reached .sj-tread { background: var(--pc); box-shadow: 0 0 14px var(--pc), 0 0 4px #fff; }
-.sj-step--current { box-shadow: inset 0 1px 0 rgba(255,255,255,0.1), 0 0 30px color-mix(in srgb, var(--pc) 30%, transparent); }
-.sj-step--current .sj-tread { height: 7px; box-shadow: 0 0 20px var(--pc), 0 0 6px #fff; }
+/* steps — 3D extruded architectural blocks */
+.sj-step {
+  position: absolute;
+  border-radius: 3px 3px 0 0;
+  overflow: visible;
+  background: linear-gradient(175deg, color-mix(in srgb, var(--pc) 28%, #101a3b) 0%, #090f24 48%, #060a18 100%);
+  border: 1px solid color-mix(in srgb, var(--pc) 26%, rgba(255,255,255,0.06));
+  border-bottom: none;
+  box-shadow:
+    inset 1px 0 0 rgba(255,255,255,0.08),
+    inset -12px 0 24px rgba(2,5,14,0.52),
+    -8px 10px 24px rgba(0,0,0,0.42);
+  transition: background 0.35s ease-out, border-color 0.35s ease-out, box-shadow 0.35s ease-out;
+}
+/* 3D Isometric Top Platform Deck */
+.sj-step-top {
+  position: absolute;
+  top: -14px;
+  left: -1px;
+  right: -1px;
+  height: 14px;
+  transform-origin: bottom left;
+  transform: skewX(-46deg);
+  border-radius: 4px 4px 0 0;
+  pointer-events: none;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--pc) 42%, #1d2b57) 0%, color-mix(in srgb, var(--pc) 26%, #121d40) 100%);
+  border-top: 1px solid color-mix(in srgb, var(--pc) 52%, rgba(255,255,255,0.22));
+  border-left: 1px solid color-mix(in srgb, var(--pc) 38%, rgba(255,255,255,0.16));
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.22);
+  transition: background 0.35s ease-out, border-color 0.35s ease-out, box-shadow 0.35s ease-out;
+}
+.sj-tread {
+  position: absolute;
+  top: -2px;
+  left: -1px;
+  right: -1px;
+  height: 5px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, color-mix(in srgb, var(--pc) 75%, #fff) 0%, color-mix(in srgb, var(--pc) 55%, #0c1430) 100%);
+  box-shadow: 0 0 10px color-mix(in srgb, var(--pc) 34%, transparent);
+  transition: background 0.35s ease-out, box-shadow 0.35s ease-out, height 0.25s ease-out;
+}
+.sj-step--reached {
+  background: linear-gradient(175deg, color-mix(in srgb, var(--pc) 42%, #111c40) 0%, color-mix(in srgb, var(--pc) 12%, #091026) 55%, #060a18 100%);
+  border-color: color-mix(in srgb, var(--pc) 48%, rgba(255,255,255,0.08));
+}
+.sj-step--reached .sj-step-top {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--pc) 62%, #24366b) 0%, color-mix(in srgb, var(--pc) 38%, #16234a) 100%);
+  border-top-color: color-mix(in srgb, var(--pc) 78%, #fff);
+}
+.sj-step--reached .sj-tread { background: var(--pc); box-shadow: 0 0 14px var(--pc), 0 0 4px rgba(255,255,255,0.85); }
+.sj-step--current {
+  box-shadow:
+    inset 1px 0 0 rgba(255,255,255,0.16),
+    inset -12px 0 24px rgba(2,5,14,0.48),
+    0 0 34px color-mix(in srgb, var(--pc) 36%, transparent);
+}
+.sj-step--current .sj-step-top {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--pc) 78%, #ffffff) 0%, color-mix(in srgb, var(--pc) 48%, #1a2a58) 100%);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.4), 0 -4px 18px color-mix(in srgb, var(--pc) 38%, transparent);
+}
+.sj-step--current .sj-tread { height: 6px; box-shadow: 0 0 22px var(--pc), 0 0 6px #fff; }
 
 /* goal step */
-.sj-step--goal { background: linear-gradient(180deg, color-mix(in srgb, var(--gold) 34%, #0c1430) 0%, color-mix(in srgb, var(--gold) 8%, #0a1026) 78%); border-color: color-mix(in srgb, var(--gold) 55%, transparent); animation: sjGoalPulse 2.8s ease-in-out infinite; }
+.sj-step--goal {
+  background: linear-gradient(175deg, color-mix(in srgb, var(--gold) 36%, #111c40) 0%, color-mix(in srgb, var(--gold) 10%, #091026) 65%, #060a18 100%);
+  border-color: color-mix(in srgb, var(--gold) 55%, transparent);
+  animation: sjGoalPulse 2.8s ease-in-out infinite;
+}
+.sj-step--goal .sj-step-top {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--gold) 68%, #fff3c4) 0%, color-mix(in srgb, var(--gold) 36%, #1c2442) 100%);
+  border-top-color: rgba(255, 236, 175, 0.85);
+}
 .sj-step--goal .sj-tread { background: var(--gold); box-shadow: 0 0 18px var(--gold), 0 0 6px #fff; }
-@keyframes sjGoalPulse { 0%,100% { box-shadow: inset 0 1px 0 rgba(255,255,255,0.08), 0 0 26px color-mix(in srgb, var(--gold) 28%, transparent); } 50% { box-shadow: inset 0 1px 0 rgba(255,255,255,0.12), 0 0 48px color-mix(in srgb, var(--gold) 50%, transparent); } }
+@keyframes sjGoalPulse {
+  0%,100% { box-shadow: inset 1px 0 0 rgba(255,255,255,0.12), inset -12px 0 24px rgba(2,5,14,0.45), 0 0 26px color-mix(in srgb, var(--gold) 28%, transparent); }
+  50% { box-shadow: inset 1px 0 0 rgba(255,255,255,0.2), inset -12px 0 24px rgba(2,5,14,0.45), 0 0 48px color-mix(in srgb, var(--gold) 52%, transparent); }
+}
 
 /* future steps */
-.sj-step--future { background: repeating-linear-gradient(135deg, rgba(255,255,255,0.018) 0 8px, transparent 8px 16px); border: 1px dashed rgba(255,255,255,0.12); border-bottom: none; opacity: 0.5; }
+.sj-step--future {
+  background: repeating-linear-gradient(135deg, rgba(255,255,255,0.018) 0 8px, transparent 8px 16px);
+  border: 1px dashed rgba(255,255,255,0.12);
+  border-bottom: none;
+  box-shadow: none;
+  opacity: 0.48;
+}
+.sj-step--future .sj-step-top {
+  background: rgba(255,255,255,0.04);
+  border-top: 1px dashed rgba(255,255,255,0.18);
+  border-left: 1px dashed rgba(255,255,255,0.14);
+  box-shadow: none;
+}
 .sj-step--future .sj-tread { background: rgba(255,255,255,0.12); box-shadow: none; }
 
 /* step tags */
@@ -121,56 +196,190 @@
 }
 .sj-step-tag { transition: transform 0.3s cubic-bezier(0.25, 1, 0.5, 1); }
 
-/* ── CHAR SKELETON ── */
-.sj-char { position: absolute; transform: translate(-50%, -100%); z-index: 5; --air: 0; }
+/* ── SCULPTED 3D CLIMBER FIGURINE ── */
+.sj-char {
+  position: absolute;
+  transform: translate(-50%, calc(-100% - 4px));
+  z-index: 5;
+  --air: 0;
+  perspective: 420px;
+}
+.sj-char-inner {
+  position: relative;
+  transform-style: preserve-3d;
+  transform: rotateY(calc(var(--air) * 10deg)) rotateZ(calc(var(--air) * 2.5deg));
+  transition: transform 0.25s ease-out;
+}
 .sj-char-svg { display: block; overflow: visible; }
-.sj-cp    { fill: #eaf2ff; }
-.sj-ctorso { fill: #e3ecff; }
-.sj-carm     { stroke: #eaf2ff; stroke-width: 5.5; stroke-linecap: round; fill: none; }
-.sj-cforearm { stroke-width: 4.5; }
-.sj-cleg  { stroke: #eaf2ff; stroke-width: 11; stroke-linecap: round; fill: none; }
-.sj-cfoot { fill: #c3d4f7; }
 
-.sj-cmark { 
-  font-size: 10px; font-weight: 900; fill: #E3B341; letter-spacing: 0.06em; pointer-events: none;
-  stroke: #070c18; stroke-width: 1.5px; paint-order: stroke fill;
+.sj-ctorso-rim { pointer-events: none; }
+.sj-ctorso-spec { stroke: rgba(255,255,255,0.68); stroke-width: 1.6; stroke-linecap: round; fill: none; }
+.sj-ctorso-hem { stroke: rgba(15,24,52,0.34); stroke-width: 1.6; stroke-linecap: round; fill: none; }
+.sj-neck-ao { fill: rgba(10, 18, 44, 0.34); }
+.sj-head-spec { fill: rgba(255,255,255,0.52); pointer-events: none; }
+
+.sj-carm { stroke-width: 6.4; stroke-linecap: round; fill: none; }
+.sj-cforearm { stroke-width: 5.4; }
+.sj-cleg { stroke-width: 10.5; stroke-linecap: round; fill: none; }
+.sj-cleg-hi { stroke: rgba(255,255,255,0.36); stroke-width: 2; stroke-linecap: round; fill: none; }
+.sj-cfoot-sole { fill: rgba(7, 12, 24, 0.78); }
+.sj-cfoot-hi { stroke: rgba(255,255,255,0.45); stroke-width: 1.4; stroke-linecap: round; fill: none; }
+
+.sj-cmark {
+  font-size: 10px; font-weight: 900; letter-spacing: 0.06em; pointer-events: none;
+  stroke: #070c18; stroke-width: 1.6px; paint-order: stroke fill;
 }
 
 /* character biomechanical shifts */
-.sj-upper { transform-box: view-box; transform-origin: 28px 60px; animation: sjShift 4.4s ease-in-out infinite; }
-@keyframes sjShift { 0%,100% { transform: translateX(-0.2px) rotate(-0.4deg); } 50% { transform: translateX(0.2px) rotate(0.4deg); } }
+.sj-upper { transform-box: view-box; transform-origin: 32px 60px; animation: sjShift 4.4s ease-in-out infinite; }
+@keyframes sjShift { 0%,100% { transform: translateX(-0.3px) rotate(-0.5deg); } 50% { transform: translateX(0.3px) rotate(0.5deg); } }
 .sj-char-body { transform: none !important; }
 
-.sj-breathing-group { transform-box: view-box; transform-origin: 28px 60px; animation: sjBreathe 3.5s ease-in-out infinite; }
-@keyframes sjBreathe { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-0.6px); } }
+.sj-breathing-group { transform-box: view-box; transform-origin: 32px 60px; animation: sjBreathe 3.5s ease-in-out infinite; }
+@keyframes sjBreathe { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-0.7px); } }
 
-.sj-torso { transform-box: view-box; transform-origin: 28px 60px; transform: scaleX(calc(1 - 0.02 * var(--air))) scaleY(calc(1 + 0.04 * var(--air))); }
+.sj-torso { transform-box: view-box; transform-origin: 32px 60px; transform: scaleX(calc(1 - 0.025 * var(--air))) scaleY(calc(1 + 0.045 * var(--air))); }
 
-.sj-char-head { transform-box: view-box; transform-origin: 28px 25px; animation: sjNod 5.5s ease-in-out infinite; transform: translateY(calc(var(--air) * -1.2px)); }
-@keyframes sjNod { 0%,100% { transform: rotate(0deg); } 32% { transform: rotate(-1.5deg); } 58% { transform: rotate(1deg); } 82% { transform: rotate(-0.5deg); } }
+.sj-char-head { transform-box: view-box; transform-origin: 32px 26px; animation: sjNod 5.5s ease-in-out infinite; transform: translateY(calc(var(--air) * -1.4px)); }
+@keyframes sjNod { 0%,100% { transform: rotate(0deg); } 32% { transform: rotate(-1.6deg); } 58% { transform: rotate(1.1deg); } 82% { transform: rotate(-0.5deg); } }
 
-.sj-eye { fill: #1b2440; }
-.sj-eyes { transform-box: view-box; transform-origin: 28px 14px; animation: sjBlink 4.6s ease-in-out infinite; }
+/* Face expressions (normal vs joyful Step 15 cheer) */
+.sj-eye { fill: #141d38; }
+.sj-eye-glint { fill: #ffffff; opacity: 0.92; }
+.sj-mouth-calm { stroke: #24335c; stroke-width: 1.3; stroke-linecap: round; fill: none; opacity: 0.78; }
+.sj-eyes { transform-box: view-box; transform-origin: 32px 15.5px; animation: sjBlink 4.6s ease-in-out infinite; transition: opacity 0.25s ease-out; }
 @keyframes sjBlink { 0%, 92%, 100% { transform: scaleY(1); } 95% { transform: scaleY(0.08); } }
 
-.sj-char-feet { transform-box: fill-box; transform-origin: center bottom; transform: translateY(calc(var(--air) * -11px)) scaleX(calc(1 - 0.16 * var(--air))) scaleY(calc(1 - 0.45 * var(--air))); opacity: calc(1 - 0.4 * var(--air)); }
-.sj-char-legs { transform-box: fill-box; transform-origin: center top; transform: translateY(calc(var(--air) * -8px)) scaleY(calc(1 - 0.3 * var(--air))); }
-.sj-char-glow { position: absolute; top: -4px; left: 50%; transform: translateX(-50%); width: 72px; height: 98px; border-radius: 50%; background: radial-gradient(circle, rgba(130,180,255,0.46), transparent 70%); filter: blur(7px); z-index: -1; }
-.sj-shadow { position: absolute; transform: translate(-50%, -50%) scale(calc(1 - 0.55 * var(--air))); width: 50px; height: 13px; border-radius: 50%; z-index: 1; background: radial-gradient(ellipse, rgba(0,0,0,0.6), transparent 72%); --air: 0; opacity: calc(0.75 - 0.6 * var(--air)); }
+.sj-eyes-happy { opacity: 0; transition: opacity 0.28s ease-out; pointer-events: none; }
+.sj-eye-arc { stroke: #141d38; stroke-width: 1.75; stroke-linecap: round; fill: none; }
+.sj-mouth-cheer { fill: #141d38; stroke: #141d38; stroke-width: 0.8; stroke-linejoin: round; }
 
-.sj-arm--l { transform-box: view-box; transform-origin: 14px 30px; animation: sjArmL 3.5s ease-in-out infinite; }
-.sj-arm--r { transform-box: view-box; transform-origin: 42px 30px; animation: sjArmR 4.1s ease-in-out infinite; }
-@keyframes sjArmL { 0%,100% { transform: rotate(2deg); } 50% { transform: rotate(-1.5deg); } }
-@keyframes sjArmR { 0%,100% { transform: rotate(-2deg); } 50% { transform: rotate(1.5deg); } }
+.sj-char-feet { transform-box: fill-box; transform-origin: center bottom; transform: translateY(calc(var(--air) * -11px)) scaleX(calc(1 - 0.14 * var(--air))) scaleY(calc(1 - 0.42 * var(--air))); opacity: calc(1 - 0.35 * var(--air)); }
+.sj-char-legs { transform-box: fill-box; transform-origin: center top; transform: translateY(calc(var(--air) * -8px)) scaleY(calc(1 - 0.28 * var(--air))); }
 
-/* Triumphant Overhead Victory V-Pose Fallbacks */
-.sj-char--celebrate .sj-arm--l { transform-box: view-box; transform-origin: 14px 30px; animation: sjCelebrateArmL 2s ease-in-out infinite; }
-.sj-char--celebrate .sj-arm--r { transform-box: view-box; transform-origin: 42px 30px; animation: sjCelebrateArmR 2s ease-in-out infinite; }
-@keyframes sjCelebrateArmL { 0%, 100% { transform: rotate(-136deg); } 50% { transform: rotate(-144deg); } }
-@keyframes sjCelebrateArmR { 0%, 100% { transform: rotate(136deg); } 50% { transform: rotate(144deg); } }
-.sj-char--celebrate .sj-upper { transform-box: view-box; transform-origin: 28px 60px; animation: sjCelebrateBounce 2s ease-in-out infinite; }
-@keyframes sjCelebrateBounce { 0%,100% { transform: translateY(0) rotate(-0.5deg); } 50% { transform: translateY(-1.5px) rotate(0.5deg); } }
-.sj-char--celebrate .sj-eyes { animation: none; }
+.sj-char-glow {
+  position: absolute; top: -6px; left: 50%; transform: translateX(-50%);
+  width: 78px; height: 102px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(130,180,255,0.44), rgba(82,113,255,0.12) 55%, transparent 72%);
+  filter: blur(8px); z-index: -1;
+  transition: background 0.4s ease-out, transform 0.4s ease-out;
+}
+.sj-shadow {
+  position: absolute;
+  transform: translate(-50%, calc(-50% - 5px)) scale(calc(1 - 0.52 * var(--air)));
+  width: 54px; height: 14px; border-radius: 50%; z-index: 1;
+  background: radial-gradient(ellipse, rgba(2,6,18,0.72) 0%, rgba(2,6,18,0.34) 48%, transparent 75%);
+  --air: 0; opacity: calc(0.84 - 0.58 * var(--air));
+}
+
+/* Normal Climbing Arm Swing (pivoting cleanly at shoulder sockets 17,31 & 47,31) */
+.sj-arm--l {
+  transform-box: view-box;
+  transform-origin: 17px 31px;
+  animation: sjArmL 3.5s ease-in-out infinite;
+  transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.sj-arm--r {
+  transform-box: view-box;
+  transform-origin: 47px 31px;
+  animation: sjArmR 4.1s ease-in-out infinite;
+  transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+@keyframes sjArmL { 0%,100% { transform: rotate(3deg); } 50% { transform: rotate(-2deg); } }
+@keyframes sjArmR { 0%,100% { transform: rotate(-3deg); } 50% { transform: rotate(2deg); } }
+
+/* ── STEP 15 TRIUMPHANT HURRAH CELEBRATION ── */
+/* Left arm rotates CLOCKWISE (+deg) outward & high overhead; Right arm rotates COUNTER-CLOCKWISE (-deg) outward & high overhead */
+.sj-char--celebrate .sj-char-glow {
+  background: radial-gradient(circle, rgba(227,179,65,0.52), rgba(0,217,255,0.18) 52%, transparent 74%);
+  transform: translateX(-50%) scale(1.16);
+}
+.sj-char--celebrate .sj-char-inner {
+  animation: sjCelebrateHop 1.5s cubic-bezier(0.34, 1.4, 0.64, 1) infinite;
+}
+@keyframes sjCelebrateHop {
+  0%, 100% { transform: translateY(0) scale(1, 1); }
+  18% { transform: translateY(1.5px) scale(1.03, 0.96); }
+  46% { transform: translateY(-11px) scale(0.97, 1.04); }
+  74% { transform: translateY(0.8px) scale(1.02, 0.98); }
+}
+.sj-char--celebrate .sj-arm--l {
+  transform-box: view-box;
+  transform-origin: 17px 31px;
+  animation: sjCelebrateArmL 1.5s ease-in-out infinite;
+}
+.sj-char--celebrate .sj-arm--r {
+  transform-box: view-box;
+  transform-origin: 47px 31px;
+  animation: sjCelebrateArmR 1.5s ease-in-out infinite;
+}
+@keyframes sjCelebrateArmL {
+  0%, 100% { transform: rotate(138deg); }
+  46% { transform: rotate(154deg); }
+}
+@keyframes sjCelebrateArmR {
+  0%, 100% { transform: rotate(-138deg); }
+  46% { transform: rotate(-154deg); }
+}
+.sj-char--celebrate .sj-upper {
+  transform-box: view-box;
+  transform-origin: 32px 60px;
+  animation: sjCelebrateSway 1.5s ease-in-out infinite;
+}
+@keyframes sjCelebrateSway {
+  0%, 100% { transform: rotate(-1.2deg); }
+  50% { transform: rotate(1.2deg); }
+}
+.sj-char--celebrate .sj-char-head {
+  animation: sjCelebrateHead 1.5s ease-in-out infinite;
+}
+@keyframes sjCelebrateHead {
+  0%, 100% { transform: translateY(0) rotate(-1deg); }
+  46% { transform: translateY(-1.5px) rotate(1.5deg); }
+}
+.sj-char--celebrate .sj-eyes--normal { animation: none; opacity: 0; }
+.sj-char--celebrate .sj-eyes-happy { opacity: 1; }
+
+/* Golden Celebration Sparkle Burst above Step 15 */
+.sj-confetti {
+  position: absolute;
+  top: -18px;
+  left: 50%;
+  width: 90px;
+  height: 54px;
+  transform: translateX(-50%);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.35s ease-out;
+}
+.sj-char--celebrate .sj-confetti { opacity: 1; }
+.sj-spark {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  opacity: 0;
+}
+.sj-spark--1 { left: 10%; top: 44%; background: #E3B341; box-shadow: 0 0 8px #E3B341; }
+.sj-spark--2 { left: 26%; top: 14%; background: #00D9FF; box-shadow: 0 0 8px #00D9FF; }
+.sj-spark--3 { left: 48%; top: 4%;  background: #FFE599; box-shadow: 0 0 10px #FFE599; width: 7px; height: 7px; }
+.sj-spark--4 { left: 72%; top: 16%; background: #E3B341; box-shadow: 0 0 8px #E3B341; }
+.sj-spark--5 { left: 88%; top: 44%; background: #00D9FF; box-shadow: 0 0 8px #00D9FF; }
+.sj-spark--6 { left: 56%; top: 28%; background: #ffffff; box-shadow: 0 0 8px #ffffff; width: 5px; height: 5px; }
+
+.sj-char--celebrate .sj-spark { animation: sjSparkPop 1.5s ease-out infinite; }
+.sj-char--celebrate .sj-spark--2 { animation-delay: 0.14s; }
+.sj-char--celebrate .sj-spark--3 { animation-delay: 0.06s; }
+.sj-char--celebrate .sj-spark--4 { animation-delay: 0.22s; }
+.sj-char--celebrate .sj-spark--5 { animation-delay: 0.1s; }
+.sj-char--celebrate .sj-spark--6 { animation-delay: 0.28s; }
+
+@keyframes sjSparkPop {
+  0% { opacity: 0; transform: translateY(10px) scale(0.3); }
+  35% { opacity: 1; transform: translateY(-4px) scale(1.15); }
+  85% { opacity: 0.65; transform: translateY(-12px) scale(0.75); }
+  100% { opacity: 0; transform: translateY(-16px) scale(0.2); }
+}
 
 /* ── CONTINUOUS CHAPTER INFRASTRUCTURE BOX (THE PANEL) ── */
 .sj-panel {
@@ -209,8 +418,9 @@
 
 .sj-panel-impact {
   margin-top: 12px; padding: 10px 14px; border-radius: 10px;
-  background: color-mix(in srgb, var(--gold) 10%, transparent); border-left: 3px solid var(--gold);
-  font-size: 12.5px; font-weight: 700; font-style: italic; color: rgba(237,233,220,0.7); line-height: 1.6;
+  background: color-mix(in srgb, var(--gold) 10%, transparent);
+  border: 1px solid color-mix(in srgb, var(--gold) 30%, transparent);
+  font-size: 12.5px; font-weight: 700; font-style: italic; color: rgba(237,233,220,0.76); line-height: 1.6;
 }
 
 /* outro */
@@ -298,11 +508,13 @@
 @media (prefers-reduced-motion: reduce) {
   .sj-header, .sj-bounce, .sj-step--goal, .sj-goal-flag, .sj-panel-next-dot, .sj-panel-celebrate,
   .sj-upper, .sj-torso, .sj-char-head, .sj-arm--l, .sj-arm--r, .sj-eyes,
+  .sj-char--celebrate .sj-char-inner, .sj-char--celebrate .sj-char-head,
   .sj-char--celebrate .sj-arm--l, .sj-char--celebrate .sj-arm--r,
-  .sj-char--celebrate .sj-upper { animation: none !important; }
+  .sj-char--celebrate .sj-upper, .sj-char--celebrate .sj-spark { animation: none !important; }
   .sj-panel-track-fill { transition: none; }
-  .sj-char--celebrate .sj-arm--l { transform: rotate(-136deg); }
-  .sj-char--celebrate .sj-arm--r { transform: rotate(136deg); }
+  .sj-char--celebrate .sj-arm--l { transform: rotate(144deg); }
+  .sj-char--celebrate .sj-arm--r { transform: rotate(-144deg); }
+  .sj-char--celebrate .sj-confetti { opacity: 0; }
 }
 /* ═══════════════════════════════════════════════════════════════════════
    RESPONSIVE — Tablet (≤ 960px)

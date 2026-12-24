@@ -17,11 +17,11 @@ import {
 
 const footerLinks = {
   explore: [
+    { title: "Projects", path: "/work" },
     { title: "Services", path: "/services" },
-    { title: "Case Studies", path: "/case-studies" },
     { title: "About", path: "/about" },
     { title: "Skills", path: "/skills" },
-    { title: "Work", path: "/work" },
+    { title: "Journey", path: "/success-journey" },
     { title: "Work With Me", path: "/contact" },
   ],
   ecosystem: [

@@ -6,12 +6,12 @@
 import { Shield, SearchCheck, Globe, Blocks, Cpu, Terminal } from "lucide-react";
 
 export const NAV_LINKS = [
-  { label: "Projects",     href: "/work" },
-  { label: "Case Studies", href: "/case-studies" },
-  { label: "Skills",       href: "/skills" },
-  { label: "About",        href: "/about" },
-  { label: "DoItWithAI",   href: "https://doitwithai.tools" },
-  { label: "Contact",      href: "/contact" },
+  { label: "Projects",   href: "/work" },
+  { label: "Journey",    href: "/success-journey" },
+  { label: "Skills",     href: "/skills" },
+  { label: "About",      href: "/about" },
+  { label: "DoItWithAI", href: "https://doitwithai.tools" },
+  { label: "Contact",    href: "/contact" },
 ];
 
 export const ROLES = [

@@ -1,4 +1,4 @@
-// sitemap.js - FIXED VERSION
+// sitemap.js
 import { fetchURLs } from '../app/lib/sanity';
 
 const baseURL = 'https://sufianmustafa.com/';
@@ -12,6 +12,16 @@ const SCHEMA_TYPE_TO_URL_PREFIX = {
     'freeResources': 'free-ai-resource' 
 };
 
+const PROJECT_SLUGS = [
+    'doitwithai-tools',
+    'pc-voice-agent',
+    'personal-pc-control-system',
+    'bizoveya',
+    'voxfolio-3d',
+    'enterprise-87-site-audit',
+    'lionxe-framework',
+];
+
 export default async function sitemap() {
     try {
         // Fetch all posts from Sanity.io
@@ -22,7 +32,7 @@ export default async function sitemap() {
             const urlPrefix = SCHEMA_TYPE_TO_URL_PREFIX[post._type] || post._type;
             
             return {
-                url: `${baseURL}/${urlPrefix}/${post.slug}`,
+                url: `${baseURL}${urlPrefix}/${post.slug}`,
                 lastModified: new Date(post._updatedAt || Date.now()),
                 changeFrequency: 'weekly',
                 priority: 0.7,
@@ -38,68 +48,50 @@ export default async function sitemap() {
                 changeFrequency: 'daily',
                 priority: 1.0,
             },
-            // High-Ticket Services
+            // Flagship Projects Hub & Deep-Dive Pages
+            {
+                url: `${baseURL}work`,
+                lastModified: new Date(),
+                changeFrequency: 'weekly',
+                priority: 0.95,
+            },
+            ...PROJECT_SLUGS.map((slug) => ({
+                url: `${baseURL}work/${slug}`,
+                lastModified: new Date(),
+                changeFrequency: 'weekly',
+                priority: 0.9,
+            })),
+            // Services
             {
                 url: `${baseURL}services`,
                 lastModified: new Date(),
                 changeFrequency: 'weekly',
-                priority: 0.95,
+                priority: 0.9,
             },
             {
                 url: `${baseURL}services/lionxe-audit`,
                 lastModified: new Date(),
                 changeFrequency: 'weekly',
-                priority: 0.9,
+                priority: 0.85,
             },
             {
                 url: `${baseURL}services/ai-search-architecture`,
                 lastModified: new Date(),
                 changeFrequency: 'weekly',
-                priority: 0.9,
+                priority: 0.85,
             },
             {
                 url: `${baseURL}services/fractional-growth-architect`,
                 lastModified: new Date(),
                 changeFrequency: 'weekly',
-                priority: 0.9,
+                priority: 0.85,
             },
-            // Case Studies & Proof of Execution
-            {
-                url: `${baseURL}case-studies`,
-                lastModified: new Date(),
-                changeFrequency: 'weekly',
-                priority: 0.95,
-            },
-            {
-                url: `${baseURL}case-studies/doitwithai`,
-                lastModified: new Date(),
-                changeFrequency: 'weekly',
-                priority: 0.9,
-            },
-            {
-                url: `${baseURL}case-studies/enterprise-87-site-audit`,
-                lastModified: new Date(),
-                changeFrequency: 'weekly',
-                priority: 0.9,
-            },
-            {
-                url: `${baseURL}case-studies/lionxe-framework`,
-                lastModified: new Date(),
-                changeFrequency: 'weekly',
-                priority: 0.9,
-            },
-            // Core Identity & Strategy
+            // Core Identity & Story
             {
                 url: `${baseURL}about`,
                 lastModified: new Date(),
                 changeFrequency: 'monthly',
-                priority: 0.8,
-            },
-            {
-                url: `${baseURL}work`,
-                lastModified: new Date(),
-                changeFrequency: 'weekly',
-                priority: 0.8,
+                priority: 0.85,
             },
             {
                 url: `${baseURL}skills`,
@@ -108,16 +100,10 @@ export default async function sitemap() {
                 priority: 0.8,
             },
             {
-                url: `${baseURL}gulf-vision`,
-                lastModified: new Date(),
-                changeFrequency: 'monthly',
-                priority: 0.8,
-            },
-            {
                 url: `${baseURL}success-journey`,
                 lastModified: new Date(),
                 changeFrequency: 'monthly',
-                priority: 0.7,
+                priority: 0.75,
             },
             {
                 url: `${baseURL}contact`,
@@ -135,7 +121,7 @@ export default async function sitemap() {
                 url: `${baseURL}timeline`,
                 lastModified: new Date(),
                 changeFrequency: 'monthly',
-                priority: 0.5,
+                priority: 0.6,
             },
             {
                 url: `${baseURL}insights`,

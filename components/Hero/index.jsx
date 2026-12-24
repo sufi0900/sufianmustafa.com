@@ -346,8 +346,8 @@ Primary craft: AI SEO and full-stack content software — founder of <strong cla
             <a href="/work" className="hero-cta hero-cta--services group">
               <span className="hero-cta-bg" /><span className="hero-cta-icon"><Shield size={16} aria-hidden /></span>Explore Projects<ArrowUpRight size={15} className="hero-cta-arrow" aria-hidden />
             </a>
-            <a href="/case-studies" className="hero-cta hero-cta--about group">
-              <span className="hero-cta-bg" /><span className="hero-cta-icon"><Users size={16} aria-hidden /></span>Case Studies<ChevronRight size={15} className="hero-cta-arrow-r" aria-hidden />
+            <a href="/about" className="hero-cta hero-cta--about group">
+              <span className="hero-cta-bg" /><span className="hero-cta-icon"><Users size={16} aria-hidden /></span>About My Story<ChevronRight size={15} className="hero-cta-arrow-r" aria-hidden />
             </a>
             <a href="https://doitwithai.tools" target="_blank" rel="noopener noreferrer" className="hero-cta hero-cta--doit group">
               <span className="hero-cta-bg" /><span className="hero-cta-icon"><Globe size={16} aria-hidden /></span>DoItWithAI.tools<ArrowUpRight size={15} className="hero-cta-arrow" aria-hidden />

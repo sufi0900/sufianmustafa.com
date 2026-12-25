@@ -12,6 +12,8 @@ import {
 import { PROJECTS, getProjectBySlug } from "../projectsData";
 import DoItWithAIDeepDive from "../doitwithai-tools/DoItWithAIDeepDive";
 import { DOITWITHAI_FAQS, R2_ASSETS } from "../doitwithai-tools/doitwithaiData";
+import LionxeDeepDive from "../lionxe-framework/LionxeDeepDive";
+import { LIONXE_FAQS, LIONXE_ASSETS } from "../lionxe-framework/lionxeData";
 import "../projects.css";
 
 function getBaseUrl() {
@@ -31,32 +33,49 @@ export function generateMetadata({ params }) {
   const baseUrl = getBaseUrl();
   const canonicalUrl = `${baseUrl}/projects/${project.slug}`;
   const isDoItWithAI = project.slug === "doitwithai-tools";
+  const isLionxe = project.slug === "lionxe-framework";
+
+  const title = isDoItWithAI
+    ? "DoItWithAI.tools & AI Content Studio — 2.5-Year Solo SaaS & AI SEO Case Study | Sufian Mustafa"
+    : isLionxe
+    ? "LIONXE™ Quality Framework — 4-Gate, 400-Point Digital Audit Blueprint | Sufian Mustafa"
+    : `${project.title} — Deep Dive | Sufian Mustafa`;
+
+  const description = isDoItWithAI
+    ? "Inside the 2.5-year solo engineering and AI SEO build log of DoItWithAI.tools, tracing its evolution from hand-coded topical authority hub to 109 free browser SEO tools and a commercial multi-tenant Content Writer Studio."
+    : isLionxe
+    ? "Inside LIONXE™, a proprietary 4-gate, 16-criterion (400-point) digital quality and audit framework built by Sufian Mustafa with sequential cascade failure logic, epistemic scoring rules, and real-world enterprise validation."
+    : project.summary;
+
+  const ogImage = isDoItWithAI
+    ? R2_ASSETS.homepageHero
+    : isLionxe
+    ? LIONXE_ASSETS.platformHero
+    : null;
 
   return {
-    title: isDoItWithAI
-      ? "DoItWithAI.tools & AI Content Studio — 2.5-Year Solo SaaS & AI SEO Case Study | Sufian Mustafa"
-      : `${project.title} — Deep Dive | Sufian Mustafa`,
-    description: isDoItWithAI
-      ? "Inside the 2.5-year solo engineering and AI SEO build log of DoItWithAI.tools, tracing its evolution from hand-coded topical authority hub to 109 free browser SEO tools and a commercial multi-tenant Content Writer Studio."
-      : project.summary,
+    title,
+    description,
     alternates: { canonical: canonicalUrl },
     openGraph: {
       title: isDoItWithAI
         ? "DoItWithAI.tools & AI Content Studio — Flagship Build Log | Sufian Mustafa"
+        : isLionxe
+        ? "LIONXE™ Quality Framework — 4-Gate, 400-Point Audit Blueprint | Sufian Mustafa"
         : `${project.title} — Deep Dive | Sufian Mustafa`,
       description: project.tagline,
       url: canonicalUrl,
       siteName: "Sufian Mustafa",
       locale: "en_US",
       type: "article",
-      ...(isDoItWithAI
+      ...(ogImage
         ? {
             images: [
               {
-                url: R2_ASSETS.homepageHero.src,
-                width: R2_ASSETS.homepageHero.width,
-                height: R2_ASSETS.homepageHero.height,
-                alt: R2_ASSETS.homepageHero.alt,
+                url: ogImage.src,
+                width: ogImage.width,
+                height: ogImage.height,
+                alt: ogImage.alt,
               },
             ],
           }
@@ -67,7 +86,7 @@ export function generateMetadata({ params }) {
       title: `${project.title} — Deep Dive | Sufian Mustafa`,
       description: project.tagline,
       creator: "@SufianWebDev",
-      ...(isDoItWithAI ? { images: [R2_ASSETS.homepageHero.src] } : {}),
+      ...(ogImage ? { images: [ogImage.src] } : {}),
     },
   };
 }
@@ -84,6 +103,7 @@ export default function ProjectDeepDivePage({ params }) {
 
   const isExternal = project.liveUrl?.startsWith("http");
   const isDoItWithAI = project.slug === "doitwithai-tools";
+  const isLionxe = project.slug === "lionxe-framework";
 
   const breadcrumbSchema = {
     "@context": "https://schema.org",
@@ -166,6 +186,73 @@ export default function ProjectDeepDivePage({ params }) {
           strategy="afterInteractive"
         />
         <DoItWithAIDeepDive
+          project={project}
+          prevProject={prevProject}
+          nextProject={nextProject}
+        />
+      </>
+    );
+  }
+
+  if (isLionxe) {
+    const lionxeArticleSchema = {
+      "@context": "https://schema.org",
+      "@type": "TechArticle",
+      headline: "LIONXE™ Quality Framework — 4-Gate, 16-Criterion (400-Point) Digital Audit Blueprint",
+      description: project.summary,
+      url: `${baseUrl}/projects/${project.slug}`,
+      image: LIONXE_ASSETS.platformHero.src,
+      datePublished: "2025-09-01",
+      dateModified: "2026-12-26",
+      author: {
+        "@type": "Person",
+        "@id": `${baseUrl}/#person`,
+        name: "Sufian Mustafa",
+        jobTitle: "Founder & AI SEO Builder",
+        url: baseUrl,
+      },
+      about: {
+        "@type": "CreativeWork",
+        name: "LIONXE™ Quality Framework",
+        url: "https://lionxe.com",
+        genre: "Digital Quality & Audit Methodology",
+      },
+    };
+
+    const lionxeFaqSchema = {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      mainEntity: LIONXE_FAQS.map((item) => ({
+        "@type": "Question",
+        name: item.q,
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: item.a,
+        },
+      })),
+    };
+
+    return (
+      <>
+        <Script
+          id="schema-project-lionxe-article"
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(lionxeArticleSchema) }}
+          strategy="afterInteractive"
+        />
+        <Script
+          id="schema-project-lionxe-faq"
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(lionxeFaqSchema) }}
+          strategy="afterInteractive"
+        />
+        <Script
+          id="schema-breadcrumb-lionxe"
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+          strategy="afterInteractive"
+        />
+        <LionxeDeepDive
           project={project}
           prevProject={prevProject}
           nextProject={nextProject}

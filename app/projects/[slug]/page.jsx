@@ -18,6 +18,8 @@ import EnterpriseAuditDeepDive from "../enterprise-87-site-audit/EnterpriseAudit
 import { AUDIT_FAQS, AUDIT_ASSETS } from "../enterprise-87-site-audit/enterpriseAuditData";
 import VoxfolioDeepDive from "../voxfolio-3d/VoxfolioDeepDive";
 import { VOXFOLIO_FAQS, VOXFOLIO_ASSETS } from "../voxfolio-3d/voxfolioData";
+import BizoveyaDeepDive from "../bizoveya/BizoveyaDeepDive";
+import { BIZOVEYA_FAQS, BIZOVEYA_ASSETS } from "../bizoveya/bizoveyaData";
 import "../projects.css";
 
 function getBaseUrl() {
@@ -40,6 +42,7 @@ export function generateMetadata({ params }) {
   const isLionxe = project.slug === "lionxe-framework";
   const isEnterpriseAudit = project.slug === "enterprise-87-site-audit";
   const isVoxfolio = project.slug === "voxfolio-3d";
+  const isBizoveya = project.slug === "bizoveya";
 
   const title = isDoItWithAI
     ? "DoItWithAI.tools & AI Content Studio — 2.5-Year Solo SaaS & AI SEO Case Study | Sufian Mustafa"
@@ -49,6 +52,8 @@ export function generateMetadata({ params }) {
     ? "87-Site Enterprise SEO Audit (226,200+ URLs) — 190-Page Forensic Case Study | Sufian Mustafa"
     : isVoxfolio
     ? "Voxfolio 3D — Voice-Directed 3D Portfolio Builder Architecture | Sufian Mustafa"
+    : isBizoveya
+    ? "Bizoveya — Dual-App AI Governance Platform & MCP Server Architecture | Sufian Mustafa"
     : `${project.title} — Deep Dive | Sufian Mustafa`;
 
   const description = isDoItWithAI
@@ -59,6 +64,8 @@ export function generateMetadata({ params }) {
     ? "Inside a 190-page, 16-chapter forensic SEO and operations audit of an 87-domain, 226,200+ URL US home services network—exposing crawl bloat, 261 fragmented social accounts, and a 6-phase clean-slate consolidation roadmap."
     : isVoxfolio
     ? "Inside Voxfolio 3D: a 193-file Next.js 15, React Three Fiber, AssemblyAI, and Supabase voice-directed 3D portfolio builder with a unified Zod command bus, 35 voice tools, 4-provider AI gateway, and immutable snapshots."
+    : isBizoveya
+    ? "Inside Bizoveya (v1.26.0): a 573-file dual-app Next.js 15 pnpm monorepo uniting a business site builder, 3-role governed AI campaign workforce, spending policy gates, 77 Supabase RLS migrations, and a stateless OAuth 2.1 MCP server."
     : project.summary;
 
   const ogImage = isDoItWithAI
@@ -69,6 +76,8 @@ export function generateMetadata({ params }) {
     ? AUDIT_ASSETS.heroArchitecture
     : isVoxfolio
     ? VOXFOLIO_ASSETS.heroStudio
+    : isBizoveya
+    ? BIZOVEYA_ASSETS.heroPlatform
     : null;
 
   return {
@@ -84,6 +93,8 @@ export function generateMetadata({ params }) {
         ? "87-Site Enterprise SEO Audit (226,200+ URLs) — Forensic Case Study | Sufian Mustafa"
         : isVoxfolio
         ? "Voxfolio 3D — Voice-Directed 3D Portfolio Builder | Sufian Mustafa"
+        : isBizoveya
+        ? "Bizoveya — Dual-App AI Governance Platform & MCP Server | Sufian Mustafa"
         : `${project.title} — Deep Dive | Sufian Mustafa`,
       description: project.tagline,
       url: canonicalUrl,
@@ -128,6 +139,7 @@ export default function ProjectDeepDivePage({ params }) {
   const isLionxe = project.slug === "lionxe-framework";
   const isEnterpriseAudit = project.slug === "enterprise-87-site-audit";
   const isVoxfolio = project.slug === "voxfolio-3d";
+  const isBizoveya = project.slug === "bizoveya";
 
   const breadcrumbSchema = {
     "@context": "https://schema.org",
@@ -413,6 +425,75 @@ export default function ProjectDeepDivePage({ params }) {
           strategy="afterInteractive"
         />
         <VoxfolioDeepDive
+          project={project}
+          prevProject={prevProject}
+          nextProject={nextProject}
+        />
+      </>
+    );
+  }
+
+  if (isBizoveya) {
+    const bizoveyaArticleSchema = {
+      "@context": "https://schema.org",
+      "@type": "TechArticle",
+      headline:
+        "Bizoveya: Dual-App AI Governance Platform, 3-Role Campaign Workforce & Stateless JSON-RPC 2.0 MCP Server",
+      description: project.summary,
+      url: `${baseUrl}/projects/${project.slug}`,
+      image: BIZOVEYA_ASSETS.heroPlatform.src,
+      datePublished: "2025-12-01",
+      dateModified: "2026-12-26",
+      author: {
+        "@type": "Person",
+        "@id": `${baseUrl}/#person`,
+        name: "Sufian Mustafa",
+        jobTitle: "Founder & AI SEO Builder",
+        url: baseUrl,
+      },
+      about: {
+        "@type": "SoftwareApplication",
+        name: "Bizoveya",
+        applicationCategory: "BusinessApplication",
+        operatingSystem: "Web",
+        url: "https://github.com/sufi0900/bizoveya",
+      },
+    };
+
+    const bizoveyaFaqSchema = {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      mainEntity: BIZOVEYA_FAQS.map((item) => ({
+        "@type": "Question",
+        name: item.q,
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: item.a,
+        },
+      })),
+    };
+
+    return (
+      <>
+        <Script
+          id="schema-project-bizoveya-article"
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(bizoveyaArticleSchema) }}
+          strategy="afterInteractive"
+        />
+        <Script
+          id="schema-project-bizoveya-faq"
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(bizoveyaFaqSchema) }}
+          strategy="afterInteractive"
+        />
+        <Script
+          id="schema-breadcrumb-bizoveya"
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+          strategy="afterInteractive"
+        />
+        <BizoveyaDeepDive
           project={project}
           prevProject={prevProject}
           nextProject={nextProject}

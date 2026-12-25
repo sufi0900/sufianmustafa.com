@@ -204,14 +204,14 @@ export default function LionxeAuditPage() {
             <p className="text-sm text-slate-300 mt-2 max-w-xl">
               Review the{" "}
               <Link
-                href="/work/enterprise-87-site-audit"
+                href="/projects/enterprise-87-site-audit"
                 className="text-amber-300 hover:underline font-semibold"
               >
                 87-Site Enterprise SEO Audit
               </Link>{" "}
               and{" "}
               <Link
-                href="/work/lionxe-framework"
+                href="/projects/lionxe-framework"
                 className="text-amber-300 hover:underline font-semibold"
               >
                 LIONXE™ Quality Framework

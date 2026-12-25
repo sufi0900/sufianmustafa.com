@@ -195,7 +195,7 @@ export default function AiSearchArchitecturePage() {
             <p className="text-sm text-slate-300 mt-2 max-w-xl">
               Inspect the architecture behind{" "}
               <Link
-                href="/work/doitwithai-tools"
+                href="/projects/doitwithai-tools"
                 className="text-amber-300 hover:underline font-semibold"
               >
                 DoItWithAI.tools &amp; AI Content Studio

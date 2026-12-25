@@ -191,21 +191,21 @@ export default function CustomAiSystemsPage() {
             <p className="text-sm text-slate-300 mt-2 max-w-xl">
               Explore{" "}
               <Link
-                href="/work/pc-voice-agent"
+                href="/projects/pc-voice-agent"
                 className="text-amber-300 hover:underline font-semibold"
               >
                 PC Voice Agent (v5.13.0)
               </Link>
               ,{" "}
               <Link
-                href="/work/bizoveya"
+                href="/projects/bizoveya"
                 className="text-amber-300 hover:underline font-semibold"
               >
                 Bizoveya &amp; MCP
               </Link>
               , and{" "}
               <Link
-                href="/work/personal-pc-control-system"
+                href="/projects/personal-pc-control-system"
                 className="text-amber-300 hover:underline font-semibold"
               >
                 Personal PC Control System

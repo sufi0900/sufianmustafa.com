@@ -95,7 +95,7 @@ const SERVICES = [
     tagline: "Find the real structural bottlenecks behind stalled rankings before paying for a redesign.",
     href: "/services/lionxe-audit",
     proofLabel: "Backed by the 87-Site Enterprise Audit",
-    proofHref: "/work/enterprise-87-site-audit",
+    proofHref: "/projects/enterprise-87-site-audit",
     deliverables: [
       "Full crawl, indexation, and canonical health review across your live site",
       "Keyword cannibalization and thin/duplicate URL footprint mapping",
@@ -117,7 +117,7 @@ const SERVICES = [
     tagline: "Move from audit notes to shipped production code built for both Google and AI answer engines.",
     href: "/services/ai-search-architecture",
     proofLabel: "Proven on DoItWithAI.tools (100+ Tools & Studio)",
-    proofHref: "/work/doitwithai-tools",
+    proofHref: "/projects/doitwithai-tools",
     deliverables: [
       "Next.js App Router SSR/ISR rendering and clean dynamic metadata pipelines",
       "7+ JSON-LD Schema.org entity graphs wired directly into production templates",
@@ -139,7 +139,7 @@ const SERVICES = [
     tagline: "Reliable AI tools and integrations engineered around real workflows—not fragile chat wrappers.",
     href: "/services/custom-ai-systems",
     proofLabel: "Proven via PC Voice Agent, Bizoveya & PC Control",
-    proofHref: "/work/pc-voice-agent",
+    proofHref: "/projects/pc-voice-agent",
     deliverables: [
       "Custom domain-aware AI chatbots with structured guardrails (Vercel AI SDK / Supabase)",
       "Model Context Protocol (MCP) servers connecting LLMs to your internal tools and data",
@@ -297,7 +297,7 @@ export default function ServicesPage() {
               <ArrowUpRight size={16} />
             </Link>
             <Link
-              href="/work"
+              href="/projects"
               className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-transparent hover:bg-white/[0.05] border border-white/[0.1] text-slate-300 hover:text-white font-semibold text-sm transition-colors duration-200"
             >
               Inspect Live Projects
@@ -415,7 +415,7 @@ export default function ServicesPage() {
               </h2>
             </div>
             <Link
-              href="/work"
+              href="/projects"
               className="inline-flex items-center gap-1.5 text-sm font-bold text-amber-300 hover:text-amber-200 transition-colors"
             >
               Explore all 7 flagship projects
@@ -425,7 +425,7 @@ export default function ServicesPage() {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             <Link
-              href="/work/doitwithai-tools"
+              href="/projects/doitwithai-tools"
               className="rounded-xl border border-white/[0.08] bg-white/[0.02] p-5 hover:border-amber-400/35 transition-colors duration-200"
             >
               <div className="text-2xl font-black text-amber-300">100+ Tools</div>
@@ -435,7 +435,7 @@ export default function ServicesPage() {
               </p>
             </Link>
             <Link
-              href="/work/enterprise-87-site-audit"
+              href="/projects/enterprise-87-site-audit"
               className="rounded-xl border border-white/[0.08] bg-white/[0.02] p-5 hover:border-amber-400/35 transition-colors duration-200"
             >
               <div className="text-2xl font-black text-amber-300">87 Sites</div>
@@ -445,7 +445,7 @@ export default function ServicesPage() {
               </p>
             </Link>
             <Link
-              href="/work/pc-voice-agent"
+              href="/projects/pc-voice-agent"
               className="rounded-xl border border-white/[0.08] bg-white/[0.02] p-5 hover:border-amber-400/35 transition-colors duration-200"
             >
               <div className="text-2xl font-black text-amber-300">v5.13.0</div>
@@ -455,7 +455,7 @@ export default function ServicesPage() {
               </p>
             </Link>
             <Link
-              href="/work/lionxe-framework"
+              href="/projects/lionxe-framework"
               className="rounded-xl border border-white/[0.08] bg-white/[0.02] p-5 hover:border-amber-400/35 transition-colors duration-200"
             >
               <div className="text-2xl font-black text-amber-300">4 Gates</div>

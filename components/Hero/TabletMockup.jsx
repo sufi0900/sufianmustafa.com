@@ -631,7 +631,12 @@ const TabletMockup = React.forwardRef(function TabletMockup({ accent, onAccentCh
 
   /* ─── ANALYTICS ─── */
   const renderAnalytics = () => {
-    const data = ANALYTICS_DATA[analyticsTab];
+    const data = ANALYTICS_DATA[analyticsTab] || ANALYTICS_DATA.doitwithai;
+    const dateStr = new Date().toLocaleDateString("en-US", {
+      month: "short",
+      day: "numeric",
+      year: "numeric",
+    });
     return (
       <div className="phone-view-inner">
         <div className="phone-header" style={{ "--hdr-color": GOLD }}>

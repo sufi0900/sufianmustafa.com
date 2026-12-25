@@ -10,6 +10,8 @@ import {
   Wrench,
 } from "lucide-react";
 import { PROJECTS, getProjectBySlug } from "../projectsData";
+import DoItWithAIDeepDive from "../doitwithai-tools/DoItWithAIDeepDive";
+import { DOITWITHAI_FAQS, R2_ASSETS } from "../doitwithai-tools/doitwithaiData";
 import "../projects.css";
 
 function getBaseUrl() {
@@ -28,24 +30,44 @@ export function generateMetadata({ params }) {
 
   const baseUrl = getBaseUrl();
   const canonicalUrl = `${baseUrl}/projects/${project.slug}`;
+  const isDoItWithAI = project.slug === "doitwithai-tools";
 
   return {
-    title: `${project.title} — Deep Dive | Sufian Mustafa`,
-    description: project.summary,
+    title: isDoItWithAI
+      ? "DoItWithAI.tools & AI Content Studio — 2.5-Year Solo SaaS & AI SEO Deep Dive | Sufian Mustafa"
+      : `${project.title} — Deep Dive | Sufian Mustafa`,
+    description: isDoItWithAI
+      ? "Complete 12-chapter solo build log of DoItWithAI.tools: from July 2024 hand-coding and topical authority SEO to 109 free tools, 960+ prompts, RAG-powered AI Content Writer Studio, and Zero-Trust SaaS architecture."
+      : project.summary,
     alternates: { canonical: canonicalUrl },
     openGraph: {
-      title: `${project.title} — Deep Dive | Sufian Mustafa`,
+      title: isDoItWithAI
+        ? "DoItWithAI.tools & AI Content Studio — Flagship Build Log | Sufian Mustafa"
+        : `${project.title} — Deep Dive | Sufian Mustafa`,
       description: project.tagline,
       url: canonicalUrl,
       siteName: "Sufian Mustafa",
       locale: "en_US",
       type: "article",
+      ...(isDoItWithAI
+        ? {
+            images: [
+              {
+                url: R2_ASSETS.homepageHero.src,
+                width: R2_ASSETS.homepageHero.width,
+                height: R2_ASSETS.homepageHero.height,
+                alt: R2_ASSETS.homepageHero.alt,
+              },
+            ],
+          }
+        : {}),
     },
     twitter: {
       card: "summary_large_image",
       title: `${project.title} — Deep Dive | Sufian Mustafa`,
       description: project.tagline,
       creator: "@SufianWebDev",
+      ...(isDoItWithAI ? { images: [R2_ASSETS.homepageHero.src] } : {}),
     },
   };
 }
@@ -61,6 +83,96 @@ export default function ProjectDeepDivePage({ params }) {
     currentIndex < PROJECTS.length - 1 ? PROJECTS[currentIndex + 1] : null;
 
   const isExternal = project.liveUrl?.startsWith("http");
+  const isDoItWithAI = project.slug === "doitwithai-tools";
+
+  const breadcrumbSchema = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: baseUrl },
+      { "@type": "ListItem", position: 2, name: "Projects", item: `${baseUrl}/projects` },
+      {
+        "@type": "ListItem",
+        position: 3,
+        name: project.title,
+        item: `${baseUrl}/projects/${project.slug}`,
+      },
+    ],
+  };
+
+  if (isDoItWithAI) {
+    const techArticleSchema = {
+      "@context": "https://schema.org",
+      "@type": "TechArticle",
+      headline: "DoItWithAI.tools & AI Content Studio — 2.5-Year Solo AI SEO & SaaS Build Log",
+      description: project.summary,
+      url: `${baseUrl}/projects/${project.slug}`,
+      image: R2_ASSETS.homepageHero.src,
+      datePublished: "2024-07-03",
+      dateModified: "2026-12-26",
+      author: {
+        "@type": "Person",
+        "@id": `${baseUrl}/#person`,
+        name: "Sufian Mustafa",
+        jobTitle: "Founder & AI SEO Builder",
+        url: baseUrl,
+      },
+      about: {
+        "@type": "SoftwareApplication",
+        name: "DoItWithAI.tools",
+        applicationCategory: "BusinessApplication",
+        operatingSystem: "Web",
+        url: "https://doitwithai.tools",
+        offers: {
+          "@type": "AggregateOffer",
+          lowPrice: "0",
+          highPrice: "49",
+          priceCurrency: "USD",
+        },
+      },
+    };
+
+    const faqSchema = {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      mainEntity: DOITWITHAI_FAQS.map((item) => ({
+        "@type": "Question",
+        name: item.q,
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: item.a,
+        },
+      })),
+    };
+
+    return (
+      <>
+        <Script
+          id="schema-project-doitwithai-article"
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(techArticleSchema) }}
+          strategy="afterInteractive"
+        />
+        <Script
+          id="schema-project-doitwithai-faq"
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+          strategy="afterInteractive"
+        />
+        <Script
+          id="schema-breadcrumb-doitwithai"
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+          strategy="afterInteractive"
+        />
+        <DoItWithAIDeepDive
+          project={project}
+          prevProject={prevProject}
+          nextProject={nextProject}
+        />
+      </>
+    );
+  }
 
   const projectSchema = {
     "@context": "https://schema.org",
@@ -76,21 +188,6 @@ export default function ProjectDeepDivePage({ params }) {
       jobTitle: "Founder & AI SEO Builder",
       url: baseUrl,
     },
-  };
-
-  const breadcrumbSchema = {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    itemListElement: [
-      { "@type": "ListItem", position: 1, name: "Home", item: baseUrl },
-      { "@type": "ListItem", position: 2, name: "Projects", item: `${baseUrl}/projects` },
-      {
-        "@type": "ListItem",
-        position: 3,
-        name: project.title,
-        item: `${baseUrl}/projects/${project.slug}`,
-      },
-    ],
   };
 
   return (

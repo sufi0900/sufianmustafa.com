@@ -16,9 +16,9 @@ export const PROJECTS = [
     status: "Live · Commercial",
     featured: true,
     title: "DoItWithAI.tools & AI Content Studio",
-    tagline: "Full-stack AI SEO SaaS, 100+ free tools, 950+ prompts & commercial Writer Studio.",
+    tagline: "Full-stack AI SEO SaaS, 109 free tools, 960+ prompts & commercial Writer Studio.",
     summary:
-      "Solo-built from an 18-month AI SEO hub into a full commercial SaaS platform with a production Writer & SEO Studio backend, credit metering, and live billing — evolving toward ContentGrit.",
+      "Solo-built from a July 2024 AI SEO hub into a full commercial SaaS platform with a production Writer & SEO Studio backend, RAG internal linking, atomic quota metering, and live Creem billing — preparing the upcoming Content Authority & Proof OS evolution.",
     color: "#E3B341",
     liveUrl: "https://doitwithai.tools",
     liveLabel: "Visit DoItWithAI.tools",
@@ -43,8 +43,8 @@ export const PROJECTS = [
       },
     ],
     metrics: [
-      { label: "Free SEO tools", value: "100+" },
-      { label: "Curated prompts", value: "950+" },
+      { label: "Free SEO tools", value: "109" },
+      { label: "Curated prompts", value: "960+" },
       { label: "Commercial engine", value: "Live SaaS" },
     ],
     what:
@@ -60,7 +60,7 @@ export const PROJECTS = [
     hurdles: [
       "Transitioning a pure content/SEO site into a multi-tenant commercial SaaS without breaking existing organic rankings or Core Web Vitals.",
       "Designing reliable AI credit metering, rate limiting, and webhook-verified billing across edge workers and Supabase.",
-      "Handling every layer solo — engineering, SEO, UX, pricing architecture, and distribution — while preparing the future brand evolution into ContentGrit.",
+      "Handling every layer solo — engineering, SEO, UX, pricing architecture, and distribution — while laying the groundwork for the upcoming Content Authority & Proof OS evolution.",
     ],
     stack: ["Next.js", "TypeScript", "Cloudflare Workers", "Supabase", "Sanity CMS", "Creem Billing", "Tailwind CSS", "JSON-LD"],
     proves:

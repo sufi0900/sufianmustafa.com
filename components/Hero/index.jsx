@@ -230,12 +230,12 @@ export default function Hero() {
 
           {/* H1 */}
           <h1 className="hero-fade-in max-w-2xl text-balance font-black tracking-[-0.04em] text-slate-950 dark:text-white" style={{ fontSize: "clamp(2.3rem, 4.6vw, 3.7rem)", lineHeight: 1.05, animationDelay: "70ms" }}>
-            Sufian Mustafa learns deeply and{" "}
+            Sufian Mustafa builds{" "}
             <span className="relative inline-block">
-              <span className="relative z-10 bg-clip-text text-transparent" style={{ backgroundImage: `linear-gradient(120deg, color-mix(in srgb, var(--accent) 80%, #F2CC6B) 0%, var(--accent) 50%, color-mix(in srgb, var(--accent) 70%, #C9952C) 100%)` }}>builds real systems</span>
+              <span className="relative z-10 bg-clip-text text-transparent" style={{ backgroundImage: `linear-gradient(120deg, color-mix(in srgb, var(--accent) 80%, #F2CC6B) 0%, var(--accent) 50%, color-mix(in srgb, var(--accent) 70%, #C9952C) 100%)` }}>AI SEO software</span>
               <span aria-hidden className="absolute -bottom-1 left-0 h-[6px] w-full rounded-full blur-sm" style={{ background: `color-mix(in srgb, var(--accent) 40%, transparent)` }} />
             </span>{" "}
-            with AI.
+            &amp; real systems with AI.
           </h1>
 
           {/* Title with pencil-underline effect */}
@@ -249,8 +249,7 @@ export default function Hero() {
 
           {/* Description */}
           <p className="hero-fade-in mt-3 max-w-xl text-[1.05rem] leading-[1.7] text-slate-600 dark:text-slate-300" style={{ animationDelay: "150ms" }}>
-Primary craft: AI SEO and full-stack content software — founder of <strong className="font-bold" style={{ color: "var(--accent)" }}>DoItWithAI.tools</strong>. Beyond search, I use AI and first-principles thinking to explore new domains from scratch, shipping autonomous agents, research frameworks, and whatever I&apos;m learning to build next.
-
+            Founder of <strong className="font-bold" style={{ color: "var(--accent)" }}>DoItWithAI.tools</strong>, building AI SEO software and full-stack content systems. Beyond search, I use first-principles engineering to build autonomous AI agents, research frameworks, and practical software from scratch.
           </p>
 
           {/* ROLE SWITCHER */}

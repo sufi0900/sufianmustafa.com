@@ -14,6 +14,8 @@ import DoItWithAIDeepDive from "../doitwithai-tools/DoItWithAIDeepDive";
 import { DOITWITHAI_FAQS, R2_ASSETS } from "../doitwithai-tools/doitwithaiData";
 import LionxeDeepDive from "../lionxe-framework/LionxeDeepDive";
 import { LIONXE_FAQS, LIONXE_ASSETS } from "../lionxe-framework/lionxeData";
+import EnterpriseAuditDeepDive from "../enterprise-87-site-audit/EnterpriseAuditDeepDive";
+import { AUDIT_FAQS, AUDIT_ASSETS } from "../enterprise-87-site-audit/enterpriseAuditData";
 import "../projects.css";
 
 function getBaseUrl() {
@@ -34,23 +36,30 @@ export function generateMetadata({ params }) {
   const canonicalUrl = `${baseUrl}/projects/${project.slug}`;
   const isDoItWithAI = project.slug === "doitwithai-tools";
   const isLionxe = project.slug === "lionxe-framework";
+  const isEnterpriseAudit = project.slug === "enterprise-87-site-audit";
 
   const title = isDoItWithAI
     ? "DoItWithAI.tools & AI Content Studio — 2.5-Year Solo SaaS & AI SEO Case Study | Sufian Mustafa"
     : isLionxe
     ? "LIONXE™ Quality Framework — 4-Gate, 400-Point Digital Audit Blueprint | Sufian Mustafa"
+    : isEnterpriseAudit
+    ? "87-Site Enterprise SEO Audit (226,200+ URLs) — 190-Page Forensic Case Study | Sufian Mustafa"
     : `${project.title} — Deep Dive | Sufian Mustafa`;
 
   const description = isDoItWithAI
     ? "Inside the 2.5-year solo engineering and AI SEO build log of DoItWithAI.tools, tracing its evolution from hand-coded topical authority hub to 109 free browser SEO tools and a commercial multi-tenant Content Writer Studio."
     : isLionxe
     ? "Inside LIONXE™, a proprietary 4-gate, 16-criterion (400-point) digital quality and audit framework built by Sufian Mustafa with sequential cascade failure logic, epistemic scoring rules, and real-world enterprise validation."
+    : isEnterpriseAudit
+    ? "Inside a 190-page, 16-chapter forensic SEO and operations audit of an 87-domain, 226,200+ URL US home services network—exposing crawl bloat, 261 fragmented social accounts, and a 6-phase clean-slate consolidation roadmap."
     : project.summary;
 
   const ogImage = isDoItWithAI
     ? R2_ASSETS.homepageHero
     : isLionxe
     ? LIONXE_ASSETS.platformHero
+    : isEnterpriseAudit
+    ? AUDIT_ASSETS.heroArchitecture
     : null;
 
   return {
@@ -62,6 +71,8 @@ export function generateMetadata({ params }) {
         ? "DoItWithAI.tools & AI Content Studio — Flagship Build Log | Sufian Mustafa"
         : isLionxe
         ? "LIONXE™ Quality Framework — 4-Gate, 400-Point Audit Blueprint | Sufian Mustafa"
+        : isEnterpriseAudit
+        ? "87-Site Enterprise SEO Audit (226,200+ URLs) — Forensic Case Study | Sufian Mustafa"
         : `${project.title} — Deep Dive | Sufian Mustafa`,
       description: project.tagline,
       url: canonicalUrl,
@@ -104,6 +115,7 @@ export default function ProjectDeepDivePage({ params }) {
   const isExternal = project.liveUrl?.startsWith("http");
   const isDoItWithAI = project.slug === "doitwithai-tools";
   const isLionxe = project.slug === "lionxe-framework";
+  const isEnterpriseAudit = project.slug === "enterprise-87-site-audit";
 
   const breadcrumbSchema = {
     "@context": "https://schema.org",
@@ -253,6 +265,73 @@ export default function ProjectDeepDivePage({ params }) {
           strategy="afterInteractive"
         />
         <LionxeDeepDive
+          project={project}
+          prevProject={prevProject}
+          nextProject={nextProject}
+        />
+      </>
+    );
+  }
+
+  if (isEnterpriseAudit) {
+    const auditArticleSchema = {
+      "@context": "https://schema.org",
+      "@type": "TechArticle",
+      headline:
+        "87-Site Enterprise SEO Audit (226,200+ URLs) — 190-Page Forensic Case Study & Consolidation Roadmap",
+      description: project.summary,
+      url: `${baseUrl}/projects/${project.slug}`,
+      image: AUDIT_ASSETS.heroArchitecture.src,
+      datePublished: "2025-11-01",
+      dateModified: "2026-12-26",
+      author: {
+        "@type": "Person",
+        "@id": `${baseUrl}/#person`,
+        name: "Sufian Mustafa",
+        jobTitle: "Founder & AI SEO Builder",
+        url: baseUrl,
+      },
+      about: {
+        "@type": "CreativeWork",
+        name: "87-Site Enterprise SEO & Operations Diagnostic Report",
+        genre: "Enterprise SEO Audit Case Study",
+      },
+    };
+
+    const auditFaqSchema = {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      mainEntity: AUDIT_FAQS.map((item) => ({
+        "@type": "Question",
+        name: item.q,
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: item.a,
+        },
+      })),
+    };
+
+    return (
+      <>
+        <Script
+          id="schema-project-enterprise-audit-article"
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(auditArticleSchema) }}
+          strategy="afterInteractive"
+        />
+        <Script
+          id="schema-project-enterprise-audit-faq"
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(auditFaqSchema) }}
+          strategy="afterInteractive"
+        />
+        <Script
+          id="schema-breadcrumb-enterprise-audit"
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+          strategy="afterInteractive"
+        />
+        <EnterpriseAuditDeepDive
           project={project}
           prevProject={prevProject}
           nextProject={nextProject}

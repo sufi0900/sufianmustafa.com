@@ -6,36 +6,36 @@ const R2_BASE = "https://assets.sufianmustafa.com/projects/voxfolio-3d";
 
 export const VOXFOLIO_ASSETS = {
   heroStudio: {
-    src: `${R2_BASE}/voxfolio-hero-studio.webp`,
+    src: `${R2_BASE}/voxfolio-hero-studio.webp?v=2`,
     width: 1344,
     height: 756,
-    alt: "Voxfolio 3D Studio — voice waves streaming from a studio microphone through translucent interface panels into a glowing 3D orbital portfolio sphere",
+    alt: "Voxfolio 3D Studio workspace showing the live Cinematic Orbit 3D canvas alongside the Speak to direct Voice Assistant panel",
     caption:
-      "Voxfolio turns spoken biography, skills, and design direction into a live, interactive 3D portfolio through one typed, reversible command bus.",
+      "Voxfolio Studio pairs a live React Three Fiber canvas (Cinematic Orbit) with the docked Speak-to-Direct Voice Assistant panel, routing voice and text through one typed command bus.",
   },
   commandBus: {
-    src: `${R2_BASE}/voxfolio-command-bus.webp`,
+    src: `${R2_BASE}/voxfolio-command-bus.webp?v=2`,
     width: 1248,
     height: 832,
-    alt: "Unified Zod command pipeline converging manual controls, text assistant, AssemblyAI voice tools, and private actions through a central validation prism into immutable revisions",
+    alt: "Voxfolio Guided Onboarding exact-value confirmation UI connected to the Zod-validated Command Bus and immutable Revision Timeline",
     caption:
-      "Every input channel — manual UI, text assistant, AssemblyAI voice tools, and private actions — passes through the same Zod discriminated-union validator before touching state.",
+      "Two-turn exact-value confirmation ('Yes, this is exact' vs. 'Correct spelling') feeds the Zod-validated Command Bus, immutable snapshots, and 1-click undo timeline.",
   },
   sceneFamilies: {
-    src: `${R2_BASE}/voxfolio-scene-families.webp`,
+    src: `${R2_BASE}/voxfolio-scene-families.webp?v=2`,
     width: 1248,
     height: 832,
-    alt: "Four interactive 3D WebGL scene families in dark-glass chambers: Orbital Showcase, Constellation Field, Kinetic Gallery, and Velocity Roadster",
+    alt: "Voxfolio template gallery showcasing Cinematic Orbit, Kinetic Gallery, Velocity Atelier, and Olive Journal",
     caption:
-      "Four lazy-loaded React Three Fiber 3D scene families plus a fast 2D fallback, all preserving portfolio content and revision history across template switches.",
+      "Content-preserving template architecture spanning Cinematic Orbit, Kinetic Gallery, Velocity Atelier, and warm editorial 2D layouts like Olive Journal.",
   },
   joinTheVox: {
-    src: `${R2_BASE}/voxfolio-join-the-vox.webp`,
+    src: `${R2_BASE}/voxfolio-join-the-vox.webp?v=2`,
     width: 1248,
     height: 832,
-    alt: "Immutable published portfolio monolith flanked by locked role-specific Opportunity Variant cards and the evidence-grounded Join the Vox visitor voice agent",
+    alt: "Published Midnight Bento portfolio immutable snapshot with an Opportunity Variant 7-day link and the Join the Vox visitor voice agent",
     caption:
-      "Canonical portfolios publish as immutable snapshots, spawn isolated Opportunity Variants with revocable share links, and let visitors query approved evidence via Join the Vox.",
+      "Published portfolios serve immutable snapshots (Midnight Bento), spawn revocable 7-day Opportunity Variants, and answer visitor questions via Join the Vox strictly from verified evidence.",
   },
 };
 
@@ -94,7 +94,7 @@ export const VOXFOLIO_VOICE_SCENARIOS = [
     id: "template-switch",
     label: "3D Template Switch",
     utterance:
-      "Switch my portfolio to Kinetic Gallery with a midnight background and calm motion.",
+      "Switch my portfolio to Kinetic Gallery with an ink background and calm motion.",
     toolCall: "set_portfolio_template + set_color_theme + set_scene_style",
     commandType: "design.setTemplate + scene.setMotion",
     guardrail: "Content-Preserving Contract",
@@ -158,45 +158,45 @@ export const VOXFOLIO_SCENE_FAMILIES = [
   {
     id: "orbital",
     name: "Orbital Showcase",
-    templates: "Cinematic Orbit · Architectural Grid · Editorial Depth",
+    templates: "Cinematic Orbit (Cyan · Midnight)",
     character:
-      "Dark cosmic orbital rings with clickable 3D skill nodes and voice-controlled focus_skill camera targeting.",
+      "Immersive split-screen dark storytelling with glowing cyan orbital capability rings, clickable 3D skill nodes, and voice-controlled focus_skill camera targeting.",
     motionControls: "Presets: cosmic, architect, minimal · Motion: calm, dynamic, still · Intensity 0.4–1.4",
     fallback: "Lazy-loaded via next/dynamic({ ssr: false }) with reducedMotion and static WebGL fallback.",
   },
   {
     id: "constellation",
     name: "Constellation Field",
-    templates: "Midnight Bento · Editorial Depth",
+    templates: "Architectural Grid (Violet · Ink) · Editorial Depth (Coral · Plum)",
     character:
-      "Interconnected spatial starfield network representing technical domains, systems thinking, and project links.",
+      "Interconnected spatial starfield network supporting both technical grid compositions and restrained centered editorial storytelling.",
     motionControls: "Pointer-responsive parallax with low-GPU particle count tuned for laptop and mobile browsers.",
     fallback: "Degrades cleanly to static spatial layout when prefers-reduced-motion is enabled.",
   },
   {
     id: "kinetic",
     name: "Kinetic Gallery",
-    templates: "Kinetic Gallery · Rose Studio",
+    templates: "Kinetic Gallery (Lime · Ink)",
     character:
-      "Non-orbital cinematic gallery featuring a luminous central monolith and pointer-responsive floating exhibition panels.",
+      "Non-orbital 3D editorial gallery of suspended project panels orbiting a luminous lime monolith with pointer-responsive depth.",
     motionControls: "Smooth camera easing paired with GPU-light CSS depth layers instead of multiple WebGL contexts.",
     fallback: "Single WebGL canvas boundary prevents browser context exhaustion on multi-section pages.",
   },
   {
     id: "velocity",
     name: "Velocity Roadster",
-    templates: "Velocity Atelier",
+    templates: "Velocity Atelier (Coral · Ink)",
     character:
-      "Daylight architectural automotive showroom built around a sculptural 3D roadster turntable for high-impact visual launches.",
-    motionControls: "Calibrated studio lighting rig with interactive orbit bounds and intensity scaling.",
+      "Night-showroom automotive stage built around a sculpted GT coupe, cruising coral light streaks, and cinematic 3D sections.",
+    motionControls: "Calibrated studio lighting rig with interactive orbit bounds and dynamic intensity scaling.",
     fallback: "Isolated dynamic chunk kept strictly inside the 800 KB max-chunk CI bundle budget.",
   },
   {
     id: "professional-2d",
     name: "Professional 2D",
-    templates: "Professional 2D · Olive Journal",
+    templates: "Professional 2D · Rose Studio · Midnight Bento · Olive Journal",
     character:
-      "Zero-WebGL, ultra-fast editorial presentation for recruiters, writers, and accessibility-first publishing.",
+      "Zero-WebGL editorial and modular bento presentations spanning warm ivory paper mastheads to midnight-blue developer dashboards.",
     motionControls: "Pure CSS typography and layout rhythm with instant first paint and zero 3D runtime overhead.",
     fallback: "Also serves as the universal safe fallback for devices without hardware WebGL acceleration.",
   },

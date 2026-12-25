@@ -34,10 +34,10 @@ export function generateMetadata({ params }) {
 
   return {
     title: isDoItWithAI
-      ? "DoItWithAI.tools & AI Content Studio — 2.5-Year Solo SaaS & AI SEO Deep Dive | Sufian Mustafa"
+      ? "DoItWithAI.tools & AI Content Studio — 2.5-Year Solo SaaS & AI SEO Case Study | Sufian Mustafa"
       : `${project.title} — Deep Dive | Sufian Mustafa`,
     description: isDoItWithAI
-      ? "Complete 12-chapter solo build log of DoItWithAI.tools: from July 2024 hand-coding and topical authority SEO to 109 free tools, 960+ prompts, RAG-powered AI Content Writer Studio, and Zero-Trust SaaS architecture."
+      ? "Inside the 2.5-year solo engineering and AI SEO build log of DoItWithAI.tools, tracing its evolution from hand-coded topical authority hub to 109 free browser SEO tools and a commercial multi-tenant Content Writer Studio."
       : project.summary,
     alternates: { canonical: canonicalUrl },
     openGraph: {

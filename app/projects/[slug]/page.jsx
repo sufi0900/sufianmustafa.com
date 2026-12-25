@@ -16,6 +16,8 @@ import LionxeDeepDive from "../lionxe-framework/LionxeDeepDive";
 import { LIONXE_FAQS, LIONXE_ASSETS } from "../lionxe-framework/lionxeData";
 import EnterpriseAuditDeepDive from "../enterprise-87-site-audit/EnterpriseAuditDeepDive";
 import { AUDIT_FAQS, AUDIT_ASSETS } from "../enterprise-87-site-audit/enterpriseAuditData";
+import VoxfolioDeepDive from "../voxfolio-3d/VoxfolioDeepDive";
+import { VOXFOLIO_FAQS, VOXFOLIO_ASSETS } from "../voxfolio-3d/voxfolioData";
 import "../projects.css";
 
 function getBaseUrl() {
@@ -37,6 +39,7 @@ export function generateMetadata({ params }) {
   const isDoItWithAI = project.slug === "doitwithai-tools";
   const isLionxe = project.slug === "lionxe-framework";
   const isEnterpriseAudit = project.slug === "enterprise-87-site-audit";
+  const isVoxfolio = project.slug === "voxfolio-3d";
 
   const title = isDoItWithAI
     ? "DoItWithAI.tools & AI Content Studio — 2.5-Year Solo SaaS & AI SEO Case Study | Sufian Mustafa"
@@ -44,6 +47,8 @@ export function generateMetadata({ params }) {
     ? "LIONXE™ Quality Framework — 4-Gate, 400-Point Digital Audit Blueprint | Sufian Mustafa"
     : isEnterpriseAudit
     ? "87-Site Enterprise SEO Audit (226,200+ URLs) — 190-Page Forensic Case Study | Sufian Mustafa"
+    : isVoxfolio
+    ? "Voxfolio 3D — Voice-Directed 3D Portfolio Builder Architecture | Sufian Mustafa"
     : `${project.title} — Deep Dive | Sufian Mustafa`;
 
   const description = isDoItWithAI
@@ -52,6 +57,8 @@ export function generateMetadata({ params }) {
     ? "Inside LIONXE™, a proprietary 4-gate, 16-criterion (400-point) digital quality and audit framework built by Sufian Mustafa with sequential cascade failure logic, epistemic scoring rules, and real-world enterprise validation."
     : isEnterpriseAudit
     ? "Inside a 190-page, 16-chapter forensic SEO and operations audit of an 87-domain, 226,200+ URL US home services network—exposing crawl bloat, 261 fragmented social accounts, and a 6-phase clean-slate consolidation roadmap."
+    : isVoxfolio
+    ? "Inside Voxfolio 3D: a 193-file Next.js 15, React Three Fiber, AssemblyAI, and Supabase voice-directed 3D portfolio builder with a unified Zod command bus, 35 voice tools, 4-provider AI gateway, and immutable snapshots."
     : project.summary;
 
   const ogImage = isDoItWithAI
@@ -60,6 +67,8 @@ export function generateMetadata({ params }) {
     ? LIONXE_ASSETS.platformHero
     : isEnterpriseAudit
     ? AUDIT_ASSETS.heroArchitecture
+    : isVoxfolio
+    ? VOXFOLIO_ASSETS.heroStudio
     : null;
 
   return {
@@ -73,6 +82,8 @@ export function generateMetadata({ params }) {
         ? "LIONXE™ Quality Framework — 4-Gate, 400-Point Audit Blueprint | Sufian Mustafa"
         : isEnterpriseAudit
         ? "87-Site Enterprise SEO Audit (226,200+ URLs) — Forensic Case Study | Sufian Mustafa"
+        : isVoxfolio
+        ? "Voxfolio 3D — Voice-Directed 3D Portfolio Builder | Sufian Mustafa"
         : `${project.title} — Deep Dive | Sufian Mustafa`,
       description: project.tagline,
       url: canonicalUrl,
@@ -116,6 +127,7 @@ export default function ProjectDeepDivePage({ params }) {
   const isDoItWithAI = project.slug === "doitwithai-tools";
   const isLionxe = project.slug === "lionxe-framework";
   const isEnterpriseAudit = project.slug === "enterprise-87-site-audit";
+  const isVoxfolio = project.slug === "voxfolio-3d";
 
   const breadcrumbSchema = {
     "@context": "https://schema.org",
@@ -332,6 +344,75 @@ export default function ProjectDeepDivePage({ params }) {
           strategy="afterInteractive"
         />
         <EnterpriseAuditDeepDive
+          project={project}
+          prevProject={prevProject}
+          nextProject={nextProject}
+        />
+      </>
+    );
+  }
+
+  if (isVoxfolio) {
+    const voxfolioArticleSchema = {
+      "@context": "https://schema.org",
+      "@type": "TechArticle",
+      headline:
+        "Voxfolio 3D: Engineering a Voice-Directed 3D Portfolio Builder With AssemblyAI, React Three Fiber & Supabase",
+      description: project.summary,
+      url: `${baseUrl}/projects/${project.slug}`,
+      image: VOXFOLIO_ASSETS.heroStudio.src,
+      datePublished: "2025-10-01",
+      dateModified: "2026-12-26",
+      author: {
+        "@type": "Person",
+        "@id": `${baseUrl}/#person`,
+        name: "Sufian Mustafa",
+        jobTitle: "Founder & AI SEO Builder",
+        url: baseUrl,
+      },
+      about: {
+        "@type": "SoftwareApplication",
+        name: "Voxfolio 3D",
+        applicationCategory: "DeveloperApplication",
+        operatingSystem: "Web",
+        url: "https://github.com/sufi0900/voice-directed-3d-portfolio-builder",
+      },
+    };
+
+    const voxfolioFaqSchema = {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      mainEntity: VOXFOLIO_FAQS.map((item) => ({
+        "@type": "Question",
+        name: item.q,
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: item.a,
+        },
+      })),
+    };
+
+    return (
+      <>
+        <Script
+          id="schema-project-voxfolio-article"
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(voxfolioArticleSchema) }}
+          strategy="afterInteractive"
+        />
+        <Script
+          id="schema-project-voxfolio-faq"
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(voxfolioFaqSchema) }}
+          strategy="afterInteractive"
+        />
+        <Script
+          id="schema-breadcrumb-voxfolio"
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+          strategy="afterInteractive"
+        />
+        <VoxfolioDeepDive
           project={project}
           prevProject={prevProject}
           nextProject={nextProject}

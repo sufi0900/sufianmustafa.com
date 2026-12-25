@@ -34,8 +34,8 @@ export const SKILL_EVIDENCE = {
           DoItWithAI.tools
         </a>{" "}
         (100+ free SEO tools and AI Content Writer Studio), shipping{" "}
-        <a href="/work/pc-voice-agent">PC Voice Agent (v5.13.0)</a>, and publishing the 190-page{" "}
-        <a href="/work/enterprise-87-site-audit">87-Site Enterprise SEO Audit</a>.
+        <a href="/projects/pc-voice-agent">PC Voice Agent (v5.13.0)</a>, and publishing the 190-page{" "}
+        <a href="/projects/enterprise-87-site-audit">87-Site Enterprise SEO Audit</a>.
       </span>
     ),
     related: [
@@ -67,7 +67,7 @@ export const SKILL_EVIDENCE = {
           sufianmustafa.com
         </a>
         , and audited at scale across 226,200+ URLs in the{" "}
-        <a href="/work/enterprise-87-site-audit">87-Site Enterprise SEO Audit</a>.
+        <a href="/projects/enterprise-87-site-audit">87-Site Enterprise SEO Audit</a>.
       </span>
     ),
     related: [
@@ -116,7 +116,7 @@ export const SKILL_EVIDENCE = {
           DoItWithAI.tools
         </a>{" "}
         and across every project and profile route on{" "}
-        <a href="/work">sufianmustafa.com/work</a>.
+        <a href="/projects">sufianmustafa.com/projects</a>.
       </span>
     ),
     related: [
@@ -139,7 +139,7 @@ export const SKILL_EVIDENCE = {
           DoItWithAI.tools
         </a>{" "}
         and diagnose doorway-page cannibalization in the{" "}
-        <a href="/work/enterprise-87-site-audit">87-Site Enterprise Audit</a>.
+        <a href="/projects/enterprise-87-site-audit">87-Site Enterprise Audit</a>.
       </span>
     ),
     related: [
@@ -160,8 +160,8 @@ export const SKILL_EVIDENCE = {
     evidence: (
       <span>
         Powers{" "}
-        <a href="/work/doitwithai-tools">DoItWithAI.tools &amp; AI Content Studio</a>,{" "}
-        <a href="/work/bizoveya">Bizoveya</a> (Next.js 15 monorepo), and{" "}
+        <a href="/projects/doitwithai-tools">DoItWithAI.tools &amp; AI Content Studio</a>,{" "}
+        <a href="/projects/bizoveya">Bizoveya</a> (Next.js 15 monorepo), and{" "}
         <a href="https://sufianmustafa.com" target="_blank" rel="noopener noreferrer">
           sufianmustafa.com
         </a>
@@ -184,7 +184,7 @@ export const SKILL_EVIDENCE = {
     evidence: (
       <span>
         Engineered as a 3-tier caching stack on{" "}
-        <a href="/work/doitwithai-tools">DoItWithAI.tools</a> (Cloudflare Workers + Upstash Redis + Supabase/Sanity) with live Creem billing integration.
+        <a href="/projects/doitwithai-tools">DoItWithAI.tools</a> (Cloudflare Workers + Upstash Redis + Supabase/Sanity) with live Creem billing integration.
       </span>
     ),
     related: [
@@ -203,9 +203,9 @@ export const SKILL_EVIDENCE = {
     evidence: (
       <span>
         Enabled solo delivery of 100+ tools and Studio workbenches on{" "}
-        <a href="/work/doitwithai-tools">DoItWithAI.tools</a>,{" "}
-        <a href="/work/pc-voice-agent">PC Voice Agent</a>, and{" "}
-        <a href="/work/personal-pc-control-system">Personal PC Control System</a>.
+        <a href="/projects/doitwithai-tools">DoItWithAI.tools</a>,{" "}
+        <a href="/projects/pc-voice-agent">PC Voice Agent</a>, and{" "}
+        <a href="/projects/personal-pc-control-system">Personal PC Control System</a>.
       </span>
     ),
     related: [
@@ -228,7 +228,7 @@ export const SKILL_EVIDENCE = {
           sufianmustafa.com
         </a>{" "}
         as well as the Studio workspace on{" "}
-        <a href="/work/doitwithai-tools">DoItWithAI.tools</a>.
+        <a href="/projects/doitwithai-tools">DoItWithAI.tools</a>.
       </span>
     ),
     related: [
@@ -249,8 +249,8 @@ export const SKILL_EVIDENCE = {
     evidence: (
       <span>
         Core engineering behind{" "}
-        <a href="/work/pc-voice-agent">PC Voice Agent (v5.13.0)</a>—my flagship local-first Windows Electron + Python Agent OS—and{" "}
-        <a href="/work/voxfolio-3d">Voxfolio 3D</a> (AssemblyAI Voice Agent Hackathon).
+        <a href="/projects/pc-voice-agent">PC Voice Agent (v5.13.0)</a>—my flagship local-first Windows Electron + Python Agent OS—and{" "}
+        <a href="/projects/voxfolio-3d">Voxfolio 3D</a> (AssemblyAI Voice Agent Hackathon).
       </span>
     ),
     related: [
@@ -269,8 +269,8 @@ export const SKILL_EVIDENCE = {
     evidence: (
       <span>
         Powers the Content Writer Studio, editorial scoring workflows, and 950+ curated prompts on{" "}
-        <a href="/work/doitwithai-tools">DoItWithAI.tools</a>, plus the reasoning loops inside{" "}
-        <a href="/work/pc-voice-agent">PC Voice Agent</a>.
+        <a href="/projects/doitwithai-tools">DoItWithAI.tools</a>, plus the reasoning loops inside{" "}
+        <a href="/projects/pc-voice-agent">PC Voice Agent</a>.
       </span>
     ),
     related: [
@@ -289,8 +289,8 @@ export const SKILL_EVIDENCE = {
     evidence: (
       <span>
         Shipped in{" "}
-        <a href="/work/bizoveya">Bizoveya &amp; Custom AI Chatbots</a> (Next.js 15 pnpm monorepo with Vercel AI SDK and MCP server) and{" "}
-        <a href="/work/voxfolio-3d">Voxfolio 3D</a>.
+        <a href="/projects/bizoveya">Bizoveya &amp; Custom AI Chatbots</a> (Next.js 15 pnpm monorepo with Vercel AI SDK and MCP server) and{" "}
+        <a href="/projects/voxfolio-3d">Voxfolio 3D</a>.
       </span>
     ),
     related: [
@@ -309,7 +309,7 @@ export const SKILL_EVIDENCE = {
     evidence: (
       <span>
         Built and iterated through v3.20 in{" "}
-        <a href="/work/personal-pc-control-system">Personal PC Control System</a>—a dedicated mobile-to-PC remote control web dashboard and Chrome extension, kept strictly distinct from AI agents.
+        <a href="/projects/personal-pc-control-system">Personal PC Control System</a>—a dedicated mobile-to-PC remote control web dashboard and Chrome extension, kept strictly distinct from AI agents.
       </span>
     ),
     related: [
@@ -330,7 +330,7 @@ export const SKILL_EVIDENCE = {
     evidence: (
       <span>
         Demonstrated in the 190-page, 15-chapter{" "}
-        <a href="/work/enterprise-87-site-audit">87-Site Enterprise SEO Audit</a> analyzing 226,200+ URLs across architecture, content, operations, and compliance.
+        <a href="/projects/enterprise-87-site-audit">87-Site Enterprise SEO Audit</a> analyzing 226,200+ URLs across architecture, content, operations, and compliance.
       </span>
     ),
     related: [
@@ -349,7 +349,7 @@ export const SKILL_EVIDENCE = {
     evidence: (
       <span>
         Documented as a complete evaluation blueprint in{" "}
-        <a href="/work/lionxe-framework">LIONXE™ Quality Framework</a> and applied directly to real commercial site audits.
+        <a href="/projects/lionxe-framework">LIONXE™ Quality Framework</a> and applied directly to real commercial site audits.
       </span>
     ),
     related: [
@@ -415,7 +415,7 @@ export const SKILL_EVIDENCE = {
           DoItWithAI.tools
         </a>{" "}
         and the 190-page{" "}
-        <a href="/work/enterprise-87-site-audit">87-Site Enterprise SEO Audit</a>.
+        <a href="/projects/enterprise-87-site-audit">87-Site Enterprise SEO Audit</a>.
       </span>
     ),
     related: [

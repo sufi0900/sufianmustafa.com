@@ -17,7 +17,7 @@ import {
 
 const footerLinks = {
   explore: [
-    { title: "Projects", path: "/work" },
+    { title: "Projects", path: "/projects" },
     { title: "Services", path: "/services" },
     { title: "About", path: "/about" },
     { title: "Skills", path: "/skills" },

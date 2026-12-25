@@ -286,7 +286,7 @@ export default function Hero() {
 
           {/* CTAs */}
           <div className="hero-fade-in mt-7 flex flex-col gap-2.5 sm:flex-row sm:flex-wrap" style={{ animationDelay: "320ms" }}>
-            <a href="/work" className="hero-cta hero-cta--services group">
+            <a href="/projects" className="hero-cta hero-cta--services group">
               <span className="hero-cta-bg" /><span className="hero-cta-icon"><Shield size={16} aria-hidden /></span>Explore Projects<ArrowUpRight size={15} className="hero-cta-arrow" aria-hidden />
             </a>
             <a href="/about" className="hero-cta hero-cta--about group">

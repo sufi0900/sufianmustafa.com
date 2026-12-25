@@ -6,33 +6,33 @@ export const AUDIT_R2_BASE =
 
 export const AUDIT_ASSETS = {
   heroArchitecture: {
-    src: `${AUDIT_R2_BASE}/enterprise-audit-hero-architecture.webp`,
-    width: 1600,
-    height: 900,
+    src: `${AUDIT_R2_BASE}/enterprise-audit-hero-architecture.webp?v=2`,
+    width: 1344,
+    height: 756,
     alt: "Side-by-side comparison of the audited 87-site doorway network (226,200+ URLs, 72/400 LIONXE score) versus a clean-slate single authority brand",
     caption:
       "Audited state (0/4 LIONXE™ gates, 72/400) contrasted against the clean-slate Single Authority Brand target architecture.",
   },
   urlMultiplication: {
-    src: `${AUDIT_R2_BASE}/enterprise-audit-url-multiplication.webp`,
-    width: 1536,
-    height: 960,
+    src: `${AUDIT_R2_BASE}/enterprise-audit-url-multiplication.webp?v=2`,
+    width: 1248,
+    height: 832,
     alt: "Programmatic URL multiplication model showing 87 microsites times 25 base pages times 104 location swaps equaling 226,200+ indexed URLs and projecting to 5.2M+ URLs",
     caption:
       "The programmatic URL explosion curve: how 25 base templates across 87 domains multiply into 226,200+ duplicate URLs (and 5.2M+ if left unchecked).",
   },
   orgHeatMatrix: {
-    src: `${AUDIT_R2_BASE}/enterprise-audit-org-heat-matrix.webp`,
-    width: 1536,
-    height: 960,
+    src: `${AUDIT_R2_BASE}/enterprise-audit-org-heat-matrix.webp?v=2`,
+    width: 1248,
+    height: 832,
     alt: "Five-lens organizational systems heat matrix diagnosing Upstream-Downstream Split, Load Inversion, and the Structural Hiring Fallacy across Content, SEO, Social, and Executive Strategy",
     caption:
       "Chapter 10 five-lens organizational model illustrating why adding headcount to a doorway architecture accelerates waste instead of authority.",
   },
   sixPhaseRoadmap: {
-    src: `${AUDIT_R2_BASE}/enterprise-audit-6-phase-roadmap.webp`,
-    width: 1536,
-    height: 960,
+    src: `${AUDIT_R2_BASE}/enterprise-audit-6-phase-roadmap.webp?v=2`,
+    width: 1248,
+    height: 832,
     alt: "Six-phase dependency-ordered consolidation roadmap transitioning existing teams from 87 microsites to a clean-slate authority domain without toxic 301 redirect chains",
     caption:
       "Chapter 15 dependency-ordered roadmap: redirecting existing departments into a clean-slate authority brand without toxic 301 redirects or layoffs.",

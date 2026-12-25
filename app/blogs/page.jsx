@@ -169,7 +169,7 @@ export default function BlogsPage() {
             </p>
             <div className="flex flex-wrap items-center gap-3.5">
               <Link
-                href="/work"
+                href="/projects"
                 className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-sm transition-colors duration-200"
               >
                 Explore 7 Flagship Projects

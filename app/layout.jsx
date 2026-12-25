@@ -121,7 +121,7 @@ export default function RootLayout({ children }) {
       const staticPages = [
         "/about",
         "/skills",
-        "/work",
+        "/projects",
         "/insights",
         "/faq",
         "/contact",

@@ -9,7 +9,7 @@ import "./navbar.css";
 
 const navLinks = [
   { label: "About", href: "/about" },
-  { label: "Projects", href: "/work" },
+  { label: "Projects", href: "/projects" },
   { label: "Skills", href: "/skills" },
   { label: "Journey", href: "/success-journey" },
   { label: "Services", href: "/services" },

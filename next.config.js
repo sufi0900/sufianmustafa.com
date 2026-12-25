@@ -36,6 +36,41 @@ const nextConfig = {
   async redirects() {
     return [
       {
+        source: '/work',
+        destination: '/projects',
+        permanent: true,
+      },
+      {
+        source: '/work/:path*',
+        destination: '/projects/:path*',
+        permanent: true,
+      },
+      {
+        source: '/case-studies',
+        destination: '/projects',
+        permanent: true,
+      },
+      {
+        source: '/case-studies/doitwithai',
+        destination: '/projects/doitwithai-tools',
+        permanent: true,
+      },
+      {
+        source: '/case-studies/enterprise-87-site-audit',
+        destination: '/projects/enterprise-87-site-audit',
+        permanent: true,
+      },
+      {
+        source: '/case-studies/lionxe-framework',
+        destination: '/projects/lionxe-framework',
+        permanent: true,
+      },
+      {
+        source: '/case-studies/:path*',
+        destination: '/projects',
+        permanent: true,
+      },
+      {
         source: '/ai-tools',
         destination: 'https://doitwithai.tools/ai-tools',
         permanent: true,

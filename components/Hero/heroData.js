@@ -7,7 +7,7 @@ import { Shield, SearchCheck, Globe, Blocks, Cpu, Terminal } from "lucide-react"
 
 export const NAV_LINKS = [
   { label: "About",    href: "/about" },
-  { label: "Projects", href: "/work" },
+  { label: "Projects", href: "/projects" },
   { label: "Skills",   href: "/skills" },
   { label: "Journey",  href: "/success-journey" },
   { label: "Services", href: "/services" },

@@ -30,13 +30,13 @@ export default async function sitemap() {
     },
     // Flagship Projects Hub & Deep-Dive Pages
     {
-      url: `${baseURL}work`,
+      url: `${baseURL}projects`,
       lastModified: new Date(),
       changeFrequency: 'weekly',
       priority: 0.95,
     },
     ...PROJECT_SLUGS.map((slug) => ({
-      url: `${baseURL}work/${slug}`,
+      url: `${baseURL}projects/${slug}`,
       lastModified: new Date(),
       changeFrequency: 'weekly',
       priority: 0.9,

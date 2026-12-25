@@ -40,23 +40,23 @@ export const VOXFOLIO_ASSETS = {
 };
 
 export const VOXFOLIO_TOC = [
-  { id: "overview", label: "Why Voice-Directed 3D" },
-  { id: "command-pipeline", label: "Unified Zod Command Bus" },
-  { id: "voice-architecture", label: "24 kHz Voice & 35 Tools" },
-  { id: "ai-gateway", label: "4-Provider AI Gateway" },
-  { id: "3d-scenes", label: "3D Scene Engine & Budget" },
-  { id: "studio-cv", label: "Studio, TipTap & CV Intake" },
-  { id: "opportunity-variants", label: "Opportunity Variants & RLS" },
-  { id: "join-the-vox", label: "Join the Vox Visitor Agent" },
-  { id: "engineering-hurdles", label: "Engineering Hurdles Solved" },
-  { id: "faq", label: "Technical FAQ" },
+  { id: "overview", num: "01", shortLabel: "Origin", title: "Why Voice-Directed 3D" },
+  { id: "command-pipeline", num: "02", shortLabel: "Command Bus", title: "Unified Zod Command Bus" },
+  { id: "voice-architecture", num: "03", shortLabel: "24 kHz Voice", title: "24 kHz Voice & 35 Tools" },
+  { id: "ai-gateway", num: "04", shortLabel: "AI Gateway", title: "4-Provider AI Gateway" },
+  { id: "3d-scenes", num: "05", shortLabel: "3D Scenes", title: "3D Scene Engine & Budget" },
+  { id: "studio-cv", num: "06", shortLabel: "Studio & CV", title: "Studio, TipTap & CV Intake" },
+  { id: "opportunity-variants", num: "07", shortLabel: "Variants & RLS", title: "Opportunity Variants & RLS" },
+  { id: "join-the-vox", num: "08", shortLabel: "Join the Vox", title: "Join the Vox Visitor Agent" },
+  { id: "engineering-hurdles", num: "09", shortLabel: "Hurdles", title: "Engineering Hurdles Solved" },
+  { id: "faq", num: "10", shortLabel: "FAQ", title: "Technical FAQ" },
 ];
 
 export const VOXFOLIO_METRICS = [
-  { value: "193", label: "Strict TypeScript source files (~11.9k LOC)" },
+  { value: "193", label: "Strict TypeScript files (~11.9k LOC)" },
   { value: "27 + 8", label: "Allowlisted Studio & onboarding voice tools" },
   { value: "4 + 1", label: "3D WebGL scene families + 2D fallback" },
-  { value: "17", label: "Ordered Supabase SQL migrations with RLS" },
+  { value: "17", label: "Supabase SQL migrations with owner RLS" },
   { value: "177", label: "Automated Vitest tests across 38 files" },
   { value: "29", label: "Next.js App Router server API routes" },
 ];

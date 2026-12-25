@@ -5,12 +5,13 @@ import Link from "next/link";
 import {
   ArrowLeft,
   ArrowUpRight,
-  BookOpen,
   Box,
   CheckCircle2,
   ChevronDown,
   Clock,
+  Cpu,
   Database,
+  FileText,
   GitBranch,
   Layers,
   Mic,
@@ -101,89 +102,139 @@ export default function VoxfolioDeepDive({ project, prevProject, nextProject }) 
     VOXFOLIO_SCENE_FAMILIES[0];
 
   return (
-    <div className="dd-root" style={{ "--case-color": project.color || "#F97316" }}>
-      <div className="dd-container">
-        <Link href="/projects" className="dd-back-link">
-          <ArrowLeft size={15} aria-hidden="true" />
-          <span>Back to all 7 projects</span>
-        </Link>
+    <div className="dd-root">
+      <div className="dd-shell">
+        <div className="dd-back-row">
+          <Link href="/projects" className="dd-back-link">
+            <ArrowLeft size={15} aria-hidden="true" />
+            <span>Back to all 7 projects</span>
+          </Link>
+          <span className="dd-reading-badge">
+            <Clock size={13} aria-hidden="true" />
+            <span>10-Chapter Architecture Build Log · ~14 min read</span>
+          </span>
+        </div>
 
-        {/* HERO */}
+        {/* Hero Banner */}
         <header className="dd-hero">
-          <div className="dd-hero-meta">
-            <span className="dd-badge dd-badge--num">Project {project.num}</span>
-            <span className="dd-badge">{project.category}</span>
-            <span className="dd-badge dd-badge--status">{project.status}</span>
-            <span className="dd-readtime">
-              <Clock size={13} aria-hidden="true" />
-              <span>14 min architecture read</span>
-            </span>
+          <div className="dd-hero-top">
+            <div className="dd-pill-row">
+              <span className="dd-pill dd-pill--amber">Project {project.num} · Applied AI Build</span>
+              <span className="dd-pill dd-pill--blue">v26 · AssemblyAI Hackathon</span>
+              <span className="dd-pill">Next.js 15 · React Three Fiber · Supabase</span>
+            </div>
           </div>
 
-          <h1 className="dd-h1">
-            Voxfolio 3D: Engineering a Voice-Directed 3D Portfolio Builder
+          <h1 className="dd-hero-title">
+            Voxfolio 3D: Voice-Directed 3D Portfolio Builder
           </h1>
-          <p className="dd-lead">
+          <p className="dd-hero-lead">
             &ldquo;Build your story. Speak it into shape.&rdquo; Originally created as my first
             standalone AI build for the AssemblyAI Voice Agent Hackathon on lablab.ai—and iterated
             across 27+ releases into a 193-file Next.js 15, React Three Fiber, and Supabase
-            application with a unified Zod command bus, 35 allowlisted voice tools, immutable
+            studio with a unified Zod command bus, 35 allowlisted voice tools, immutable
             publication snapshots, and an evidence-grounded visitor voice agent.
           </p>
 
-          <div className="dd-hero-actions">
-            <a
-              href="https://github.com/sufi0900/voice-directed-3d-portfolio-builder"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="dd-btn-primary"
-            >
-              <span>Inspect Repository on GitHub</span>
-              <ArrowUpRight size={15} aria-hidden="true" />
-            </a>
-            <Link href="/contact" className="dd-btn-ghost">
-              <span>Discuss AI Voice Architecture</span>
-            </Link>
-          </div>
-
-          <div className="dd-metrics-strip">
+          <div className="dd-kpi-grid">
             {VOXFOLIO_METRICS.map((m) => (
-              <div key={m.label} className="dd-metric-box">
-                <span className="dd-metric-val">{m.value}</span>
-                <span className="dd-metric-lbl">{m.label}</span>
+              <div key={m.label} className="dd-kpi-tile">
+                <span className="dd-kpi-val">{m.value}</span>
+                <span className="dd-kpi-lbl">{m.label}</span>
               </div>
             ))}
           </div>
 
-          <EditorialFigure asset={VOXFOLIO_ASSETS.heroStudio} priority />
+          <div className="dd-hero-actions">
+            <div className="dd-cta-group">
+              <a
+                href="https://github.com/sufi0900/voice-directed-3d-portfolio-builder"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="dd-btn-primary"
+              >
+                <span>Inspect Repository on GitHub</span>
+                <ArrowUpRight size={15} aria-hidden="true" />
+              </a>
+              <Link href="/contact" className="dd-btn-ghost">
+                <span>Discuss AI Voice Architecture</span>
+              </Link>
+            </div>
+
+            <div className="dd-quick-jumps" aria-label="Quick section jumps">
+              <button
+                type="button"
+                className="dd-jump-chip"
+                onClick={() => scrollToSection("command-pipeline")}
+              >
+                Zod Command Trace
+              </button>
+              <button
+                type="button"
+                className="dd-jump-chip"
+                onClick={() => scrollToSection("3d-scenes")}
+              >
+                4 + 1 Scene Families
+              </button>
+              <button
+                type="button"
+                className="dd-jump-chip"
+                onClick={() => scrollToSection("join-the-vox")}
+              >
+                Join the Vox
+              </button>
+            </div>
+          </div>
         </header>
 
-        {/* BODY + STICKY TOC */}
+        {/* Mobile Sticky Horizontal Chapter Bar */}
+        <nav className="dd-mobile-toc" aria-label="Build log quick navigation">
+          {VOXFOLIO_TOC.map((ch) => (
+            <button
+              key={ch.id}
+              type="button"
+              onClick={() => scrollToSection(ch.id)}
+              className={`dd-mobile-toc-btn ${
+                activeId === ch.id ? "dd-mobile-toc-btn--active" : ""
+              }`}
+            >
+              {ch.num} · {ch.shortLabel}
+            </button>
+          ))}
+        </nav>
+
+        {/* Two-Column Editorial Layout */}
         <div className="dd-layout">
-          <aside className="dd-toc" aria-label="Table of contents">
-            <div className="dd-toc-title">
-              <BookOpen size={13} aria-hidden="true" />
-              <span>In This Build Log</span>
-            </div>
-            <nav className="dd-toc-list">
-              {VOXFOLIO_TOC.map((item) => (
-                <button
-                  key={item.id}
-                  type="button"
-                  onClick={() => scrollToSection(item.id)}
-                  className={`dd-toc-link ${activeId === item.id ? "dd-toc-link--active" : ""}`}
-                >
-                  {item.label}
-                </button>
+          {/* Desktop Sticky Chapter Rail */}
+          <aside className="dd-toc-rail" aria-label="Build log chapters">
+            <div className="dd-toc-header">Build Log Chapters</div>
+            <ul className="dd-toc-list">
+              {VOXFOLIO_TOC.map((ch) => (
+                <li key={ch.id}>
+                  <button
+                    type="button"
+                    onClick={() => scrollToSection(ch.id)}
+                    className={`dd-toc-btn ${activeId === ch.id ? "dd-toc-btn--active" : ""}`}
+                  >
+                    <span className="dd-toc-num">{ch.num}</span>
+                    <span>{ch.title}</span>
+                  </button>
+                </li>
               ))}
-            </nav>
+            </ul>
           </aside>
 
-          <article className="dd-article">
+          {/* Main 10-Chapter Content Stream */}
+          <main className="dd-main">
             {/* CHAPTER 1 */}
-            <section id="overview" className="dd-section">
-              <div className="dd-eyebrow">Origin &amp; Product Philosophy</div>
-              <h2 className="dd-h2">Why portfolios decay—and why voice needed a real state engine</h2>
+            <section id="overview" className="dd-chapter">
+              <div className="dd-eyebrow">
+                <Sparkles size={13} aria-hidden="true" />
+                <span>Chapter 01 · Origin &amp; Product Philosophy</span>
+              </div>
+              <h2 className="dd-h2">
+                Why portfolios decay—and why voice needed a real state engine
+              </h2>
               <p className="dd-p">
                 Most technical portfolios suffer from the same lifecycle failure: you spend a
                 weekend hand-coding a site, ship it once, and then let it go stale because updating
@@ -198,17 +249,25 @@ export default function VoxfolioDeepDive({ project, prevProject, nextProject }) 
                 direction out loud, watch a real React Three Fiber 3D portfolio assemble live, and
                 keep refining it in a bounded Studio without sacrificing determinism or safety?
               </p>
+
+              <EditorialFigure asset={VOXFOLIO_ASSETS.heroStudio} priority />
+
               <div className="dd-callout">
-                <strong>First-class voice, never a bolt-on:</strong> Rather than strapping a
-                chatbot onto a finished website, every editing modality in Voxfolio—manual UI
-                controls, text chat, AssemblyAI voice tools, and private API actions—executes the
-                exact same typed, schema-validated, undoable command bus.
+                <span className="dd-callout-label">First-Class Voice, Never a Bolt-On</span>
+                <p>
+                  Rather than strapping a chatbot onto a finished website, every editing modality
+                  in Voxfolio—manual UI controls, text chat, AssemblyAI voice tools, and private
+                  API actions—executes the exact same typed, schema-validated, undoable command bus.
+                </p>
               </div>
             </section>
 
             {/* CHAPTER 2 */}
-            <section id="command-pipeline" className="dd-section">
-              <div className="dd-eyebrow">Core Architecture</div>
+            <section id="command-pipeline" className="dd-chapter">
+              <div className="dd-eyebrow">
+                <Cpu size={13} aria-hidden="true" />
+                <span>Chapter 02 · Core Architecture</span>
+              </div>
               <h2 className="dd-h2">One Zod discriminated-union command bus for every input</h2>
               <p className="dd-p">
                 The biggest trap in AI-assisted builders is letting a language model mutate React
@@ -230,7 +289,8 @@ export default function VoxfolioDeepDive({ project, prevProject, nextProject }) 
 
               <div className="vf-sim-box">
                 <div className="dd-eyebrow" style={{ marginBottom: "8px" }}>
-                  Interactive Trace · Voice Command Pipeline
+                  <Mic size={13} aria-hidden="true" />
+                  <span>Interactive Trace · Voice Command Pipeline</span>
                 </div>
                 <p className="dd-p" style={{ marginBottom: "14px", fontSize: "0.88rem" }}>
                   Select a spoken instruction below to inspect how Voxfolio routes it through
@@ -292,17 +352,20 @@ export default function VoxfolioDeepDive({ project, prevProject, nextProject }) 
             </section>
 
             {/* CHAPTER 3 */}
-            <section id="voice-architecture" className="dd-section">
-              <div className="dd-eyebrow">Real-Time Speech Engine</div>
+            <section id="voice-architecture" className="dd-chapter">
+              <div className="dd-eyebrow">
+                <Mic size={13} aria-hidden="true" />
+                <span>Chapter 03 · Real-Time Speech Engine</span>
+              </div>
               <h2 className="dd-h2">24 kHz PCM AudioWorklet streaming &amp; 35 allowlisted tools</h2>
               <p className="dd-p">
                 Real-time voice feels broken the moment latency spikes, audio clips during 3D
                 rendering, or a provider key leaks into client bundles. Voxfolio separates session
                 authentication from audio streaming:
               </p>
-              <ul className="dd-list">
+              <ul className="dd-bullet-list">
                 <li>
-                  <CheckCircle2 size={15} className="dd-list-icon" aria-hidden="true" />
+                  <CheckCircle2 size={15} className="dd-bullet-icon" aria-hidden="true" />
                   <span>
                     <strong>Single-use ephemeral tokens:</strong> Authenticated clients call{" "}
                     <code>/api/assemblyai/token</code> or{" "}
@@ -311,7 +374,7 @@ export default function VoxfolioDeepDive({ project, prevProject, nextProject }) 
                   </span>
                 </li>
                 <li>
-                  <CheckCircle2 size={15} className="dd-list-icon" aria-hidden="true" />
+                  <CheckCircle2 size={15} className="dd-bullet-icon" aria-hidden="true" />
                   <span>
                     <strong>Off-main-thread 24 kHz PCM capture:</strong>{" "}
                     <code>src/features/voice/use-assemblyai-agent.ts</code> streams raw 24 kHz PCM
@@ -320,7 +383,7 @@ export default function VoxfolioDeepDive({ project, prevProject, nextProject }) 
                   </span>
                 </li>
                 <li>
-                  <CheckCircle2 size={15} className="dd-list-icon" aria-hidden="true" />
+                  <CheckCircle2 size={15} className="dd-bullet-icon" aria-hidden="true" />
                   <span>
                     <strong>Clean session termination:</strong> On close, the client explicitly
                     sends <code>session.end</code> (avoiding billable idle resume grace periods)
@@ -329,7 +392,7 @@ export default function VoxfolioDeepDive({ project, prevProject, nextProject }) 
                   </span>
                 </li>
                 <li>
-                  <CheckCircle2 size={15} className="dd-list-icon" aria-hidden="true" />
+                  <CheckCircle2 size={15} className="dd-bullet-icon" aria-hidden="true" />
                   <span>
                     <strong>27 Studio tools + 8 onboarding tools:</strong> Defined in{" "}
                     <code>src/features/voice/voice-tools.ts</code>, covering synchronized
@@ -347,8 +410,11 @@ export default function VoxfolioDeepDive({ project, prevProject, nextProject }) 
             </section>
 
             {/* CHAPTER 4 */}
-            <section id="ai-gateway" className="dd-section">
-              <div className="dd-eyebrow">Resilient Inference Layer</div>
+            <section id="ai-gateway" className="dd-chapter">
+              <div className="dd-eyebrow">
+                <Layers size={13} aria-hidden="true" />
+                <span>Chapter 04 · Resilient Inference Layer</span>
+              </div>
               <h2 className="dd-h2">Multi-provider AI gateway with strict 20-second deadline</h2>
               <p className="dd-p">
                 Hackathon demos and production AI apps both fail when they hard-wire a single LLM
@@ -377,8 +443,11 @@ export default function VoxfolioDeepDive({ project, prevProject, nextProject }) 
             </section>
 
             {/* CHAPTER 5 */}
-            <section id="3d-scenes" className="dd-section">
-              <div className="dd-eyebrow">WebGL &amp; Presentation Engine</div>
+            <section id="3d-scenes" className="dd-chapter">
+              <div className="dd-eyebrow">
+                <Box size={13} aria-hidden="true" />
+                <span>Chapter 05 · WebGL &amp; Presentation Engine</span>
+              </div>
               <h2 className="dd-h2">Four 3D scene families, 9 templates &amp; an 800 KB chunk budget</h2>
               <p className="dd-p">
                 3D web portfolios routinely ship 6 MB JavaScript bundles that freeze mobile devices
@@ -438,8 +507,11 @@ export default function VoxfolioDeepDive({ project, prevProject, nextProject }) 
             </section>
 
             {/* CHAPTER 6 */}
-            <section id="studio-cv" className="dd-section">
-              <div className="dd-eyebrow">Authoring &amp; Ingestion</div>
+            <section id="studio-cv" className="dd-chapter">
+              <div className="dd-eyebrow">
+                <FileText size={13} aria-hidden="true" />
+                <span>Chapter 06 · Authoring &amp; Ingestion</span>
+              </div>
               <h2 className="dd-h2">Bounded Studio workspace, TipTap 3 CMS &amp; governed CV intake</h2>
               <p className="dd-p">
                 Beyond the 3D hero, Voxfolio operates as a full publishing workspace. Owners edit
@@ -461,17 +533,20 @@ export default function VoxfolioDeepDive({ project, prevProject, nextProject }) 
             </section>
 
             {/* CHAPTER 7 */}
-            <section id="opportunity-variants" className="dd-section">
-              <div className="dd-eyebrow">Tailoring &amp; Data Isolation</div>
+            <section id="opportunity-variants" className="dd-chapter">
+              <div className="dd-eyebrow">
+                <Database size={13} aria-hidden="true" />
+                <span>Chapter 07 · Tailoring &amp; Data Isolation</span>
+              </div>
               <h2 className="dd-h2">Opportunity Variants, revocable share links &amp; 17 SQL RLS migrations</h2>
               <p className="dd-p">
                 A strong portfolio for a staff engineering role looks different from a pitch for an
                 accelerator or freelance retainer. Voxfolio solves this without forcing you to
                 overwrite your canonical site:
               </p>
-              <ul className="dd-list">
+              <ul className="dd-bullet-list">
                 <li>
-                  <Database size={15} className="dd-list-icon" aria-hidden="true" />
+                  <Database size={15} className="dd-bullet-icon" aria-hidden="true" />
                   <span>
                     <strong>Isolated cloud variants:</strong> Each Opportunity Variant spawns as a
                     separate PostgreSQL project anchored to a source revision, letting you pick
@@ -479,7 +554,7 @@ export default function VoxfolioDeepDive({ project, prevProject, nextProject }) 
                   </span>
                 </li>
                 <li>
-                  <GitBranch size={15} className="dd-list-icon" aria-hidden="true" />
+                  <GitBranch size={15} className="dd-bullet-icon" aria-hidden="true" />
                   <span>
                     <strong>Selective source diffing:</strong> Voice and UI tools (
                     <code>compare_opportunity_source</code> and{" "}
@@ -489,7 +564,7 @@ export default function VoxfolioDeepDive({ project, prevProject, nextProject }) 
                   </span>
                 </li>
                 <li>
-                  <Layers size={15} className="dd-list-icon" aria-hidden="true" />
+                  <Layers size={15} className="dd-bullet-icon" aria-hidden="true" />
                   <span>
                     <strong>Privacy &amp; 7-day share tokens:</strong> Non-public variants carry
                     strict <code>noindex</code> guards (Migration 007), cannot be published by
@@ -507,8 +582,11 @@ export default function VoxfolioDeepDive({ project, prevProject, nextProject }) 
             </section>
 
             {/* CHAPTER 8 */}
-            <section id="join-the-vox" className="dd-section">
-              <div className="dd-eyebrow">Visitor Engagement &amp; Trust</div>
+            <section id="join-the-vox" className="dd-chapter">
+              <div className="dd-eyebrow">
+                <ShieldCheck size={13} aria-hidden="true" />
+                <span>Chapter 08 · Visitor Engagement &amp; Trust</span>
+              </div>
               <h2 className="dd-h2">Join the Vox: evidence-grounded voice Q&amp;A on published sites</h2>
               <p className="dd-p">
                 Once a canonical portfolio is published to <code>/p/[slug]</code>, owners can opt
@@ -542,20 +620,23 @@ export default function VoxfolioDeepDive({ project, prevProject, nextProject }) 
             </section>
 
             {/* CHAPTER 9 */}
-            <section id="engineering-hurdles" className="dd-section">
-              <div className="dd-eyebrow">Engineering Build Log</div>
+            <section id="engineering-hurdles" className="dd-chapter">
+              <div className="dd-eyebrow">
+                <Wrench size={13} aria-hidden="true" />
+                <span>Chapter 09 · Engineering Build Log</span>
+              </div>
               <h2 className="dd-h2">Five real engineering hurdles solved across 27+ releases</h2>
-              <div className="dd-cards-stack">
+              <div className="vf-hurdle-stack">
                 {VOXFOLIO_HURDLES.map((h) => (
-                  <div key={h.title} className="dd-card">
-                    <h3 className="dd-card-title">
-                      <Wrench size={15} style={{ display: "inline", marginRight: "8px", color: "#fb923c" }} aria-hidden="true" />
-                      {h.title}
+                  <div key={h.title} className="vf-hurdle-card">
+                    <h3 className="vf-hurdle-title">
+                      <Wrench size={15} color="#fb923c" aria-hidden="true" />
+                      <span>{h.title}</span>
                     </h3>
-                    <p className="dd-card-text" style={{ marginBottom: "8px" }}>
+                    <p className="vf-hurdle-text">
                       <strong>The hurdle:</strong> {h.challenge}
                     </p>
-                    <p className="dd-card-text">
+                    <p className="vf-hurdle-text">
                       <strong>The fix:</strong> {h.solution}
                     </p>
                   </div>
@@ -563,74 +644,71 @@ export default function VoxfolioDeepDive({ project, prevProject, nextProject }) 
               </div>
             </section>
 
-            {/* CHAPTER 10: FAQ */}
-            <section id="faq" className="dd-section">
-              <div className="dd-eyebrow">Questions &amp; Answers</div>
-              <h2 className="dd-h2">Technical FAQ on Voxfolio 3D</h2>
-              <div className="dd-faq-list">
-                {VOXFOLIO_FAQS.map((item, idx) => {
+            {/* CHAPTER 10: FAQ & CLOSING CTA */}
+            <section id="faq" className="dd-chapter">
+              <div className="dd-eyebrow">
+                <Sparkles size={13} aria-hidden="true" />
+                <span>Chapter 10 · Technical FAQ</span>
+              </div>
+              <h2 className="dd-h2">Frequently asked questions on Voxfolio 3D</h2>
+              <div className="dd-accordion-stack">
+                {VOXFOLIO_FAQS.map((faq, idx) => {
                   const isOpen = !!openFaqs[idx];
                   return (
                     <div
-                      key={item.q}
-                      className={`dd-faq-item ${isOpen ? "dd-faq-item--open" : ""}`}
+                      key={faq.q}
+                      className={`dd-accordion-item ${isOpen ? "dd-accordion-item--open" : ""}`}
                     >
                       <button
                         type="button"
-                        className="dd-faq-q"
-                        onClick={() => toggleFaq(idx)}
+                        className="dd-accordion-trigger"
                         aria-expanded={isOpen}
+                        onClick={() => toggleFaq(idx)}
                       >
-                        <span>{item.q}</span>
-                        <ChevronDown
-                          size={16}
-                          className={`dd-faq-chevron ${isOpen ? "dd-faq-chevron--open" : ""}`}
-                          aria-hidden="true"
-                        />
+                        <span>{faq.q}</span>
+                        <ChevronDown size={17} className="dd-chevron" aria-hidden="true" />
                       </button>
-                      {isOpen && <div className="dd-faq-a">{item.a}</div>}
+                      <div className="dd-accordion-collapse" aria-hidden={!isOpen}>
+                        <div className="dd-accordion-inner">
+                          <div className="dd-accordion-body">{faq.a}</div>
+                        </div>
+                      </div>
                     </div>
                   );
                 })}
               </div>
-            </section>
 
-            {/* BOTTOM CTA */}
-            <section className="dd-cta-band">
-              <div className="dd-eyebrow">
-                <Sparkles size={13} style={{ display: "inline", marginRight: "6px" }} aria-hidden="true" />
-                Explore the Codebase
-              </div>
-              <h2 className="dd-h2" style={{ marginTop: "6px" }}>
-                Want to inspect the command bus, 3D scenes, or voice pipeline?
-              </h2>
-              <p className="dd-p">
-                Browse the full TypeScript source, 17 Supabase migrations, and 177-test suite on
-                GitHub—or reach out if you&apos;re building voice-native AI software or interactive
-                web applications.
-              </p>
-              <div className="dd-hero-actions" style={{ marginTop: "16px" }}>
-                <a
-                  href="https://github.com/sufi0900/voice-directed-3d-portfolio-builder"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="dd-btn-primary"
-                >
-                  <span>View Voxfolio on GitHub</span>
-                  <ArrowUpRight size={15} aria-hidden="true" />
-                </a>
-                <Link href="/contact" className="dd-btn-ghost">
-                  <span>Start a Conversation</span>
-                </Link>
+              <div className="dd-closing-cta">
+                <div>
+                  <h3>Want to inspect the command bus, 3D scenes, or voice pipeline?</h3>
+                  <p>
+                    Browse the full TypeScript source, 17 Supabase migrations, and 177-test suite
+                    on GitHub—or reach out if you&apos;re building voice-native AI software.
+                  </p>
+                </div>
+                <div className="dd-cta-group">
+                  <a
+                    href="https://github.com/sufi0900/voice-directed-3d-portfolio-builder"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="dd-btn-primary"
+                  >
+                    <span>View Voxfolio on GitHub</span>
+                    <ArrowUpRight size={15} aria-hidden="true" />
+                  </a>
+                  <Link href="/contact" className="dd-btn-ghost">
+                    <span>Start a Conversation</span>
+                  </Link>
+                </div>
               </div>
             </section>
 
-            {/* PREV / NEXT */}
-            <nav className="dd-prevnext" aria-label="Adjacent projects">
+            {/* Prev / Next Navigation */}
+            <nav className="work-detail-nav" aria-label="Adjacent projects">
               {prevProject ? (
-                <Link href={`/projects/${prevProject.slug}`} className="dd-prevnext-card">
-                  <span className="dd-prevnext-dir">← Previous Project</span>
-                  <span className="dd-prevnext-title">{prevProject.title}</span>
+                <Link href={`/projects/${prevProject.slug}`} className="work-detail-nav-card">
+                  <span className="work-detail-nav-dir">← Previous Project</span>
+                  <span className="work-detail-nav-title">{prevProject.title}</span>
                 </Link>
               ) : (
                 <div />
@@ -638,16 +716,16 @@ export default function VoxfolioDeepDive({ project, prevProject, nextProject }) 
               {nextProject ? (
                 <Link
                   href={`/projects/${nextProject.slug}`}
-                  className="dd-prevnext-card dd-prevnext-card--next"
+                  className="work-detail-nav-card work-detail-nav-card--next"
                 >
-                  <span className="dd-prevnext-dir">Next Project →</span>
-                  <span className="dd-prevnext-title">{nextProject.title}</span>
+                  <span className="work-detail-nav-dir">Next Project →</span>
+                  <span className="work-detail-nav-title">{nextProject.title}</span>
                 </Link>
               ) : (
                 <div />
               )}
             </nav>
-          </article>
+          </main>
         </div>
       </div>
     </div>

@@ -155,6 +155,7 @@
   justify-content: space-between;
   gap: 10px;
   margin-bottom: 8px;
+  flex-wrap: wrap;
 }
 
 .vf-cascade-order {
@@ -259,6 +260,42 @@
   font-size: 0.84rem;
   color: #cbd5e1;
   line-height: 1.58;
+}
+
+/* Engineering hurdle cards */
+.vf-hurdle-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 16px 0 8px;
+}
+
+.vf-hurdle-card {
+  background: rgba(10, 17, 34, 0.92);
+  border: 1px solid rgba(148, 163, 184, 0.18);
+  border-radius: 16px;
+  padding: 18px 20px;
+}
+
+.vf-hurdle-title {
+  margin: 0 0 8px;
+  font-size: 0.98rem;
+  font-weight: 800;
+  color: #f8fafc;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.vf-hurdle-text {
+  margin: 0;
+  font-size: 0.86rem;
+  color: #cbd5e1;
+  line-height: 1.6;
+}
+
+.vf-hurdle-text + .vf-hurdle-text {
+  margin-top: 8px;
 }
 
 @media (max-width: 820px) {

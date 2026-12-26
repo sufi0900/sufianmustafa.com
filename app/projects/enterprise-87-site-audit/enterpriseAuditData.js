@@ -5,8 +5,14 @@ export const AUDIT_R2_BASE =
   "https://assets.sufianmustafa.com/projects/enterprise-87-site-audit";
 
 export const AUDIT_ASSETS = {
+  logo: {
+    src: "/images/projects/logos/enterprise-audit-logo.svg",
+    width: 128,
+    height: 128,
+    alt: "87-Site Enterprise SEO Audit emblem — fragmented nodes converging into a golden authority core",
+  },
   heroArchitecture: {
-    src: `${AUDIT_R2_BASE}/enterprise-audit-hero-architecture.webp?v=2`,
+    src: `${AUDIT_R2_BASE}/enterprise-audit-hero-architecture.webp?v=3`,
     width: 1344,
     height: 756,
     alt: "Side-by-side comparison of the audited 87-site doorway network (226,200+ URLs, 72/400 LIONXE score) versus a clean-slate single authority brand",
@@ -30,7 +36,7 @@ export const AUDIT_ASSETS = {
       "Chapter 10 five-lens organizational model illustrating why adding headcount to a doorway architecture accelerates waste instead of authority.",
   },
   sixPhaseRoadmap: {
-    src: `${AUDIT_R2_BASE}/enterprise-audit-6-phase-roadmap.webp?v=2`,
+    src: `${AUDIT_R2_BASE}/enterprise-audit-6-phase-roadmap.webp?v=3`,
     width: 1248,
     height: 832,
     alt: "Six-phase dependency-ordered consolidation roadmap transitioning existing teams from 87 microsites to a clean-slate authority domain without toxic 301 redirect chains",

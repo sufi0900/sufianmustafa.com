@@ -20,33 +20,33 @@ export const LIONXE_ASSETS = {
       "The LIONXE™ interactive web prototype (lionxe.com) showcasing the Four-Gate Standard Test and sequential decision evaluation.",
   },
   gate1: {
-    src: `${LIONXE_R2_BASE}/lionxe-gate1-long-term-logic.webp`,
-    width: 1536,
-    height: 1024,
+    src: `${LIONXE_R2_BASE}/lionxe-gate1-long-term-logic.webp?v=2`,
+    width: 1248,
+    height: 832,
     alt: "Gate 1 Long-Term Logic diagram illustrating The Post-Flood Collapse Rule contrasting temporary volatility against compounding capital",
     caption:
       "Gate 1 — Long-Term Logic (The Post-Flood Collapse Rule): contrasting short-term traffic spikes that collapse against durable compounding equity.",
   },
   gate2: {
-    src: `${LIONXE_R2_BASE}/lionxe-gate2-internal-optimization.webp`,
-    width: 1536,
-    height: 1024,
+    src: `${LIONXE_R2_BASE}/lionxe-gate2-internal-optimization.webp?v=2`,
+    width: 1248,
+    height: 832,
     alt: "Gate 2 Internal Optimization diagram illustrating The Weakest Link Axiom showing how the lowest internal execution layer caps overall system quality",
     caption:
       "Gate 2 — Internal Optimization (The Weakest Link Axiom): system quality is permanently capped by its weakest neglected internal layer.",
   },
   gate3: {
-    src: `${LIONXE_R2_BASE}/lionxe-gate3-non-negotiable-integrity.webp`,
-    width: 1536,
-    height: 1024,
+    src: `${LIONXE_R2_BASE}/lionxe-gate3-non-negotiable-integrity.webp?v=2`,
+    width: 1248,
+    height: 832,
     alt: "Gate 3 Non-Negotiable Integrity diagram illustrating The Cost-Indifferent Mandate contrasting manufactured metrics against structural transparency",
     caption:
       "Gate 3 — Non-Negotiable Integrity (The Cost-Indifferent Mandate): separating manufactured short-term metrics from transparent, compliant systems.",
   },
   gate4: {
-    src: `${LIONXE_R2_BASE}/lionxe-gate4-exceptional-distinction.webp`,
-    width: 1536,
-    height: 1024,
+    src: `${LIONXE_R2_BASE}/lionxe-gate4-exceptional-distinction.webp?v=2`,
+    width: 1248,
+    height: 832,
     alt: "Gate 4 Exceptional Distinction visual metaphor illustrating The Commodity Threshold Law contrasting generic commodity blocks against an engineered distinctive artifact",
     caption:
       "Gate 4 — eXceptional Distinction (The Commodity Threshold Law): standing unmistakably apart from generic, easily replicated commodity output.",

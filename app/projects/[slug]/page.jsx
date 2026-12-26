@@ -24,6 +24,7 @@ import PcControlDeepDive from "../personal-pc-control-system/PcControlDeepDive";
 import { PC_CONTROL_FAQS, PC_CONTROL_ASSETS } from "../personal-pc-control-system/pcControlData";
 import PcVoiceAgentDeepDive from "../pc-voice-agent/PcVoiceAgentDeepDive";
 import { PC_VOICE_FAQS, PC_VOICE_ASSETS } from "../pc-voice-agent/pcVoiceAgentData";
+import ProjectAdjacentNav from "../ProjectAdjacentNav";
 import "../projects.css";
 
 function getBaseUrl() {
@@ -812,27 +813,7 @@ export default function ProjectDeepDivePage({ params }) {
         </section>
 
         {/* Prev / Next Navigation */}
-        <nav className="work-detail-nav" aria-label="Adjacent projects">
-          {prevProject ? (
-            <Link href={`/projects/${prevProject.slug}`} className="work-detail-nav-card">
-              <span className="work-detail-nav-dir">← Previous Project</span>
-              <span className="work-detail-nav-title">{prevProject.title}</span>
-            </Link>
-          ) : (
-            <div />
-          )}
-          {nextProject ? (
-            <Link
-              href={`/projects/${nextProject.slug}`}
-              className="work-detail-nav-card work-detail-nav-card--next"
-            >
-              <span className="work-detail-nav-dir">Next Project →</span>
-              <span className="work-detail-nav-title">{nextProject.title}</span>
-            </Link>
-          ) : (
-            <div />
-          )}
-        </nav>
+        <ProjectAdjacentNav prevProject={prevProject} nextProject={nextProject} />
       </main>
     </div>
   );

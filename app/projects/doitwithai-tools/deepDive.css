@@ -914,8 +914,18 @@
   margin: 0 0 6px;
 }
 
+.dd-closing-cta > div:first-child {
+  flex: 1 1 320px;
+}
+
+.dd-closing-cta .dd-cta-group {
+  margin-top: 0;
+  flex-shrink: 0;
+}
+
 .dd-closing-cta p {
   font-size: 0.9rem;
+  line-height: 1.62;
   color: #cbd5e1;
   margin: 0;
   max-width: 56ch;

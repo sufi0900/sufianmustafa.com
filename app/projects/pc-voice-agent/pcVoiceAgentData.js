@@ -2,10 +2,11 @@
 // Single source of truth for /projects/pc-voice-agent deep dive (definitive client-facing edition)
 
 const R2_BASE = "https://assets.sufianmustafa.com/projects/pc-voice-agent";
+const ASSET_VER = "v=8";
 
 export const PC_VOICE_ASSETS = {
   heroWorkspace: {
-    src: `${R2_BASE}/pc-voice-agent-hero-workspace.webp`,
+    src: `${R2_BASE}/pc-voice-agent-hero-workspace.webp?${ASSET_VER}`,
     width: 1344,
     height: 756,
     alt: "PC Voice Agent v5.13.0 local-first Windows desktop AI Agent OS showcase featuring unified voice and chat controls, interleaved action receipts, and 3.8s local 9B warm turns",
@@ -13,7 +14,7 @@ export const PC_VOICE_ASSETS = {
       "PC Voice Agent (v5.13.0): A local-first Windows desktop AI Agent OS powered by a quantized 9B model delivering 3–5 second warm turns, quiet close-mic voice control, and receipt-verified execution.",
   },
   intentRouting: {
-    src: `${R2_BASE}/pc-voice-agent-intent-routing.webp`,
+    src: `${R2_BASE}/pc-voice-agent-intent-routing.webp?${ASSET_VER}`,
     width: 1248,
     height: 832,
     alt: "Universal Intent Router visual showing spoken English commands passing through structured decision routing, live window matching, and confidence gating into verified desktop actions or natural chat",
@@ -21,7 +22,7 @@ export const PC_VOICE_ASSETS = {
       "Universal Intent Router: Natural spoken commands pass through structured decision routing, live window/tab matching, and confidence gating so desktop tools fire accurately while conversational questions stay in chat.",
   },
   deepResearch: {
-    src: `${R2_BASE}/pc-voice-agent-deep-research.webp`,
+    src: `${R2_BASE}/pc-voice-agent-deep-research.webp?${ASSET_VER}`,
     width: 1248,
     height: 832,
     alt: "Autonomous Multi-Wave Web Research Engine showing credit-protected search gating, 20-page crash-safe checkpointing, claim-by-claim fact auditing, and grounded research briefs",
@@ -29,7 +30,7 @@ export const PC_VOICE_ASSETS = {
       "Autonomous Multi-Wave Research Engine: Gates web search to genuine knowledge gaps, checkpoints up to 20 crawled pages for crash recovery, and audits factual claims against source passages before streaming cited briefs.",
   },
   voiceOsControl: {
-    src: `${R2_BASE}/pc-voice-agent-voice-os-control.webp`,
+    src: `${R2_BASE}/pc-voice-agent-voice-os-control.webp?${ASSET_VER}`,
     width: 1248,
     height: 832,
     alt: "Three-module architectural showcase of Quiet Close-Mic Voice & Unified 3-Input Pipeline, Multi-Profile Windows & Browser Control with Human Handoff, and Receipt-Verified Execution",
@@ -37,7 +38,7 @@ export const PC_VOICE_ASSETS = {
       "End-to-end local execution architecture: whisper-sensitive close-mic voice capture and Speak-Short/Show-Rich delivery connected to multi-profile browser/Windows automation, human handoff gates, and receipt-verified replies.",
   },
   docsDashboard: {
-    src: `${R2_BASE}/pc-voice-agent-docs-dashboard.webp`,
+    src: `${R2_BASE}/pc-voice-agent-docs-dashboard.webp?${ASSET_VER}`,
     width: 1248,
     height: 832,
     alt: "Ascending engineering milestone timeline from v0.1 to v5.13.0 representing 100+ iterative versions, research-first engineering logs, 1,000+ automated tests, and 54,000+ lines of code",

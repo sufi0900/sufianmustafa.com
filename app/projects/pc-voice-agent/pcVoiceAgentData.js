@@ -5,6 +5,12 @@ const R2_BASE = "https://assets.sufianmustafa.com/projects/pc-voice-agent";
 const ASSET_VER = "v=8";
 
 export const PC_VOICE_ASSETS = {
+  logo: {
+    src: "/images/projects/logos/pc-voice-agent-logo.svg",
+    width: 128,
+    height: 128,
+    alt: "PC Voice Agent brand emblem — obsidian and cobalt microphone capsule with acoustic wave arcs",
+  },
   heroWorkspace: {
     src: `${R2_BASE}/pc-voice-agent-hero-workspace.webp?${ASSET_VER}`,
     width: 1344,

@@ -4,6 +4,12 @@
 const R2_BASE = "https://assets.sufianmustafa.com/projects/personal-pc-control-system";
 
 export const PC_CONTROL_ASSETS = {
+  logo: {
+    src: "/images/projects/logos/pc-control-logo.svg",
+    width: 128,
+    height: 128,
+    alt: "Personal PC Control System brand emblem — mobile-to-Windows remote bridge icon",
+  },
   heroDashboard: {
     src: `${R2_BASE}/pc-control-hero-dashboard.webp`,
     width: 1344,

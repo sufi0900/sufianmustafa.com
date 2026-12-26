@@ -113,12 +113,21 @@ export default function PcVoiceAgentDeepDive({ project, prevProject, nextProject
         {/* Hero Banner */}
         <header className="dd-hero">
           <div className="dd-hero-top">
-            <div className="dd-pill-row">
+            <div className="dd-brand-lockup">
+              <img
+                src={PC_VOICE_ASSETS.logo.src}
+                alt={PC_VOICE_ASSETS.logo.alt}
+                width={44}
+                height={44}
+                className="dd-logo-img"
+              />
+              <div className="dd-pill-row">
               <span className="dd-pill dd-pill--blue">
                 Project {project.num} · Core AI Mega-Project
               </span>
               <span className="dd-pill dd-pill--amber">v5.13.0 · 100+ Iterative Versions</span>
               <span className="dd-pill">Electron · Python FastAPI · Local 9B Model</span>
+            </div>
             </div>
           </div>
 

@@ -116,10 +116,19 @@ export default function BizoveyaDeepDive({ project, prevProject, nextProject }) 
         {/* Hero Banner */}
         <header className="dd-hero">
           <div className="dd-hero-top">
-            <div className="dd-pill-row">
+            <div className="dd-brand-lockup">
+              <img
+                src={BIZOVEYA_ASSETS.logo.src}
+                alt={BIZOVEYA_ASSETS.logo.alt}
+                width={44}
+                height={44}
+                className="dd-logo-img"
+              />
+              <div className="dd-pill-row">
               <span className="dd-pill dd-pill--blue">Project {project.num} · AI Platform &amp; MCP</span>
               <span className="dd-pill dd-pill--amber">v1.26 · Dual-App pnpm Monorepo</span>
               <span className="dd-pill">Next.js 15 · Vercel AI SDK v7 · Supabase RLS</span>
+            </div>
             </div>
           </div>
 

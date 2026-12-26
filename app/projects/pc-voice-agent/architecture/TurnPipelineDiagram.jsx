@@ -14,12 +14,12 @@ import VectorDiagramCanvas from "../../_architecture/VectorDiagramCanvas";
  */
 
 const STAGE_HEADERS = [
-  { x: 133, label: "01 · INPUTS", accent: "#10b981" },
-  { x: 392, label: "02 · INTENT GATE", accent: "#a78bfa" },
-  { x: 858, label: "03 · SHORTLIST / BYPASS", accent: "#f59e0b" },
-  { x: 1099, label: "04 · EXECUTION", accent: "#38bdf8" },
-  { x: 1337, label: "05 · VERIFICATION", accent: "#fb7185" },
-  { x: 1588, label: "06 · DELIVERY", accent: "#10b981" },
+  { x: 133, w: 168, label: "01 · INPUTS", accent: "#10b981" },
+  { x: 392, w: 212, label: "02 · INTENT GATE", accent: "#a78bfa" },
+  { x: 858, w: 256, label: "03 · SHORTLIST / BYPASS", accent: "#f59e0b" },
+  { x: 1099, w: 184, label: "04 · EXECUTION", accent: "#38bdf8" },
+  { x: 1337, w: 208, label: "05 · VERIFICATION", accent: "#fb7185" },
+  { x: 1588, w: 176, label: "06 · DELIVERY", accent: "#10b981" },
 ];
 
 const NODES = [
@@ -520,30 +520,39 @@ export default function TurnPipelineDiagram({ copySource }) {
           </filter>
         </defs>
 
-        {/* SUBTLE TOP STAGE COLUMN HEADERS */}
+        {/* HIGH-VISIBILITY TOP STAGE COLUMN HEADERS (TRUE-CAPSULE BADGES) */}
         {STAGE_HEADERS.map((st) => (
-          <g key={st.label} opacity={selection ? 0.55 : 0.85}>
-            <text
-              x={st.x}
-              y={42}
-              textAnchor="middle"
+          <g key={st.label} opacity={selection ? 0.65 : 1}>
+            <rect
+              x={st.x - st.w / 2}
+              y={22}
+              width={st.w}
+              height={34}
+              rx="17"
+              ry="17"
+              fill="#0b152b"
+              stroke={st.accent}
+              strokeOpacity="0.62"
+              strokeWidth="1.5"
+            />
+            <circle
+              cx={st.x - st.w / 2 + 16}
+              cy={39}
+              r="3.8"
               fill={st.accent}
-              fontSize="11"
+            />
+            <text
+              x={st.x + 6}
+              y={44}
+              textAnchor="middle"
+              fill="#f8fafc"
+              fontSize="14.5"
               fontWeight="800"
-              letterSpacing="0.09em"
+              letterSpacing="0.06em"
               style={{ fontFamily: 'ui-monospace, SFMono-Regular, Menlo, monospace' }}
             >
               {st.label}
             </text>
-            <line
-              x1={st.x - 42}
-              y1={52}
-              x2={st.x + 42}
-              y2={52}
-              stroke={st.accent}
-              strokeOpacity="0.28"
-              strokeWidth="1.2"
-            />
           </g>
         ))}
 

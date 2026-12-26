@@ -4,7 +4,7 @@ import React, { useState, useCallback } from "react";
 import VectorDiagramCanvas from "../../_architecture/VectorDiagramCanvas";
 
 /**
- * Pixel-perfect Dual State-Machine Flow (viewBox 1280 x 1164).
+ * Pixel-perfect Dual State-Machine Flow (viewBox 1280 x 1396).
  * - Preserves the exact `stateDiagram-v2` topology:
  *   [*] -> ActiveTask -> splits into two parallel composite state flows:
  *   1) Isolated Browser Handoff (PlaywrightRun -> BarrierHit -> HumanPause -> MidTurnResume -> VerifiedDone)
@@ -30,9 +30,9 @@ const FLOW_CONTAINERS = [
     text: "#fffbeb",
     metaText: "#fde68a",
     x: 44,
-    y: 244,
+    y: 274,
     w: 580,
-    h: 704,
+    h: 908,
     description:
       "Per-chat isolated Playwright browser pools pause gracefully on CAPTCHA, Login, or 2FA barriers without scraping credentials—then resume cleanly inside the exact same turn.",
     lineage: [
@@ -66,9 +66,9 @@ const FLOW_CONTAINERS = [
     text: "#f0f9ff",
     metaText: "#bae6fd",
     x: 656,
-    y: 244,
+    y: 274,
     w: 580,
-    h: 704,
+    h: 908,
     description:
       "Multi-wave 20-page web research checks credit-protected caches first, writes atomic manifest.json checkpoints after every wave for crash resume, and audits every claim against crawled passages.",
     lineage: [
@@ -102,9 +102,9 @@ const STATE_NODES = [
     id: "ActiveTask",
     flow: "Entry State",
     x: 450,
-    y: 76,
+    y: 78,
     w: 380,
-    h: 78,
+    h: 82,
     accent: "#a78bfa",
     border: "#8b5cf6",
     cardBg: "#181238",
@@ -121,9 +121,9 @@ const STATE_NODES = [
     id: "PlaywrightRun",
     flow: "Flow 01 · State 1",
     x: 154,
-    y: 316,
+    y: 358,
     w: 360,
-    h: 74,
+    h: 82,
     accent: "#38bdf8",
     border: "#0ea5e9",
     cardBg: "#0a2238",
@@ -138,9 +138,9 @@ const STATE_NODES = [
     id: "BarrierHit",
     flow: "Flow 01 · State 2",
     x: 154,
-    y: 448,
+    y: 534,
     w: 360,
-    h: 74,
+    h: 82,
     accent: "#fb7185",
     border: "#f43f5e",
     cardBg: "#280f1a",
@@ -155,9 +155,9 @@ const STATE_NODES = [
     id: "HumanPause",
     flow: "Flow 01 · State 3",
     x: 154,
-    y: 580,
+    y: 710,
     w: 360,
-    h: 74,
+    h: 82,
     accent: "#f59e0b",
     border: "#f59e0b",
     cardBg: "#241908",
@@ -172,9 +172,9 @@ const STATE_NODES = [
     id: "MidTurnResume",
     flow: "Flow 01 · State 4",
     x: 154,
-    y: 712,
+    y: 886,
     w: 360,
-    h: 74,
+    h: 82,
     accent: "#38bdf8",
     border: "#0ea5e9",
     cardBg: "#0a2238",
@@ -189,9 +189,9 @@ const STATE_NODES = [
     id: "VerifiedDone",
     flow: "Flow 01 · State 5",
     x: 154,
-    y: 844,
+    y: 1062,
     w: 360,
-    h: 74,
+    h: 82,
     accent: "#10b981",
     border: "#10b981",
     cardBg: "#0a2520",
@@ -208,9 +208,9 @@ const STATE_NODES = [
     id: "SearchGate",
     flow: "Flow 02 · State 1",
     x: 688,
-    y: 316,
+    y: 358,
     w: 332,
-    h: 74,
+    h: 82,
     accent: "#38bdf8",
     border: "#0ea5e9",
     cardBg: "#0a2238",
@@ -225,9 +225,9 @@ const STATE_NODES = [
     id: "WaveCrawl",
     flow: "Flow 02 · State 2",
     x: 688,
-    y: 448,
+    y: 534,
     w: 332,
-    h: 74,
+    h: 82,
     accent: "#38bdf8",
     border: "#0ea5e9",
     cardBg: "#0a2238",
@@ -242,9 +242,9 @@ const STATE_NODES = [
     id: "Checkpoint",
     flow: "Flow 02 · State 3",
     x: 688,
-    y: 580,
+    y: 710,
     w: 332,
-    h: 74,
+    h: 82,
     accent: "#f59e0b",
     border: "#f59e0b",
     cardBg: "#241908",
@@ -259,9 +259,9 @@ const STATE_NODES = [
     id: "ClaimAudit",
     flow: "Flow 02 · State 4",
     x: 688,
-    y: 712,
+    y: 886,
     w: 332,
-    h: 74,
+    h: 82,
     accent: "#fb7185",
     border: "#f43f5e",
     cardBg: "#280f1a",
@@ -276,9 +276,9 @@ const STATE_NODES = [
     id: "StreamBrief",
     flow: "Flow 02 · State 5",
     x: 688,
-    y: 844,
+    y: 1062,
     w: 332,
-    h: 74,
+    h: 82,
     accent: "#10b981",
     border: "#10b981",
     cardBg: "#0a2520",
@@ -295,175 +295,175 @@ const EDGES = [
   // Start [*] -> ActiveTask
   {
     id: "e-start",
-    d: "M 640 42 L 640 74",
+    d: "M 640 42 L 640 76",
     accent: "#a78bfa",
     arrowDir: "down",
     arrowX: 640,
-    arrowY: 72,
+    arrowY: 74,
   },
 
-  // ActiveTask -> HandoffFlow & ResearchFlow
+  // ActiveTask -> HandoffFlow & ResearchFlow (112px generous split gutter)
   {
     id: "e-to-handoff",
-    d: "M 540 154 C 540 198, 334 198, 334 242",
+    d: "M 540 160 C 540 216, 334 216, 334 272",
     accent: "#f59e0b",
     arrowDir: "down",
     arrowX: 334,
-    arrowY: 239,
+    arrowY: 269,
     label: "Authenticated Web Action",
     pillX: 334,
-    pillY: 198,
-    pillW: 224,
+    pillY: 216,
+    pillW: 236,
     description:
       "Routes authenticated browser workflows into Flow 01 with per-chat Playwright isolation and human CAPTCHA/2FA handoff.",
   },
   {
     id: "e-to-research",
-    d: "M 740 154 C 740 198, 946 198, 946 242",
+    d: "M 740 160 C 740 216, 946 216, 946 272",
     accent: "#38bdf8",
     arrowDir: "down",
     arrowX: 946,
-    arrowY: 239,
+    arrowY: 269,
     label: "External Knowledge Gap",
     pillX: 946,
-    pillY: 198,
-    pillW: 220,
+    pillY: 216,
+    pillW: 232,
     description:
       "Routes deep web research into Flow 02 with cache gating, atomic manifest.json checkpoints, and claim auditing.",
   },
 
-  // FLOW 01 Internal Transitions (cx = 334)
+  // FLOW 01 Internal Transitions (cx = 334, generous 94px gaps between every card)
   {
     id: "e-h1",
-    d: "M 334 390 L 334 446",
+    d: "M 334 440 L 334 532",
     accent: "#fb7185",
     arrowDir: "down",
     arrowX: 334,
-    arrowY: 443,
+    arrowY: 529,
     label: "CAPTCHA / Login / 2FA",
     pillX: 334,
-    pillY: 418,
-    pillW: 204,
+    pillY: 484,
+    pillW: 216,
   },
   {
     id: "e-h2",
-    d: "M 334 522 L 334 578",
+    d: "M 334 616 L 334 708",
     accent: "#f59e0b",
     arrowDir: "down",
     arrowX: 334,
-    arrowY: 575,
+    arrowY: 705,
     label: "pause_for_handoff()",
     pillX: 334,
-    pillY: 550,
-    pillW: 194,
+    pillY: 660,
+    pillW: 204,
   },
   {
     id: "e-h3",
-    d: "M 334 654 L 334 710",
+    d: "M 334 792 L 334 884",
     accent: "#38bdf8",
     arrowDir: "down",
     arrowX: 334,
-    arrowY: 707,
+    arrowY: 881,
     label: "User Solves Challenge",
     pillX: 334,
-    pillY: 682,
-    pillW: 204,
+    pillY: 836,
+    pillW: 216,
   },
   {
     id: "e-h4",
-    d: "M 334 786 L 334 842",
+    d: "M 334 968 L 334 1060",
     accent: "#10b981",
     arrowDir: "down",
     arrowX: 334,
-    arrowY: 839,
+    arrowY: 1057,
     label: "Receipts Confirmed",
     pillX: 334,
-    pillY: 814,
-    pillW: 186,
+    pillY: 1012,
+    pillW: 196,
   },
 
-  // FLOW 02 Internal Transitions (cx = 854)
+  // FLOW 02 Internal Transitions (cx = 854, generous 94px gaps between every card)
   {
     id: "e-r1",
-    d: "M 854 390 L 854 446",
+    d: "M 854 440 L 854 532",
     accent: "#38bdf8",
     arrowDir: "down",
     arrowX: 854,
-    arrowY: 443,
+    arrowY: 529,
     label: "Multi-Wave Page Crawl",
     pillX: 854,
-    pillY: 418,
-    pillW: 204,
+    pillY: 484,
+    pillW: 216,
   },
   {
     id: "e-r2",
-    d: "M 854 522 L 854 578",
+    d: "M 854 616 L 854 708",
     accent: "#f59e0b",
     arrowDir: "down",
     arrowX: 854,
-    arrowY: 575,
+    arrowY: 705,
     label: "Write Atomic manifest.json",
     pillX: 854,
-    pillY: 550,
-    pillW: 224,
+    pillY: 660,
+    pillW: 236,
   },
   // Dedicated Right-Side Crash-Resume Loop (Checkpoint -> WaveCrawl)
   {
     id: "e-r-loop",
-    d: "M 1020 617 L 1126 617 C 1138 617, 1138 607, 1138 595 L 1138 507 C 1138 495, 1138 485, 1126 485 L 1022 485",
+    d: "M 1020 751 L 1126 751 C 1138 751, 1138 741, 1138 729 L 1138 597 C 1138 585, 1138 575, 1126 575 L 1022 575",
     accent: "#f59e0b",
     dashed: true,
     arrowDir: "left",
     arrowX: 1024,
-    arrowY: 485,
+    arrowY: 575,
     label: "Next Wave / Resume",
     pillX: 1128,
-    pillY: 551,
-    pillW: 174,
+    pillY: 663,
+    pillW: 180,
     description:
       "Loops back into WaveCrawl for subsequent search waves—or resumes seamlessly from manifest.json after an unexpected crash or network drop.",
   },
   {
     id: "e-r3",
-    d: "M 854 654 L 854 710",
+    d: "M 854 792 L 854 884",
     accent: "#fb7185",
     arrowDir: "down",
     arrowX: 854,
-    arrowY: 707,
+    arrowY: 881,
     label: "Verify Claims vs Passages",
     pillX: 854,
-    pillY: 682,
-    pillW: 226,
+    pillY: 836,
+    pillW: 238,
   },
   {
     id: "e-r4",
-    d: "M 854 786 L 854 842",
+    d: "M 854 968 L 854 1060",
     accent: "#10b981",
     arrowDir: "down",
     arrowX: 854,
-    arrowY: 839,
+    arrowY: 1057,
     label: "Cited Token Stream",
     pillX: 854,
-    pillY: 814,
-    pillW: 186,
+    pillY: 1012,
+    pillW: 196,
   },
 
   // Bottom Convergence -> Verified Completion [*]
   {
     id: "e-handoff-end",
-    d: "M 334 948 C 334 1034, 460 1034, 532 1034",
+    d: "M 334 1182 C 334 1268, 460 1268, 526 1268",
     accent: "#10b981",
     arrowDir: "right",
-    arrowX: 529,
-    arrowY: 1034,
+    arrowX: 523,
+    arrowY: 1268,
   },
   {
     id: "e-research-end",
-    d: "M 854 948 C 854 1034, 820 1034, 748 1034",
+    d: "M 854 1182 C 854 1268, 820 1268, 754 1268",
     accent: "#10b981",
     arrowDir: "left",
-    arrowX: 751,
-    arrowY: 1034,
+    arrowX: 757,
+    arrowY: 1268,
   },
 ];
 
@@ -554,9 +554,9 @@ export default function HandoffResearchDiagram({ copySource }) {
       title="Human Handoff & 20-Page Research Checkpointing"
       subtitle="Interactive State Flow"
       viewBoxWidth={1280}
-      viewBoxHeight={1164}
-      minHeight={760}
-      maxHeight={980}
+      viewBoxHeight={1396}
+      minHeight={920}
+      maxHeight={1220}
       copySource={copySource}
       copyLabel="Mermaid"
       overlay={tooltipOverlay}
@@ -822,35 +822,35 @@ export default function HandoffResearchDiagram({ copySource }) {
 
               {renderArrowhead(edge, dimmed)}
 
-              {/* True-Capsule Transition Pill (exact rx=14 ry=14 for h=28, zero oval!) */}
+              {/* True-Capsule Transition Pill (exact rx=16 ry=16 for h=32, zero oval!) */}
               {edge.label && (
                 <>
                   <rect
                     x={edge.pillX - edge.pillW / 2}
-                    y={edge.pillY - 14}
+                    y={edge.pillY - 16}
                     width={edge.pillW}
-                    height={28}
-                    rx="14"
-                    ry="14"
+                    height={32}
+                    rx="16"
+                    ry="16"
                     fill="#070e20"
                     stroke={edge.accent}
-                    strokeWidth={boosted ? 2 : 1.35}
-                    strokeOpacity={boosted ? 0.98 : 0.76}
+                    strokeWidth={boosted ? 2 : 1.45}
+                    strokeOpacity={boosted ? 0.98 : 0.8}
                     className="pm-transition"
                   />
                   <circle
-                    cx={edge.pillX - edge.pillW / 2 + 14}
+                    cx={edge.pillX - edge.pillW / 2 + 15}
                     cy={edge.pillY}
-                    r="3.2"
+                    r="3.5"
                     fill={edge.accent}
                     className={!dimmed ? "pm-dot-pulse" : undefined}
                   />
                   <text
                     x={edge.pillX + 6}
-                    y={edge.pillY + 4}
+                    y={edge.pillY + 4.5}
                     textAnchor="middle"
-                    fill={boosted ? "#ffffff" : "#f1f5f9"}
-                    fontSize="11.5"
+                    fill={boosted ? "#ffffff" : "#f8fafc"}
+                    fontSize="12.5"
                     fontWeight="700"
                   >
                     {edge.label}
@@ -955,10 +955,10 @@ export default function HandoffResearchDiagram({ copySource }) {
               {/* State Title */}
               <text
                 x={cx}
-                y={node.y + 32}
+                y={node.y + 35}
                 textAnchor="middle"
                 fill="#ffffff"
-                fontSize="14.5"
+                fontSize="15.5"
                 fontWeight="700"
                 letterSpacing="-0.01em"
               >
@@ -968,10 +968,10 @@ export default function HandoffResearchDiagram({ copySource }) {
               {/* State Subtitle */}
               <text
                 x={cx}
-                y={node.y + 54}
+                y={node.y + 60}
                 textAnchor="middle"
                 fill={boosted ? node.metaText : "#cbd5e1"}
-                fontSize="12"
+                fontSize="12.5"
                 fontWeight="500"
               >
                 {node.sub}
@@ -1000,26 +1000,26 @@ export default function HandoffResearchDiagram({ copySource }) {
           onMouseLeave={() => setHovered(null)}
         >
           <rect
-            x={534}
-            y={1014}
-            width={212}
-            height={40}
-            rx="20"
-            ry="20"
+            x={528}
+            y={1246}
+            width={224}
+            height={44}
+            rx="22"
+            ry="22"
             fill="#07241e"
             stroke="#10b981"
             strokeWidth="1.8"
             filter="url(#hr-soft-glow)"
           />
           {/* Double-ring UML terminal state bullseye */}
-          <circle cx={558} cy={1034} r="8" fill="none" stroke="#10b981" strokeWidth="1.8" />
-          <circle cx={558} cy={1034} r="4.2" fill="#10b981" className="pm-dot-pulse" />
+          <circle cx={554} cy={1268} r="8.5" fill="none" stroke="#10b981" strokeWidth="1.8" />
+          <circle cx={554} cy={1268} r="4.4" fill="#10b981" className="pm-dot-pulse" />
           <text
             x={652}
-            y={1038.5}
+            y={1273}
             textAnchor="middle"
             fill="#ecfdf5"
-            fontSize="13"
+            fontSize="14"
             fontWeight="700"
           >
             Verified Completion

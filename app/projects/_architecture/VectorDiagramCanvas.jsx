@@ -247,17 +247,6 @@ export default function VectorDiagramCanvas({
 
       <div className="arch-controls" aria-label="Diagram pan and zoom controls">
         <div className="arch-pan-pad">
-          <span />
-          <button
-            type="button"
-            className="arch-ctrl-btn"
-            onClick={() => nudge(0, -1)}
-            aria-label="Pan up"
-            title="Pan up"
-          >
-            <ArrowUp size={13} aria-hidden="true" />
-          </button>
-          <span />
           <button
             type="button"
             className="arch-ctrl-btn"
@@ -266,6 +255,15 @@ export default function VectorDiagramCanvas({
             title="Pan left"
           >
             <ArrowLeft size={13} aria-hidden="true" />
+          </button>
+          <button
+            type="button"
+            className="arch-ctrl-btn"
+            onClick={() => nudge(0, -1)}
+            aria-label="Pan up"
+            title="Pan up"
+          >
+            <ArrowUp size={13} aria-hidden="true" />
           </button>
           <button
             type="button"

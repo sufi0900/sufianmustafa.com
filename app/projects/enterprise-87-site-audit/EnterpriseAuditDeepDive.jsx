@@ -115,10 +115,19 @@ export default function EnterpriseAuditDeepDive({ project, prevProject, nextProj
         {/* Hero Banner */}
         <header className="dd-hero">
           <div className="dd-hero-top">
-            <div className="dd-pill-row">
+            <div className="dd-brand-lockup">
+              <img
+                src={AUDIT_ASSETS.logo.src}
+                alt={AUDIT_ASSETS.logo.alt}
+                width={44}
+                height={44}
+                className="dd-logo-img"
+              />
+              <div className="dd-pill-row">
               <span className="dd-pill dd-pill--amber">Project 06 · Deep Research</span>
               <span className="dd-pill dd-pill--blue">190 Pages · 16 Chapters · 3 Parts</span>
               <span className="dd-pill">Anonymized Enterprise Diagnostic</span>
+            </div>
             </div>
           </div>
 

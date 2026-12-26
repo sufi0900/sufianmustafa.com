@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <defs>
+    <linearGradient id="bg-vox" x1="0" y1="0" x2="128" y2="128" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#17112b"/>
+      <stop offset="100%" stop-color="#090d18"/>
+    </linearGradient>
+    <linearGradient id="accent-vox" x1="24" y1="20" x2="104" y2="108" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#c084fc"/>
+      <stop offset="55%" stop-color="#8b5cf6"/>
+      <stop offset="100%" stop-color="#fbbf24"/>
+    </linearGradient>
+  </defs>
+  <rect width="128" height="128" rx="28" fill="url(#bg-vox)"/>
+  <rect x="2" y="2" width="124" height="124" rx="26" stroke="#c084fc" stroke-opacity="0.32" stroke-width="2"/>
+  <!-- Isometric 3D Cube -->
+  <path d="M64 22L100 42V86L64 106L28 86V42L64 22Z" stroke="url(#accent-vox)" stroke-width="4" stroke-linejoin="round" fill="#8b5cf6" fill-opacity="0.12"/>
+  <path d="M28 42L64 62L100 42M64 62V106" stroke="url(#accent-vox)" stroke-width="3" stroke-opacity="0.55"/>
+  <!-- V + Voice Orbit -->
+  <path d="M46 46L64 82L82 46" stroke="#f8fafc" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="64" cy="64" rx="44" ry="15" transform="rotate(-18 64 64)" stroke="#fbbf24" stroke-width="2.5" stroke-opacity="0.8"/>
+</svg>

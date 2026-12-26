@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <defs>
+    <linearGradient id="bg-aud" x1="0" y1="0" x2="128" y2="128" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1c140e"/>
+      <stop offset="100%" stop-color="#0b0f19"/>
+    </linearGradient>
+    <linearGradient id="accent-aud" x1="22" y1="22" x2="106" y2="106" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#fbbf24"/>
+      <stop offset="60%" stop-color="#f59e0b"/>
+      <stop offset="100%" stop-color="#ef4444"/>
+    </linearGradient>
+  </defs>
+  <rect width="128" height="128" rx="28" fill="url(#bg-aud)"/>
+  <rect x="2" y="2" width="124" height="124" rx="26" stroke="#f59e0b" stroke-opacity="0.32" stroke-width="2"/>
+  <!-- Outer Fragmented Nodes Converging -->
+  <circle cx="64" cy="64" r="38" stroke="#f59e0b" stroke-opacity="0.24" stroke-width="2" stroke-dasharray="6 6"/>
+  <path d="M32 38L54 56M96 38L74 56M32 90L54 72M96 90L74 72" stroke="url(#accent-aud)" stroke-width="3.5" stroke-linecap="round"/>
+  <circle cx="30" cy="36" r="5.5" fill="#ef4444"/>
+  <circle cx="98" cy="36" r="5.5" fill="#f59e0b"/>
+  <circle cx="30" cy="92" r="5.5" fill="#f59e0b"/>
+  <circle cx="98" cy="92" r="5.5" fill="#ef4444"/>
+  <!-- Central Authority Core -->
+  <polygon points="64,42 82,53 82,75 64,86 46,75 46,53" fill="#0f172a" stroke="#fbbf24" stroke-width="4.5" stroke-linejoin="round"/>
+  <circle cx="64" cy="64" r="7" fill="#fbbf24"/>
+</svg>

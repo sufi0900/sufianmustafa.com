@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <defs>
+    <linearGradient id="bg-pva" x1="0" y1="0" x2="128" y2="128" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#070d1a"/>
+    </linearGradient>
+    <linearGradient id="accent-pva" x1="28" y1="22" x2="100" y2="106" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="55%" stop-color="#3b82f6"/>
+      <stop offset="100%" stop-color="#f59e0b"/>
+    </linearGradient>
+  </defs>
+  <rect width="128" height="128" rx="28" fill="url(#bg-pva)"/>
+  <rect x="2" y="2" width="124" height="124" rx="26" stroke="#38bdf8" stroke-opacity="0.28" stroke-width="2"/>
+  <circle cx="64" cy="64" r="44" stroke="url(#accent-pva)" stroke-opacity="0.22" stroke-width="1.5" stroke-dasharray="4 4"/>
+  <!-- Mic capsule -->
+  <rect x="52" y="28" width="24" height="42" rx="12" fill="url(#accent-pva)"/>
+  <rect x="58" y="36" width="12" height="3" rx="1.5" fill="#0b1120" fill-opacity="0.65"/>
+  <rect x="58" y="43" width="12" height="3" rx="1.5" fill="#0b1120" fill-opacity="0.65"/>
+  <!-- Mic cradle -->
+  <path d="M40 58C40 71.255 50.745 82 64 82C77.255 82 88 71.255 88 58" stroke="#e2e8f0" stroke-width="5" stroke-linecap="round"/>
+  <path d="M64 82V96M50 96H78" stroke="#e2e8f0" stroke-width="5" stroke-linecap="round"/>
+  <!-- Acoustic wave arcs -->
+  <path d="M26 48C21 57 21 69 26 78" stroke="#38bdf8" stroke-width="4" stroke-linecap="round" stroke-opacity="0.85"/>
+  <path d="M102 48C107 57 107 69 102 78" stroke="#f59e0b" stroke-width="4" stroke-linecap="round" stroke-opacity="0.85"/>
+</svg>

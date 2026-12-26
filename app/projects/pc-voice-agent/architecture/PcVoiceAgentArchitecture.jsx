@@ -47,6 +47,7 @@ import {
 } from "./pcVoiceAgentArchData";
 import MermaidDiagramCanvas from "../../_architecture/MermaidDiagramCanvas";
 import ProductMapDiagram from "./ProductMapDiagram";
+import SystemOverviewDiagram from "./SystemOverviewDiagram";
 import CoverageDonutChart from "../../_architecture/CoverageDonutChart";
 import FileTreeExplorer from "../../_architecture/FileTreeExplorer";
 import ProjectAdjacentNav from "../../ProjectAdjacentNav";
@@ -331,14 +332,7 @@ export default function PcVoiceAgentArchitecture({ project, prevProject, nextPro
               with a timing-safe session token.
             </p>
 
-            <MermaidDiagramCanvas
-              title="System Overview — 5-Layer Local-First Topology"
-              subtitle="flowchart TB"
-              definition={ARCH_MERMAID_DIAGRAMS.systemOverview}
-              minHeight={560}
-              maxHeight={760}
-              caption="Strict loopback isolation separates the Electron UI, Node reasoning core, Ollama GPU queue, Python FastAPI execution service, and multi-profile Chrome/Edge/Brave MV3 bridge."
-            />
+            <SystemOverviewDiagram copySource={ARCH_MERMAID_DIAGRAMS.systemOverview} />
           </section>
 
           {/* 04 TURN PIPELINE */}

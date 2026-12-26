@@ -71,13 +71,13 @@ export const PROJECTS = [
     num: "02",
     categoryId: "ai-systems",
     category: "Core AI Mega-Project",
-    status: "v5.13.0 · Local-First",
+    status: "v5.13.0 · 100+ Versions",
     featured: true,
     title: "PC Voice Agent (v5.13.0)",
     tagline:
-      "Local-first Windows Electron + Python FastAPI AI Agent OS engineered around a local 9B model (qwen3.5:9b-q4_K_M) in 3–5s warm turns.",
+      "Local-first Windows Electron + Python FastAPI AI Agent OS engineered around a local 9B model in 3–5s warm turns.",
     summary:
-      "My deepest AI systems engineering build — a 277-file, 54,686-LOC local-first desktop Agent OS uniting an 82-module cognitive core, multilingual Hinglish/Urdu-mixed intent classification, a 172 KB crash-recoverable deep-research engine, real Windows automation, 1,068 automated tests, and 415 indexed engineering docs.",
+      "My deepest AI systems engineering build — iterated across 100+ versions (v0.1 to v5.13.0) into a 54,000+ LOC local-first desktop Agent OS uniting custom 4-tier memory, structured intent routing, 20-page crash-recoverable web research, receipt-verified Windows automation, and 1,000+ automated tests.",
     color: "#A78BFA",
     liveUrl: null,
     liveLabel: null,
@@ -85,59 +85,58 @@ export const PROJECTS = [
     genre: "Desktop AI Agent OS",
     whatsInside: [
       {
-        name: "82-Module Local 9B Cognitive Core",
+        name: "Custom Local 9B Reasoning & Memory Core",
         detail:
-          "33,651 LOC in desktop/conversation-core/ running qwen3.5:9b-q4_K_M on Ollama (num_ctx: 4096, serialized queue, 2–5 shortlisted tools per turn) in 3–5s warm turns.",
+          "Built from scratch without black-box frameworks—pairing serialized local inference, warm VRAM residency, 2–5 tool shortlisting, and 4-tier memory for 3–5s warm turns.",
       },
       {
-        name: "Universal Multilingual Intent Classifier",
+        name: "Universal Structured Intent Router",
         detail:
-          "v5.13.0 structured JSON router (temperature: 0, think: false) handling English, Hinglish, and Urdu-mixed commands validated verbatim against live [B#]/[N#]/[W#] candidates.",
+          "Routes natural conversational speech into verified desktop actions or chat using live window/tab matching, confidence gating, and negative-intent guardrails.",
       },
       {
-        name: "172 KB Autonomous Deep-Research Engine",
+        name: "20-Page Crash-Safe Deep Research Engine",
         detail:
-          "Multi-hop Playwright scraping with 20-page manifest.json crash recovery, stripNegatedClauses preprocessing, and MiniCheck/FActScore claim-by-claim auditing.",
+          "Autonomous multi-wave web research with disk checkpointing, negation-aware query parsing, and claim-by-claim fact auditing before streaming cited briefs.",
       },
       {
-        name: "Voice Pipeline, OS Control & 415-Doc Dashboard",
+        name: "Local Voice, Windows OS Control & 1,000+ Tests",
         detail:
-          "Silero + whisper-formant close-mic VAD, Whisper STT, Piper TTS, pywinauto/MV3 browser control, unverifiedDesktopClaim() zero-lie guards, and 1,068 automated tests.",
+          "Close-mic VAD, local Whisper STT, neural TTS, Manifest V3 browser tab bridging, human handoff gates, and receipt-verified execution backed by 1,000+ tests.",
       },
     ],
     metrics: [
-      { label: "Production codebase", value: "54,686 LOC" },
-      { label: "Automated tests", value: "1,068" },
-      { label: "In-app docs", value: "415" },
+      { label: "Iterative versions", value: "100+" },
+      { label: "Production code", value: "54,000+ LOC" },
+      { label: "Automated tests", value: "1,000+" },
     ],
     what:
-      "PC Voice Agent (v5.13.0) is my core AI systems engineering mega-project: a 277-file, 54,686-LOC local-first Windows desktop AI Agent OS. It goes far beyond a cloud API wrapper by engineering an 82-module cognitive core around a local 9-billion-parameter model (qwen3.5:9b-q4_K_M) with natural voice interaction, multilingual intent routing, crash-recoverable web research, and receipt-grounded Windows execution.",
+      "PC Voice Agent (v5.13.0) is my core AI systems engineering mega-project: a 54,000+ LOC local-first Windows desktop AI Agent OS evolved across 100+ iterative versions from v0.1 to v5.13.0. It unites natural voice interaction, custom 4-tier conversational memory, structured intent routing, crash-recoverable web research, and receipt-verified Windows task execution on consumer hardware.",
     why:
-      "I wanted to move past calling hosted chat APIs and engineer a complete local AI operating system from scratch on consumer hardware (Intel Core i7 + AMD RX 580 8 GB) — solving real latency, KV-cache budgeting, tool-schema dilution, hallucinated OS actions, and multi-runtime reliability firsthand.",
+      "I wanted to move past calling hosted chat APIs and engineer a complete local AI operating system from first principles on consumer hardware (Intel Core i7 + AMD RX 580 8 GB) — solving real latency, context budgeting, tool-schema overload, hallucinated OS actions, and reliability firsthand.",
     how: [
-      "Architected a 5-layer system bridging Electron 41 (114 files), Python FastAPI on 127.0.0.1:8776 with timing-safe x-agent-token auth (83 files), React UI + 415-doc dashboard (73 files), Chrome MV3 tab extension (6 files), and shared contracts.",
-      "Engineered local 9B reliability with unified num_ctx: 4096, OLLAMA_KEEP_ALIVE=2h, serialized enqueueOllamaRequest, and per-turn buildActiveToolsForTurn shortlisting (2–5 tools) for 3–5s warm turns.",
-      "Replaced brittle keyword matching with universal-intent-classifier.cjs (structured JSON into 6 canonical actions with confidence >= 0.65 gating) and reply-grounding.cjs unverifiedDesktopClaim() zero-lie enforcement.",
-      "Built a 172 KB autonomous deep-research engine with 20-page manifest.json checkpoints, CAPTCHA/2FA pause_for_handoff, durable <job_id>@<slot_ms> scheduling, and 1,068 automated tests (410 pytest + 658 Node).",
+      "Architected a 5-layer local-first system uniting an Electron desktop shell, custom modular conversation core, authenticated loopback Python FastAPI service, React UI, and Manifest V3 browser tab bridge.",
+      "Engineered 3–5 second warm turns on a quantized 9B local model via serialized inference queuing, warm VRAM residency, a disciplined 4K context window, and dynamic 2–5 tool shortlisting.",
+      "Replaced brittle keyword rules with a structured-output intent router validated verbatim against live browser tabs and Windows state, paired with deterministic receipt grounding.",
+      "Built a 20-page crash-recoverable deep web research engine with claim-level auditing, automatic CAPTCHA/2FA human handoff, durable scheduling, and 1,000+ automated tests.",
     ],
     hurdles: [
-      "Making a local 9B model execute multi-step desktop tasks reliably without VRAM thrashing or tool-schema confusion on an 8 GB GPU.",
-      "Eliminating hallucinated OS confirmations via strict tool-receipt grounding (unverifiedDesktopClaim()) and verbatim [B#]/[N#]/[W#] candidate checks.",
-      "Designing close-mic whisper-formant + Silero VAD and crash-recoverable 20-page research pipelines verified by 1,068 automated tests.",
+      "Making a local 9B model execute multi-step desktop tasks reliably in 3–5s without GPU contention or tool-schema confusion on an 8 GB VRAM card.",
+      "Eliminating hallucinated desktop confirmations through strict execution receipts and live target validation.",
+      "Documenting every architectural decision, benchmark, and failure mode across 100+ iterative versions so lessons compounded cleanly into each release.",
     ],
     stack: [
-      "Electron 41",
+      "Electron",
       "Python FastAPI",
-      "Ollama (qwen3.5:9b)",
+      "Local 9B LLM (Ollama)",
       "Playwright",
-      "pywinauto",
-      "Whisper + Silero VAD",
-      "Piper TTS",
+      "Win32 UI Automation",
+      "Local Voice (VAD/STT/TTS)",
       "Chrome MV3",
-      "1,068 Tests",
+      "1,000+ Automated Tests",
     ],
     proves:
-      "End-to-end local AI systems engineering — turning a 9B consumer-hardware model into a verified, 54,686-LOC desktop Agent OS across 13 major iterations to v5.13.0.",
+      "End-to-end local AI systems engineering — turning a 9B consumer-hardware model into a verified, 54,000+ LOC desktop Agent OS through 100+ disciplined, research-first iterations.",
   },
   {
     slug: "personal-pc-control-system",

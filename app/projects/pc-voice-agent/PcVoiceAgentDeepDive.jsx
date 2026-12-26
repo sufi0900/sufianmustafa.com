@@ -104,7 +104,7 @@ export default function PcVoiceAgentDeepDive({ project, prevProject, nextProject
           </Link>
           <span className="dd-reading-badge">
             <Clock size={13} aria-hidden="true" />
-            <span>9-Chapter Core AI Mega-Project · ~16 min read</span>
+            <span>9-Chapter Core AI Mega-Project · ~15 min read</span>
           </span>
         </div>
 
@@ -115,8 +115,8 @@ export default function PcVoiceAgentDeepDive({ project, prevProject, nextProject
               <span className="dd-pill dd-pill--blue">
                 Project {project.num} · Core AI Mega-Project
               </span>
-              <span className="dd-pill dd-pill--amber">v5.13.0 · Local-First Agent OS</span>
-              <span className="dd-pill">Electron 41 · Python FastAPI · qwen3.5:9b-q4_K_M</span>
+              <span className="dd-pill dd-pill--amber">v5.13.0 · 100+ Iterative Versions</span>
+              <span className="dd-pill">Electron · Python FastAPI · Local 9B Model</span>
             </div>
           </div>
 
@@ -124,14 +124,14 @@ export default function PcVoiceAgentDeepDive({ project, prevProject, nextProject
             PC Voice Agent (v5.13.0): Engineering a Local-First Windows AI Agent OS on a 9B Model
           </h1>
           <p className="dd-hero-lead">
-            My deepest and most challenging AI systems build—spanning{" "}
-            <strong>277 production source files (54,686 LOC)</strong>,{" "}
-            <strong>82 cognitive core modules</strong>, <strong>1,068 automated tests</strong>, and{" "}
-            <strong>415 internal engineering documents</strong>. Engineered from scratch without
-            LangChain so a quantized <strong>9-billion-parameter local model</strong> (
-            <code>qwen3.5:9b-q4_K_M</code>) on an 8 GB AMD RX 580 delivers 3–5 second warm turns,
-            multilingual English/Hinglish/Urdu intent routing, 20-page crash-recoverable web
-            research, and receipt-verified Windows OS control.
+            My deepest and most demanding AI systems build—iterated across{" "}
+            <strong>100+ versions from v0.1 to v5.13.0</strong>, spanning{" "}
+            <strong>54,000+ lines of production code</strong> and{" "}
+            <strong>1,000+ automated tests</strong>. Engineered from scratch without black-box
+            agent frameworks so a quantized <strong>9-billion-parameter local model</strong> (Qwen
+            3.5 9B) on an 8 GB consumer GPU delivers 3–5 second warm turns, natural voice and chat
+            interaction, 20-page crash-recoverable web research, and receipt-verified Windows OS
+            control.
           </p>
 
           <div className="dd-kpi-grid">
@@ -166,7 +166,7 @@ export default function PcVoiceAgentDeepDive({ project, prevProject, nextProject
                 className="dd-jump-chip"
                 onClick={() => scrollToSection("intent-classifier")}
               >
-                v5.13 Intent Router
+                Intent Router
               </button>
               <button
                 type="button"
@@ -229,22 +229,19 @@ export default function PcVoiceAgentDeepDive({ project, prevProject, nextProject
                 cloud API wrapper
               </h2>
               <p className="dd-p">
-                Calling a massive cloud model inside a 200-line Python script hides every hard
-                systems problem in AI engineering. Running an autonomous voice-and-chat desktop
-                Agent OS locally on an <strong>Intel Core i7 + AMD RX 580 8 GB</strong> with a{" "}
-                <strong>9-billion-parameter quantized model</strong> (
-                <code>qwen3.5:9b-q4_K_M</code>) exposes all of them immediately: VRAM contention,
-                tool-schema overload, hallucinated desktop actions, ASR typos, multi-turn memory
-                decay, and mid-research crashes.
+                Wrapping a frontier cloud API in a lightweight script hides every hard systems
+                problem in AI engineering. Running an autonomous voice-and-chat desktop Agent OS
+                locally on an <strong>Intel Core i7 + AMD RX 580 8 GB</strong> with a{" "}
+                <strong>9-billion-parameter quantized model</strong> exposes all of them
+                immediately: GPU contention, tool-schema overload, hallucinated desktop actions,
+                speech recognition errors, multi-turn memory decay, and mid-research crashes.
               </p>
               <p className="dd-p">
-                Instead of reaching for LangChain or hiding behind a cloud API, I built the entire
-                stack from scratch across five coordinated layers: Electron 41 + Node CommonJS (
-                <code>114</code> files, <code>36,243</code> LOC), an 82-module{" "}
-                <code>desktop/conversation-core/</code> cognitive engine, a loopback Python FastAPI
-                execution daemon (<code>83</code> files, <code>14,062</code> LOC on{" "}
-                <code>127.0.0.1:8776</code>), a 73-file React desktop UI with a built-in 415-doc
-                engineering dashboard, and a Manifest V3 browser tab bridge.
+                Instead of reaching for off-the-shelf agent frameworks, I engineered the entire
+                system from first principles across five coordinated layers: an Electron desktop
+                shell, a custom modular conversation and memory core, a loopback Python FastAPI
+                execution service, a responsive React desktop interface, and a Manifest V3 browser
+                tab bridge—all verified by over 1,000 automated tests.
               </p>
 
               <EditorialFigure asset={PC_VOICE_ASSETS.heroWorkspace} priority />
@@ -272,13 +269,14 @@ export default function PcVoiceAgentDeepDive({ project, prevProject, nextProject
                 <span>Chapter 02 · Local 9B Orchestration &amp; Latency</span>
               </div>
               <h2 className="dd-h2">
-                How <code>qwen3.5:9b-q4_K_M</code> hits 3–5 second warm turns on 8 GB VRAM
+                How a local 9B model hits 3–5 second warm turns on 8 GB VRAM
               </h2>
               <p className="dd-p">
-                Out of the box, handing a 9B quantized model 40+ tool schemas and unbounded chat
-                history stalls prefill for 20+ seconds and triggers wild tool hallucinations. Making
-                a 9B model behave like a dependable desktop operating system required engineering
-                every stage of the turn pipeline. Step through all 5 stages below:
+                Out of the box, handing a 9B quantized model dozens of tool schemas and unbounded
+                chat history stalls prefill for 20+ seconds and triggers unreliable tool calls.
+                Making a compact local model behave like a dependable desktop operating system
+                required engineering every stage of the turn pipeline. Step through all 5 stages
+                below:
               </p>
 
               {/* Interactive Widget #1: 9B Turn Pipeline Inspector */}
@@ -333,49 +331,44 @@ export default function PcVoiceAgentDeepDive({ project, prevProject, nextProject
             <section id="intent-classifier" className="dd-chapter">
               <div className="dd-eyebrow">
                 <Brain size={13} aria-hidden="true" />
-                <span>Chapter 03 · v5.13.0 Universal Multilingual Intent Router</span>
+                <span>Chapter 03 · Universal Intent Routing</span>
               </div>
               <h2 className="dd-h2">
-                Routing unseen English, Hinglish &amp; Urdu-mixed speech with zero invented IDs
+                Routing natural, conversational speech into safe desktop actions with zero invented
+                targets
               </h2>
               <p className="dd-p">
-                Real users don&apos;t speak in rigid CLI syntax—they say{" "}
-                <em>&ldquo;revenue tab ka ss le lo&rdquo;</em>,{" "}
-                <em>&ldquo;iska status check karo&rdquo;</em>, or{" "}
-                <em>&ldquo;don&apos;t close that window, just explain what it means.&rdquo;</em>{" "}
-                In <code>v5.13.0</code>, <code>universal-intent-classifier.cjs</code> sits right
-                behind deterministic fast paths (<code>clean-tool-bus.cjs</code>) and before
-                freeform LLM chat:
+                People do not speak in rigid command-line syntax—they say{" "}
+                <em>&ldquo;Take a screenshot of the revenue tab,&rdquo;</em>{" "}
+                <em>&ldquo;Check the status of that open draft,&rdquo;</em> or{" "}
+                <em>&ldquo;Don&apos;t close that window, just explain what it says.&rdquo;</em> The
+                v5.13.0 Universal Intent Router sits between deterministic fast paths and freeform
+                conversation so everyday speech maps cleanly to real desktop state:
               </p>
               <ul className="dd-bullet-list">
                 <li>
                   <CheckCircle2 size={15} className="dd-bullet-icon" aria-hidden="true" />
                   <span>
-                    <strong>Strict Structured JSON Schema:</strong> Invokes Ollama with{" "}
-                    <code>temperature: 0</code>, <code>think: false</code>, and{" "}
-                    <code>num_predict: 90</code> to classify into 6 canonical actions (
-                    <code>chat</code>, <code>overview</code>, <code>list_tabs</code>,{" "}
-                    <code>switch_and_read</code>, <code>capture_screenshot</code>,{" "}
-                    <code>switch_only</code>).
+                    <strong>Strict Structured Decision Routing:</strong> Uses deterministic
+                    structured-output classification with reasoning overhead disabled to map
+                    unseen natural phrasing cleanly into bounded desktop actions or natural chat.
                   </span>
                 </li>
                 <li>
                   <CheckCircle2 size={15} className="dd-bullet-icon" aria-hidden="true" />
                   <span>
-                    <strong>Live Candidate Validation:</strong> Every returned{" "}
-                    <code>target_id</code> is verified verbatim against live observed{" "}
-                    <code>[B#]</code> (browser), <code>[N#]</code> (Notepad), and <code>[W#]</code>{" "}
-                    (Windows) candidates—rejecting any <code>confidence &lt; 0.65</code>.
+                    <strong>Live Window &amp; Tab Matching:</strong> Every selected target is
+                    verified verbatim against currently open browser tabs, notes, and Windows
+                    applications—rejecting low-confidence predictions rather than guessing.
                   </span>
                 </li>
                 <li>
                   <CheckCircle2 size={15} className="dd-bullet-icon" aria-hidden="true" />
                   <span>
-                    <strong>Conceptual &amp; Negative Guard:</strong>{" "}
-                    <code>shouldSkipUniversalClassifier()</code> automatically bypasses pure
-                    how-to, math, hypothetical (<em>&ldquo;what if...&rdquo;</em>), and negative (
-                    <em>&ldquo;do not...&rdquo;</em>) turns so normal conversation never accidentally
-                    fires a desktop tool.
+                    <strong>Conceptual &amp; Negative Guardrails:</strong> Purely explanatory
+                    questions, math, hypotheticals (<em>&ldquo;what if...&rdquo;</em>), and
+                    negative instructions (<em>&ldquo;do not...&rdquo;</em>) bypass desktop tools
+                    automatically so conversation never accidentally triggers an OS command.
                   </span>
                 </li>
               </ul>
@@ -390,51 +383,50 @@ export default function PcVoiceAgentDeepDive({ project, prevProject, nextProject
                 <span>Chapter 04 · Natural Chat From Scratch &amp; 4-Tier Memory</span>
               </div>
               <h2 className="dd-h2">
-                Building natural conversational flow without LangChain or black-box frameworks
+                Building natural conversational flow without black-box agent frameworks
               </h2>
               <p className="dd-p">
-                To keep a 9B model coherent across long multi-turn sessions inside a strict{" "}
-                <code>4,096</code>-token context window, the conversation engine (
-                <code>text-session.cjs</code>, <code>context-budget.cjs</code>,{" "}
-                <code>context-selection.cjs</code>, <code>response-depth.cjs</code>) manages four
-                explicit cognitive memory tiers from scratch:
+                Keeping a local 9B model sharp across long multi-turn conversations inside a
+                disciplined 4K context window requires deliberate memory architecture. Instead of
+                dumping raw transcripts into the prompt, the custom conversation engine coordinates
+                four distinct memory tiers from scratch:
               </p>
 
               <div className="pva-layer-grid">
                 <div className="pva-layer-card">
                   <h3 className="pva-layer-title">1. Turn Memory Graph</h3>
-                  <span className="pva-layer-meta">turn-memory-graph.cjs · local-context-guard.cjs</span>
+                  <span className="pva-layer-meta">Active Focus &amp; Reference Resolution</span>
                   <p className="pva-layer-text">
-                    Resolves deictic references (<em>&ldquo;it&rdquo;</em>,{" "}
-                    <em>&ldquo;that tab&rdquo;</em>, <em>&ldquo;iska&rdquo;</em>) against active
-                    focus and recent turns without bloating the prompt with stale transcript history.
+                    Resolves natural references like <em>&ldquo;it,&rdquo;</em>{" "}
+                    <em>&ldquo;that tab,&rdquo;</em> or <em>&ldquo;the draft we just read&rdquo;</em>{" "}
+                    against active desktop focus without bloating the prompt with stale history.
                   </p>
                 </div>
 
                 <div className="pva-layer-card">
                   <h3 className="pva-layer-title">2. Persistent Work Memory</h3>
-                  <span className="pva-layer-meta">agent/work_memory.py · task_records.py</span>
+                  <span className="pva-layer-meta">Cross-Session Tasks &amp; Notes</span>
                   <p className="pva-layer-text">
-                    Tracks active desktop goals, saved browser-page notes, task briefs, and
-                    multi-turn follow-ups cleanly across app restarts.
+                    Tracks active desktop goals, saved browser-page notes, research briefs, and
+                    multi-turn follow-ups reliably across application restarts.
                   </p>
                 </div>
 
                 <div className="pva-layer-card">
                   <h3 className="pva-layer-title">3. Procedural Skill Memory</h3>
-                  <span className="pva-layer-meta">procedural-skill-memory.cjs · atomic-skill-registry.cjs</span>
+                  <span className="pva-layer-meta">Reusable Verified Routines</span>
                   <p className="pva-layer-text">
-                    Stores reusable multi-step desktop routines and verified skill contracts so
-                    repeated workflows execute deterministically instead of improvising.
+                    Stores repeatable multi-step desktop workflows and verified skill contracts so
+                    familiar routines execute predictably instead of improvising every time.
                   </p>
                 </div>
 
                 <div className="pva-layer-card">
                   <h3 className="pva-layer-title">4. Ranked Archive Retrieval</h3>
-                  <span className="pva-layer-meta">archive-index.cjs · archive-ranking.cjs · archive-safety.cjs</span>
+                  <span className="pva-layer-meta">Selective Long-Term Recall</span>
                   <p className="pva-layer-text">
-                    Indexes prior conversations safely with explicit ranking and safety filters so
-                    old context is recalled only when genuinely relevant to the current turn.
+                    Indexes prior sessions with explicit relevance ranking and safety filters so
+                    older context is recalled only when genuinely useful to the active turn.
                   </p>
                 </div>
               </div>
@@ -444,43 +436,42 @@ export default function PcVoiceAgentDeepDive({ project, prevProject, nextProject
             <section id="deep-research-engine" className="dd-chapter">
               <div className="dd-eyebrow">
                 <Globe size={13} aria-hidden="true" />
-                <span>Chapter 05 · Frontier Multi-Wave Deep Web Research</span>
+                <span>Chapter 05 · Autonomous Multi-Wave Deep Web Research</span>
               </div>
               <h2 className="dd-h2">
-                20-page crash-recoverable research with claim-by-claim passage auditing
+                20-page crash-recoverable research with claim-by-claim fact auditing
               </h2>
               <p className="dd-p">
-                Local 9B models have smaller parametric knowledge than frontier cloud models—so
-                autonomous web research had to be rock-solid.{" "}
-                <code>deep-research-engine.cjs</code> (172 KB) and <code>web-search.cjs</code> (113
-                KB) implement a multi-wave research pipeline inspired by Stanford STORM,{" "}
-                <code>open_deep_research</code>, MiniCheck/FActScore, and line-numbered passage
-                extraction:
+                Local 9B models carry far less memorized world knowledge than massive cloud
+                models—so autonomous web research had to be engineered for high recall and strict
+                factual grounding. Inspired by frontier research patterns such as Stanford STORM
+                and claim-level fact verification, the engine runs multi-wave research directly on
+                the user&apos;s machine:
               </p>
               <ul className="dd-bullet-list">
                 <li>
                   <CheckCircle2 size={15} className="dd-bullet-icon" aria-hidden="true" />
                   <span>
-                    <strong>Crash-Recoverable 20-Page <code>manifest.json</code>:</strong> Every
-                    crawled page and extracted passage checkpoints to disk so network drops or app
-                    restarts resume without losing prior waves.
+                    <strong>20-Page Crash-Safe Checkpointing:</strong> Every crawled page and
+                    extracted passage checkpoints cleanly to disk so network interruptions or app
+                    restarts resume without losing prior research waves.
                   </span>
                 </li>
                 <li>
                   <CheckCircle2 size={15} className="dd-bullet-icon" aria-hidden="true" />
                   <span>
-                    <strong>Negation-Safe Query Parsing:</strong>{" "}
-                    <code>stripNegatedClauses()</code> distinguishes user critique (
-                    <em>&ldquo;why did you skip X?&rdquo;</em>) from genuine exclusion filters so
-                    follow-up corrections never drop the exact entity the user asked to restore.
+                    <strong>Negation-Safe Follow-Up Parsing:</strong> Distinguishes user critique (
+                    <em>&ldquo;why did you skip that source?&rdquo;</em>) from genuine exclusion
+                    filters so follow-up corrections never drop the exact topic the user asked to
+                    include.
                   </span>
                 </li>
                 <li>
                   <CheckCircle2 size={15} className="dd-bullet-icon" aria-hidden="true" />
                   <span>
-                    <strong>False-Premise &amp; Claim-by-Claim Auditor:</strong> Verifies factual
-                    claims against line-numbered source passages before streaming the final answer
-                    word by word.
+                    <strong>False-Premise &amp; Claim-by-Claim Auditing:</strong> Verifies factual
+                    claims against extracted source passages before streaming the cited research
+                    brief word by word.
                   </span>
                 </li>
               </ul>
@@ -497,7 +488,8 @@ export default function PcVoiceAgentDeepDive({ project, prevProject, nextProject
               <h2 className="dd-h2">Six coordinated OS subsystems under loopback security</h2>
               <p className="dd-p">
                 Explore each core subsystem powering real voice interaction, multi-browser control,
-                Win32 UIA automation, deep research, durable scheduling, and execution grounding:
+                native Windows automation, deep research, durable scheduling, and receipt-verified
+                grounding:
               </p>
 
               {/* Interactive Widget #2: 6-Capability OS Subsystem Explorer */}
@@ -544,71 +536,81 @@ export default function PcVoiceAgentDeepDive({ project, prevProject, nextProject
             <section id="evolution-documentation" className="dd-chapter">
               <div className="dd-eyebrow">
                 <BookOpen size={13} aria-hidden="true" />
-                <span>Chapter 07 · 415 Docs &amp; 1,068 Automated Tests</span>
+                <span>Chapter 07 · 100+ Versions &amp; Research-First Engineering Craft</span>
               </div>
               <h2 className="dd-h2">
-                An engineering history built directly into the desktop app (v0.2 → v5.13.0)
+                From v0.1 to v5.13.0: documenting every decision, benchmark, and hurdle along the
+                way
               </h2>
               <p className="dd-p">
-                Most solo projects lose track of why decisions were made after version 1. PC Voice
-                Agent ships with an in-app <strong>Documentation &amp; Project Progress Ledger</strong>{" "}
-                (<code>DocumentationPanel.jsx</code>, <code>ProjectProgress.jsx</code>,{" "}
-                <code>ProgressChart.jsx</code>) indexing <strong>415 internal documents</strong> (
-                <code>276</code> release archive notes, <code>109</code> active plans,{" "}
-                <code>12</code> architecture specs, <code>9</code> decision registers, and{" "}
-                <code>7</code> research ledgers) alongside <strong>1,068 automated tests</strong>{" "}
-                (<code>410</code> Python <code>pytest</code> + <code>658</code> Node tests across{" "}
-                <code>379</code> test files):
+                Building a local-first AI Agent OS solo from scratch wasn&apos;t a single weekend
+                sprint—it evolved through <strong>100+ iterative versions</strong> starting from{" "}
+                <code>v0.1</code> and <code>v0.2</code> all the way to <code>v5.13.0</code>. Before
+                implementing any major subsystem, I researched the underlying failure modes first,
+                documented what was built and why, recorded every technical challenge, and locked
+                behavior down with <strong>1,000+ automated tests</strong> so lessons compounded
+                cleanly into future releases:
               </p>
 
               <div className="pva-arc-list">
                 <div className="pva-arc-row">
-                  <span className="pva-arc-ver">v0.2 – v0.13</span>
+                  <span className="pva-arc-ver">Early Prototypes (v0.1 – v0.13)</span>
                   <span className="pva-arc-text">
-                    Ollama diagnostics, Gemini Live experiments, playback watchdogs, and core chat
-                    workspace + browser draft reliability.
+                    Local model diagnostics, initial voice experiments, audio playback watchdogs,
+                    and core desktop chat workspace stability.
                   </span>
                 </div>
                 <div className="pva-arc-row">
-                  <span className="pva-arc-ver">v0.18 – v0.35</span>
+                  <span className="pva-arc-ver">Reliability Foundations (v0.18 – v0.35)</span>
                   <span className="pva-arc-text">
-                    Foundation F0/F1/F2 qualification gates, buffered voice, status turns, and
-                    truthful action-receipt recovery architecture.
+                    Strict qualification gates, buffered voice turn handling, status transparency,
+                    and truthful action-receipt verification.
                   </span>
                 </div>
                 <div className="pva-arc-row">
-                  <span className="pva-arc-ver">v0.62 – v0.98</span>
+                  <span className="pva-arc-ver">Autonomous Research Era (v0.62 – v0.98)</span>
                   <span className="pva-arc-text">
-                    Frontier multi-wave deep web research engine, claim-by-claim passage auditor,
-                    and word-by-word token streaming.
+                    Multi-wave deep web research engine, 20-page crash-safe checkpointing,
+                    claim-by-claim fact auditing, and smooth token streaming.
                   </span>
                 </div>
                 <div className="pva-arc-row">
-                  <span className="pva-arc-ver">v1.3 – v4.1</span>
+                  <span className="pva-arc-ver">Agent OS Architecture (v1.3 – v4.1)</span>
                   <span className="pva-arc-text">
-                    Master Vision AgentOS blueprint, 4-tier cognitive memory, personal browser tab
-                    bridge, and Windows tasking.
+                    Four-tier custom cognitive memory, live Manifest V3 browser tab bridging, and
+                    multi-step Windows desktop task orchestration.
                   </span>
                 </div>
                 <div className="pva-arc-row">
-                  <span className="pva-arc-ver">v5.7 – v5.13</span>
+                  <span className="pva-arc-ver">Local 9B Mastery (v5.7 – v5.13.0)</span>
                   <span className="pva-arc-text">
-                    Browser-page notes, <code>qwen3.5:9b-q4_K_M</code> 3–5s warm-turn tuning, and
-                    the Universal Multilingual Structured-JSON Intent Classifier.
+                    Browser-page note capture, 3–5 second warm-turn tuning on consumer 8 GB VRAM,
+                    and the Universal Structured-Output Intent Router.
                   </span>
                 </div>
               </div>
 
               <EditorialFigure asset={PC_VOICE_ASSETS.docsDashboard} />
+
+              <div className="dd-callout">
+                <span className="dd-callout-label">Why Research-First Documentation Matters</span>
+                <p>
+                  Treating every release as a documented engineering log—tracking what worked, what
+                  broke, and why—created a reusable blueprint for every AI system I build next.
+                  Deep-dive architectural breakdowns of individual subsystems (9B latency tuning,
+                  crash-safe web research, and receipt grounding) are scheduled as dedicated
+                  technical articles in the upcoming blog series.
+                </p>
+              </div>
             </section>
 
             {/* CHAPTER 8 */}
             <section id="hurdles-audit" className="dd-chapter">
               <div className="dd-eyebrow">
                 <ShieldCheck size={13} aria-hidden="true" />
-                <span>Chapter 08 · Hard Hurdles &amp; Honest Self-Audit</span>
+                <span>Chapter 08 · Hard Engineering Hurdles Solved</span>
               </div>
-              <h2 className="dd-h2">What broke, what got fixed, and what debt is tracked next</h2>
+              <h2 className="dd-h2">The four hardest local AI systems problems solved in production</h2>
               <div className="pva-hurdle-stack">
                 {PC_VOICE_HURDLES.map((h) => (
                   <article key={h.title} className="pva-hurdle-card">
@@ -620,7 +622,7 @@ export default function PcVoiceAgentDeepDive({ project, prevProject, nextProject
                       <strong>Challenge:</strong> {h.problem}
                     </p>
                     <p className="pva-hurdle-text">
-                      <strong>Resolution:</strong> {h.solution}
+                      <strong>Solution:</strong> {h.solution}
                     </p>
                   </article>
                 ))}
@@ -674,8 +676,8 @@ export default function PcVoiceAgentDeepDive({ project, prevProject, nextProject
               </h2>
               <p className="dd-p" style={{ margin: "0 auto 18px", maxWidth: "60ch" }}>
                 From 9B local model orchestration and structured intent routing to crash-recoverable
-                research engines and zero-lie grounding, I build AI systems that survive real-world
-                hardware and edge cases.
+                research engines and receipt-verified grounding, I architect AI systems built for
+                real hardware and real-world edge cases.
               </p>
               <div className="dd-cta-group" style={{ justifyContent: "center" }}>
                 <Link href="/contact" className="dd-btn-primary">

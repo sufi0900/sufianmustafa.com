@@ -11,6 +11,7 @@ import {
   Clock,
   Cpu,
   Layers,
+  Network,
   ShieldCheck,
   Sparkles,
 } from "lucide-react";
@@ -28,6 +29,7 @@ import {
 } from "./doitwithaiData";
 import ProjectAdjacentNav from "../ProjectAdjacentNav";
 import "./deepDive.css";
+import "../_architecture/architecture.css";
 
 function EditorialFigure({ asset, priority = false }) {
   return (
@@ -103,10 +105,26 @@ export default function DoItWithAIDeepDive({ project, prevProject, nextProject }
             <ArrowLeft size={15} aria-hidden="true" />
             <span>Back to all 7 projects</span>
           </Link>
-          <span className="dd-reading-badge">
-            <Clock size={13} aria-hidden="true" />
-            <span>12-Chapter Flagship Build Log · ~18 min read</span>
-          </span>
+          <div style={{ display: "flex", alignItems: "center", gap: "10px", flexWrap: "wrap" }}>
+            <div className="arch-mode-bar" role="navigation" aria-label="Project view mode">
+              <Link
+                href="/projects/doitwithai-tools"
+                className="arch-mode-link arch-mode-link--active"
+                aria-current="page"
+              >
+                <BookOpen size={13} aria-hidden="true" />
+                <span>Deep Dive</span>
+              </Link>
+              <Link href="/projects/doitwithai-tools/architecture" className="arch-mode-link">
+                <Network size={13} aria-hidden="true" />
+                <span>Architecture Spec</span>
+              </Link>
+            </div>
+            <span className="dd-reading-badge">
+              <Clock size={13} aria-hidden="true" />
+              <span>12-Chapter Flagship Build Log · ~18 min read</span>
+            </span>
+          </div>
         </div>
 
         {/* Hero Banner */}

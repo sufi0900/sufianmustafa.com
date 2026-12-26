@@ -14,6 +14,7 @@ import {
   Globe,
   Layers,
   Mic,
+  Network,
   ShieldCheck,
   Sparkles,
   Wrench,
@@ -30,6 +31,7 @@ import {
 import ProjectAdjacentNav from "../ProjectAdjacentNav";
 import "../doitwithai-tools/deepDive.css";
 import "./pcVoiceAgentDeepDive.css";
+import "../_architecture/architecture.css";
 
 function EditorialFigure({ asset, priority = false }) {
   return (
@@ -104,10 +106,26 @@ export default function PcVoiceAgentDeepDive({ project, prevProject, nextProject
             <ArrowLeft size={15} aria-hidden="true" />
             <span>Back to all 7 projects</span>
           </Link>
-          <span className="dd-reading-badge">
-            <Clock size={13} aria-hidden="true" />
-            <span>9-Chapter Core AI Mega-Project · ~16 min read</span>
-          </span>
+          <div style={{ display: "flex", alignItems: "center", gap: "10px", flexWrap: "wrap" }}>
+            <div className="arch-mode-bar" role="navigation" aria-label="Project view mode">
+              <Link
+                href="/projects/pc-voice-agent"
+                className="arch-mode-link arch-mode-link--active"
+                aria-current="page"
+              >
+                <BookOpen size={13} aria-hidden="true" />
+                <span>Deep Dive</span>
+              </Link>
+              <Link href="/projects/pc-voice-agent/architecture" className="arch-mode-link">
+                <Network size={13} aria-hidden="true" />
+                <span>Architecture Spec</span>
+              </Link>
+            </div>
+            <span className="dd-reading-badge">
+              <Clock size={13} aria-hidden="true" />
+              <span>9-Chapter Core AI Mega-Project · ~16 min read</span>
+            </span>
+          </div>
         </div>
 
         {/* Hero Banner */}
@@ -156,7 +174,11 @@ export default function PcVoiceAgentDeepDive({ project, prevProject, nextProject
 
           <div className="dd-hero-actions">
             <div className="dd-cta-group">
-              <Link href="/contact" className="dd-btn-primary">
+              <Link href="/projects/pc-voice-agent/architecture" className="dd-btn-primary">
+                <Network size={15} aria-hidden="true" />
+                <span>View System Architecture</span>
+              </Link>
+              <Link href="/contact" className="dd-btn-ghost">
                 <span>Discuss Local AI Agent Architecture</span>
               </Link>
               <Link href="/projects/personal-pc-control-system" className="dd-btn-ghost">

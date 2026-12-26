@@ -535,3 +535,399 @@ export const ARCH_ROADMAP = [
       "Decomposing >100 KB core modules, lazy-loading the documentation bundle over IPC, hardening public packaging, and launching the dedicated Windows installer & download landing page.",
   },
 ];
+
+export const ARCH_MERMAID_DIAGRAMS = {
+  productMap: `mindmap
+  root((PC Voice Agent v5.13.0))
+    Voice and Audio
+      Whisper-Formant VAD
+      3-Input Unified Chat
+      Temp-0 Anti-Hallucination
+      Speak-Short / Show-Rich
+    9B Brain and Router
+      Universal Intent Router
+      Dynamic 2-5 Tool Shortlist
+      4K Context Budget
+      Serialized GPU Queue
+    Memory and Research
+      4-Tier Cognitive Memory
+      Credit-Protected Search Gate
+      20-Page manifest.json Resume
+      Claim-by-Claim Auditing
+    Windows and Browser OS
+      Multi-Profile MV3 Bridge
+      Chrome / Edge / Brave Tabs
+      Per-Chat Playwright Pools
+      Win32 UIA + Atomic Files
+    Safety and Proof
+      Zero-Lie Receipt Verifier
+      Loopback 127.0.0.1:8776
+      Timing-Safe Session Token
+      CAPTCHA / 2FA Handoff`,
+
+  systemOverview: `flowchart TB
+  subgraph L1["LAYER 1 · Electron 41 Desktop Shell + React Workspace (ui/)"]
+    UI1["Unified 3-Input Composer<br/>Text · Voice Notes · Live Calls"]
+    UI2["Interleaved Action Streams<br/>Collapsible Timelines + Receipts"]
+    UI3["Inspector Drawer + Consent<br/>Scheduled · Outputs · Sources"]
+  end
+
+  subgraph L2["LAYER 2 · Node.js Conversation + Memory Core (82 Modules · ~36.2K LOC)"]
+    CORE1["Universal Intent Router<br/>temp: 0 · think: false · Confidence 0.65+"]
+    CORE2["4-Tier Cognitive Memory<br/>Turn · Work · Skills · Archive"]
+    CORE3["Smart Research + Scheduler<br/>20-Page Resume · Durable Slots"]
+    CORE4["Zero-Lie + Capability Contracts<br/>Receipt Guard · 2-5 Active Tools"]
+  end
+
+  subgraph L3A["LAYER 3A · Local Inference (Ollama)"]
+    LLM1["qwen3.5:9b-q4_K_M<br/>4K Context · Keep-Alive 2h"]
+    LLM2["Optional Cloud Failover<br/>OFF by Default"]
+  end
+
+  subgraph L3B["LAYER 3B · Python FastAPI Execution Service (agent/ · ~14.1K LOC)"]
+    PY1["Audio + Speech<br/>Silero Whisper VAD · Temp-0 STT · TTS"]
+    PY2["Isolated Browser Pools<br/>Per-Chat Playwright · Handoff"]
+    PY3["Windows 11 OS Control<br/>pywinauto UIA · Atomic File I/O"]
+  end
+
+  subgraph L4["LAYER 4 · Real Windows 11 Desktop + Multi-Profile Browsers"]
+    OS1["Chrome · Edge · Brave MV3 Tabs [B#]"]
+    OS2["Open Desktop Windows [W#] + Saved Notes [N#]"]
+  end
+
+  L1 -->|"Context-Isolated Preload IPC"| L2
+  CORE1 -->|"Serialized Local GPU Queue"| L3A
+  CORE4 -->|"127.0.0.1:8776 + timing-safe x-agent-token"| L3B
+  PY2 --> OS1
+  PY3 --> OS2`,
+
+  turnPipeline: `flowchart LR
+  S1["1. Quiet Input<br/>Whisper-Formant VAD<br/>3-in-1 Unified Intake"]
+  S2["2. Intent Gate<br/>Universal Classifier<br/>Live [B#] / [W#] Match"]
+  S3["3. 9B Shortlist<br/>2-5 Active Tools<br/>4K ctx · GPU Queue"]
+  S4["4. Action Stream<br/>Loopback FastAPI<br/>Mid-Turn Recovery"]
+  S5["5. Zero-Lie Out<br/>Receipt Verification<br/>Speak-Short / Show-Rich"]
+  BYPASS["Safe Chat Bypass<br/>Conceptual QA · Math<br/>Negations · Conf below 0.65"]
+
+  S1 --> S2
+  S2 -->|"Action Confidence 0.65+"| S3
+  S3 --> S4
+  S4 --> S5
+  S2 -.->|"Zero OS Tools Fired"| BYPASS
+  BYPASS -.-> S5`,
+
+  handoffAndResearch: `flowchart LR
+  subgraph H["A · CAPTCHA / Login / 2FA Human Handoff"]
+    H1["Isolated Playwright<br/>Task Active"] --> H2["Barrier Detected<br/>pause_for_handoff()"]
+    H2 --> H3["Human Resolves<br/>Zero Credential Scraping"]
+    H3 --> H4["In-Turn Resume<br/>Receipt-Verified Finish"]
+  end
+
+  subgraph R["B · 20-Page Crash-Recoverable Deep Research"]
+    R1["Smart Search Gate<br/>Credit-Protected Cache"] --> R2["Multi-Wave Crawl<br/>Up to 20 Pages"]
+    R2 --> R3["Atomic Disk Checkpoint<br/>manifest.json Saved"]
+    R3 --> R4["Claim-by-Claim Audit<br/>Cited Token Stream"]
+    R3 -.->|"Crash / Drop Resume"| R2
+  end`,
+};
+
+export const ARCH_TECH_STACK_LAYERS = [
+  {
+    layer: "Desktop Shell & UI",
+    icon: "monitor",
+    primary: "Electron 41 · React · Context-Isolated Preload IPC",
+    details: "Unified 3-input workspace, collapsible live action streams, Scheduled / Outputs / Sources drawer",
+  },
+  {
+    layer: "Conversation & Memory",
+    icon: "brain",
+    primary: "Node.js CommonJS (82 modules · ~36.2K LOC)",
+    details: "Universal Intent Router, 4-tier cognitive memory, 2–5 tool shortlister, durable scheduler",
+  },
+  {
+    layer: "Local LLM Engine",
+    icon: "cpu",
+    primary: "Ollama · qwen3.5:9b-q4_K_M · 4K Context",
+    details: "Serialized GPU queue, 2h warm keep-alive, 3–5s warm turns on Intel Core i7 + RX 580 8 GB",
+  },
+  {
+    layer: "Speech & Close-Mic Audio",
+    icon: "mic",
+    primary: "Silero VAD · Whisper-Formant Close-Mic · Temp-0 STT",
+    details: "Anti-hallucination full-recording decode, unlimited call duration, local neural TTS",
+  },
+  {
+    layer: "Execution & Browser OS",
+    icon: "globe",
+    primary: "Python FastAPI (127.0.0.1:8776) · Playwright · pywinauto · MV3",
+    details: "Timing-safe x-agent-token, per-chat Playwright pools, Chrome/Edge/Brave multi-profile tabs",
+  },
+  {
+    layer: "Safety & Verification",
+    icon: "shield",
+    primary: "Zero-Lie Receipt Guard · 1,000+ Automated Tests",
+    details: "unverifiedDesktopClaim(), adapter-capability-contracts, manifest.json crash recovery",
+  },
+];
+
+export const ARCH_FILE_TREE_NODES = [
+  {
+    path: "pc-voice-agent",
+    name: "pc-voice-agent/",
+    type: "folder",
+    tone: "blue",
+    badge: "v5.13.0",
+    note: "Local-first Windows 11 AI Agent OS monorepo",
+    children: [
+      {
+        path: "pc-voice-agent/desktop",
+        name: "desktop/",
+        type: "folder",
+        tone: "violet",
+        badge: "Electron + Node",
+        note: "Electron 41 main shell & IPC security boundary",
+        children: [
+          {
+            path: "pc-voice-agent/desktop/main.cjs",
+            name: "main.cjs",
+            type: "file",
+            kind: "code",
+            note: "Window lifecycle, system tray, loopback FastAPI bootstrap",
+          },
+          {
+            path: "pc-voice-agent/desktop/preload.cjs",
+            name: "preload.cjs",
+            type: "file",
+            kind: "security",
+            note: "Context-isolated renderer IPC bridge (zero raw Node exposure)",
+          },
+          {
+            path: "pc-voice-agent/desktop/approval.cjs",
+            name: "approval.cjs",
+            type: "file",
+            kind: "security",
+            note: "Contextual user-consent gate for sensitive desktop operations",
+          },
+          {
+            path: "pc-voice-agent/desktop/conversation-controller.cjs",
+            name: "conversation-controller.cjs",
+            type: "file",
+            kind: "code",
+            note: "Unified turn dispatcher for Text Chat, Voice Notes & Live Calls",
+          },
+          {
+            path: "pc-voice-agent/desktop/conversation-core",
+            name: "conversation-core/",
+            type: "folder",
+            tone: "amber",
+            badge: "82 modules · ~36.2K LOC",
+            note: "Custom framework-free reasoning, routing & 4-tier memory core",
+            children: [
+              {
+                path: "pc-voice-agent/desktop/conversation-core/universal-intent-classifier.cjs",
+                name: "universal-intent-classifier.cjs",
+                type: "file",
+                kind: "code",
+                note: "Temp-0 structured JSON router + >= 0.65 confidence gate",
+              },
+              {
+                path: "pc-voice-agent/desktop/conversation-core/tool-shortlister.cjs",
+                name: "tool-shortlister.cjs",
+                type: "file",
+                kind: "code",
+                note: "buildActiveToolsForTurn() narrowing to 2–5 tools per turn",
+              },
+              {
+                path: "pc-voice-agent/desktop/conversation-core/task-controller.cjs",
+                name: "task-controller.cjs",
+                type: "file",
+                kind: "code",
+                note: "Multi-step execution & dynamic mid-turn channel recovery",
+              },
+              {
+                path: "pc-voice-agent/desktop/conversation-core/native-tool-agent.cjs",
+                name: "native-tool-agent.cjs",
+                type: "file",
+                kind: "code",
+                note: "Serialized 9B Ollama GPU queue & deterministic tool dispatch",
+              },
+              {
+                path: "pc-voice-agent/desktop/conversation-core/text-session.cjs",
+                name: "text-session.cjs",
+                type: "file",
+                kind: "code",
+                note: "4-tier cognitive memory & 4,096-token context budget packing",
+              },
+              {
+                path: "pc-voice-agent/desktop/conversation-core/deep-research-engine.cjs",
+                name: "deep-research-engine.cjs",
+                type: "file",
+                kind: "code",
+                note: "20-page crash-safe web research & claim-by-claim auditing",
+              },
+              {
+                path: "pc-voice-agent/desktop/conversation-core/web-search.cjs",
+                name: "web-search.cjs",
+                type: "file",
+                kind: "code",
+                note: "Credit-protected Smart Search Gate + response caching",
+              },
+              {
+                path: "pc-voice-agent/desktop/conversation-core/adapter-capability-contracts.cjs",
+                name: "adapter-capability-contracts.cjs",
+                type: "file",
+                kind: "security",
+                note: "Per-adapter OS & browser permission allowlists",
+              },
+              {
+                path: "pc-voice-agent/desktop/conversation-core/receipt-grounding.cjs",
+                name: "receipt-grounding.cjs",
+                type: "file",
+                kind: "security",
+                note: "unverifiedDesktopClaim() zero-lie confirmation verifier",
+              },
+              {
+                path: "pc-voice-agent/desktop/conversation-core/durable-scheduler.cjs",
+                name: "durable-scheduler.cjs",
+                type: "file",
+                kind: "code",
+                note: "Occurrence-tracked (<job_id>@<slot_ms>) durable job runner",
+              },
+            ],
+          },
+        ],
+      },
+      {
+        path: "pc-voice-agent/agent",
+        name: "agent/",
+        type: "folder",
+        tone: "emerald",
+        badge: "Python · ~14.1K LOC",
+        note: "Loopback FastAPI execution service (127.0.0.1:8776)",
+        children: [
+          {
+            path: "pc-voice-agent/agent/server.py",
+            name: "server.py",
+            type: "file",
+            kind: "python",
+            note: "Loopback-only HTTP server + timing-safe x-agent-token auth",
+          },
+          {
+            path: "pc-voice-agent/agent/audio_turn.py",
+            name: "audio_turn.py",
+            type: "file",
+            kind: "python",
+            note: "Silero + whisper-formant close-mic VAD & temp-0 Whisper STT",
+          },
+          {
+            path: "pc-voice-agent/agent/browser_control.py",
+            name: "browser_control.py",
+            type: "file",
+            kind: "python",
+            note: "Per-chat isolated Playwright pools & CAPTCHA/2FA handoff",
+          },
+          {
+            path: "pc-voice-agent/agent/windows_uia.py",
+            name: "windows_uia.py",
+            type: "file",
+            kind: "python",
+            note: "Native Windows 11 UIA inspection & targeted screenshots",
+          },
+          {
+            path: "pc-voice-agent/agent/page_text.js",
+            name: "page_text.js",
+            type: "file",
+            kind: "code",
+            note: "Clean DOM reader for structured browser-page notes",
+          },
+        ],
+      },
+      {
+        path: "pc-voice-agent/ui",
+        name: "ui/",
+        type: "folder",
+        tone: "blue",
+        badge: "React",
+        note: "Responsive desktop workspace & live action streams",
+        children: [
+          {
+            path: "pc-voice-agent/ui/components",
+            name: "components/",
+            type: "folder",
+            tone: "blue",
+            note: "Unified 3-input composer & collapsible step-by-step timelines",
+          },
+          {
+            path: "pc-voice-agent/ui/drawers",
+            name: "drawers/",
+            type: "folder",
+            tone: "blue",
+            note: "Right-side Scheduled / Outputs / Sources inspector drawer",
+          },
+        ],
+      },
+      {
+        path: "pc-voice-agent/tab-extension",
+        name: "tab-extension/",
+        type: "folder",
+        tone: "rose",
+        badge: "Manifest V3",
+        note: "Multi-profile extension for Chrome, Edge & Brave",
+        children: [
+          {
+            path: "pc-voice-agent/tab-extension/manifest.json",
+            name: "manifest.json",
+            type: "file",
+            kind: "json",
+            note: "Scoped tab & active-window permissions",
+          },
+          {
+            path: "pc-voice-agent/tab-extension/bridge.js",
+            name: "bridge.js",
+            type: "file",
+            kind: "extension",
+            note: "Live [B#] tab registry & unsaved-form guard checks",
+          },
+        ],
+      },
+      {
+        path: "pc-voice-agent/tests",
+        name: "tests/",
+        type: "folder",
+        tone: "cyan",
+        badge: "1,000+ Tests",
+        note: "Automated verification & regression test suites",
+        children: [
+          {
+            path: "pc-voice-agent/tests/router",
+            name: "router/",
+            type: "folder",
+            tone: "cyan",
+            note: "Natural phrasing, negative & conceptual chat-bypass checks",
+          },
+          {
+            path: "pc-voice-agent/tests/grounding",
+            name: "grounding/",
+            type: "folder",
+            tone: "cyan",
+            note: "Zero-lie receipt & live [B#]/[N#]/[W#] target validation",
+          },
+          {
+            path: "pc-voice-agent/tests/research",
+            name: "research/",
+            type: "folder",
+            tone: "cyan",
+            note: "manifest.json crash-checkpoint resume & negation parsing",
+          },
+          {
+            path: "pc-voice-agent/tests/voice",
+            name: "voice/",
+            type: "folder",
+            tone: "cyan",
+            note: "Whisper-VAD close-mic sensitivity & anti-hallucination tests",
+          },
+        ],
+      },
+    ],
+  },
+];

@@ -80,7 +80,9 @@ export default function CoverageDonutChart({ data, centerLabel, centerValue }) {
                 </div>
                 <div className="arch-donut-pct-col">
                   <span className="arch-donut-pct">{pct}%</span>
-                  <span className="arch-donut-metric">{item.metric || `${item.value} units`}</span>
+                  <span className="arch-donut-metric">
+                    {item.statLabel || item.metric || `${item.value} units`}
+                  </span>
                 </div>
               </div>
               <div className="arch-donut-bar-track" aria-hidden="true">

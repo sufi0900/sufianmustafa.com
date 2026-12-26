@@ -29,6 +29,7 @@ import {
   AUDIT_ROADMAP_PHASES,
   AUDIT_FAQS,
 } from "./enterpriseAuditData";
+import ProjectAdjacentNav from "../ProjectAdjacentNav";
 import "../doitwithai-tools/deepDive.css";
 import "./enterpriseAuditDeepDive.css";
 
@@ -680,27 +681,7 @@ export default function EnterpriseAuditDeepDive({ project, prevProject, nextProj
             </section>
 
             {/* Prev / Next Navigation */}
-            <nav className="work-detail-nav" aria-label="Adjacent projects">
-              {prevProject ? (
-                <Link href={`/projects/${prevProject.slug}`} className="work-detail-nav-card">
-                  <span className="work-detail-nav-dir">← Previous Project</span>
-                  <span className="work-detail-nav-title">{prevProject.title}</span>
-                </Link>
-              ) : (
-                <div />
-              )}
-              {nextProject ? (
-                <Link
-                  href={`/projects/${nextProject.slug}`}
-                  className="work-detail-nav-card work-detail-nav-card--next"
-                >
-                  <span className="work-detail-nav-dir">Next Project →</span>
-                  <span className="work-detail-nav-title">{nextProject.title}</span>
-                </Link>
-              ) : (
-                <div />
-              )}
-            </nav>
+            <ProjectAdjacentNav prevProject={prevProject} nextProject={nextProject} />
           </main>
         </div>
       </div>

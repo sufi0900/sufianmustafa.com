@@ -2,15 +2,15 @@
 
 import React, { useState, useRef, useEffect, useCallback } from "react";
 import {
-  ArrowDown,
-  ArrowLeft,
-  ArrowRight,
-  ArrowUp,
   Check,
+  ChevronDown,
+  ChevronLeft,
+  ChevronRight,
+  ChevronUp,
   Copy,
   Maximize2,
   Minimize2,
-  RotateCcw,
+  RefreshCw,
   ZoomIn,
   ZoomOut,
 } from "lucide-react";
@@ -245,89 +245,77 @@ export default function VectorDiagramCanvas({
 
       {overlay}
 
-      <div className="arch-controls" aria-label="Diagram pan and zoom controls">
-        <div className="arch-pan-pad">
-          <button
-            type="button"
-            className="arch-ctrl-btn"
-            onClick={() => nudge(-1, 0)}
-            aria-label="Pan left"
-            title="Pan left"
-          >
-            <ArrowLeft size={13} aria-hidden="true" />
-          </button>
-          <button
-            type="button"
-            className="arch-ctrl-btn"
-            onClick={() => nudge(0, -1)}
-            aria-label="Pan up"
-            title="Pan up"
-          >
-            <ArrowUp size={13} aria-hidden="true" />
-          </button>
-          <button
-            type="button"
-            className="arch-ctrl-btn"
-            onClick={() => nudge(0, 1)}
-            aria-label="Pan down"
-            title="Pan down"
-          >
-            <ArrowDown size={13} aria-hidden="true" />
-          </button>
-          <button
-            type="button"
-            className="arch-ctrl-btn"
-            onClick={() => nudge(1, 0)}
-            aria-label="Pan right"
-            title="Pan right"
-          >
-            <ArrowRight size={13} aria-hidden="true" />
-          </button>
-        </div>
+      <div
+        className="arch-controls arch-controls--cross"
+        aria-label="Diagram pan and zoom controls"
+      >
+        <span className="arch-ctrl-spacer" aria-hidden="true" />
+        <button
+          type="button"
+          className="arch-ctrl-btn"
+          onClick={() => nudge(0, -1)}
+          aria-label="Pan up"
+          title="Pan up"
+        >
+          <ChevronUp size={15} aria-hidden="true" />
+        </button>
+        <button
+          type="button"
+          className="arch-ctrl-btn"
+          onClick={handleZoomIn}
+          aria-label="Zoom in"
+          title="Zoom in"
+        >
+          <ZoomIn size={15} aria-hidden="true" />
+        </button>
 
-        <div className="arch-ctrl-group">
-          <button
-            type="button"
-            className="arch-ctrl-btn"
-            onClick={handleZoomOut}
-            aria-label="Zoom out"
-            title="Zoom out"
-          >
-            <ZoomOut size={14} aria-hidden="true" />
-          </button>
-          <span className="arch-zoom-readout">{zoomPct}%</span>
-          <button
-            type="button"
-            className="arch-ctrl-btn"
-            onClick={handleZoomIn}
-            aria-label="Zoom in"
-            title="Zoom in"
-          >
-            <ZoomIn size={14} aria-hidden="true" />
-          </button>
-          <button
-            type="button"
-            className="arch-ctrl-btn"
-            onClick={handleReset}
-            aria-label="Reset diagram view"
-            title="Reset view"
-          >
-            <RotateCcw size={13} aria-hidden="true" />
-          </button>
-          <button
-            type="button"
-            className="arch-ctrl-btn"
-            onClick={() => setFullscreen((prev) => !prev)}
-            aria-label={fullscreen ? "Exit fullscreen" : "Expand diagram fullscreen"}
-            title={fullscreen ? "Exit fullscreen" : "Fullscreen"}
-          >
-            {fullscreen ? (
-              <Minimize2 size={14} aria-hidden="true" />
-            ) : (
-              <Maximize2 size={14} aria-hidden="true" />
-            )}
-          </button>
-        </div>
+        <button
+          type="button"
+          className="arch-ctrl-btn"
+          onClick={() => nudge(-1, 0)}
+          aria-label="Pan left"
+          title="Pan left"
+        >
+          <ChevronLeft size={15} aria-hidden="true" />
+        </button>
+        <button
+          type="button"
+          className="arch-ctrl-btn"
+          onClick={handleReset}
+          aria-label="Reset diagram view"
+          title={`Reset view (${zoomPct}%)`}
+        >
+          <RefreshCw size={14} aria-hidden="true" />
+        </button>
+        <button
+          type="button"
+          className="arch-ctrl-btn"
+          onClick={() => nudge(1, 0)}
+          aria-label="Pan right"
+          title="Pan right"
+        >
+          <ChevronRight size={15} aria-hidden="true" />
+        </button>
+
+        <span className="arch-ctrl-spacer" aria-hidden="true" />
+        <button
+          type="button"
+          className="arch-ctrl-btn"
+          onClick={() => nudge(0, 1)}
+          aria-label="Pan down"
+          title="Pan down"
+        >
+          <ChevronDown size={15} aria-hidden="true" />
+        </button>
+        <button
+          type="button"
+          className="arch-ctrl-btn"
+          onClick={handleZoomOut}
+          aria-label="Zoom out"
+          title="Zoom out"
+        >
+          <ZoomOut size={15} aria-hidden="true" />
+        </button>
       </div>
     </div>
   );
@@ -343,6 +331,9 @@ export default function VectorDiagramCanvas({
           <div className="arch-diagram-actions">
             <span className="arch-diagram-hint">
               Click any node to spotlight · Drag canvas to pan · Ctrl + scroll to zoom
+            </span>
+            <span className="arch-zoom-readout" aria-label="Current zoom level">
+              {zoomPct}%
             </span>
             {copySource && (
               <button
@@ -364,6 +355,20 @@ export default function VectorDiagramCanvas({
                 )}
               </button>
             )}
+            <button
+              type="button"
+              className="arch-copy-btn"
+              onClick={() => setFullscreen((prev) => !prev)}
+              aria-label={fullscreen ? "Exit fullscreen" : "Expand diagram fullscreen"}
+              title={fullscreen ? "Exit fullscreen" : "Fullscreen"}
+            >
+              {fullscreen ? (
+                <Minimize2 size={13} aria-hidden="true" />
+              ) : (
+                <Maximize2 size={13} aria-hidden="true" />
+              )}
+              <span>{fullscreen ? "Exit" : "Expand"}</span>
+            </button>
           </div>
         </div>
 

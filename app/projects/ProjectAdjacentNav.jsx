@@ -1,6 +1,7 @@
 import React from "react";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight, LayoutGrid } from "lucide-react";
+import "./projects.css";
 
 export default function ProjectAdjacentNav({ prevProject, nextProject }) {
   return (

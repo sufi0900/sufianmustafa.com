@@ -185,7 +185,7 @@ export default function PcVoiceAgentArchitecture({ project, prevProject, nextPro
         </div>
 
         {/* Full-Width Hero Header */}
-        <header className="dd-hero" style={{ background: "#0d1117", marginBottom: 20 }}>
+        <header className="dd-hero" style={{ marginBottom: 22 }}>
           <div className="dd-hero-top">
             <div className="dd-brand-lockup">
               <img
@@ -364,8 +364,8 @@ export default function PcVoiceAgentArchitecture({ project, prevProject, nextPro
               title="End-to-End 9B Turn Pipeline (3–5s Warm Budget)"
               subtitle="flowchart LR"
               definition={ARCH_MERMAID_DIAGRAMS.turnPipeline}
-              minHeight={380}
-              maxHeight={520}
+              minHeight={420}
+              maxHeight={580}
               caption="Conceptual questions, math, hypotheticals, and negative instructions ('do not close...') bypass OS tools automatically; every executed tool must produce a receipt before final reply delivery."
             />
           </section>
@@ -385,10 +385,10 @@ export default function PcVoiceAgentArchitecture({ project, prevProject, nextPro
 
             <MermaidDiagramCanvas
               title="Human Handoff & 20-Page Research Checkpointing"
-              subtitle="flowchart LR"
+              subtitle="stateDiagram-v2"
               definition={ARCH_MERMAID_DIAGRAMS.handoffAndResearch}
-              minHeight={420}
-              maxHeight={580}
+              minHeight={500}
+              maxHeight={720}
               caption="Top: Isolated Playwright tasks pause cleanly on CAPTCHA/2FA without scraping credentials. Bottom: Every crawled wave checkpoints atomically to manifest.json so restarts resume cleanly."
             />
           </section>

@@ -536,99 +536,114 @@ export const ARCH_ROADMAP = [
   },
 ];
 
+
 export const ARCH_MERMAID_DIAGRAMS = {
   productMap: `mindmap
-  root((PC Voice Agent v5.13.0))
-    Voice and Audio
+  root((PC Voice Agent))
+    Voice & Audio
       Whisper-Formant VAD
       3-Input Unified Chat
-      Temp-0 Anti-Hallucination
+      Temp-0 Whisper STT
       Speak-Short / Show-Rich
-    9B Brain and Router
+    9B Brain
       Universal Intent Router
-      Dynamic 2-5 Tool Shortlist
+      2-5 Tool Shortlist
       4K Context Budget
       Serialized GPU Queue
-    Memory and Research
-      4-Tier Cognitive Memory
-      Credit-Protected Search Gate
-      20-Page manifest.json Resume
-      Claim-by-Claim Auditing
-    Windows and Browser OS
-      Multi-Profile MV3 Bridge
-      Chrome / Edge / Brave Tabs
+    Memory & Web
+      4-Tier Memory Engine
+      Smart Search Gate
+      20-Page Crash Resume
+      Claim-by-Claim Audit
+    Windows & Tabs
+      Chrome / Edge / Brave MV3
       Per-Chat Playwright Pools
-      Win32 UIA + Atomic Files
-    Safety and Proof
-      Zero-Lie Receipt Verifier
+      Win32 UIA & Screenshots
+      Atomic File I/O
+    Safety & Proof
+      Zero-Lie Receipt Guard
       Loopback 127.0.0.1:8776
-      Timing-Safe Session Token
+      Timing-Safe Token Auth
       CAPTCHA / 2FA Handoff`,
 
   systemOverview: `flowchart TB
-  subgraph L1["LAYER 1 · Electron 41 Desktop Shell + React Workspace (ui/)"]
-    UI1["Unified 3-Input Composer<br/>Text · Voice Notes · Live Calls"]
-    UI2["Interleaved Action Streams<br/>Collapsible Timelines + Receipts"]
-    UI3["Inspector Drawer + Consent<br/>Scheduled · Outputs · Sources"]
+  subgraph L1["Desktop Shell & React Workspace (Electron 41)"]
+    direction LR
+    UI1["3-Input Composer<br/>Text · Voice Note · Live Call"]
+    UI2["Live Action Streams<br/>Collapsible Steps & Receipts"]
+    UI3["Inspector Drawer<br/>Scheduled · Outputs · Sources"]
   end
 
-  subgraph L2["LAYER 2 · Node.js Conversation + Memory Core (82 Modules · ~36.2K LOC)"]
-    CORE1["Universal Intent Router<br/>temp: 0 · think: false · Confidence 0.65+"]
+  subgraph L2["Node.js Conversation & Memory Core (82 Modules · 36.2K LOC)"]
+    direction LR
+    CORE1["Universal Intent Router<br/>temp: 0 · conf ≥ 0.65"]
     CORE2["4-Tier Cognitive Memory<br/>Turn · Work · Skills · Archive"]
-    CORE3["Smart Research + Scheduler<br/>20-Page Resume · Durable Slots"]
-    CORE4["Zero-Lie + Capability Contracts<br/>Receipt Guard · 2-5 Active Tools"]
+    CORE3["Research & Scheduler<br/>20-Page Resume · Durable Jobs"]
+    CORE4["Zero-Lie Receipt Guard<br/>2-5 Active Tools / Turn"]
   end
 
-  subgraph L3A["LAYER 3A · Local Inference (Ollama)"]
+  subgraph L3A["Local Inference (Ollama)"]
+    direction TB
     LLM1["qwen3.5:9b-q4_K_M<br/>4K Context · Keep-Alive 2h"]
-    LLM2["Optional Cloud Failover<br/>OFF by Default"]
+    LLM2["Optional Cloud Switcher<br/>OFF by Default"]
   end
 
-  subgraph L3B["LAYER 3B · Python FastAPI Execution Service (agent/ · ~14.1K LOC)"]
-    PY1["Audio + Speech<br/>Silero Whisper VAD · Temp-0 STT · TTS"]
-    PY2["Isolated Browser Pools<br/>Per-Chat Playwright · Handoff"]
-    PY3["Windows 11 OS Control<br/>pywinauto UIA · Atomic File I/O"]
+  subgraph L3B["Python FastAPI Execution Service (127.0.0.1:8776 · 14.1K LOC)"]
+    direction LR
+    PY1["Audio & Speech<br/>Silero VAD · Whisper · TTS"]
+    PY2["Browser Pools<br/>Playwright · CAPTCHA Handoff"]
+    PY3["Windows 11 OS<br/>pywinauto UIA · Atomic Files"]
   end
 
-  subgraph L4["LAYER 4 · Real Windows 11 Desktop + Multi-Profile Browsers"]
+  subgraph L4["Windows 11 Desktop & Multi-Profile Browsers"]
+    direction LR
     OS1["Chrome · Edge · Brave MV3 Tabs [B#]"]
-    OS2["Open Desktop Windows [W#] + Saved Notes [N#]"]
+    OS2["Open Windows [W#] & Saved Notes [N#]"]
   end
 
   L1 -->|"Context-Isolated Preload IPC"| L2
-  CORE1 -->|"Serialized Local GPU Queue"| L3A
-  CORE4 -->|"127.0.0.1:8776 + timing-safe x-agent-token"| L3B
+  CORE1 -->|"Serialized GPU Queue"| L3A
+  CORE4 -->|"Loopback HTTP + x-agent-token"| L3B
   PY2 --> OS1
   PY3 --> OS2`,
 
   turnPipeline: `flowchart LR
-  S1["1. Quiet Input<br/>Whisper-Formant VAD<br/>3-in-1 Unified Intake"]
-  S2["2. Intent Gate<br/>Universal Classifier<br/>Live [B#] / [W#] Match"]
-  S3["3. 9B Shortlist<br/>2-5 Active Tools<br/>4K ctx · GPU Queue"]
-  S4["4. Action Stream<br/>Loopback FastAPI<br/>Mid-Turn Recovery"]
-  S5["5. Zero-Lie Out<br/>Receipt Verification<br/>Speak-Short / Show-Rich"]
-  BYPASS["Safe Chat Bypass<br/>Conceptual QA · Math<br/>Negations · Conf below 0.65"]
+  IN1["Text Chat"] --> GATE{"Universal<br/>Intent Router"}
+  IN2["Voice Note<br/>(Temp-0 STT)"] --> GATE
+  IN3["Live Call<br/>(Whisper VAD)"] --> GATE
 
-  S1 --> S2
-  S2 -->|"Action Confidence 0.65+"| S3
-  S3 --> S4
-  S4 --> S5
-  S2 -.->|"Zero OS Tools Fired"| BYPASS
-  BYPASS -.-> S5`,
+  GATE -->|"Action ≥ 0.65<br/>Valid [B#]/[W#]"| SHORT["Shortlist<br/>2-5 Tools"]
+  GATE -.->|"Conceptual / Math<br/>Negation / < 0.65"| CHAT["Direct 9B<br/>Chat Reply"]
 
-  handoffAndResearch: `flowchart LR
-  subgraph H["A · CAPTCHA / Login / 2FA Human Handoff"]
-    H1["Isolated Playwright<br/>Task Active"] --> H2["Barrier Detected<br/>pause_for_handoff()"]
-    H2 --> H3["Human Resolves<br/>Zero Credential Scraping"]
-    H3 --> H4["In-Turn Resume<br/>Receipt-Verified Finish"]
-  end
+  SHORT --> EXEC["Loopback FastAPI<br/>OS / Browser Run"]
+  EXEC --> GUARD["Zero-Lie Receipt<br/>Verifier"]
+  GUARD --> OUT["Speak-Short TTS +<br/>Show-Rich Workspace"]
+  CHAT --> OUT`,
 
-  subgraph R["B · 20-Page Crash-Recoverable Deep Research"]
-    R1["Smart Search Gate<br/>Credit-Protected Cache"] --> R2["Multi-Wave Crawl<br/>Up to 20 Pages"]
-    R2 --> R3["Atomic Disk Checkpoint<br/>manifest.json Saved"]
-    R3 --> R4["Claim-by-Claim Audit<br/>Cited Token Stream"]
-    R3 -.->|"Crash / Drop Resume"| R2
-  end`,
+  handoffAndResearch: `stateDiagram-v2
+  [*] --> ActiveTask: User Request (Browser or Research)
+
+  state "Isolated Browser Handoff" as HandoffFlow {
+    [*] --> PlaywrightRun: Per-Chat Browser Pool
+    PlaywrightRun --> BarrierHit: CAPTCHA / Login / 2FA
+    BarrierHit --> HumanPause: pause_for_handoff()
+    HumanPause --> MidTurnResume: User Solves Challenge
+    MidTurnResume --> VerifiedDone: Receipts Confirmed
+  }
+
+  state "20-Page Crash-Safe Research" as ResearchFlow {
+    [*] --> SearchGate: Credit-Protected Cache Check
+    SearchGate --> WaveCrawl: Multi-Wave Page Crawl
+    WaveCrawl --> Checkpoint: Write Atomic manifest.json
+    Checkpoint --> WaveCrawl: Next Wave or Crash Resume
+    Checkpoint --> ClaimAudit: Verify Claims vs Passages
+    ClaimAudit --> StreamBrief: Cited Token Stream
+  }
+
+  ActiveTask --> HandoffFlow: Authenticated Web Action
+  ActiveTask --> ResearchFlow: External Knowledge Gap
+  HandoffFlow --> [*]
+  ResearchFlow --> [*]`,
 };
 
 export const ARCH_TECH_STACK_LAYERS = [

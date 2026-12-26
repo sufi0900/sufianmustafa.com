@@ -42,43 +42,32 @@ function loadMermaid() {
       window.mermaid.initialize({
         startOnLoad: false,
         securityLevel: "loose",
-        theme: "base",
-        htmlLabels: false,
+        theme: "dark",
         flowchart: {
-          htmlLabels: false,
+          htmlLabels: true,
           curve: "basis",
-          padding: 18,
-          nodeSpacing: 46,
-          rankSpacing: 60,
+          padding: 20,
+          nodeSpacing: 44,
+          rankSpacing: 56,
           useMaxWidth: false,
         },
         mindmap: {
-          padding: 18,
+          padding: 20,
           useMaxWidth: false,
         },
         themeVariables: {
-          darkMode: true,
-          background: "#0d1117",
           fontFamily:
             'Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif',
           fontSize: "14px",
-          primaryColor: "#161b22",
-          primaryTextColor: "#e6edf3",
-          primaryBorderColor: "#388bfd",
-          secondaryColor: "#131926",
-          secondaryTextColor: "#e6edf3",
-          secondaryBorderColor: "#8957e5",
-          tertiaryColor: "#0f1c1a",
-          tertiaryTextColor: "#e6edf3",
-          tertiaryBorderColor: "#2ea043",
-          lineColor: "#6e7681",
-          textColor: "#e6edf3",
-          mainBkg: "#161b22",
-          nodeBorder: "#30363d",
-          clusterBkg: "#0f141c",
-          clusterBorder: "#30363d",
-          edgeLabelBackground: "#0d1117",
-          titleColor: "#f0f6fc",
+          primaryColor: "#141d34",
+          primaryTextColor: "#f1f5f9",
+          primaryBorderColor: "#6366f1",
+          lineColor: "#94a3b8",
+          secondaryColor: "#1a1733",
+          tertiaryColor: "#0e2226",
+          clusterBkg: "rgba(15, 23, 42, 0.78)",
+          clusterBorder: "#334155",
+          edgeLabelBackground: "#0b1224",
         },
       });
       resolve(window.mermaid);
@@ -105,22 +94,23 @@ function loadMermaid() {
   return mermaidLoadPromise;
 }
 
-const MIN_ZOOM = 0.5;
+const MIN_ZOOM = 0.45;
 const MAX_ZOOM = 4.0;
 const ZOOM_FACTOR = 1.25;
 
 /**
- * Renders a genuine Mermaid.js SVG diagram with native SVG `viewBox` pan & zoom.
- * Because zooming mutates the `<svg>` `viewBox` directly instead of applying CSS
- * `transform: scale(...)`, vector paths and text stay 100% razor-sharp at any zoom level.
+ * Genuine Mermaid.js v11 interactive diagram canvas.
+ * - Mounts the rendered SVG imperatively into a ref so React NEVER wipes the SVG DOM during pan/zoom.
+ * - Mutates the native SVG `viewBox` attribute directly at 60fps (zero CSS `transform: scale()` blur).
+ * - Adds generous padding around intrinsic diagram bounds and adapts viewport height per diagram.
  */
 export default function MermaidDiagramCanvas({
   title,
   subtitle,
   caption,
   definition,
-  minHeight = 380,
-  maxHeight = 680,
+  minHeight = 460,
+  maxHeight = 760,
 }) {
   const reactId = useId().replace(/:/g, "");
   const [svgMarkup, setSvgMarkup] = useState("");
@@ -128,10 +118,6 @@ export default function MermaidDiagramCanvas({
   const [copied, setCopied] = useState(false);
   const [fullscreen, setFullscreen] = useState(false);
   const [dragging, setDragging] = useState(false);
-
-  // Intrinsic SVG bounding box & dynamic container height
-  const baseBoxRef = useRef({ x: 0, y: 0, w: 1000, h: 520 });
-  const [viewBox, setViewBox] = useState({ x: 0, y: 0, w: 1000, h: 520 });
   const [zoomPct, setZoomPct] = useState(100);
   const [computedHeight, setComputedHeight] = useState(minHeight);
 
@@ -139,19 +125,37 @@ export default function MermaidDiagramCanvas({
   const modalViewportRef = useRef(null);
   const inlineStageRef = useRef(null);
   const modalStageRef = useRef(null);
+
+  // Imperative viewBox state (never triggers SVG re-mount!)
+  const baseBoxRef = useRef({ x: 0, y: 0, w: 1000, h: 520 });
+  const currentBoxRef = useRef({ x: 0, y: 0, w: 1000, h: 520 });
   const dragRef = useRef({
     active: false,
     startX: 0,
     startY: 0,
     startVx: 0,
     startVy: 0,
-    vw: 1000,
-    vh: 520,
-    rectW: 1000,
-    rectH: 520,
+    scalePerPx: 1,
   });
 
-  // Render Mermaid diagram once on client
+  const applyViewBoxToDom = useCallback((box) => {
+    currentBoxRef.current = box;
+    const vbStr = `${box.x.toFixed(2)} ${box.y.toFixed(2)} ${box.w.toFixed(2)} ${box.h.toFixed(2)}`;
+    [inlineStageRef.current, modalStageRef.current].forEach((stage) => {
+      const svgEl = stage?.querySelector("svg");
+      if (!svgEl) return;
+      svgEl.setAttribute("viewBox", vbStr);
+      svgEl.setAttribute("width", "100%");
+      svgEl.setAttribute("height", "100%");
+      svgEl.setAttribute("preserveAspectRatio", "xMidYMid meet");
+      svgEl.style.maxWidth = "none";
+      svgEl.style.width = "100%";
+      svgEl.style.height = "100%";
+      svgEl.style.display = "block";
+    });
+  }, []);
+
+  // 1. Render Mermaid markup once on client
   useEffect(() => {
     let cancelled = false;
 
@@ -175,28 +179,29 @@ export default function MermaidDiagramCanvas({
     };
   }, [definition, reactId]);
 
-  // Measure the rendered SVG's true intrinsic viewBox & compute natural viewport height
+  // 2. Mount SVG into inline stage ONCE and measure real bounds
   useEffect(() => {
     if (status !== "ready" || !svgMarkup) return;
-    const container = inlineStageRef.current;
-    if (!container) return;
+    const stage = inlineStageRef.current;
+    if (!stage) return;
 
-    const svgEl = container.querySelector("svg");
+    stage.innerHTML = svgMarkup;
+    const svgEl = stage.querySelector("svg");
     if (!svgEl) return;
 
-    // Normalize SVG attributes so it fills the viewport cleanly via viewBox
-    const rawVb = svgEl.getAttribute("viewBox");
     let bx = 0;
     let by = 0;
     let bw = 1000;
     let bh = 520;
 
+    // Prefer getBBox() when available for exact rendered content bounds, fallback to viewBox
+    const rawVb = svgEl.getAttribute("viewBox");
     if (rawVb) {
       const parts = rawVb
         .trim()
         .split(/[\s,]+/)
         .map(Number);
-      if (parts.length === 4 && parts.every((n) => Number.isFinite(n))) {
+      if (parts.length === 4 && parts.every((n) => Number.isFinite(n)) && parts[2] > 0 && parts[3] > 0) {
         [bx, by, bw, bh] = parts;
       }
     } else {
@@ -213,9 +218,9 @@ export default function MermaidDiagramCanvas({
       }
     }
 
-    // Add comfortable breathing padding around intrinsic diagram bounds
-    const padX = Math.max(28, bw * 0.045);
-    const padY = Math.max(28, bh * 0.06);
+    // Generous breathing padding so diagram nodes NEVER touch top, bottom, or side edges
+    const padX = Math.max(48, bw * 0.08);
+    const padY = Math.max(48, bh * 0.12);
     const natural = {
       x: bx - padX,
       y: by - padY,
@@ -224,39 +229,28 @@ export default function MermaidDiagramCanvas({
     };
 
     baseBoxRef.current = natural;
-    setViewBox(natural);
+    applyViewBoxToDom(natural);
     setZoomPct(100);
 
-    // Size the viewport proportionally to the diagram's natural aspect ratio
+    // Compute natural viewport height matched to this specific diagram's shape
     const viewportWidth = inlineViewportRef.current?.clientWidth || 1100;
     const aspectH = Math.round((natural.h / natural.w) * viewportWidth);
-    const idealH = Math.max(minHeight, Math.min(maxHeight, Math.max(aspectH, natural.h * 0.92)));
+    const idealH = Math.max(minHeight, Math.min(maxHeight, Math.max(aspectH, Math.round(natural.h * 0.95))));
     setComputedHeight(idealH);
-  }, [status, svgMarkup, minHeight, maxHeight]);
+  }, [status, svgMarkup, minHeight, maxHeight, applyViewBoxToDom]);
 
-  // Sync native SVG viewBox attribute to both inline and fullscreen SVGs (zero CSS scale!)
+  // 3. Mount SVG into modal stage when fullscreen opens
   useEffect(() => {
-    if (status !== "ready") return;
-    const vbStr = `${viewBox.x.toFixed(2)} ${viewBox.y.toFixed(2)} ${viewBox.w.toFixed(
-      2
-    )} ${viewBox.h.toFixed(2)}`;
+    if (!fullscreen || status !== "ready" || !svgMarkup) return;
+    const modalStage = modalStageRef.current;
+    if (!modalStage) return;
+    modalStage.innerHTML = svgMarkup;
+    applyViewBoxToDom(currentBoxRef.current);
+  }, [fullscreen, status, svgMarkup, applyViewBoxToDom]);
 
-    [inlineStageRef.current, modalStageRef.current].forEach((stage) => {
-      const svgEl = stage?.querySelector("svg");
-      if (!svgEl) return;
-      svgEl.setAttribute("viewBox", vbStr);
-      svgEl.setAttribute("width", "100%");
-      svgEl.setAttribute("height", "100%");
-      svgEl.setAttribute("preserveAspectRatio", "xMidYMid meet");
-      svgEl.style.maxWidth = "none";
-      svgEl.style.width = "100%";
-      svgEl.style.height = "100%";
-      svgEl.style.display = "block";
-    });
-  }, [viewBox, status, fullscreen]);
-
-  const applyZoom = useCallback((factor, focalNormX = 0.5, focalNormY = 0.5) => {
-    setViewBox((prev) => {
+  const applyZoom = useCallback(
+    (factor, focalNormX = 0.5, focalNormY = 0.5) => {
+      const prev = currentBoxRef.current;
       const base = baseBoxRef.current;
       const currentZoom = base.w / prev.w;
       const nextZoom = Math.min(MAX_ZOOM, Math.max(MIN_ZOOM, currentZoom * factor));
@@ -264,45 +258,48 @@ export default function MermaidDiagramCanvas({
       const nextH = base.h / nextZoom;
       const nextX = prev.x + (prev.w - nextW) * focalNormX;
       const nextY = prev.y + (prev.h - nextH) * focalNormY;
+      applyViewBoxToDom({ x: nextX, y: nextY, w: nextW, h: nextH });
       setZoomPct(Math.round(nextZoom * 100));
-      return { x: nextX, y: nextY, w: nextW, h: nextH };
-    });
-  }, []);
+    },
+    [applyViewBoxToDom]
+  );
 
   const handleZoomIn = () => applyZoom(ZOOM_FACTOR);
   const handleZoomOut = () => applyZoom(1 / ZOOM_FACTOR);
 
   const handleReset = useCallback(() => {
-    const base = baseBoxRef.current;
-    setViewBox({ ...base });
+    applyViewBoxToDom({ ...baseBoxRef.current });
     setZoomPct(100);
-  }, []);
+  }, [applyViewBoxToDom]);
 
   const nudge = (dirX, dirY) => {
-    setViewBox((prev) => ({
+    const prev = currentBoxRef.current;
+    applyViewBoxToDom({
       ...prev,
       x: prev.x + dirX * prev.w * 0.14,
       y: prev.y + dirY * prev.h * 0.14,
-    }));
+    });
   };
 
   const onPointerDown = (e, isModal) => {
-    if (e.target.closest("button")) return;
+    if (e.button !== 0 || e.target.closest("button")) return;
     const vp = isModal ? modalViewportRef.current : inlineViewportRef.current;
     if (!vp) return;
     const rect = vp.getBoundingClientRect();
+    const cur = currentBoxRef.current;
+    // Exact SVG meet-scaling factor: 1 screen pixel = scalePerPx SVG units
+    const scalePerPx = Math.max(cur.w / (rect.width || 1), cur.h / (rect.height || 1));
+
+    e.preventDefault();
     e.currentTarget.setPointerCapture?.(e.pointerId);
     setDragging(true);
     dragRef.current = {
       active: true,
       startX: e.clientX,
       startY: e.clientY,
-      startVx: viewBox.x,
-      startVy: viewBox.y,
-      vw: viewBox.w,
-      vh: viewBox.h,
-      rectW: rect.width || 1,
-      rectH: rect.height || 1,
+      startVx: cur.x,
+      startVy: cur.y,
+      scalePerPx,
     };
   };
 
@@ -311,19 +308,22 @@ export default function MermaidDiagramCanvas({
     const d = dragRef.current;
     const dxPx = e.clientX - d.startX;
     const dyPx = e.clientY - d.startY;
-    // Match SVG meet-scaling ratio so drag tracks 1:1 with pointer
-    const scale = Math.max(d.vw / d.rectW, d.vh / d.rectH);
-    setViewBox((prev) => ({
-      ...prev,
-      x: d.startVx - dxPx * scale,
-      y: d.startVy - dyPx * scale,
-    }));
+    const cur = currentBoxRef.current;
+    applyViewBoxToDom({
+      ...cur,
+      x: d.startVx - dxPx * d.scalePerPx,
+      y: d.startVy - dyPx * d.scalePerPx,
+    });
   };
 
   const onPointerUp = (e) => {
     if (!dragRef.current.active) return;
     dragRef.current.active = false;
-    e.currentTarget.releasePointerCapture?.(e.pointerId);
+    try {
+      e.currentTarget.releasePointerCapture?.(e.pointerId);
+    } catch {
+      // ignore if pointer already released
+    }
     setDragging(false);
   };
 
@@ -370,7 +370,7 @@ export default function MermaidDiagramCanvas({
       aria-label={`${title} interactive vector diagram`}
     >
       {status === "loading" && (
-        <div className="arch-diagram-loading">Rendering vector architecture diagram...</div>
+        <div className="arch-diagram-loading">Rendering interactive architecture diagram...</div>
       )}
 
       {status === "error" && (
@@ -379,13 +379,11 @@ export default function MermaidDiagramCanvas({
         </pre>
       )}
 
-      {status === "ready" && (
-        <div
-          ref={isModal ? modalStageRef : inlineStageRef}
-          className="arch-svg-stage"
-          dangerouslySetInnerHTML={{ __html: svgMarkup }}
-        />
-      )}
+      <div
+        ref={isModal ? modalStageRef : inlineStageRef}
+        className="arch-svg-stage"
+        style={{ display: status === "ready" ? "flex" : "none" }}
+      />
 
       <div className="arch-controls" aria-label="Diagram pan and zoom controls">
         <div className="arch-pan-pad">
@@ -485,7 +483,7 @@ export default function MermaidDiagramCanvas({
             {subtitle && <span className="arch-scope-pill">{subtitle}</span>}
           </div>
           <div className="arch-diagram-actions">
-            <span className="arch-diagram-hint">Drag to pan · Ctrl + scroll to zoom</span>
+            <span className="arch-diagram-hint">Drag anywhere to pan · Ctrl + scroll to zoom</span>
             <button
               type="button"
               className="arch-copy-btn"

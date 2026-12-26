@@ -1,11 +1,12 @@
 /* app/projects/_architecture/architecture.css
    Shared full-width Technical Architecture Specification UI Kit.
-   GitHub / Linear dark engineering aesthetic: crisp 1px borders, zero neon fluff,
-   native SVG viewBox vector zoom, interactive file tree, and refined data visualization. */
+   Signature sufianmustafa.com midnight-navy + gold/indigo editorial engineering aesthetic:
+   differentiated from raw GitHub, crisp 1px borders, subtle card elevation shadows,
+   generous diagram padding, larger interactive file explorer, and aligned closing sections. */
 
-/* Full-width Architecture Container (no left sidebar TOC) */
+/* Full-width Architecture Container (zero left sidebar) */
 .arch-shell {
-  max-width: 1180px;
+  max-width: 1200px;
   margin: 0 auto;
   padding: 0 24px 96px;
 }
@@ -18,10 +19,11 @@
 }
 
 .arch-section {
-  background: #0d1117;
-  border: 1px solid rgba(255, 255, 255, 0.09);
-  border-radius: 16px;
-  padding: 32px 34px;
+  background: linear-gradient(180deg, rgba(13, 21, 40, 0.94) 0%, rgba(9, 15, 30, 0.96) 100%);
+  border: 1px solid rgba(148, 163, 184, 0.14);
+  border-radius: 18px;
+  padding: 34px 36px;
+  box-shadow: 0 14px 36px rgba(2, 6, 23, 0.42);
 }
 
 /* Mode Switcher Pill (Deep Dive <-> Architecture Spec) */
@@ -30,9 +32,10 @@
   align-items: center;
   gap: 4px;
   padding: 4px;
-  border-radius: 10px;
-  background: #0d1117;
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 11px;
+  background: rgba(11, 18, 36, 0.9);
+  border: 1px solid rgba(148, 163, 184, 0.16);
+  box-shadow: 0 4px 14px rgba(2, 6, 23, 0.3);
 }
 
 .arch-mode-link {
@@ -40,26 +43,26 @@
   align-items: center;
   gap: 7px;
   padding: 7px 14px;
-  border-radius: 7px;
-  font-size: 0.8rem;
+  border-radius: 8px;
+  font-size: 0.81rem;
   font-weight: 600;
-  color: #8b949e;
+  color: #94a3b8;
   text-decoration: none;
   transition: background 180ms ease, color 180ms ease;
 }
 
 .arch-mode-link:hover {
-  color: #f0f6fc;
+  color: #f8fafc;
   background: rgba(255, 255, 255, 0.05);
 }
 
 .arch-mode-link--active {
-  color: #f0f6fc;
-  background: #1f2937;
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #fef3c7;
+  background: rgba(245, 158, 11, 0.14);
+  border: 1px solid rgba(245, 158, 11, 0.38);
 }
 
-/* Horizontal Sticky Section Bar (Zero Left Sidebar) */
+/* Horizontal Sticky Section Bar */
 .arch-top-nav {
   position: sticky;
   top: 72px;
@@ -71,10 +74,11 @@
   scrollbar-width: none;
   padding: 10px 14px;
   margin-bottom: 24px;
-  border-radius: 12px;
-  background: rgba(13, 17, 23, 0.92);
-  backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 14px;
+  background: rgba(9, 15, 30, 0.92);
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(148, 163, 184, 0.14);
+  box-shadow: 0 10px 26px rgba(2, 6, 23, 0.36);
 }
 
 .arch-top-nav::-webkit-scrollbar {
@@ -86,12 +90,12 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 6px 12px;
-  border-radius: 8px;
+  padding: 7px 12px;
+  border-radius: 9px;
   border: 1px solid transparent;
   background: transparent;
-  color: #8b949e;
-  font-size: 0.78rem;
+  color: #94a3b8;
+  font-size: 0.79rem;
   font-weight: 600;
   cursor: pointer;
   white-space: nowrap;
@@ -99,27 +103,27 @@
 }
 
 .arch-top-nav-btn:hover {
-  color: #f0f6fc;
+  color: #f8fafc;
   background: rgba(255, 255, 255, 0.05);
 }
 
 .arch-top-nav-btn--active {
-  color: #f0f6fc;
-  background: rgba(56, 139, 253, 0.14);
-  border-color: rgba(56, 139, 253, 0.38);
+  color: #fef3c7;
+  background: rgba(245, 158, 11, 0.14);
+  border-color: rgba(245, 158, 11, 0.4);
 }
 
 .arch-top-nav-num {
   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  font-size: 0.7rem;
-  color: #6e7681;
+  font-size: 0.71rem;
+  color: #64748b;
 }
 
 .arch-top-nav-btn--active .arch-top-nav-num {
-  color: #79c0ff;
+  color: #fbbf24;
 }
 
-/* GitHub-Style Specification Shield Strip */
+/* Specification Shield Strip */
 .arch-badge-strip {
   display: flex;
   flex-wrap: wrap;
@@ -130,53 +134,54 @@
 .arch-shield {
   display: inline-flex;
   align-items: center;
-  border-radius: 7px;
+  border-radius: 8px;
   overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  font-size: 0.74rem;
+  border: 1px solid rgba(148, 163, 184, 0.16);
+  font-size: 0.75rem;
   font-weight: 600;
   line-height: 1;
 }
 
 .arch-shield-k {
-  padding: 6px 9px;
-  background: #161b22;
-  color: #8b949e;
+  padding: 7px 10px;
+  background: rgba(15, 23, 42, 0.95);
+  color: #94a3b8;
 }
 
 .arch-shield-v {
-  padding: 6px 10px;
-  background: #0d1117;
-  color: #e6edf3;
+  padding: 7px 11px;
+  background: rgba(7, 13, 29, 0.9);
+  color: #f1f5f9;
 }
 
 .arch-shield-v--blue {
-  background: rgba(56, 139, 253, 0.12);
-  color: #79c0ff;
+  background: rgba(59, 130, 246, 0.14);
+  color: #93c5fd;
 }
 
 .arch-shield-v--amber {
-  background: rgba(210, 153, 34, 0.14);
-  color: #e3b341;
+  background: rgba(245, 158, 11, 0.15);
+  color: #fcd34d;
 }
 
 .arch-shield-v--emerald {
-  background: rgba(63, 185, 80, 0.12);
-  color: #56d364;
+  background: rgba(16, 185, 129, 0.14);
+  color: #6ee7b7;
 }
 
 .arch-shield-v--violet {
-  background: rgba(163, 113, 247, 0.12);
-  color: #d2a8ff;
+  background: rgba(139, 92, 246, 0.15);
+  color: #ddd6fe;
 }
 
 /* Interactive Mermaid Vector Diagram Canvas */
 .arch-diagram-card {
-  border-radius: 14px;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  background: #0d1117;
+  border-radius: 16px;
+  border: 1px solid rgba(148, 163, 184, 0.16);
+  background: #080e1f;
   overflow: hidden;
-  margin: 20px 0 8px;
+  margin: 22px 0 8px;
+  box-shadow: 0 16px 40px rgba(2, 6, 23, 0.5);
 }
 
 .arch-diagram-header {
@@ -185,9 +190,9 @@
   justify-content: space-between;
   gap: 12px;
   flex-wrap: wrap;
-  padding: 12px 16px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-  background: #161b22;
+  padding: 13px 18px;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+  background: rgba(15, 23, 42, 0.86);
 }
 
 .arch-diagram-title-wrap {
@@ -198,9 +203,9 @@
 }
 
 .arch-diagram-title {
-  font-size: 0.88rem;
+  font-size: 0.9rem;
   font-weight: 700;
-  color: #f0f6fc;
+  color: #f8fafc;
   margin: 0;
 }
 
@@ -212,19 +217,20 @@
 }
 
 .arch-diagram-hint {
-  font-size: 0.74rem;
-  color: #8b949e;
+  font-size: 0.75rem;
+  color: #94a3b8;
 }
 
 .arch-viewport {
   position: relative;
   width: 100%;
-  min-height: 360px;
+  min-height: 440px;
   overflow: hidden;
   cursor: grab;
   user-select: none;
-  background-color: #0d1117;
-  background-image: radial-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+  touch-action: none;
+  background-color: #070d1d;
+  background-image: radial-gradient(rgba(148, 163, 184, 0.09) 1px, transparent 1px);
   background-size: 24px 24px;
 }
 
@@ -238,6 +244,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
+  pointer-events: none;
 }
 
 .arch-svg-stage svg {
@@ -247,25 +254,21 @@
   display: block;
 }
 
-.arch-svg-stage svg text {
-  user-select: text;
-}
-
 .arch-diagram-loading {
   width: 100%;
   height: 100%;
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #8b949e;
-  font-size: 0.85rem;
+  color: #94a3b8;
+  font-size: 0.88rem;
 }
 
-/* Floating GitHub-Style Pan/Zoom Controls */
+/* Floating Pan/Zoom Controls */
 .arch-controls {
   position: absolute;
-  right: 14px;
-  bottom: 14px;
+  right: 16px;
+  bottom: 16px;
   display: flex;
   align-items: flex-end;
   gap: 8px;
@@ -274,14 +277,15 @@
 
 .arch-pan-pad {
   display: grid;
-  grid-template-columns: repeat(3, 28px);
-  grid-template-rows: repeat(2, 28px);
+  grid-template-columns: repeat(3, 30px);
+  grid-template-rows: repeat(2, 30px);
   gap: 3px;
   padding: 5px;
-  border-radius: 10px;
-  background: rgba(22, 27, 34, 0.94);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  backdrop-filter: blur(8px);
+  border-radius: 11px;
+  background: rgba(15, 23, 42, 0.94);
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 8px 22px rgba(2, 6, 23, 0.45);
 }
 
 .arch-ctrl-group {
@@ -289,19 +293,20 @@
   align-items: center;
   gap: 3px;
   padding: 5px;
-  border-radius: 10px;
-  background: rgba(22, 27, 34, 0.94);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  backdrop-filter: blur(8px);
+  border-radius: 11px;
+  background: rgba(15, 23, 42, 0.94);
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 8px 22px rgba(2, 6, 23, 0.45);
 }
 
 .arch-ctrl-btn {
-  width: 28px;
-  height: 28px;
-  border-radius: 6px;
+  width: 30px;
+  height: 30px;
+  border-radius: 7px;
   border: 1px solid transparent;
   background: transparent;
-  color: #c9d1d9;
+  color: #cbd5e1;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -311,27 +316,27 @@
 
 .arch-ctrl-btn:hover {
   background: rgba(255, 255, 255, 0.08);
-  border-color: rgba(255, 255, 255, 0.14);
-  color: #f0f6fc;
+  border-color: rgba(148, 163, 184, 0.25);
+  color: #f8fafc;
 }
 
 .arch-zoom-readout {
-  min-width: 46px;
+  min-width: 48px;
   text-align: center;
   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  font-size: 0.72rem;
+  font-size: 0.74rem;
   font-weight: 700;
-  color: #c9d1d9;
+  color: #e2e8f0;
   font-variant-numeric: tabular-nums;
 }
 
 .arch-diagram-caption {
-  padding: 11px 16px;
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
-  background: #161b22;
-  font-size: 0.8rem;
-  line-height: 1.55;
-  color: #8b949e;
+  padding: 12px 18px;
+  border-top: 1px solid rgba(148, 163, 184, 0.12);
+  background: rgba(15, 23, 42, 0.72);
+  font-size: 0.82rem;
+  line-height: 1.58;
+  color: #94a3b8;
 }
 
 /* Fullscreen Modal */
@@ -339,8 +344,8 @@
   position: fixed;
   inset: 0;
   z-index: 9999;
-  background: rgba(1, 4, 9, 0.88);
-  backdrop-filter: blur(8px);
+  background: rgba(2, 6, 23, 0.9);
+  backdrop-filter: blur(10px);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -350,12 +355,13 @@
 .arch-modal-card {
   width: min(1440px, 96vw);
   height: min(900px, 92vh);
-  border-radius: 16px;
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  background: #0d1117;
+  border-radius: 18px;
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  background: #070d1d;
   display: flex;
   flex-direction: column;
   overflow: hidden;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.65);
 }
 
 .arch-modal-card .arch-viewport {
@@ -364,40 +370,40 @@
   min-height: 0;
 }
 
-/* Tables (GitHub Markdown Spec Aesthetic) */
+/* Tables */
 .arch-table-wrap {
   width: 100%;
   overflow-x: auto;
-  border-radius: 12px;
-  border: 1px solid rgba(255, 255, 255, 0.09);
-  background: #0d1117;
+  border-radius: 13px;
+  border: 1px solid rgba(148, 163, 184, 0.14);
+  background: rgba(7, 13, 29, 0.85);
   margin: 16px 0 22px;
 }
 
 .arch-table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 0.875rem;
-  line-height: 1.62;
-  color: #c9d1d9;
+  font-size: 0.89rem;
+  line-height: 1.65;
+  color: #cbd5e1;
 }
 
 .arch-table th {
   text-align: left;
-  padding: 12px 16px;
+  padding: 13px 18px;
   font-size: 0.72rem;
   font-weight: 700;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.07em;
   text-transform: uppercase;
-  color: #8b949e;
-  background: #161b22;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+  color: #94a3b8;
+  background: rgba(15, 23, 42, 0.92);
+  border-bottom: 1px solid rgba(148, 163, 184, 0.14);
   white-space: nowrap;
 }
 
 .arch-table td {
-  padding: 12px 16px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  padding: 13px 18px;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.08);
   vertical-align: top;
 }
 
@@ -406,22 +412,22 @@
 }
 
 .arch-table tbody tr:hover td {
-  background: rgba(255, 255, 255, 0.02);
+  background: rgba(255, 255, 255, 0.025);
 }
 
 .arch-td-key {
   font-weight: 600;
-  color: #f0f6fc;
+  color: #f8fafc;
   white-space: nowrap;
 }
 
 .arch-mono {
   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  font-size: 0.8rem;
-  color: #79c0ff;
-  background: rgba(56, 139, 253, 0.1);
-  border: 1px solid rgba(56, 139, 253, 0.22);
-  padding: 2px 7px;
+  font-size: 0.82rem;
+  color: #93c5fd;
+  background: rgba(59, 130, 246, 0.12);
+  border: 1px solid rgba(59, 130, 246, 0.25);
+  padding: 2px 8px;
   border-radius: 6px;
   white-space: nowrap;
 }
@@ -429,113 +435,116 @@
 .arch-scope-pill {
   display: inline-flex;
   align-items: center;
-  padding: 3px 9px;
+  padding: 3px 10px;
   border-radius: 999px;
-  font-size: 0.71rem;
+  font-size: 0.72rem;
   font-weight: 600;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  background: rgba(255, 255, 255, 0.04);
-  color: #c9d1d9;
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  background: rgba(148, 163, 184, 0.08);
+  color: #e2e8f0;
   white-space: nowrap;
 }
 
 .arch-scope-pill--local {
-  border-color: rgba(63, 185, 80, 0.35);
-  background: rgba(63, 185, 80, 0.1);
-  color: #56d364;
+  border-color: rgba(16, 185, 129, 0.35);
+  background: rgba(16, 185, 129, 0.12);
+  color: #6ee7b7;
 }
 
 .arch-scope-pill--secret {
-  border-color: rgba(247, 120, 186, 0.35);
-  background: rgba(247, 120, 186, 0.1);
-  color: #f778ba;
+  border-color: rgba(244, 114, 182, 0.35);
+  background: rgba(244, 114, 182, 0.12);
+  color: #f9a8d4;
 }
 
 .arch-scope-pill--optional {
-  border-color: rgba(210, 153, 34, 0.35);
-  background: rgba(210, 153, 34, 0.1);
-  color: #e3b341;
+  border-color: rgba(245, 158, 11, 0.35);
+  background: rgba(245, 158, 11, 0.12);
+  color: #fcd34d;
 }
 
 /* Technology Stack Matrix */
 .arch-stack-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
-  margin: 16px 0 22px;
+  gap: 14px;
+  margin: 16px 0 24px;
 }
 
 .arch-stack-card {
-  border-radius: 12px;
-  border: 1px solid rgba(255, 255, 255, 0.09);
-  background: #161b22;
-  padding: 16px 18px;
+  border-radius: 14px;
+  border: 1px solid rgba(148, 163, 184, 0.14);
+  background: rgba(15, 23, 42, 0.74);
+  padding: 18px 20px;
   display: flex;
   align-items: flex-start;
   gap: 14px;
-  transition: border-color 180ms ease;
+  box-shadow: 0 8px 20px rgba(2, 6, 23, 0.28);
+  transition: border-color 180ms ease, transform 180ms ease;
 }
 
 .arch-stack-card:hover {
-  border-color: rgba(255, 255, 255, 0.18);
+  border-color: rgba(245, 158, 11, 0.32);
+  transform: translateY(-1px);
 }
 
 .arch-stack-icon {
-  width: 36px;
-  height: 36px;
-  border-radius: 9px;
-  background: #0d1117;
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: rgba(7, 13, 29, 0.9);
+  border: 1px solid rgba(148, 163, 184, 0.16);
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  color: #79c0ff;
+  color: #fbbf24;
   flex-shrink: 0;
 }
 
 .arch-stack-layer {
-  font-size: 0.72rem;
+  font-size: 0.73rem;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.06em;
-  color: #8b949e;
-  margin-bottom: 3px;
+  color: #94a3b8;
+  margin-bottom: 4px;
 }
 
 .arch-stack-primary {
-  font-size: 0.9rem;
+  font-size: 0.94rem;
   font-weight: 700;
-  color: #f0f6fc;
+  color: #f8fafc;
   margin-bottom: 5px;
 }
 
 .arch-stack-details {
-  font-size: 0.81rem;
-  line-height: 1.52;
-  color: #8b949e;
+  font-size: 0.83rem;
+  line-height: 1.55;
+  color: #94a3b8;
 }
 
-/* Interactive File Tree Explorer */
+/* Interactive File Tree Explorer (Upgraded Sizing & Elevation) */
 .arch-tree-card {
-  border-radius: 12px;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  background: #0d1117;
+  border-radius: 16px;
+  border: 1px solid rgba(148, 163, 184, 0.16);
+  background: #070d1d;
   overflow: hidden;
-  margin: 16px 0 22px;
+  margin: 18px 0 24px;
+  box-shadow: 0 16px 40px rgba(2, 6, 23, 0.45);
 }
 
 .arch-tree-body {
-  padding: 10px 0;
+  padding: 12px 0;
 }
 
 .arch-tree-row {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
-  padding: 8px 16px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.035);
-  transition: background 140ms ease;
+  gap: 18px;
+  padding: 11px 22px;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.06);
+  transition: background 150ms ease;
 }
 
 .arch-tree-row:last-child {
@@ -547,18 +556,18 @@
 }
 
 .arch-tree-row:hover {
-  background: rgba(255, 255, 255, 0.035);
+  background: rgba(59, 130, 246, 0.07);
 }
 
 .arch-tree-left {
   display: flex;
   align-items: center;
-  gap: 9px;
+  gap: 11px;
   min-width: 0;
 }
 
 .arch-tree-caret {
-  color: #6e7681;
+  color: #64748b;
   display: inline-flex;
   align-items: center;
   flex-shrink: 0;
@@ -566,41 +575,42 @@
 
 .arch-tree-name {
   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  font-size: 0.82rem;
-  color: #c9d1d9;
+  font-size: 0.9rem;
+  color: #cbd5e1;
   white-space: nowrap;
 }
 
 .arch-tree-name--folder {
   font-weight: 700;
-  color: #f0f6fc;
+  color: #f8fafc;
 }
 
 .arch-tree-badge {
-  font-size: 0.69rem;
+  font-size: 0.72rem;
   font-weight: 600;
-  color: #8b949e;
-  background: #161b22;
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #cbd5e1;
+  background: rgba(15, 23, 42, 0.95);
+  border: 1px solid rgba(148, 163, 184, 0.18);
   border-radius: 999px;
-  padding: 2px 8px;
+  padding: 3px 10px;
   white-space: nowrap;
 }
 
 .arch-tree-note {
-  font-size: 0.78rem;
-  color: #8b949e;
+  font-size: 0.84rem;
+  color: #94a3b8;
   text-align: right;
-  line-height: 1.4;
+  line-height: 1.45;
 }
 
 /* Code / Raw Copy Block */
 .arch-code-box {
-  border-radius: 12px;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  background: #0d1117;
+  border-radius: 14px;
+  border: 1px solid rgba(148, 163, 184, 0.16);
+  background: #070d1d;
   overflow: hidden;
   margin: 14px 0 22px;
+  box-shadow: 0 12px 30px rgba(2, 6, 23, 0.4);
 }
 
 .arch-code-head {
@@ -608,59 +618,60 @@
   align-items: center;
   justify-content: space-between;
   gap: 10px;
-  padding: 10px 16px;
-  background: #161b22;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 12px 18px;
+  background: rgba(15, 23, 42, 0.88);
+  border-bottom: 1px solid rgba(148, 163, 184, 0.12);
 }
 
 .arch-code-title {
   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  font-size: 0.78rem;
+  font-size: 0.84rem;
   font-weight: 700;
-  color: #e6edf3;
+  color: #f8fafc;
 }
 
 .arch-copy-btn {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 5px 11px;
-  border-radius: 7px;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  background: #0d1117;
-  color: #c9d1d9;
-  font-size: 0.74rem;
+  padding: 6px 12px;
+  border-radius: 8px;
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  background: rgba(7, 13, 29, 0.85);
+  color: #cbd5e1;
+  font-size: 0.76rem;
   font-weight: 600;
   cursor: pointer;
   transition: background 150ms ease, color 150ms ease, border-color 150ms ease;
 }
 
 .arch-copy-btn:hover {
-  background: #21262d;
-  border-color: rgba(255, 255, 255, 0.22);
-  color: #f0f6fc;
+  background: rgba(30, 41, 59, 0.9);
+  border-color: rgba(245, 158, 11, 0.4);
+  color: #fef3c7;
 }
 
 .arch-pre {
   margin: 0;
-  padding: 16px 18px;
+  padding: 18px 20px;
   overflow-x: auto;
   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  font-size: 0.79rem;
-  line-height: 1.7;
-  color: #c9d1d9;
+  font-size: 0.82rem;
+  line-height: 1.72;
+  color: #cbd5e1;
 }
 
 /* Upgraded Coverage Donut Chart */
 .arch-donut-card {
   display: grid;
-  grid-template-columns: 290px minmax(0, 1fr);
+  grid-template-columns: 300px minmax(0, 1fr);
   gap: 28px;
   align-items: center;
-  padding: 24px 26px;
-  border-radius: 14px;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  background: #161b22;
+  padding: 26px 28px;
+  border-radius: 16px;
+  border: 1px solid rgba(148, 163, 184, 0.16);
+  background: rgba(15, 23, 42, 0.72);
+  box-shadow: 0 14px 34px rgba(2, 6, 23, 0.4);
   margin: 16px 0 8px;
 }
 
@@ -685,15 +696,15 @@
 .arch-donut-center-val {
   font-size: 1.65rem;
   font-weight: 800;
-  color: #f0f6fc;
+  color: #f8fafc;
   line-height: 1.1;
   font-variant-numeric: tabular-nums;
 }
 
 .arch-donut-center-lbl {
-  font-size: 0.71rem;
+  font-size: 0.72rem;
   font-weight: 600;
-  color: #8b949e;
+  color: #94a3b8;
   margin-top: 5px;
   line-height: 1.3;
 }
@@ -708,18 +719,18 @@
   display: flex;
   flex-direction: column;
   gap: 7px;
-  padding: 11px 14px;
-  border-radius: 10px;
-  border: 1px solid rgba(255, 255, 255, 0.07);
-  background: #0d1117;
+  padding: 12px 15px;
+  border-radius: 11px;
+  border: 1px solid rgba(148, 163, 184, 0.12);
+  background: rgba(7, 13, 29, 0.86);
   cursor: pointer;
   transition: border-color 180ms ease, background 180ms ease;
 }
 
 .arch-donut-row:hover,
 .arch-donut-row--active {
-  border-color: rgba(255, 255, 255, 0.22);
-  background: #111827;
+  border-color: rgba(245, 158, 11, 0.35);
+  background: rgba(15, 23, 42, 0.95);
 }
 
 .arch-donut-row-top {
@@ -737,22 +748,22 @@
 }
 
 .arch-donut-dot {
-  width: 10px;
-  height: 10px;
+  width: 11px;
+  height: 11px;
   border-radius: 3px;
   flex-shrink: 0;
 }
 
 .arch-donut-name {
-  font-size: 0.85rem;
+  font-size: 0.87rem;
   font-weight: 700;
-  color: #f0f6fc;
+  color: #f8fafc;
 }
 
 .arch-donut-detail {
-  font-size: 0.75rem;
-  color: #8b949e;
-  margin-top: 1px;
+  font-size: 0.77rem;
+  color: #94a3b8;
+  margin-top: 2px;
 }
 
 .arch-donut-pct-col {
@@ -763,15 +774,15 @@
 }
 
 .arch-donut-pct {
-  font-size: 0.88rem;
+  font-size: 0.9rem;
   font-weight: 800;
-  color: #f0f6fc;
+  color: #f8fafc;
   font-variant-numeric: tabular-nums;
 }
 
 .arch-donut-metric {
-  font-size: 0.72rem;
-  color: #8b949e;
+  font-size: 0.74rem;
+  color: #94a3b8;
   font-variant-numeric: tabular-nums;
 }
 
@@ -779,7 +790,7 @@
   width: 100%;
   height: 5px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.07);
+  background: rgba(148, 163, 184, 0.12);
   overflow: hidden;
 }
 
@@ -798,26 +809,26 @@
 }
 
 .arch-filter-btn {
-  padding: 7px 13px;
-  border-radius: 8px;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  background: #161b22;
-  color: #8b949e;
-  font-size: 0.79rem;
+  padding: 7px 14px;
+  border-radius: 9px;
+  border: 1px solid rgba(148, 163, 184, 0.16);
+  background: rgba(15, 23, 42, 0.78);
+  color: #94a3b8;
+  font-size: 0.8rem;
   font-weight: 600;
   cursor: pointer;
   transition: background 160ms ease, color 160ms ease, border-color 160ms ease;
 }
 
 .arch-filter-btn:hover {
-  color: #f0f6fc;
-  border-color: rgba(255, 255, 255, 0.2);
+  color: #f8fafc;
+  border-color: rgba(148, 163, 184, 0.3);
 }
 
 .arch-filter-btn--active {
-  color: #f0f6fc;
-  background: rgba(56, 139, 253, 0.14);
-  border-color: rgba(56, 139, 253, 0.42);
+  color: #fef3c7;
+  background: rgba(245, 158, 11, 0.15);
+  border-color: rgba(245, 158, 11, 0.42);
 }
 
 /* Verification Cards */
@@ -829,10 +840,11 @@
 }
 
 .arch-verify-card {
-  border-radius: 12px;
-  border: 1px solid rgba(255, 255, 255, 0.09);
-  background: #161b22;
+  border-radius: 14px;
+  border: 1px solid rgba(148, 163, 184, 0.14);
+  background: rgba(15, 23, 42, 0.74);
   padding: 18px 20px;
+  box-shadow: 0 8px 20px rgba(2, 6, 23, 0.28);
 }
 
 .arch-verify-head {
@@ -845,17 +857,40 @@
 }
 
 .arch-verify-title {
-  font-size: 0.92rem;
+  font-size: 0.94rem;
   font-weight: 700;
-  color: #f0f6fc;
+  color: #f8fafc;
   margin: 0;
 }
 
 .arch-verify-text {
-  font-size: 0.84rem;
-  line-height: 1.6;
-  color: #8b949e;
+  font-size: 0.85rem;
+  line-height: 1.62;
+  color: #94a3b8;
   margin: 0;
+}
+
+/* Clean Full-Width Closing CTA inside arch-shell */
+.arch-shell .dd-closing-cta {
+  margin-top: 28px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  gap: 18px;
+  padding: 28px 30px;
+  border-radius: 16px;
+  background: rgba(15, 23, 42, 0.78);
+  border: 1px solid rgba(148, 163, 184, 0.16);
+}
+
+.arch-shell .dd-closing-cta h3 {
+  margin: 0 0 8px;
+}
+
+.arch-shell .dd-closing-cta p {
+  margin: 0;
+  max-width: 720px;
 }
 
 @media (max-width: 860px) {
@@ -880,7 +915,8 @@
   .arch-tree-row {
     flex-direction: column;
     align-items: flex-start;
-    gap: 4px;
+    gap: 5px;
+    padding: 10px 14px;
   }
 
   .arch-tree-note {

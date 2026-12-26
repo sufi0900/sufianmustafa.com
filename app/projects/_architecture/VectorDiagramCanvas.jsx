@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useRef, useEffect, useCallback, memo } from "react";
+import React, { useState, useRef, useEffect, useCallback } from "react";
 import {
   ArrowDown,
   ArrowLeft,
@@ -19,30 +19,24 @@ const MIN_ZOOM = 0.5;
 const MAX_ZOOM = 4.0;
 const ZOOM_FACTOR = 1.25;
 
-// Memoized stage so zoomPct / copied / fullscreen state updates NEVER overwrite the imperative SVG viewBox.
-const StaticSvgStage = memo(function StaticSvgStage({ stageRef, children }) {
-  return (
-    <div ref={stageRef} className="arch-svg-stage">
-      {children}
-    </div>
-  );
-});
-
 /**
  * Reusable 60fps interactive native SVG diagram canvas.
- * - Mutates the native SVG `viewBox` attribute directly via refs (zero React re-renders during drag, zero CSS scale blur).
- * - Guarantees deterministic layout, zero `<foreignObject>` text clipping, and crisp vector scaling up to 400%.
+ * - Mutates the native SVG `viewBox` attribute directly via refs (zero CSS scale blur).
+ * - Child SVGs omit a JSX `viewBox` prop so React re-renders (hover/click states) NEVER reset pan/zoom.
+ * - Supports interactive clickable/hoverable SVG nodes alongside smooth background click-and-drag panning.
  */
 export default function VectorDiagramCanvas({
   title,
   subtitle = "Interactive Vector",
   caption,
-  viewBoxWidth = 1560,
-  viewBoxHeight = 860,
-  minHeight = 520,
-  maxHeight = 640,
+  viewBoxWidth = 1640,
+  viewBoxHeight = 980,
+  minHeight = 580,
+  maxHeight = 720,
   copySource,
   copyLabel = "Mermaid",
+  overlay = null,
+  onBackgroundClick,
   children,
 }) {
   const [copied, setCopied] = useState(false);
@@ -59,6 +53,7 @@ export default function VectorDiagramCanvas({
   const currentBoxRef = useRef({ x: 0, y: 0, w: viewBoxWidth, h: viewBoxHeight });
   const dragRef = useRef({
     active: false,
+    moved: false,
     startX: 0,
     startY: 0,
     startVx: 0,
@@ -152,7 +147,7 @@ export default function VectorDiagramCanvas({
   };
 
   const onPointerDown = (e, isModal) => {
-    if (e.button !== 0 || e.target.closest("button")) return;
+    if (e.button !== 0 || e.target.closest("button, [data-node-interactive]")) return;
     const vp = isModal ? modalViewportRef.current : inlineViewportRef.current;
     if (!vp) return;
     const rect = vp.getBoundingClientRect();
@@ -164,6 +159,7 @@ export default function VectorDiagramCanvas({
     vp.classList.add("arch-viewport--dragging");
     dragRef.current = {
       active: true,
+      moved: false,
       startX: e.clientX,
       startY: e.clientY,
       startVx: cur.x,
@@ -178,6 +174,9 @@ export default function VectorDiagramCanvas({
     const d = dragRef.current;
     const dxPx = e.clientX - d.startX;
     const dyPx = e.clientY - d.startY;
+    if (Math.abs(dxPx) > 4 || Math.abs(dyPx) > 4) {
+      d.moved = true;
+    }
     const cur = currentBoxRef.current;
     applyViewBoxToDom({
       ...cur,
@@ -188,6 +187,7 @@ export default function VectorDiagramCanvas({
 
   const onPointerUp = (e) => {
     if (!dragRef.current.active) return;
+    const wasDrag = dragRef.current.moved;
     const vp = dragRef.current.vp;
     dragRef.current.active = false;
     dragRef.current.vp = null;
@@ -196,6 +196,9 @@ export default function VectorDiagramCanvas({
       e.currentTarget.releasePointerCapture?.(e.pointerId);
     } catch {
       // ignore if already released
+    }
+    if (!wasDrag && onBackgroundClick) {
+      onBackgroundClick();
     }
   };
 
@@ -233,9 +236,14 @@ export default function VectorDiagramCanvas({
       role="region"
       aria-label={`${title} interactive vector diagram`}
     >
-      <StaticSvgStage stageRef={isModal ? modalStageRef : inlineStageRef}>
+      <div
+        ref={isModal ? modalStageRef : inlineStageRef}
+        className="arch-svg-stage arch-svg-stage--interactive"
+      >
         {children}
-      </StaticSvgStage>
+      </div>
+
+      {overlay}
 
       <div className="arch-controls" aria-label="Diagram pan and zoom controls">
         <div className="arch-pan-pad">
@@ -335,7 +343,9 @@ export default function VectorDiagramCanvas({
             {subtitle && <span className="arch-scope-pill">{subtitle}</span>}
           </div>
           <div className="arch-diagram-actions">
-            <span className="arch-diagram-hint">Drag anywhere to pan · Ctrl + scroll to zoom</span>
+            <span className="arch-diagram-hint">
+              Click any node to spotlight · Drag canvas to pan · Ctrl + scroll to zoom
+            </span>
             {copySource && (
               <button
                 type="button"

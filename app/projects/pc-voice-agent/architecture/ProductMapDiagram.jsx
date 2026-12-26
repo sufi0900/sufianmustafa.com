@@ -1,36 +1,91 @@
 "use client";
 
-import React from "react";
+import React, { useState, useCallback, useEffect } from "react";
+import VectorDiagramCanvas from "../../_architecture/VectorDiagramCanvas";
+
+const HUB_INFO = {
+  id: "hub",
+  badge: "Core Agent OS · v5.13.0",
+  accent: "#fbbf24",
+  title: "PC Voice Agent",
+  description:
+    "Framework-free Windows 11 local-first Agent OS coordinating an 82-module Node core, serialized 9B Ollama model, loopback FastAPI execution, and 1,000+ automated tests.",
+  hint: "Click to trigger a system-wide pulse wave & show all domains",
+};
 
 const LEFT_BRANCHES = [
   {
     id: "voice",
-    cy: 270,
+    cy: 280,
     title: "Voice & Audio",
     accent: "#10b981",
-    bg: "#07211b",
+    bg: "#07241e",
     border: "#10b981",
     text: "#a7f3d0",
+    description:
+      "Close-mic whisper-ready speech pipeline unifying Text Chat, Recorded Voice Notes, and Live Voice Calls with half-duplex echo protection.",
     items: [
-      "Whisper-Formant VAD",
-      "3-Input Unified Chat",
-      "Temp-0 Whisper STT",
-      "Speak-Short / Show-Rich",
+      {
+        id: "voice-vad",
+        label: "Whisper-Formant VAD",
+        description:
+          "Processed-signal gain & compression into Silero neural VAD with whisper-formant sensitivity so quiet speech triggers reliably without fan noise.",
+      },
+      {
+        id: "voice-3input",
+        label: "3-Input Unified Chat",
+        description:
+          "Text Chat, Voice Notes, and Live Calls share one reasoning core, one 4-tier memory graph, and one collapsible live action stream.",
+      },
+      {
+        id: "voice-stt",
+        label: "Temp-0 Whisper STT",
+        description:
+          "Deterministic temperature-0 full-recording final decode with acoustic speech-evidence gating eliminates phantom silence hallucinations.",
+      },
+      {
+        id: "voice-dual",
+        label: "Speak-Short / Show-Rich",
+        description:
+          "Speaks concise 1–2 sentence summaries aloud via local neural TTS while rendering full tables, receipts, and file links in the workspace.",
+      },
     ],
   },
   {
     id: "windows",
-    cy: 590,
+    cy: 635,
     title: "Windows & Tabs",
     accent: "#f59e0b",
-    bg: "#241907",
+    bg: "#261b07",
     border: "#f59e0b",
     text: "#fde68a",
+    description:
+      "Deterministic Windows 11 UI Automation and multi-profile browser orchestration across Chrome, Edge, Brave, and isolated Playwright pools.",
     items: [
-      "Chrome / Edge / Brave MV3",
-      "Per-Chat Playwright Pools",
-      "Win32 UIA & Screenshots",
-      "Atomic File I/O",
+      {
+        id: "win-mv3",
+        label: "Chrome / Edge / Brave MV3",
+        description:
+          "Custom Manifest V3 extension enumerating live profile, window, and tab targets ([B#]) before switching, extracting notes, or taking screenshots.",
+      },
+      {
+        id: "win-playwright",
+        label: "Per-Chat Playwright Pools",
+        description:
+          "Dedicated Playwright browser pools isolated per chat session prevent cookie bleed, tab collisions, or cross-task navigation interference.",
+      },
+      {
+        id: "win-uia",
+        label: "Win32 UIA & Screenshots",
+        description:
+          "Native pywinauto desktop inspection, open-window enumeration ([W#]), and targeted window screenshots governed by adapter capability contracts.",
+      },
+      {
+        id: "win-atomic",
+        label: "Atomic File I/O",
+        description:
+          "Crash-safe atomic workspace file writes and contextual user-approval prompts before destructive or external OS changes.",
+      },
     ],
   },
 ];
@@ -41,292 +96,645 @@ const RIGHT_BRANCHES = [
     cy: 175,
     title: "9B Brain",
     accent: "#a78bfa",
-    bg: "#1b1338",
+    bg: "#1d143d",
     border: "#8b5cf6",
     text: "#ddd6fe",
+    description:
+      "Local Qwen 3.5 9B (Q4_K_M) orchestration engineered for 3–5s warm turns on 8 GB VRAM without LangChain or CrewAI overhead.",
     items: [
-      "Universal Intent Router",
-      "2–5 Tool Shortlist",
-      "4K Context Budget",
-      "Serialized GPU Queue",
+      {
+        id: "brain-router",
+        label: "Universal Intent Router",
+        description:
+          "Temp-0 structured JSON classifier mapping natural English/Hinglish/Urdu commands against live [B#]/[N#]/[W#] targets with a >= 0.65 confidence gate.",
+      },
+      {
+        id: "brain-shortlist",
+        label: "2–5 Tool Shortlist",
+        description:
+          "buildActiveToolsForTurn() dynamically narrows exposed tool schemas per turn so the 9B model avoids schema overload and stays fast.",
+      },
+      {
+        id: "brain-ctx",
+        label: "4K Context Budget",
+        description:
+          "Disciplined 4,096-token context window with warm VRAM residency (OLLAMA_KEEP_ALIVE=2h) eliminates 20s+ prefill stalls on consumer GPUs.",
+      },
+      {
+        id: "brain-queue",
+        label: "Serialized GPU Queue",
+        description:
+          "Strict GPU request serialization prevents VRAM contention between local 9B inference, Whisper decoding, and background jobs.",
+      },
     ],
   },
   {
     id: "memory",
-    cy: 430,
+    cy: 455,
     title: "Memory & Web",
     accent: "#38bdf8",
-    bg: "#071e30",
+    bg: "#072033",
     border: "#0ea5e9",
     text: "#bae6fd",
+    description:
+      "4-tier cognitive memory paired with credit-protected Smart Search and 20-page crash-recoverable deep web research.",
     items: [
-      "4-Tier Memory Engine",
-      "Smart Search Gate",
-      "20-Page Crash Resume",
-      "Claim-by-Claim Audit",
+      {
+        id: "mem-4tier",
+        label: "4-Tier Memory Engine",
+        description:
+          "Turn Memory Graph (pronoun/focus resolution), Persistent Work Memory, Procedural Skill Memory, and Ranked Archive Retrieval.",
+      },
+      {
+        id: "mem-gate",
+        label: "Smart Search Gate",
+        description:
+          "Credit-protected search gateway with TTL caching and negation-safe follow-up parsing avoids wasteful external queries.",
+      },
+      {
+        id: "mem-resume",
+        label: "20-Page Crash Resume",
+        description:
+          "Multi-wave research writes atomic manifest.json checkpoints to disk after every wave so restarts resume cleanly without losing progress.",
+      },
+      {
+        id: "mem-audit",
+        label: "Claim-by-Claim Audit",
+        description:
+          "Verifies synthesized research claims directly against extracted source passages before streaming cited briefs into the workspace.",
+      },
     ],
   },
   {
     id: "safety",
-    cy: 685,
+    cy: 735,
     title: "Safety & Proof",
     accent: "#fb7185",
-    bg: "#280d18",
+    bg: "#2b0d19",
     border: "#f43f5e",
     text: "#fecdd3",
+    description:
+      "Code-enforced execution boundaries, loopback-only transport, timing-safe auth, and deterministic zero-lie receipt verification.",
     items: [
-      "Zero-Lie Receipt Guard",
-      "Loopback 127.0.0.1:8776",
-      "Timing-Safe Token Auth",
-      "CAPTCHA / 2FA Handoff",
+      {
+        id: "safe-receipt",
+        label: "Zero-Lie Receipt Guard",
+        description:
+          "unverifiedDesktopClaim() inspects model output against actual turn receipts and intercepts fabricated confirmations before delivery.",
+      },
+      {
+        id: "safe-loopback",
+        label: "Loopback 127.0.0.1:8776",
+        description:
+          "Python FastAPI execution service binds strictly to localhost loopback—never exposed on LAN or external network interfaces.",
+      },
+      {
+        id: "safe-token",
+        label: "Timing-Safe Token Auth",
+        description:
+          "Every Electron-to-FastAPI request is authenticated with a per-session x-agent-token verified via constant-time comparison.",
+      },
+      {
+        id: "safe-handoff",
+        label: "CAPTCHA / 2FA Handoff",
+        description:
+          "Detects login walls, CAPTCHAs, and 2FA screens and triggers pause_for_handoff() so the user completes verification safely.",
+      },
     ],
   },
 ];
 
-const LEFT_OFFSETS = [-78, -26, 26, 78];
-const RIGHT_OFFSETS = [-72, -24, 24, 72];
+const LEFT_OFFSETS = [-90, -30, 30, 90];
+const RIGHT_OFFSETS = [-87, -29, 29, 87];
 
 /**
  * Diagram #1: Product Map — PC Voice Agent v5.13.0
- * Hand-crafted, deterministic native SVG with zero overlap, zero clipping,
- * balanced symmetric geometry, and crisp typography at 100%–400% zoom.
+ * Interactive, animated, zero-overlap native Vector SVG with:
+ * - Continuous subtle signal flow along all Bezier branches
+ * - Click Parent Hub -> system-wide pulse wave & full illumination
+ * - Click Child Domain -> highlights domain + all 4 grandchildren, dims others
+ * - Click Grandchild -> spotlights that exact node + its parent lineage
+ * - Hover ANY node -> floating glassmorphic engineering tooltip
  */
-export default function ProductMapDiagram() {
-  return (
-    <svg
-      xmlns="http://www.w3.org/2000/svg"
-      viewBox="0 0 1560 860"
-      role="img"
-      aria-label="Product Map of PC Voice Agent v5.13.0 showing five coordinated capability domains radiating from the local Agent OS core"
-      style={{
-        fontFamily:
-          'Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif',
-      }}
-    >
-      <defs>
-        <radialGradient id="pm-hub-glow" cx="50%" cy="50%" r="50%">
-          <stop offset="0%" stopColor="#6366f1" stopOpacity="0.28" />
-          <stop offset="60%" stopColor="#3b82f6" stopOpacity="0.09" />
-          <stop offset="100%" stopColor="#070d1d" stopOpacity="0" />
-        </radialGradient>
-        <linearGradient id="pm-hub-fill" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stopColor="#172554" />
-          <stop offset="52%" stopColor="#0f172a" />
-          <stop offset="100%" stopColor="#1e1b4b" />
-        </linearGradient>
-        <linearGradient id="pm-hub-stroke" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stopColor="#818cf8" />
-          <stop offset="50%" stopColor="#f59e0b" />
-          <stop offset="100%" stopColor="#38bdf8" />
-        </linearGradient>
-      </defs>
+export default function ProductMapDiagram({ copySource }) {
+  // selection: null | { type: "branch", branchId } | { type: "leaf", branchId, leafId }
+  const [selection, setSelection] = useState(null);
+  const [hovered, setHovered] = useState(null);
+  const [pulseWave, setPulseWave] = useState(false);
 
-      {/* Subtle ambient glow behind center hub */}
-      <circle cx="780" cy="430" r="200" fill="url(#pm-hub-glow)" />
+  useEffect(() => {
+    if (!pulseWave) return;
+    const timer = setTimeout(() => setPulseWave(false), 1100);
+    return () => clearTimeout(timer);
+  }, [pulseWave]);
 
-      {/* LEFT SIDE BRANCHES (2 domains) */}
-      {LEFT_BRANCHES.map((branch) => (
-        <g key={branch.id}>
-          {/* Hub left edge (676, 430) -> Pillar right edge (592, cy) */}
+  const handleHubClick = useCallback((e) => {
+    e.stopPropagation();
+    setSelection(null);
+    setPulseWave(false);
+    requestAnimationFrame(() => setPulseWave(true));
+  }, []);
+
+  const handleBranchClick = useCallback((e, branchId) => {
+    e.stopPropagation();
+    setSelection((prev) =>
+      prev?.type === "branch" && prev.branchId === branchId
+        ? null
+        : { type: "branch", branchId }
+    );
+  }, []);
+
+  const handleLeafClick = useCallback((e, branchId, leafId) => {
+    e.stopPropagation();
+    setSelection((prev) =>
+      prev?.type === "leaf" && prev.leafId === leafId
+        ? null
+        : { type: "leaf", branchId, leafId }
+    );
+  }, []);
+
+  const handleBackgroundClick = useCallback(() => {
+    setSelection(null);
+  }, []);
+
+  const getBranchState = (branchId) => {
+    if (!selection) return "default";
+    if (selection.branchId === branchId) return "active";
+    return "dimmed";
+  };
+
+  const getLeafState = (branchId, leafId) => {
+    if (!selection) return "default";
+    if (selection.type === "branch") {
+      return selection.branchId === branchId ? "active" : "dimmed";
+    }
+    if (selection.type === "leaf") {
+      return selection.leafId === leafId ? "spotlight" : "dimmed";
+    }
+    return "default";
+  };
+
+  const renderBranch = (branch, side) => {
+    const isLeft = side === "left";
+    const offsets = isLeft ? LEFT_OFFSETS : RIGHT_OFFSETS;
+    const branchState = getBranchState(branch.id);
+    const isBranchActive = branchState === "active";
+    const isBranchDimmed = branchState === "dimmed";
+
+    // Coordinates (1640 x 980 canvas, center hub at 820, 460)
+    const hubAnchorX = isLeft ? 706 : 934;
+    const pillarX = isLeft ? 424 : 1000;
+    const pillarW = 216;
+    const pillarH = 62;
+    const pillarHubSideX = isLeft ? pillarX + pillarW : pillarX;
+    const pillarLeafSideX = isLeft ? pillarX : pillarX + pillarW;
+
+    const leafX = isLeft ? 38 : 1278;
+    const leafW = 324;
+    const leafH = 46;
+    const leafEdgeX = isLeft ? leafX + leafW : leafX;
+
+    const hubCtrl1 = isLeft ? 672 : 968;
+    const hubCtrl2 = isLeft ? 672 : 968;
+    const hubPath = `M ${hubAnchorX} 460 C ${hubCtrl1} 460, ${hubCtrl2} ${branch.cy}, ${pillarHubSideX} ${branch.cy}`;
+
+    return (
+      <g
+        key={branch.id}
+        className={`pm-branch-group ${pulseWave ? "pm-branch-group--wave" : ""}`}
+      >
+        {/* Base Curve: Hub -> Domain Pillar */}
+        <path
+          d={hubPath}
+          fill="none"
+          stroke={branch.accent}
+          strokeWidth={isBranchActive || pulseWave ? 3.2 : 2.3}
+          strokeOpacity={isBranchDimmed ? 0.16 : isBranchActive || pulseWave ? 0.98 : 0.72}
+          className="pm-curve"
+        />
+
+        {/* Animated Signal Flow Overlay: Hub -> Domain Pillar */}
+        {!isBranchDimmed && (
           <path
-            d={`M 676 430 C 634 430, 634 ${branch.cy}, 592 ${branch.cy}`}
+            d={hubPath}
             fill="none"
-            stroke={branch.accent}
-            strokeWidth="2.4"
-            strokeOpacity="0.82"
+            stroke="#ffffff"
+            strokeWidth={isBranchActive || pulseWave ? 2.4 : 1.5}
+            strokeOpacity={isBranchActive || pulseWave ? 0.85 : 0.38}
+            strokeDasharray="6 14"
+            className={
+              isBranchActive || pulseWave ? "pm-flow-line pm-flow-line--fast" : "pm-flow-line"
+            }
           />
+        )}
 
-          {/* Connector dot on pillar right */}
-          <circle cx="592" cy={branch.cy} r="3.5" fill={branch.accent} />
+        {/* Connector Anchor Dot on Pillar */}
+        <circle
+          cx={pillarHubSideX}
+          cy={branch.cy}
+          r={isBranchActive || pulseWave ? 5 : 3.8}
+          fill={branch.accent}
+          opacity={isBranchDimmed ? 0.2 : 1}
+          className="pm-transition"
+        />
 
-          {/* Leaf pills + connectors */}
-          {branch.items.map((label, idx) => {
-            const ly = branch.cy + LEFT_OFFSETS[idx];
-            return (
-              <g key={label}>
+        {/* 4 Grandchild Leaf Nodes + Curves */}
+        {branch.items.map((item, idx) => {
+          const ly = branch.cy + offsets[idx];
+          const leafState = getLeafState(branch.id, item.id);
+          const isSpotlight = leafState === "spotlight";
+          const isLeafActive = leafState === "active" || isSpotlight;
+          const isLeafDimmed = leafState === "dimmed";
+          const isLeafHovered = hovered?.id === item.id;
+
+          const leafCtrl = isLeft ? 393 : 1247;
+          const leafPath = `M ${pillarLeafSideX} ${branch.cy} C ${leafCtrl} ${branch.cy}, ${leafCtrl} ${ly}, ${leafEdgeX} ${ly}`;
+
+          return (
+            <g key={item.id}>
+              {/* Base Curve: Pillar -> Grandchild */}
+              <path
+                d={leafPath}
+                fill="none"
+                stroke={branch.accent}
+                strokeWidth={isSpotlight ? 2.8 : isLeafActive || pulseWave ? 2.2 : 1.6}
+                strokeOpacity={
+                  isLeafDimmed ? 0.12 : isSpotlight ? 1 : isLeafActive || pulseWave ? 0.88 : 0.5
+                }
+                className="pm-curve"
+              />
+
+              {/* Animated Flow Overlay: Pillar -> Grandchild */}
+              {!isLeafDimmed && (
                 <path
-                  d={`M 400 ${branch.cy} C 368 ${branch.cy}, 370 ${ly}, 338 ${ly}`}
+                  d={leafPath}
                   fill="none"
-                  stroke={branch.accent}
-                  strokeWidth="1.6"
-                  strokeOpacity="0.52"
+                  stroke={isSpotlight ? "#ffffff" : branch.text}
+                  strokeWidth={isSpotlight ? 2.2 : isLeafActive || pulseWave ? 1.7 : 1.2}
+                  strokeOpacity={isSpotlight ? 0.92 : isLeafActive || pulseWave ? 0.65 : 0.28}
+                  strokeDasharray="5 13"
+                  className={
+                    isSpotlight || isLeafActive || pulseWave
+                      ? "pm-flow-line pm-flow-line--fast"
+                      : "pm-flow-line"
+                  }
                 />
+              )}
+
+              {/* Interactive Grandchild Pill */}
+              <g
+                data-node-interactive="true"
+                role="button"
+                tabIndex={0}
+                aria-label={`${item.label} — ${branch.title}`}
+                className={`pm-node ${isSpotlight ? "pm-node--spotlight" : ""} ${
+                  isLeafActive ? "pm-node--active" : ""
+                } ${isLeafDimmed ? "pm-node--dimmed" : ""}`}
+                onClick={(e) => handleLeafClick(e, branch.id, item.id)}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter" || e.key === " ") {
+                    e.preventDefault();
+                    handleLeafClick(e, branch.id, item.id);
+                  }
+                }}
+                onMouseEnter={() =>
+                  setHovered({
+                    id: item.id,
+                    badge: `${branch.title} · Capability`,
+                    accent: branch.accent,
+                    title: item.label,
+                    description: item.description,
+                    hint: isSpotlight
+                      ? "Click again to show all domains"
+                      : "Click to spotlight this capability",
+                  })
+                }
+                onMouseLeave={() => setHovered(null)}
+              >
+                {/* Glow Halo when active, spotlighted, hovered, or pulsed */}
+                {(isSpotlight || isLeafActive || isLeafHovered || pulseWave) && (
+                  <rect
+                    x={leafX - 3}
+                    y={ly - leafH / 2 - 3}
+                    width={leafW + 6}
+                    height={leafH + 6}
+                    rx="13"
+                    fill="none"
+                    stroke={branch.accent}
+                    strokeWidth={isSpotlight ? 2.6 : 1.6}
+                    strokeOpacity={isSpotlight ? 0.7 : isLeafHovered ? 0.55 : 0.42}
+                    filter="url(#pm-soft-glow)"
+                  />
+                )}
+
                 <rect
-                  x="56"
-                  y={ly - 19}
-                  width="282"
-                  height="38"
-                  rx="9"
-                  fill="#0d1528"
+                  x={leafX}
+                  y={ly - leafH / 2}
+                  width={leafW}
+                  height={leafH}
+                  rx="11"
+                  fill={
+                    isSpotlight
+                      ? branch.bg
+                      : isLeafActive || isLeafHovered
+                      ? "#13203d"
+                      : "#0d162b"
+                  }
                   stroke={branch.border}
-                  strokeOpacity="0.48"
-                  strokeWidth="1.25"
+                  strokeOpacity={
+                    isSpotlight ? 1 : isLeafActive || isLeafHovered || pulseWave ? 0.92 : 0.48
+                  }
+                  strokeWidth={isSpotlight ? 2.2 : isLeafActive || isLeafHovered ? 1.7 : 1.25}
+                  className="pm-transition"
                 />
-                <circle cx="76" cy={ly} r="3.5" fill={branch.accent} />
+
+                <circle
+                  cx={leafX + 22}
+                  cy={ly}
+                  r={isSpotlight ? 4.8 : isLeafActive || isLeafHovered ? 4.2 : 3.6}
+                  fill={branch.accent}
+                  className="pm-transition"
+                />
+
                 <text
-                  x="90"
-                  y={ly + 5}
-                  fill="#f1f5f9"
-                  fontSize="13.5"
-                  fontWeight="500"
+                  x={leafX + 38}
+                  y={ly + 5.5}
+                  fill={isSpotlight ? "#ffffff" : "#f1f5f9"}
+                  fontSize="15"
+                  fontWeight={isSpotlight ? "700" : "600"}
+                  letterSpacing="-0.005em"
                 >
-                  {label}
+                  {item.label}
                 </text>
               </g>
-            );
-          })}
+            </g>
+          );
+        })}
 
-          {/* Domain Pillar Card */}
+        {/* Interactive Child Domain Pillar */}
+        <g
+          data-node-interactive="true"
+          role="button"
+          tabIndex={0}
+          aria-label={`${branch.title} domain — click to highlight capabilities`}
+          className={`pm-node ${isBranchActive ? "pm-node--active" : ""} ${
+            isBranchDimmed ? "pm-node--dimmed" : ""
+          }`}
+          onClick={(e) => handleBranchClick(e, branch.id)}
+          onKeyDown={(e) => {
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              handleBranchClick(e, branch.id);
+            }
+          }}
+          onMouseEnter={() =>
+            setHovered({
+              id: branch.id,
+              badge: "Domain Pillar · 4 Capabilities",
+              accent: branch.accent,
+              title: branch.title,
+              description: branch.description,
+              hint: isBranchActive
+                ? "Click again to show all domains"
+                : "Click to highlight all 4 capabilities in this domain",
+            })
+          }
+          onMouseLeave={() => setHovered(null)}
+        >
+          {(isBranchActive || hovered?.id === branch.id || pulseWave) && (
+            <rect
+              x={pillarX - 4}
+              y={branch.cy - pillarH / 2 - 4}
+              width={pillarW + 8}
+              height={pillarH + 8}
+              rx="17"
+              fill="none"
+              stroke={branch.accent}
+              strokeWidth={isBranchActive || pulseWave ? 2.8 : 1.8}
+              strokeOpacity={isBranchActive || pulseWave ? 0.72 : 0.45}
+              filter="url(#pm-soft-glow)"
+            />
+          )}
+
           <rect
-            x="400"
-            y={branch.cy - 27}
-            width="192"
-            height="54"
-            rx="12"
+            x={pillarX}
+            y={branch.cy - pillarH / 2}
+            width={pillarW}
+            height={pillarH}
+            rx="14"
             fill={branch.bg}
             stroke={branch.border}
-            strokeWidth="1.8"
+            strokeWidth={isBranchActive || hovered?.id === branch.id || pulseWave ? 2.4 : 1.8}
+            className="pm-transition"
           />
+
           <text
-            x="496"
-            y={branch.cy + 6}
+            x={pillarX + pillarW / 2}
+            y={branch.cy + 6.5}
             textAnchor="middle"
-            fill={branch.text}
-            fontSize="15.5"
+            fill={isBranchActive || pulseWave ? "#ffffff" : branch.text}
+            fontSize="17"
             fontWeight="700"
+            letterSpacing="-0.01em"
           >
             {branch.title}
           </text>
         </g>
-      ))}
-
-      {/* RIGHT SIDE BRANCHES (3 domains) */}
-      {RIGHT_BRANCHES.map((branch) => (
-        <g key={branch.id}>
-          {/* Hub right edge (884, 430) -> Pillar left edge (968, cy) */}
-          <path
-            d={`M 884 430 C 926 430, 926 ${branch.cy}, 968 ${branch.cy}`}
-            fill="none"
-            stroke={branch.accent}
-            strokeWidth="2.4"
-            strokeOpacity="0.82"
-          />
-
-          {/* Connector dot on pillar left */}
-          <circle cx="968" cy={branch.cy} r="3.5" fill={branch.accent} />
-
-          {/* Leaf pills + connectors */}
-          {branch.items.map((label, idx) => {
-            const ly = branch.cy + RIGHT_OFFSETS[idx];
-            return (
-              <g key={label}>
-                <path
-                  d={`M 1160 ${branch.cy} C 1192 ${branch.cy}, 1190 ${ly}, 1222 ${ly}`}
-                  fill="none"
-                  stroke={branch.accent}
-                  strokeWidth="1.6"
-                  strokeOpacity="0.52"
-                />
-                <rect
-                  x="1222"
-                  y={ly - 18}
-                  width="282"
-                  height="36"
-                  rx="9"
-                  fill="#0d1528"
-                  stroke={branch.border}
-                  strokeOpacity="0.48"
-                  strokeWidth="1.25"
-                />
-                <circle cx="1242" cy={ly} r="3.5" fill={branch.accent} />
-                <text
-                  x="1256"
-                  y={ly + 5}
-                  fill="#f1f5f9"
-                  fontSize="13.5"
-                  fontWeight="500"
-                >
-                  {label}
-                </text>
-              </g>
-            );
-          })}
-
-          {/* Domain Pillar Card */}
-          <rect
-            x="968"
-            y={branch.cy - 27}
-            width="192"
-            height="54"
-            rx="12"
-            fill={branch.bg}
-            stroke={branch.border}
-            strokeWidth="1.8"
-          />
-          <text
-            x="1064"
-            y={branch.cy + 6}
-            textAnchor="middle"
-            fill={branch.text}
-            fontSize="15.5"
-            fontWeight="700"
-          >
-            {branch.title}
-          </text>
-        </g>
-      ))}
-
-      {/* CENTER HUB (Always rendered last so it stays cleanly on top) */}
-      <g>
-        <circle
-          cx="780"
-          cy="430"
-          r="114"
-          fill="#091124"
-          stroke="#334155"
-          strokeWidth="1.2"
-          strokeDasharray="4 4"
-        />
-        <circle
-          cx="780"
-          cy="430"
-          r="104"
-          fill="url(#pm-hub-fill)"
-          stroke="url(#pm-hub-stroke)"
-          strokeWidth="2.6"
-        />
-        <text
-          x="780"
-          y="412"
-          textAnchor="middle"
-          fill="#f8fafc"
-          fontSize="21"
-          fontWeight="800"
-          letterSpacing="-0.02em"
-        >
-          PC Voice Agent
-        </text>
-        <text
-          x="780"
-          y="439"
-          textAnchor="middle"
-          fill="#fbbf24"
-          fontSize="13.5"
-          fontWeight="700"
-        >
-          v5.13.0 · Agent OS
-        </text>
-        <text
-          x="780"
-          y="463"
-          textAnchor="middle"
-          fill="#94a3b8"
-          fontSize="12"
-          fontWeight="500"
-        >
-          Local-First · 9B · 3–5s
-        </text>
       </g>
-    </svg>
+    );
+  };
+
+  const tooltipOverlay = hovered ? (
+    <div
+      className="pm-tooltip"
+      role="status"
+      aria-live="polite"
+      style={{ "--pm-accent": hovered.accent }}
+    >
+      <div className="pm-tooltip-badge">
+        <span className="pm-tooltip-dot" />
+        <span>{hovered.badge}</span>
+      </div>
+      <div className="pm-tooltip-title">{hovered.title}</div>
+      <p className="pm-tooltip-desc">{hovered.description}</p>
+      <div className="pm-tooltip-hint">{hovered.hint}</div>
+    </div>
+  ) : selection ? (
+    <div className="pm-selection-pill">
+      <span>
+        {selection.type === "branch"
+          ? "Domain spotlight active — click again or press canvas to reset"
+          : "Capability spotlight active — click again or press canvas to reset"}
+      </span>
+      <button
+        type="button"
+        className="pm-selection-reset"
+        onClick={() => setSelection(null)}
+      >
+        Show All
+      </button>
+    </div>
+  ) : null;
+
+  return (
+    <VectorDiagramCanvas
+      title="Product Map — PC Voice Agent v5.13.0"
+      subtitle="Interactive Vector Map"
+      viewBoxWidth={1640}
+      viewBoxHeight={980}
+      minHeight={580}
+      maxHeight={720}
+      copySource={copySource}
+      copyLabel="Mermaid"
+      overlay={tooltipOverlay}
+      onBackgroundClick={handleBackgroundClick}
+      caption="Click the central PC Voice Agent hub to send a live pulse across all domains, click any domain pillar to illuminate its capabilities, or hover any node for architecture details."
+    >
+      {/* Intentionally omit JSX `viewBox` prop so VectorDiagramCanvas owns pan/zoom imperatively */}
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        role="img"
+        aria-label="Interactive Product Map of PC Voice Agent v5.13.0 showing five coordinated capability domains radiating from the local Agent OS core"
+        style={{
+          fontFamily:
+            'Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif',
+        }}
+      >
+        <defs>
+          <radialGradient id="pm-hub-glow" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stopColor="#6366f1" stopOpacity="0.34" />
+            <stop offset="55%" stopColor="#3b82f6" stopOpacity="0.11" />
+            <stop offset="100%" stopColor="#070d1d" stopOpacity="0" />
+          </radialGradient>
+          <linearGradient id="pm-hub-fill" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stopColor="#172554" />
+            <stop offset="52%" stopColor="#0f172a" />
+            <stop offset="100%" stopColor="#1e1b4b" />
+          </linearGradient>
+          <linearGradient id="pm-hub-stroke" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stopColor="#818cf8" />
+            <stop offset="50%" stopColor="#f59e0b" />
+            <stop offset="100%" stopColor="#38bdf8" />
+          </linearGradient>
+          <filter id="pm-soft-glow" x="-30%" y="-30%" width="160%" height="160%">
+            <feGaussianBlur stdDeviation="4.5" result="blur" />
+            <feMerge>
+              <feMergeNode in="blur" />
+              <feMergeNode in="SourceGraphic" />
+            </feMerge>
+          </filter>
+        </defs>
+
+        {/* Ambient glow behind center hub */}
+        <circle cx="820" cy="460" r="220" fill="url(#pm-hub-glow)" />
+
+        {/* Expanding pulse wave ring when user clicks center hub */}
+        {pulseWave && (
+          <circle
+            cx="820"
+            cy="460"
+            r="116"
+            fill="none"
+            stroke="#fbbf24"
+            strokeWidth="3"
+            className="pm-pulse-wave"
+          />
+        )}
+
+        {/* LEFT BRANCHES (2 domains) */}
+        {LEFT_BRANCHES.map((branch) => renderBranch(branch, "left"))}
+
+        {/* RIGHT BRANCHES (3 domains) */}
+        {RIGHT_BRANCHES.map((branch) => renderBranch(branch, "right"))}
+
+        {/* CENTER PARENT HUB (Rendered last so it stays cleanly on top) */}
+        <g
+          data-node-interactive="true"
+          role="button"
+          tabIndex={0}
+          aria-label="PC Voice Agent v5.13.0 core hub — click to pulse all domains"
+          className="pm-node pm-hub-node"
+          onClick={handleHubClick}
+          onKeyDown={(e) => {
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              handleHubClick(e);
+            }
+          }}
+          onMouseEnter={() => setHovered(HUB_INFO)}
+          onMouseLeave={() => setHovered(null)}
+        >
+          {/* Ambient breathing outer dashed ring */}
+          <circle
+            cx="820"
+            cy="460"
+            r="128"
+            fill="none"
+            stroke="#6366f1"
+            strokeOpacity={hovered?.id === "hub" || pulseWave ? 0.65 : 0.28}
+            strokeWidth="1.5"
+            strokeDasharray="5 6"
+            className="pm-hub-orbit"
+          />
+
+          {/* Hover / pulse glow ring */}
+          {(hovered?.id === "hub" || pulseWave) && (
+            <circle
+              cx="820"
+              cy="460"
+              r="117"
+              fill="none"
+              stroke="url(#pm-hub-stroke)"
+              strokeWidth="4"
+              strokeOpacity="0.65"
+              filter="url(#pm-soft-glow)"
+            />
+          )}
+
+          {/* Core Hub Circle */}
+          <circle
+            cx="820"
+            cy="460"
+            r="114"
+            fill="url(#pm-hub-fill)"
+            stroke="url(#pm-hub-stroke)"
+            strokeWidth={hovered?.id === "hub" || pulseWave ? 3.2 : 2.6}
+            className="pm-transition"
+          />
+
+          <text
+            x="820"
+            y="438"
+            textAnchor="middle"
+            fill="#ffffff"
+            fontSize="23"
+            fontWeight="800"
+            letterSpacing="-0.02em"
+          >
+            PC Voice Agent
+          </text>
+          <text
+            x="820"
+            y="468"
+            textAnchor="middle"
+            fill="#fbbf24"
+            fontSize="15"
+            fontWeight="700"
+          >
+            v5.13.0 · Agent OS
+          </text>
+          <text
+            x="820"
+            y="494"
+            textAnchor="middle"
+            fill="#cbd5e1"
+            fontSize="13"
+            fontWeight="500"
+          >
+            Local-First · 9B · 3–5s
+          </text>
+        </g>
+      </svg>
+    </VectorDiagramCanvas>
   );
 }

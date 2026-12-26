@@ -928,3 +928,219 @@
     display: none;
   }
 }
+
+
+/* Interactive Native Vector Diagram & Product Map Animations */
+.arch-svg-stage--interactive {
+  pointer-events: auto;
+}
+
+.pm-transition {
+  transition: opacity 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    stroke-width 220ms ease,
+    stroke-opacity 220ms ease,
+    fill 220ms ease,
+    r 220ms ease;
+}
+
+.pm-curve {
+  transition: stroke-opacity 260ms ease, stroke-width 260ms ease;
+}
+
+.pm-node {
+  cursor: pointer;
+  outline: none;
+  transition: opacity 260ms cubic-bezier(0.22, 1, 0.36, 1), filter 220ms ease;
+}
+
+.pm-node:hover {
+  filter: brightness(1.14);
+}
+
+.pm-node:focus-visible rect,
+.pm-node:focus-visible circle {
+  stroke: #fbbf24;
+  stroke-width: 2.6px;
+}
+
+.pm-node--dimmed {
+  opacity: 0.24;
+}
+
+.pm-node--dimmed:hover {
+  opacity: 0.65;
+}
+
+.pm-node--active,
+.pm-node--spotlight {
+  opacity: 1;
+}
+
+/* Flowing signal dashes along connector paths */
+@keyframes pmFlowDash {
+  from {
+    stroke-dashoffset: 40;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.pm-flow-line {
+  animation: pmFlowDash 2.6s linear infinite;
+  pointer-events: none;
+}
+
+.pm-flow-line--fast {
+  animation: pmFlowDash 1.05s linear infinite;
+}
+
+/* Subtle breathing / rotating outer dashed orbit on center hub */
+@keyframes pmHubOrbit {
+  from {
+    stroke-dashoffset: 0;
+  }
+  to {
+    stroke-dashoffset: -44;
+  }
+}
+
+.pm-hub-orbit {
+  animation: pmHubOrbit 6s linear infinite;
+  pointer-events: none;
+}
+
+/* Expanding radiant pulse ring when user clicks the central PC Voice Agent hub */
+@keyframes pmPulseWave {
+  0% {
+    transform: scale(1);
+    stroke-opacity: 0.92;
+  }
+  100% {
+    transform: scale(4.6);
+    stroke-opacity: 0;
+  }
+}
+
+.pm-pulse-wave {
+  transform-box: view-box;
+  transform-origin: 820px 460px;
+  animation: pmPulseWave 1.05s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  pointer-events: none;
+}
+
+/* Floating glassmorphic hover tooltip anchored top-left inside viewport */
+@keyframes pmTooltipIn {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.pm-tooltip {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  z-index: 15;
+  max-width: 360px;
+  padding: 13px 16px;
+  border-radius: 13px;
+  background: rgba(8, 14, 30, 0.94);
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  box-shadow: 0 14px 36px rgba(2, 6, 23, 0.62);
+  pointer-events: none;
+  animation: pmTooltipIn 160ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.pm-tooltip-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.71rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--pm-accent, #fbbf24);
+  margin-bottom: 5px;
+}
+
+.pm-tooltip-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--pm-accent, #fbbf24);
+  box-shadow: 0 0 8px var(--pm-accent, #fbbf24);
+}
+
+.pm-tooltip-title {
+  font-size: 0.94rem;
+  font-weight: 700;
+  color: #f8fafc;
+  margin-bottom: 5px;
+  line-height: 1.3;
+}
+
+.pm-tooltip-desc {
+  font-size: 0.81rem;
+  line-height: 1.55;
+  color: #cbd5e1;
+  margin: 0 0 8px;
+}
+
+.pm-tooltip-hint {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: #94a3b8;
+}
+
+/* Active spotlight status pill with 1-click reset */
+.pm-selection-pill {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  z-index: 14;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px 8px 14px;
+  border-radius: 10px;
+  background: rgba(15, 23, 42, 0.92);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(245, 158, 11, 0.32);
+  color: #e2e8f0;
+  font-size: 0.77rem;
+  font-weight: 500;
+  box-shadow: 0 8px 22px rgba(2, 6, 23, 0.45);
+}
+
+.pm-selection-reset {
+  padding: 4px 10px;
+  border-radius: 7px;
+  border: 1px solid rgba(245, 158, 11, 0.42);
+  background: rgba(245, 158, 11, 0.16);
+  color: #fde68a;
+  font-size: 0.73rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 150ms ease, color 150ms ease;
+}
+
+.pm-selection-reset:hover {
+  background: rgba(245, 158, 11, 0.28);
+  color: #ffffff;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pm-flow-line,
+  .pm-flow-line--fast,
+  .pm-hub-orbit,
+  .pm-pulse-wave,
+  .pm-tooltip {
+    animation: none !important;
+  }
+}

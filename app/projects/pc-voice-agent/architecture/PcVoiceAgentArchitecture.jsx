@@ -46,7 +46,6 @@ import {
   ARCH_MERMAID_DIAGRAMS,
 } from "./pcVoiceAgentArchData";
 import MermaidDiagramCanvas from "../../_architecture/MermaidDiagramCanvas";
-import VectorDiagramCanvas from "../../_architecture/VectorDiagramCanvas";
 import ProductMapDiagram from "./ProductMapDiagram";
 import CoverageDonutChart from "../../_architecture/CoverageDonutChart";
 import FileTreeExplorer from "../../_architecture/FileTreeExplorer";
@@ -312,19 +311,7 @@ export default function PcVoiceAgentArchitecture({ project, prevProject, nextPro
               and zero-lie safety interlock.
             </p>
 
-            <VectorDiagramCanvas
-              title="Product Map — PC Voice Agent v5.13.0"
-              subtitle="Interactive Vector Map"
-              viewBoxWidth={1560}
-              viewBoxHeight={860}
-              minHeight={540}
-              maxHeight={640}
-              copySource={ARCH_MERMAID_DIAGRAMS.productMap}
-              copyLabel="Mermaid"
-              caption="All five capability domains share one unified conversation core, one 4K context budget, and one deterministic receipt verifier."
-            >
-              <ProductMapDiagram />
-            </VectorDiagramCanvas>
+            <ProductMapDiagram copySource={ARCH_MERMAID_DIAGRAMS.productMap} />
           </section>
 
           {/* 03 SYSTEM OVERVIEW */}

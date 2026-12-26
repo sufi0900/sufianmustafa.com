@@ -119,10 +119,19 @@ export default function VoxfolioDeepDive({ project, prevProject, nextProject }) 
         {/* Hero Banner */}
         <header className="dd-hero">
           <div className="dd-hero-top">
-            <div className="dd-pill-row">
+            <div className="dd-brand-lockup">
+              <img
+                src={VOXFOLIO_ASSETS.logo.src}
+                alt={VOXFOLIO_ASSETS.logo.alt}
+                width={44}
+                height={44}
+                className="dd-logo-img"
+              />
+              <div className="dd-pill-row">
               <span className="dd-pill dd-pill--amber">Project {project.num} · Applied AI Build</span>
               <span className="dd-pill dd-pill--blue">v26 · AssemblyAI Hackathon</span>
               <span className="dd-pill">Next.js 15 · React Three Fiber · Supabase</span>
+            </div>
             </div>
           </div>
 

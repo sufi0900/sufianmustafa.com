@@ -45,10 +45,10 @@ import {
   ARCH_ROADMAP,
   ARCH_MERMAID_DIAGRAMS,
 } from "./pcVoiceAgentArchData";
-import MermaidDiagramCanvas from "../../_architecture/MermaidDiagramCanvas";
 import ProductMapDiagram from "./ProductMapDiagram";
 import SystemOverviewDiagram from "./SystemOverviewDiagram";
 import TurnPipelineDiagram from "./TurnPipelineDiagram";
+import HandoffResearchDiagram from "./HandoffResearchDiagram";
 import CoverageDonutChart from "../../_architecture/CoverageDonutChart";
 import FileTreeExplorer from "../../_architecture/FileTreeExplorer";
 import ProjectAdjacentNav from "../../ProjectAdjacentNav";
@@ -365,14 +365,7 @@ export default function PcVoiceAgentArchitecture({ project, prevProject, nextPro
               recoverable state flows.
             </p>
 
-            <MermaidDiagramCanvas
-              title="Human Handoff & 20-Page Research Checkpointing"
-              subtitle="stateDiagram-v2"
-              definition={ARCH_MERMAID_DIAGRAMS.handoffAndResearch}
-              minHeight={500}
-              maxHeight={720}
-              caption="Top: Isolated Playwright tasks pause cleanly on CAPTCHA/2FA without scraping credentials. Bottom: Every crawled wave checkpoints atomically to manifest.json so restarts resume cleanly."
-            />
+            <HandoffResearchDiagram copySource={ARCH_MERMAID_DIAGRAMS.handoffAndResearch} />
           </section>
 
           {/* 06 CAPABILITIES */}

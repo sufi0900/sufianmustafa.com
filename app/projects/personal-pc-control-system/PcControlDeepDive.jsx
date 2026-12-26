@@ -4,6 +4,7 @@ import React, { useEffect, useState, useCallback } from "react";
 import Link from "next/link";
 import {
   ArrowLeft,
+  ArrowUpRight,
   CheckCircle2,
   ChevronDown,
   Clock,
@@ -27,6 +28,7 @@ import {
   PC_CONTROL_HURDLES,
   PC_CONTROL_FAQS,
 } from "./pcControlData";
+import ProjectAdjacentNav from "../ProjectAdjacentNav";
 import "../doitwithai-tools/deepDive.css";
 import "./pcControlDeepDive.css";
 
@@ -617,7 +619,10 @@ export default function PcControlDeepDive({ project, prevProject, nextProject })
                 {PC_CONTROL_FAQS.map((item, idx) => {
                   const isOpen = !!openFaqs[idx];
                   return (
-                    <div key={item.q} className="dd-accordion-item">
+                    <div
+                      key={item.q}
+                      className={`dd-accordion-item ${isOpen ? "dd-accordion-item--open" : ""}`}
+                    >
                       <button
                         type="button"
                         className="dd-accordion-trigger"
@@ -625,17 +630,9 @@ export default function PcControlDeepDive({ project, prevProject, nextProject })
                         onClick={() => toggleFaq(idx)}
                       >
                         <span>{item.q}</span>
-                        <ChevronDown
-                          size={16}
-                          className={`dd-chevron ${isOpen ? "dd-chevron--open" : ""}`}
-                          aria-hidden="true"
-                        />
+                        <ChevronDown size={16} className="dd-chevron" aria-hidden="true" />
                       </button>
-                      <div
-                        className={`dd-accordion-collapse ${
-                          isOpen ? "dd-accordion-collapse--open" : ""
-                        }`}
-                      >
+                      <div className="dd-accordion-collapse" aria-hidden={!isOpen}>
                         <div className="dd-accordion-inner">
                           <div className="dd-accordion-body">{item.a}</div>
                         </div>
@@ -644,50 +641,30 @@ export default function PcControlDeepDive({ project, prevProject, nextProject })
                   );
                 })}
               </div>
-            </section>
 
-            {/* Closing CTA */}
-            <section className="dd-closing-cta">
-              <h2 className="dd-h2" style={{ marginTop: 0 }}>
-                Need pragmatic systems engineering—not hype-wrapped demos?
-              </h2>
-              <p className="dd-p" style={{ margin: "0 auto 18px", maxWidth: "60ch" }}>
-                Whether it&apos;s zero-trust local tooling, Chrome MV3 bridges, or full-stack AI
-                platforms, I architect systems around real security boundaries and honest
-                verification.
-              </p>
-              <div className="dd-cta-group" style={{ justifyContent: "center" }}>
-                <Link href="/contact" className="dd-btn-primary">
-                  <span>Start a Technical Conversation</span>
-                </Link>
-                <Link href="/projects/pc-voice-agent" className="dd-btn-ghost">
-                  <span>Explore PC Voice Agent (v5.13.0)</span>
-                </Link>
+              <div className="dd-closing-cta">
+                <div>
+                  <h3>Need pragmatic systems engineering—not hype-wrapped demos?</h3>
+                  <p>
+                    Whether it&apos;s zero-trust local tooling, Chrome MV3 bridges, or full-stack
+                    AI platforms, I architect systems around real security boundaries and honest
+                    verification.
+                  </p>
+                </div>
+                <div className="dd-cta-group">
+                  <Link href="/contact" className="dd-btn-primary">
+                    <span>Start a Technical Conversation</span>
+                    <ArrowUpRight size={15} aria-hidden="true" />
+                  </Link>
+                  <Link href="/projects/pc-voice-agent" className="dd-btn-ghost">
+                    <span>Explore PC Voice Agent (v5.13.0)</span>
+                  </Link>
+                </div>
               </div>
             </section>
 
             {/* Prev / Next Navigation */}
-            <nav className="work-detail-nav" aria-label="Adjacent projects">
-              {prevProject ? (
-                <Link href={`/projects/${prevProject.slug}`} className="work-detail-nav-card">
-                  <span className="work-detail-nav-dir">← Previous Project</span>
-                  <span className="work-detail-nav-title">{prevProject.title}</span>
-                </Link>
-              ) : (
-                <div />
-              )}
-              {nextProject ? (
-                <Link
-                  href={`/projects/${nextProject.slug}`}
-                  className="work-detail-nav-card work-detail-nav-card--next"
-                >
-                  <span className="work-detail-nav-dir">Next Project →</span>
-                  <span className="work-detail-nav-title">{nextProject.title}</span>
-                </Link>
-              ) : (
-                <div />
-              )}
-            </nav>
+            <ProjectAdjacentNav prevProject={prevProject} nextProject={nextProject} />
           </main>
         </div>
       </div>

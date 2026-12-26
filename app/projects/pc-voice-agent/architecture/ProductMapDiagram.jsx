@@ -10,7 +10,7 @@ const HUB_INFO = {
   title: "PC Voice Agent",
   description:
     "Framework-free Windows 11 local-first Agent OS coordinating an 82-module Node core, serialized 9B Ollama model, loopback FastAPI execution, and 1,000+ automated tests.",
-  hint: "Click to trigger a system-wide pulse wave & show all domains",
+  hint: "Click to trigger a full-canvas overdrive pulse & show all domains",
 };
 
 const LEFT_BRANCHES = [
@@ -210,11 +210,12 @@ const RIGHT_OFFSETS = [-87, -29, 29, 87];
 /**
  * Diagram #1: Product Map — PC Voice Agent v5.13.0
  * Interactive, animated, zero-overlap native Vector SVG with:
- * - Continuous subtle signal flow along all Bezier branches
- * - Click Parent Hub -> system-wide pulse wave & full illumination
+ * - High-visibility continuous live signal flow & ambient node glow on load
+ * - Continuous breathing + dual-orbit + radar pulse animation on center hub
+ * - Hover / Click ramps up into overdrive glow and accelerated signal velocity
+ * - Click Parent Hub -> full-canvas overdrive pulse wave & full illumination
  * - Click Child Domain -> highlights domain + all 4 grandchildren, dims others
  * - Click Grandchild -> spotlights that exact node + its parent lineage
- * - Hover ANY node -> floating glassmorphic engineering tooltip
  */
 export default function ProductMapDiagram({ copySource }) {
   // selection: null | { type: "branch", branchId } | { type: "leaf", branchId, leafId }
@@ -224,7 +225,7 @@ export default function ProductMapDiagram({ copySource }) {
 
   useEffect(() => {
     if (!pulseWave) return;
-    const timer = setTimeout(() => setPulseWave(false), 1100);
+    const timer = setTimeout(() => setPulseWave(false), 1200);
     return () => clearTimeout(timer);
   }, [pulseWave]);
 
@@ -274,12 +275,16 @@ export default function ProductMapDiagram({ copySource }) {
     return "default";
   };
 
+  const isHubBoosted = hovered?.id === "hub" || pulseWave;
+
   const renderBranch = (branch, side) => {
     const isLeft = side === "left";
     const offsets = isLeft ? LEFT_OFFSETS : RIGHT_OFFSETS;
     const branchState = getBranchState(branch.id);
+    const isBranchHovered = hovered?.id === branch.id;
     const isBranchActive = branchState === "active";
     const isBranchDimmed = branchState === "dimmed";
+    const isBranchBoosted = isBranchActive || isBranchHovered || isHubBoosted;
 
     // Coordinates (1640 x 980 canvas, center hub at 820, 460)
     const hubAnchorX = isLeft ? 706 : 934;
@@ -303,27 +308,41 @@ export default function ProductMapDiagram({ copySource }) {
         key={branch.id}
         className={`pm-branch-group ${pulseWave ? "pm-branch-group--wave" : ""}`}
       >
+        {/* Soft Colored Glow Underlay on Hub -> Pillar Curve */}
+        {!isBranchDimmed && (
+          <path
+            d={hubPath}
+            fill="none"
+            stroke={branch.accent}
+            strokeWidth={isBranchBoosted ? 6.5 : 4.6}
+            strokeOpacity={isBranchBoosted ? 0.36 : 0.2}
+            filter="url(#pm-soft-glow)"
+            className="pm-curve"
+          />
+        )}
+
         {/* Base Curve: Hub -> Domain Pillar */}
         <path
           d={hubPath}
           fill="none"
           stroke={branch.accent}
-          strokeWidth={isBranchActive || pulseWave ? 3.2 : 2.3}
-          strokeOpacity={isBranchDimmed ? 0.16 : isBranchActive || pulseWave ? 0.98 : 0.72}
+          strokeWidth={isBranchBoosted ? 3.8 : 2.9}
+          strokeOpacity={isBranchDimmed ? 0.16 : isBranchBoosted ? 1 : 0.88}
           className="pm-curve"
         />
 
-        {/* Animated Signal Flow Overlay: Hub -> Domain Pillar */}
+        {/* Animated Live Signal Flow Overlay: Hub -> Domain Pillar */}
         {!isBranchDimmed && (
           <path
             d={hubPath}
             fill="none"
             stroke="#ffffff"
-            strokeWidth={isBranchActive || pulseWave ? 2.4 : 1.5}
-            strokeOpacity={isBranchActive || pulseWave ? 0.85 : 0.38}
-            strokeDasharray="6 14"
+            strokeWidth={isBranchBoosted ? 3.1 : 2.4}
+            strokeOpacity={isBranchBoosted ? 0.98 : 0.82}
+            strokeDasharray="10 14"
+            strokeLinecap="round"
             className={
-              isBranchActive || pulseWave ? "pm-flow-line pm-flow-line--fast" : "pm-flow-line"
+              isBranchBoosted ? "pm-flow-line pm-flow-line--turbo" : "pm-flow-line"
             }
           />
         )}
@@ -332,9 +351,10 @@ export default function ProductMapDiagram({ copySource }) {
         <circle
           cx={pillarHubSideX}
           cy={branch.cy}
-          r={isBranchActive || pulseWave ? 5 : 3.8}
+          r={isBranchBoosted ? 5.8 : 4.6}
           fill={branch.accent}
           opacity={isBranchDimmed ? 0.2 : 1}
+          filter={!isBranchDimmed ? "url(#pm-soft-glow)" : undefined}
           className="pm-transition"
         />
 
@@ -346,6 +366,8 @@ export default function ProductMapDiagram({ copySource }) {
           const isLeafActive = leafState === "active" || isSpotlight;
           const isLeafDimmed = leafState === "dimmed";
           const isLeafHovered = hovered?.id === item.id;
+          const isLeafBoosted =
+            isSpotlight || isLeafActive || isLeafHovered || isBranchHovered || isHubBoosted;
 
           const leafCtrl = isLeft ? 393 : 1247;
           const leafPath = `M ${pillarLeafSideX} ${branch.cy} C ${leafCtrl} ${branch.cy}, ${leafCtrl} ${ly}, ${leafEdgeX} ${ly}`;
@@ -357,26 +379,29 @@ export default function ProductMapDiagram({ copySource }) {
                 d={leafPath}
                 fill="none"
                 stroke={branch.accent}
-                strokeWidth={isSpotlight ? 2.8 : isLeafActive || pulseWave ? 2.2 : 1.6}
+                strokeWidth={isSpotlight ? 3.2 : isLeafBoosted ? 2.6 : 2.1}
                 strokeOpacity={
-                  isLeafDimmed ? 0.12 : isSpotlight ? 1 : isLeafActive || pulseWave ? 0.88 : 0.5
+                  isLeafDimmed ? 0.12 : isSpotlight ? 1 : isLeafBoosted ? 0.95 : 0.74
                 }
                 className="pm-curve"
               />
 
-              {/* Animated Flow Overlay: Pillar -> Grandchild */}
+              {/* Animated Live Flow Overlay: Pillar -> Grandchild */}
               {!isLeafDimmed && (
                 <path
                   d={leafPath}
                   fill="none"
-                  stroke={isSpotlight ? "#ffffff" : branch.text}
-                  strokeWidth={isSpotlight ? 2.2 : isLeafActive || pulseWave ? 1.7 : 1.2}
-                  strokeOpacity={isSpotlight ? 0.92 : isLeafActive || pulseWave ? 0.65 : 0.28}
-                  strokeDasharray="5 13"
+                  stroke={isSpotlight || isLeafHovered ? "#ffffff" : branch.text}
+                  strokeWidth={isSpotlight ? 2.8 : isLeafBoosted ? 2.3 : 1.85}
+                  strokeOpacity={isSpotlight ? 1 : isLeafBoosted ? 0.92 : 0.72}
+                  strokeDasharray="8 14"
+                  strokeLinecap="round"
                   className={
-                    isSpotlight || isLeafActive || pulseWave
-                      ? "pm-flow-line pm-flow-line--fast"
-                      : "pm-flow-line"
+                    isSpotlight
+                      ? "pm-flow-line pm-flow-line--spotlight"
+                      : isLeafBoosted
+                      ? "pm-flow-line pm-flow-line--turbo"
+                      : "pm-flow-line pm-flow-line--leaf"
                   }
                 />
               )}
@@ -411,8 +436,8 @@ export default function ProductMapDiagram({ copySource }) {
                 }
                 onMouseLeave={() => setHovered(null)}
               >
-                {/* Glow Halo when active, spotlighted, hovered, or pulsed */}
-                {(isSpotlight || isLeafActive || isLeafHovered || pulseWave) && (
+                {/* Luminous Halo (ambient on load, intensifies on hover/click) */}
+                {!isLeafDimmed && (
                   <rect
                     x={leafX - 3}
                     y={ly - leafH / 2 - 3}
@@ -421,9 +446,10 @@ export default function ProductMapDiagram({ copySource }) {
                     rx="13"
                     fill="none"
                     stroke={branch.accent}
-                    strokeWidth={isSpotlight ? 2.6 : 1.6}
-                    strokeOpacity={isSpotlight ? 0.7 : isLeafHovered ? 0.55 : 0.42}
+                    strokeWidth={isSpotlight ? 3.2 : isLeafBoosted ? 2.4 : 1.6}
+                    strokeOpacity={isSpotlight ? 0.9 : isLeafBoosted ? 0.68 : 0.32}
                     filter="url(#pm-soft-glow)"
+                    className={isLeafBoosted ? "pm-transition" : "pm-node-breathe"}
                   />
                 )}
 
@@ -436,30 +462,28 @@ export default function ProductMapDiagram({ copySource }) {
                   fill={
                     isSpotlight
                       ? branch.bg
-                      : isLeafActive || isLeafHovered
-                      ? "#13203d"
-                      : "#0d162b"
+                      : isLeafBoosted
+                      ? "#142344"
+                      : "#0e1932"
                   }
                   stroke={branch.border}
-                  strokeOpacity={
-                    isSpotlight ? 1 : isLeafActive || isLeafHovered || pulseWave ? 0.92 : 0.48
-                  }
-                  strokeWidth={isSpotlight ? 2.2 : isLeafActive || isLeafHovered ? 1.7 : 1.25}
+                  strokeOpacity={isSpotlight ? 1 : isLeafBoosted ? 0.98 : 0.72}
+                  strokeWidth={isSpotlight ? 2.5 : isLeafBoosted ? 2.0 : 1.5}
                   className="pm-transition"
                 />
 
                 <circle
                   cx={leafX + 22}
                   cy={ly}
-                  r={isSpotlight ? 4.8 : isLeafActive || isLeafHovered ? 4.2 : 3.6}
+                  r={isSpotlight ? 5.2 : isLeafBoosted ? 4.6 : 4.0}
                   fill={branch.accent}
-                  className="pm-transition"
+                  className={!isLeafDimmed ? "pm-dot-pulse" : "pm-transition"}
                 />
 
                 <text
                   x={leafX + 38}
                   y={ly + 5.5}
-                  fill={isSpotlight ? "#ffffff" : "#f1f5f9"}
+                  fill={isSpotlight || isLeafBoosted ? "#ffffff" : "#f1f5f9"}
                   fontSize="15"
                   fontWeight={isSpotlight ? "700" : "600"}
                   letterSpacing="-0.005em"
@@ -501,7 +525,8 @@ export default function ProductMapDiagram({ copySource }) {
           }
           onMouseLeave={() => setHovered(null)}
         >
-          {(isBranchActive || hovered?.id === branch.id || pulseWave) && (
+          {/* Luminous Pillar Halo (always visible on load, ramps up on hover/click) */}
+          {!isBranchDimmed && (
             <rect
               x={pillarX - 4}
               y={branch.cy - pillarH / 2 - 4}
@@ -510,9 +535,10 @@ export default function ProductMapDiagram({ copySource }) {
               rx="17"
               fill="none"
               stroke={branch.accent}
-              strokeWidth={isBranchActive || pulseWave ? 2.8 : 1.8}
-              strokeOpacity={isBranchActive || pulseWave ? 0.72 : 0.45}
+              strokeWidth={isBranchBoosted ? 3.5 : 2.2}
+              strokeOpacity={isBranchBoosted ? 0.88 : 0.48}
               filter="url(#pm-soft-glow)"
+              className={isBranchBoosted ? "pm-transition" : "pm-node-breathe"}
             />
           )}
 
@@ -524,7 +550,7 @@ export default function ProductMapDiagram({ copySource }) {
             rx="14"
             fill={branch.bg}
             stroke={branch.border}
-            strokeWidth={isBranchActive || hovered?.id === branch.id || pulseWave ? 2.4 : 1.8}
+            strokeWidth={isBranchBoosted ? 2.8 : 2.15}
             className="pm-transition"
           />
 
@@ -532,7 +558,7 @@ export default function ProductMapDiagram({ copySource }) {
             x={pillarX + pillarW / 2}
             y={branch.cy + 6.5}
             textAnchor="middle"
-            fill={isBranchActive || pulseWave ? "#ffffff" : branch.text}
+            fill={isBranchBoosted ? "#ffffff" : branch.text}
             fontSize="17"
             fontWeight="700"
             letterSpacing="-0.01em"
@@ -588,7 +614,7 @@ export default function ProductMapDiagram({ copySource }) {
       copyLabel="Mermaid"
       overlay={tooltipOverlay}
       onBackgroundClick={handleBackgroundClick}
-      caption="Click the central PC Voice Agent hub to send a live pulse across all domains, click any domain pillar to illuminate its capabilities, or hover any node for architecture details."
+      caption="Live signals stream across all five capability domains. Click the central PC Voice Agent hub for an overdrive pulse, click any domain pillar to isolate its capabilities, or hover any node for architecture details."
     >
       {/* Intentionally omit JSX `viewBox` prop so VectorDiagramCanvas owns pan/zoom imperatively */}
       <svg
@@ -602,8 +628,8 @@ export default function ProductMapDiagram({ copySource }) {
       >
         <defs>
           <radialGradient id="pm-hub-glow" cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stopColor="#6366f1" stopOpacity="0.34" />
-            <stop offset="55%" stopColor="#3b82f6" stopOpacity="0.11" />
+            <stop offset="0%" stopColor="#6366f1" stopOpacity="0.46" />
+            <stop offset="50%" stopColor="#f59e0b" stopOpacity="0.16" />
             <stop offset="100%" stopColor="#070d1d" stopOpacity="0" />
           </radialGradient>
           <linearGradient id="pm-hub-fill" x1="0%" y1="0%" x2="100%" y2="100%">
@@ -616,8 +642,8 @@ export default function ProductMapDiagram({ copySource }) {
             <stop offset="50%" stopColor="#f59e0b" />
             <stop offset="100%" stopColor="#38bdf8" />
           </linearGradient>
-          <filter id="pm-soft-glow" x="-30%" y="-30%" width="160%" height="160%">
-            <feGaussianBlur stdDeviation="4.5" result="blur" />
+          <filter id="pm-soft-glow" x="-35%" y="-35%" width="170%" height="170%">
+            <feGaussianBlur stdDeviation="5" result="blur" />
             <feMerge>
               <feMergeNode in="blur" />
               <feMergeNode in="SourceGraphic" />
@@ -625,10 +651,36 @@ export default function ProductMapDiagram({ copySource }) {
           </filter>
         </defs>
 
-        {/* Ambient glow behind center hub */}
-        <circle cx="820" cy="460" r="220" fill="url(#pm-hub-glow)" />
+        {/* Ambient radial glow behind center hub */}
+        <circle
+          cx="820"
+          cy="460"
+          r="245"
+          fill="url(#pm-hub-glow)"
+          className="pm-hub-backdrop-breathe"
+        />
 
-        {/* Expanding pulse wave ring when user clicks center hub */}
+        {/* Continuous ambient radar pulse rings radiating from the center hub */}
+        <circle
+          cx="820"
+          cy="460"
+          r="116"
+          fill="none"
+          stroke="url(#pm-hub-stroke)"
+          strokeWidth="2.8"
+          className="pm-hub-ambient-pulse"
+        />
+        <circle
+          cx="820"
+          cy="460"
+          r="116"
+          fill="none"
+          stroke="#fbbf24"
+          strokeWidth="2.2"
+          className="pm-hub-ambient-pulse pm-hub-ambient-pulse--delayed"
+        />
+
+        {/* Dramatic full-canvas overdrive pulse wave when user clicks center hub */}
         {pulseWave && (
           <circle
             cx="820"
@@ -636,7 +688,8 @@ export default function ProductMapDiagram({ copySource }) {
             r="116"
             fill="none"
             stroke="#fbbf24"
-            strokeWidth="3"
+            strokeWidth="4"
+            filter="url(#pm-soft-glow)"
             className="pm-pulse-wave"
           />
         )}
@@ -664,32 +717,50 @@ export default function ProductMapDiagram({ copySource }) {
           onMouseEnter={() => setHovered(HUB_INFO)}
           onMouseLeave={() => setHovered(null)}
         >
-          {/* Ambient breathing outer dashed ring */}
+          {/* Outer rotating dashed energy orbit */}
           <circle
             cx="820"
             cy="460"
-            r="128"
+            r="131"
             fill="none"
-            stroke="#6366f1"
-            strokeOpacity={hovered?.id === "hub" || pulseWave ? 0.65 : 0.28}
-            strokeWidth="1.5"
-            strokeDasharray="5 6"
-            className="pm-hub-orbit"
+            stroke="#818cf8"
+            strokeOpacity={isHubBoosted ? 0.92 : 0.62}
+            strokeWidth={isHubBoosted ? 2.4 : 1.9}
+            strokeDasharray="8 8"
+            strokeLinecap="round"
+            className={isHubBoosted ? "pm-hub-orbit pm-hub-orbit--fast" : "pm-hub-orbit"}
           />
 
-          {/* Hover / pulse glow ring */}
-          {(hovered?.id === "hub" || pulseWave) && (
-            <circle
-              cx="820"
-              cy="460"
-              r="117"
-              fill="none"
-              stroke="url(#pm-hub-stroke)"
-              strokeWidth="4"
-              strokeOpacity="0.65"
-              filter="url(#pm-soft-glow)"
-            />
-          )}
+          {/* Inner counter-rotating golden energy arcs */}
+          <circle
+            cx="820"
+            cy="460"
+            r="122"
+            fill="none"
+            stroke="#fbbf24"
+            strokeOpacity={isHubBoosted ? 0.95 : 0.62}
+            strokeWidth={isHubBoosted ? 2.8 : 2.1}
+            strokeDasharray="24 54"
+            strokeLinecap="round"
+            className={
+              isHubBoosted
+                ? "pm-hub-orbit-reverse pm-hub-orbit-reverse--fast"
+                : "pm-hub-orbit-reverse"
+            }
+          />
+
+          {/* Permanent breathing luminous halo around the hub border */}
+          <circle
+            cx="820"
+            cy="460"
+            r="116"
+            fill="none"
+            stroke="url(#pm-hub-stroke)"
+            strokeWidth={isHubBoosted ? 6 : 4.4}
+            strokeOpacity={isHubBoosted ? 0.96 : 0.72}
+            filter="url(#pm-soft-glow)"
+            className={isHubBoosted ? "pm-transition" : "pm-hub-halo-breathe"}
+          />
 
           {/* Core Hub Circle */}
           <circle
@@ -698,7 +769,7 @@ export default function ProductMapDiagram({ copySource }) {
             r="114"
             fill="url(#pm-hub-fill)"
             stroke="url(#pm-hub-stroke)"
-            strokeWidth={hovered?.id === "hub" || pulseWave ? 3.2 : 2.6}
+            strokeWidth={isHubBoosted ? 3.8 : 3.0}
             className="pm-transition"
           />
 

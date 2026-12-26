@@ -976,10 +976,10 @@
   opacity: 1;
 }
 
-/* Flowing signal dashes along connector paths */
+/* Flowing signal dashes along connector paths (high-visibility live state on load, turbo on hover/click) */
 @keyframes pmFlowDash {
   from {
-    stroke-dashoffset: 40;
+    stroke-dashoffset: 48;
   }
   to {
     stroke-dashoffset: 0;
@@ -987,37 +987,156 @@
 }
 
 .pm-flow-line {
-  animation: pmFlowDash 2.6s linear infinite;
+  animation: pmFlowDash 1.35s linear infinite;
   pointer-events: none;
 }
 
-.pm-flow-line--fast {
-  animation: pmFlowDash 1.05s linear infinite;
+.pm-flow-line--leaf {
+  animation: pmFlowDash 1.48s linear infinite;
+  pointer-events: none;
 }
 
-/* Subtle breathing / rotating outer dashed orbit on center hub */
+.pm-flow-line--turbo {
+  animation: pmFlowDash 0.72s linear infinite;
+  pointer-events: none;
+}
+
+.pm-flow-line--spotlight {
+  animation: pmFlowDash 0.6s linear infinite;
+  pointer-events: none;
+}
+
+/* Dual orbital rings around the center PC Voice Agent hub */
 @keyframes pmHubOrbit {
   from {
     stroke-dashoffset: 0;
   }
   to {
-    stroke-dashoffset: -44;
+    stroke-dashoffset: -64;
+  }
+}
+
+@keyframes pmHubOrbitReverse {
+  from {
+    stroke-dashoffset: 0;
+  }
+  to {
+    stroke-dashoffset: 78;
   }
 }
 
 .pm-hub-orbit {
-  animation: pmHubOrbit 6s linear infinite;
+  animation: pmHubOrbit 3.8s linear infinite;
   pointer-events: none;
 }
 
-/* Expanding radiant pulse ring when user clicks the central PC Voice Agent hub */
+.pm-hub-orbit--fast {
+  animation: pmHubOrbit 1.4s linear infinite;
+}
+
+.pm-hub-orbit-reverse {
+  animation: pmHubOrbitReverse 5.2s linear infinite;
+  pointer-events: none;
+}
+
+.pm-hub-orbit-reverse--fast {
+  animation: pmHubOrbitReverse 1.9s linear infinite;
+}
+
+/* Continuous breathing luminous glow on the center hub border & backdrop */
+@keyframes pmHubHaloBreathe {
+  0%,
+  100% {
+    stroke-opacity: 0.48;
+    stroke-width: 3.8px;
+  }
+  50% {
+    stroke-opacity: 0.94;
+    stroke-width: 6.2px;
+  }
+}
+
+.pm-hub-halo-breathe {
+  animation: pmHubHaloBreathe 2.6s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes pmHubBackdropBreathe {
+  0%,
+  100% {
+    opacity: 0.76;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.pm-hub-backdrop-breathe {
+  animation: pmHubBackdropBreathe 3.2s ease-in-out infinite;
+  pointer-events: none;
+}
+
+/* Continuous ambient radar pulse rings radiating from the center hub on load */
+@keyframes pmHubAmbientPulse {
+  0% {
+    transform: scale(1);
+    stroke-opacity: 0.74;
+  }
+  100% {
+    transform: scale(1.52);
+    stroke-opacity: 0;
+  }
+}
+
+.pm-hub-ambient-pulse {
+  transform-box: view-box;
+  transform-origin: 820px 460px;
+  animation: pmHubAmbientPulse 2.8s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+  pointer-events: none;
+}
+
+.pm-hub-ambient-pulse--delayed {
+  animation-delay: 1.4s;
+}
+
+/* Gentle breathing glow on domain pillars, capability halos, and status dots */
+@keyframes pmNodeBreathe {
+  0%,
+  100% {
+    opacity: 0.58;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.pm-node-breathe {
+  animation: pmNodeBreathe 3s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes pmDotPulse {
+  0%,
+  100% {
+    opacity: 0.72;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.pm-dot-pulse {
+  animation: pmDotPulse 2.2s ease-in-out infinite;
+}
+
+/* Expanding radiant full-canvas overdrive pulse ring when user clicks the central PC Voice Agent hub */
 @keyframes pmPulseWave {
   0% {
     transform: scale(1);
-    stroke-opacity: 0.92;
+    stroke-opacity: 0.96;
   }
   100% {
-    transform: scale(4.6);
+    transform: scale(4.8);
     stroke-opacity: 0;
   }
 }
@@ -1025,7 +1144,7 @@
 .pm-pulse-wave {
   transform-box: view-box;
   transform-origin: 820px 460px;
-  animation: pmPulseWave 1.05s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation: pmPulseWave 1.15s cubic-bezier(0.16, 1, 0.3, 1) forwards;
   pointer-events: none;
 }
 
@@ -1137,8 +1256,19 @@
 
 @media (prefers-reduced-motion: reduce) {
   .pm-flow-line,
-  .pm-flow-line--fast,
+  .pm-flow-line--leaf,
+  .pm-flow-line--turbo,
+  .pm-flow-line--spotlight,
   .pm-hub-orbit,
+  .pm-hub-orbit--fast,
+  .pm-hub-orbit-reverse,
+  .pm-hub-orbit-reverse--fast,
+  .pm-hub-halo-breathe,
+  .pm-hub-backdrop-breathe,
+  .pm-hub-ambient-pulse,
+  .pm-hub-ambient-pulse--delayed,
+  .pm-node-breathe,
+  .pm-dot-pulse,
   .pm-pulse-wave,
   .pm-tooltip {
     animation: none !important;

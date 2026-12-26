@@ -4,11 +4,12 @@ import React, { useState, useCallback } from "react";
 import VectorDiagramCanvas from "../../_architecture/VectorDiagramCanvas";
 
 /**
- * Pixel-perfect 5-Layer Local-First System Overview (viewBox 1180 x 1036).
- * - Dedicated 44px header bands with tier badge + single-line title + right meta pill
- *   and 16px guaranteed air below each header hairline (zero text-behind-box overlap).
- * - Aligned architectural grid across all 5 tiers with straight/smooth inter-layer buses
- *   that terminate cleanly at tier boundaries (never crossing headers or card text).
+ * Pixel-perfect 5-Layer Local-First System Overview (viewBox 1180 x 1164).
+ * - Dedicated 48px header bands with tier badge + single-line title + right capsule pill
+ *   (explicit rx=13 ry=13 so SVG never distorts pills into ovals) and 18px guaranteed air
+ *   below every header hairline.
+ * - Generous 92px inter-layer gutters with tall 34px true-capsule protocol pills (rx=17 ry=17)
+ *   and non-crossing live animated signal buses.
  * - High-visibility live flowing white signal dashes, breathing halos, hover tooltips,
  *   and click-to-trace lineage spotlighting.
  */
@@ -18,7 +19,7 @@ const LAYERS = [
     badge: "LAYER 01",
     title: "Desktop Shell & React Workspace",
     meta: "Electron 41",
-    metaW: 116,
+    metaW: 124,
     accent: "#10b981",
     bg: "rgba(6, 36, 30, 0.56)",
     headerBg: "rgba(16, 185, 129, 0.11)",
@@ -29,16 +30,16 @@ const LAYERS = [
     x: 44,
     y: 24,
     w: 1092,
-    h: 152,
+    h: 168,
     description:
       "Electron 41 desktop shell and React workspace uniting Text Chat, Recorded Voice Notes, and Live Voice Calls. Context-isolated with zero direct OS access.",
     modules: [
       {
         id: "UI1",
         x: 64,
-        y: 84,
+        y: 90,
         w: 336,
-        h: 76,
+        h: 84,
         title: "3-Input Composer",
         sub: "Text · Voice Note · Live Call",
         description:
@@ -48,9 +49,9 @@ const LAYERS = [
       {
         id: "UI2",
         x: 422,
-        y: 84,
+        y: 90,
         w: 336,
-        h: 76,
+        h: 84,
         title: "Live Action Streams",
         sub: "Collapsible Steps & Receipts",
         description:
@@ -60,9 +61,9 @@ const LAYERS = [
       {
         id: "UI3",
         x: 780,
-        y: 84,
+        y: 90,
         w: 336,
-        h: 76,
+        h: 84,
         title: "Inspector Drawer",
         sub: "Scheduled · Outputs · Sources",
         description:
@@ -76,7 +77,7 @@ const LAYERS = [
     badge: "LAYER 02",
     title: "Node.js Conversation & Memory Core",
     meta: "82 Modules · 36.2K LOC",
-    metaW: 198,
+    metaW: 206,
     accent: "#a78bfa",
     bg: "rgba(25, 17, 56, 0.58)",
     headerBg: "rgba(139, 92, 246, 0.12)",
@@ -85,18 +86,18 @@ const LAYERS = [
     text: "#f5f3ff",
     metaText: "#ddd6fe",
     x: 44,
-    y: 248,
+    y: 284,
     w: 1092,
-    h: 152,
+    h: 168,
     description:
       "Framework-free 82-module Node.js core coordinating deterministic intent routing, dynamic 2–5 tool shortlisting, 4-tier memory, crash-safe research, and receipt grounding.",
     modules: [
       {
         id: "CORE1",
         x: 64,
-        y: 308,
+        y: 350,
         w: 248,
-        h: 76,
+        h: 84,
         title: "Universal Intent Router",
         sub: "temp: 0 · conf ≥ 0.65",
         description:
@@ -106,9 +107,9 @@ const LAYERS = [
       {
         id: "CORE2",
         x: 332,
-        y: 308,
+        y: 350,
         w: 248,
-        h: 76,
+        h: 84,
         title: "4-Tier Cognitive Memory",
         sub: "Turn · Work · Skills · Archive",
         description:
@@ -118,9 +119,9 @@ const LAYERS = [
       {
         id: "CORE3",
         x: 600,
-        y: 308,
+        y: 350,
         w: 248,
-        h: 76,
+        h: 84,
         title: "Research & Scheduler",
         sub: "20-Page Resume · Durable Jobs",
         description:
@@ -130,9 +131,9 @@ const LAYERS = [
       {
         id: "CORE4",
         x: 868,
-        y: 308,
+        y: 350,
         w: 248,
-        h: 76,
+        h: 84,
         title: "Zero-Lie Receipt Guard",
         sub: "2–5 Active Tools / Turn",
         description:
@@ -162,7 +163,7 @@ const LAYERS = [
     badge: "LAYER 3A",
     title: "Local Inference",
     meta: "Ollama",
-    metaW: 68,
+    metaW: 74,
     accent: "#f59e0b",
     bg: "rgba(38, 25, 6, 0.56)",
     headerBg: "rgba(245, 158, 11, 0.12)",
@@ -171,18 +172,18 @@ const LAYERS = [
     text: "#fffbeb",
     metaText: "#fde68a",
     x: 44,
-    y: 476,
+    y: 544,
     w: 336,
-    h: 232,
+    h: 256,
     description:
       "Serialized local GPU queue preventing VRAM contention between 9B LLM turns, Whisper STT decoding, and background jobs on consumer 8 GB GPUs.",
     modules: [
       {
         id: "LLM1",
         x: 64,
-        y: 536,
+        y: 610,
         w: 296,
-        h: 70,
+        h: 78,
         title: "qwen3.5:9b-q4_K_M",
         sub: "4K Context · Keep-Alive 2h",
         description:
@@ -192,9 +193,9 @@ const LAYERS = [
       {
         id: "LLM2",
         x: 64,
-        y: 622,
+        y: 704,
         w: 296,
-        h: 70,
+        h: 78,
         title: "Optional Cloud Switcher",
         sub: "OFF by Default (Local-First)",
         description:
@@ -208,7 +209,7 @@ const LAYERS = [
     badge: "LAYER 3B",
     title: "Python FastAPI Execution Service",
     meta: "127.0.0.1:8776 · 14.1K LOC",
-    metaW: 214,
+    metaW: 224,
     accent: "#38bdf8",
     bg: "rgba(7, 30, 49, 0.58)",
     headerBg: "rgba(14, 165, 233, 0.12)",
@@ -217,18 +218,18 @@ const LAYERS = [
     text: "#f0f9ff",
     metaText: "#bae6fd",
     x: 400,
-    y: 476,
+    y: 544,
     w: 736,
-    h: 232,
+    h: 256,
     description:
       "Loopback-only FastAPI + Uvicorn service authenticated with per-session constant-time x-agent-token verification for speech, Playwright pools, and Windows 11 OS control.",
     modules: [
       {
         id: "PY1",
         x: 420,
-        y: 536,
+        y: 610,
         w: 220,
-        h: 156,
+        h: 172,
         title: "Audio & Speech",
         sub: "Silero VAD · Whisper STT",
         sub2: "Half-Duplex Neural TTS",
@@ -239,9 +240,9 @@ const LAYERS = [
       {
         id: "PY2",
         x: 658,
-        y: 536,
+        y: 610,
         w: 220,
-        h: 156,
+        h: 172,
         title: "Browser Pools",
         sub: "Per-Chat Playwright Pools",
         sub2: "CAPTCHA / 2FA Handoff",
@@ -262,9 +263,9 @@ const LAYERS = [
       {
         id: "PY3",
         x: 896,
-        y: 536,
+        y: 610,
         w: 220,
-        h: 156,
+        h: 172,
         title: "Windows 11 OS",
         sub: "pywinauto Win32 UIA",
         sub2: "Crash-Safe Atomic I/O",
@@ -279,7 +280,7 @@ const LAYERS = [
     badge: "LAYER 04",
     title: "Windows 11 Desktop & Multi-Profile Browsers",
     meta: "Indexed Targets",
-    metaW: 134,
+    metaW: 142,
     accent: "#fb7185",
     bg: "rgba(42, 12, 24, 0.56)",
     headerBg: "rgba(244, 63, 94, 0.12)",
@@ -288,18 +289,18 @@ const LAYERS = [
     text: "#fff1f2",
     metaText: "#fecdd3",
     x: 400,
-    y: 784,
+    y: 892,
     w: 736,
-    h: 152,
+    h: 168,
     description:
       "Live Windows 11 desktop environment and multi-profile browser fleet indexed deterministically as [B#], [W#], and [N#] targets.",
     modules: [
       {
         id: "OS1",
         x: 420,
-        y: 844,
+        y: 958,
         w: 338,
-        h: 76,
+        h: 84,
         title: "Chrome · Edge · Brave MV3 [B#]",
         sub: "Multi-Profile Tabs · Unsaved-Form Guard",
         description:
@@ -309,9 +310,9 @@ const LAYERS = [
       {
         id: "OS2",
         x: 778,
-        y: 844,
+        y: 958,
         w: 338,
-        h: 76,
+        h: 84,
         title: "Open Windows [W#] & Notes [N#]",
         sub: "Win32 UIA Targets · Atomic Workspace",
         description:
@@ -325,70 +326,70 @@ const LAYERS = [
 const BUSES = [
   {
     id: "bus-l1-l2",
-    d: "M 590 176 L 590 246",
+    d: "M 590 192 L 590 282",
     label: "Context-Isolated Preload IPC",
     pillX: 590,
-    pillY: 212,
-    pillW: 248,
+    pillY: 238,
+    pillW: 268,
     accent: "#10b981",
     endX: 590,
-    endY: 242,
+    endY: 278,
     layers: ["L1", "L2"],
     description:
       "Electron preload bridge enforces strict context isolation—exposing only typed IPC channels between the React workspace and the Node core.",
   },
   {
     id: "bus-gpu",
-    d: "M 212 400 L 212 474",
+    d: "M 212 452 L 212 542",
     label: "Serialized GPU Queue",
     pillX: 212,
-    pillY: 438,
-    pillW: 204,
+    pillY: 498,
+    pillW: 220,
     accent: "#f59e0b",
     endX: 212,
-    endY: 470,
+    endY: 538,
     layers: ["L2", "L3A"],
     description:
       "Strict request serialization prevents VRAM contention between local Qwen 3.5 9B inference, Whisper decoding, and background jobs.",
   },
   {
     id: "bus-http",
-    d: "M 768 400 L 768 474",
+    d: "M 768 452 L 768 542",
     label: "Loopback HTTP + x-agent-token",
     pillX: 768,
-    pillY: 438,
-    pillW: 264,
+    pillY: 498,
+    pillW: 284,
     accent: "#38bdf8",
     endX: 768,
-    endY: 470,
+    endY: 538,
     layers: ["L2", "L3B"],
     description:
       "Localhost-only HTTP/streaming bridge on 127.0.0.1:8776 authenticated on every call via constant-time comparison against x-agent-token.",
   },
   {
     id: "bus-mv3",
-    d: "M 768 708 C 768 746, 589 746, 589 782",
+    d: "M 768 800 C 768 846, 589 846, 589 890",
     label: "MV3 Tabs [B#]",
     pillX: 656,
-    pillY: 746,
-    pillW: 152,
+    pillY: 846,
+    pillW: 168,
     accent: "#fb7185",
     endX: 589,
-    endY: 778,
+    endY: 886,
     layers: ["L3B", "L4"],
     description:
       "Routes browser tasks to per-chat isolated Playwright pools and queries live multi-profile Chrome, Edge, and Brave tabs via MV3.",
   },
   {
     id: "bus-uia",
-    d: "M 1006 708 C 1006 746, 947 746, 947 782",
+    d: "M 1006 800 C 1006 846, 947 846, 947 890",
     label: "Win32 UIA [W#]/[N#]",
     pillX: 976,
-    pillY: 746,
-    pillW: 186,
+    pillY: 846,
+    pillW: 204,
     accent: "#fb7185",
     endX: 947,
-    endY: 778,
+    endY: 886,
     layers: ["L3B", "L4"],
     description:
       "Executes native pywinauto window enumeration, targeted screenshots, and crash-safe atomic workspace file writes.",
@@ -487,9 +488,9 @@ export default function SystemOverviewDiagram({ copySource }) {
       title="System Overview — 5-Layer Local-First Topology"
       subtitle="Interactive Flowchart"
       viewBoxWidth={1180}
-      viewBoxHeight={1036}
-      minHeight={660}
-      maxHeight={860}
+      viewBoxHeight={1164}
+      minHeight={760}
+      maxHeight={980}
       copySource={copySource}
       copyLabel="Mermaid"
       overlay={tooltipOverlay}
@@ -516,13 +517,13 @@ export default function SystemOverviewDiagram({ copySource }) {
           </filter>
           {LAYERS.map((layer) => (
             <clipPath key={`clip-${layer.id}`} id={`so-header-clip-${layer.id}`}>
-              <rect x={layer.x} y={layer.y} width={layer.w} height={44} rx="14" />
-              <rect x={layer.x} y={layer.y + 18} width={layer.w} height={26} />
+              <rect x={layer.x} y={layer.y} width={layer.w} height={48} rx="14" ry="14" />
+              <rect x={layer.x} y={layer.y + 18} width={layer.w} height={30} />
             </clipPath>
           ))}
         </defs>
 
-        {/* 1. LAYER CONTAINERS WITH DEDICATED 44PX HEADER BANDS */}
+        {/* 1. LAYER CONTAINERS WITH DEDICATED 48PX HEADER BANDS */}
         {LAYERS.map((layer) => {
           const layerLit = isLayerHighlighted(layer.id);
           const layerDimmed = Boolean(selection) && !layerLit;
@@ -569,6 +570,7 @@ export default function SystemOverviewDiagram({ copySource }) {
                   width={layer.w + 5}
                   height={layer.h + 5}
                   rx="16"
+                  ry="16"
                   fill="none"
                   stroke={layer.accent}
                   strokeWidth={isLayerBoosted ? 3 : 1.5}
@@ -585,6 +587,7 @@ export default function SystemOverviewDiagram({ copySource }) {
                 width={layer.w}
                 height={layer.h}
                 rx="14"
+                ry="14"
                 fill={layer.bg}
                 stroke={layer.border}
                 strokeWidth={isLayerBoosted ? 2.2 : 1.5}
@@ -592,12 +595,12 @@ export default function SystemOverviewDiagram({ copySource }) {
                 className="pm-transition"
               />
 
-              {/* Dedicated 44px Header Band (clipped cleanly to top corners) */}
+              {/* Dedicated 48px Header Band (clipped cleanly to top corners) */}
               <rect
                 x={layer.x}
                 y={layer.y}
                 width={layer.w}
-                height={44}
+                height={48}
                 fill={layer.headerBg}
                 clipPath={`url(#so-header-clip-${layer.id})`}
               />
@@ -605,9 +608,9 @@ export default function SystemOverviewDiagram({ copySource }) {
               {/* Crisp Header Divider Hairline */}
               <line
                 x1={layer.x + 1}
-                y1={layer.y + 44}
+                y1={layer.y + 48}
                 x2={layer.x + layer.w - 1}
-                y2={layer.y + 44}
+                y2={layer.y + 48}
                 stroke={layer.border}
                 strokeOpacity={isLayerBoosted ? 0.5 : 0.26}
                 strokeWidth="1"
@@ -617,20 +620,21 @@ export default function SystemOverviewDiagram({ copySource }) {
               <rect
                 x={layer.x + 18}
                 y={layer.y + 11}
-                width={72}
-                height={22}
-                rx="6"
+                width={74}
+                height={26}
+                rx="7"
+                ry="7"
                 fill="#070e20"
                 stroke={layer.border}
-                strokeOpacity="0.6"
+                strokeOpacity="0.62"
                 strokeWidth="1"
               />
               <text
-                x={layer.x + 54}
-                y={layer.y + 25.5}
+                x={layer.x + 55}
+                y={layer.y + 27.5}
                 textAnchor="middle"
                 fill={layer.accent}
-                fontSize="10"
+                fontSize="10.5"
                 fontWeight="800"
                 letterSpacing="0.06em"
               >
@@ -639,35 +643,36 @@ export default function SystemOverviewDiagram({ copySource }) {
 
               {/* Single-Line Layer Title (left-aligned, zero wrapping possible) */}
               <text
-                x={layer.x + 102}
-                y={layer.y + 27}
+                x={layer.x + 104}
+                y={layer.y + 29}
                 textAnchor="start"
                 fill={isLayerBoosted ? "#ffffff" : layer.text}
-                fontSize="14.5"
+                fontSize="15"
                 fontWeight="700"
                 letterSpacing="-0.01em"
               >
                 {layer.title}
               </text>
 
-              {/* Right-Aligned Spec Meta Pill */}
+              {/* Right-Aligned Spec Meta Pill (exact rx=13 ry=13 true capsule, never an oval!) */}
               <rect
                 x={layer.x + layer.w - layer.metaW - 18}
                 y={layer.y + 11}
                 width={layer.metaW}
-                height={22}
-                rx="999"
-                fill="rgba(7, 14, 32, 0.82)"
+                height={26}
+                rx="13"
+                ry="13"
+                fill="rgba(7, 14, 32, 0.88)"
                 stroke={layer.border}
-                strokeOpacity="0.42"
-                strokeWidth="1"
+                strokeOpacity="0.52"
+                strokeWidth="1.2"
               />
               <text
                 x={layer.x + layer.w - layer.metaW / 2 - 18}
-                y={layer.y + 25.5}
+                y={layer.y + 27.5}
                 textAnchor="middle"
                 fill={layer.metaText}
-                fontSize="11"
+                fontSize="11.5"
                 fontWeight="600"
                 style={{ fontFamily: 'ui-monospace, SFMono-Regular, Menlo, monospace' }}
               >
@@ -681,10 +686,11 @@ export default function SystemOverviewDiagram({ copySource }) {
         <g className={selection ? "pm-node pm-node--dimmed" : "pm-node"}>
           <rect
             x={44}
-            y={784}
+            y={892}
             width={336}
-            height={152}
+            height={168}
             rx="14"
+            ry="14"
             fill="rgba(11, 20, 41, 0.72)"
             stroke="rgba(148, 163, 184, 0.28)"
             strokeWidth="1.3"
@@ -692,62 +698,63 @@ export default function SystemOverviewDiagram({ copySource }) {
           />
           <line
             x1={45}
-            y1={828}
+            y1={940}
             x2={379}
-            y2={828}
+            y2={940}
             stroke="rgba(148, 163, 184, 0.16)"
             strokeWidth="1"
           />
           <text
             x={64}
-            y={811}
+            y={921}
             textAnchor="start"
             fill="#94a3b8"
-            fontSize="11"
+            fontSize="11.5"
             fontWeight="800"
             letterSpacing="0.08em"
           >
             RUNTIME GUARANTEES
           </text>
           <rect
-            x={300}
-            y={795}
-            width={62}
-            height={22}
-            rx="999"
-            fill="rgba(15, 23, 42, 0.9)"
-            stroke="rgba(148, 163, 184, 0.3)"
-            strokeWidth="1"
+            x={296}
+            y={903}
+            width={66}
+            height={26}
+            rx="13"
+            ry="13"
+            fill="rgba(15, 23, 42, 0.92)"
+            stroke="rgba(148, 163, 184, 0.36)"
+            strokeWidth="1.1"
           />
           <text
-            x={331}
-            y={809.5}
+            x={329}
+            y={919.5}
             textAnchor="middle"
             fill="#cbd5e1"
-            fontSize="10.5"
+            fontSize="11"
             fontWeight="700"
             style={{ fontFamily: 'ui-monospace, SFMono-Regular, Menlo, monospace' }}
           >
             v5.13.0
           </text>
 
-          <circle cx={68} cy={854} r="4" fill="#f59e0b" className="pm-dot-pulse" />
-          <text x={82} y={858} fill="#e2e8f0" fontSize="12.5" fontWeight="600">
+          <circle cx={68} cy={968} r="4.2" fill="#f59e0b" className="pm-dot-pulse" />
+          <text x={82} y={972} fill="#e2e8f0" fontSize="13" fontWeight="600">
             Local-first default · 8 GB VRAM
           </text>
 
-          <circle cx={68} cy={883} r="4" fill="#38bdf8" className="pm-dot-pulse" />
-          <text x={82} y={887} fill="#e2e8f0" fontSize="12.5" fontWeight="600">
+          <circle cx={68} cy={1000} r="4.2" fill="#38bdf8" className="pm-dot-pulse" />
+          <text x={82} y={1004} fill="#e2e8f0" fontSize="13" fontWeight="600">
             Loopback-only 127.0.0.1:8776
           </text>
 
-          <circle cx={68} cy={912} r="4" fill="#10b981" className="pm-dot-pulse" />
-          <text x={82} y={916} fill="#cbd5e1" fontSize="12" fontWeight="500">
+          <circle cx={68} cy={1032} r="4.2" fill="#10b981" className="pm-dot-pulse" />
+          <text x={82} y={1036} fill="#cbd5e1" fontSize="12.5" fontWeight="500">
             Click any layer or card to trace flow
           </text>
         </g>
 
-        {/* 2. ANIMATED INTER-LAYER BUSES & PROTOCOL PILLS (Strictly inside 72-76px gutters) */}
+        {/* 2. ANIMATED INTER-LAYER BUSES & TRUE-CAPSULE PROTOCOL PILLS (92px gutters) */}
         {BUSES.map((bus) => {
           const lit = isBusHighlighted(bus);
           const boosted = isBusBoosted(bus);
@@ -776,7 +783,7 @@ export default function SystemOverviewDiagram({ copySource }) {
                   d={bus.d}
                   fill="none"
                   stroke={bus.accent}
-                  strokeWidth={boosted ? 7 : 5}
+                  strokeWidth={boosted ? 7.5 : 5.2}
                   strokeOpacity={boosted ? 0.42 : 0.22}
                   filter="url(#so-soft-glow)"
                   className="pm-curve"
@@ -788,7 +795,7 @@ export default function SystemOverviewDiagram({ copySource }) {
                 d={bus.d}
                 fill="none"
                 stroke={bus.accent}
-                strokeWidth={boosted ? 3.5 : 2.6}
+                strokeWidth={boosted ? 3.6 : 2.7}
                 strokeOpacity={dimmed ? 0.16 : boosted ? 1 : 0.88}
                 className="pm-curve"
               />
@@ -800,7 +807,7 @@ export default function SystemOverviewDiagram({ copySource }) {
                   fill="none"
                   stroke="#ffffff"
                   strokeWidth={boosted ? 2.6 : 2.0}
-                  strokeOpacity={boosted ? 0.98 : 0.84}
+                  strokeOpacity={boosted ? 0.98 : 0.86}
                   strokeDasharray="9 13"
                   strokeLinecap="round"
                   className={boosted ? "pm-flow-line pm-flow-line--turbo" : "pm-flow-line"}
@@ -809,37 +816,38 @@ export default function SystemOverviewDiagram({ copySource }) {
 
               {/* Crisp arrowhead terminating cleanly at target tier top border */}
               <polygon
-                points={`${bus.endX - 6},${bus.endY - 5} ${bus.endX + 6},${bus.endY - 5} ${bus.endX},${bus.endY + 5}`}
+                points={`${bus.endX - 6.5},${bus.endY - 5} ${bus.endX + 6.5},${bus.endY - 5} ${bus.endX},${bus.endY + 5}`}
                 fill={bus.accent}
                 opacity={dimmed ? 0.2 : 1}
               />
 
-              {/* Floating Protocol Pill centered cleanly in the gutter */}
+              {/* True-Capsule Protocol Pill (exact rx=17 ry=17 = half height 34, straight top/bottom) */}
               <rect
                 x={bus.pillX - bus.pillW / 2}
-                y={bus.pillY - 14}
+                y={bus.pillY - 17}
                 width={bus.pillW}
-                height={28}
-                rx="999"
+                height={34}
+                rx="17"
+                ry="17"
                 fill="#070e20"
                 stroke={bus.accent}
-                strokeWidth={boosted ? 2 : 1.4}
-                strokeOpacity={boosted ? 0.98 : 0.72}
+                strokeWidth={boosted ? 2.2 : 1.5}
+                strokeOpacity={boosted ? 0.98 : 0.78}
                 className="pm-transition"
               />
               <circle
-                cx={bus.pillX - bus.pillW / 2 + 14}
+                cx={bus.pillX - bus.pillW / 2 + 18}
                 cy={bus.pillY}
-                r="3.4"
+                r="4"
                 fill={bus.accent}
                 className={!dimmed ? "pm-dot-pulse" : undefined}
               />
               <text
-                x={bus.pillX + 6}
-                y={bus.pillY + 4}
+                x={bus.pillX + 7}
+                y={bus.pillY + 4.5}
                 textAnchor="middle"
-                fill={boosted ? "#ffffff" : "#f1f5f9"}
-                fontSize="12"
+                fill={boosted ? "#ffffff" : "#f8fafc"}
+                fontSize="12.5"
                 fontWeight="700"
               >
                 {bus.label}
@@ -905,6 +913,7 @@ export default function SystemOverviewDiagram({ copySource }) {
                     width={mod.w + 5}
                     height={mod.h + 5}
                     rx="13"
+                    ry="13"
                     fill="none"
                     stroke={layer.accent}
                     strokeWidth={isSpotlight ? 3 : isModBoosted ? 2.2 : 1.3}
@@ -921,6 +930,7 @@ export default function SystemOverviewDiagram({ copySource }) {
                   width={mod.w}
                   height={mod.h}
                   rx="11"
+                  ry="11"
                   fill={isSpotlight ? layer.cardBg : isModBoosted ? "#132242" : "#0c162d"}
                   stroke={layer.border}
                   strokeWidth={isSpotlight ? 2.4 : isModBoosted ? 1.9 : 1.4}
@@ -935,6 +945,7 @@ export default function SystemOverviewDiagram({ copySource }) {
                   width={mod.w - 28}
                   height={2.5}
                   rx="1.5"
+                  ry="1.5"
                   fill={layer.accent}
                   opacity={isModBoosted ? 0.98 : 0.62}
                 />
@@ -951,10 +962,10 @@ export default function SystemOverviewDiagram({ copySource }) {
                 {/* Card Title */}
                 <text
                   x={cx}
-                  y={mod.y + (isTall ? 44 : 33)}
+                  y={mod.y + (isTall ? 48 : 36)}
                   textAnchor="middle"
                   fill="#ffffff"
-                  fontSize="14.5"
+                  fontSize="15"
                   fontWeight="700"
                   letterSpacing="-0.01em"
                 >
@@ -965,9 +976,9 @@ export default function SystemOverviewDiagram({ copySource }) {
                 {isTall && (
                   <line
                     x1={mod.x + 22}
-                    y1={mod.y + 62}
+                    y1={mod.y + 68}
                     x2={mod.x + mod.w - 22}
-                    y2={mod.y + 62}
+                    y2={mod.y + 68}
                     stroke={layer.border}
                     strokeOpacity="0.24"
                     strokeWidth="1"
@@ -977,10 +988,10 @@ export default function SystemOverviewDiagram({ copySource }) {
                 {/* Card Subtitle Line 1 */}
                 <text
                   x={cx}
-                  y={mod.y + (isTall ? 94 : 55)}
+                  y={mod.y + (isTall ? 104 : 60)}
                   textAnchor="middle"
                   fill={isSpotlight || isModBoosted ? layer.metaText : "#cbd5e1"}
-                  fontSize="12"
+                  fontSize="12.5"
                   fontWeight="500"
                 >
                   {mod.sub}
@@ -990,10 +1001,10 @@ export default function SystemOverviewDiagram({ copySource }) {
                 {mod.sub2 && (
                   <text
                     x={cx}
-                    y={mod.y + 124}
+                    y={mod.y + 136}
                     textAnchor="middle"
                     fill="#94a3b8"
-                    fontSize="12"
+                    fontSize="12.5"
                     fontWeight="500"
                   >
                     {mod.sub2}

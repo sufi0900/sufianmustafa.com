@@ -98,11 +98,30 @@ const MIN_ZOOM = 0.45;
 const MAX_ZOOM = 4.0;
 const ZOOM_FACTOR = 1.25;
 
+function resolveNodeKey(nodeEl, nodeMeta) {
+  if (!nodeEl || !nodeMeta) return null;
+  const rawId = nodeEl.getAttribute("id") || "";
+  const keys = Object.keys(nodeMeta);
+  for (const key of keys) {
+    if (
+      rawId === key ||
+      rawId.includes(`-${key}-`) ||
+      rawId.endsWith(`-${key}`) ||
+      rawId.startsWith(`${key}-`)
+    ) {
+      return key;
+    }
+  }
+  return null;
+}
+
 /**
  * Genuine Mermaid.js v11 interactive diagram canvas.
  * - Mounts the rendered SVG imperatively into a ref so React NEVER wipes the SVG DOM during pan/zoom.
  * - Mutates the native SVG `viewBox` attribute directly at 60fps (zero CSS `transform: scale()` blur).
- * - Adds generous padding around intrinsic diagram bounds and adapts viewport height per diagram.
+ * - Optional `enhanced` mode overlays live animated signal dashes onto Mermaid's exact rendered edge
+ *   paths and wires hover tooltips + click spotlighting onto Mermaid's exact rendered nodes without
+ *   altering layout, hierarchy, or proportions.
  */
 export default function MermaidDiagramCanvas({
   title,
@@ -111,6 +130,8 @@ export default function MermaidDiagramCanvas({
   definition,
   minHeight = 460,
   maxHeight = 760,
+  enhanced = false,
+  nodeMeta = null,
 }) {
   const reactId = useId().replace(/:/g, "");
   const [svgMarkup, setSvgMarkup] = useState("");
@@ -120,6 +141,8 @@ export default function MermaidDiagramCanvas({
   const [dragging, setDragging] = useState(false);
   const [zoomPct, setZoomPct] = useState(100);
   const [computedHeight, setComputedHeight] = useState(minHeight);
+  const [hoveredInfo, setHoveredInfo] = useState(null);
+  const [selectedKey, setSelectedKey] = useState(null);
 
   const inlineViewportRef = useRef(null);
   const modalViewportRef = useRef(null);
@@ -131,6 +154,7 @@ export default function MermaidDiagramCanvas({
   const currentBoxRef = useRef({ x: 0, y: 0, w: 1000, h: 520 });
   const dragRef = useRef({
     active: false,
+    moved: false,
     startX: 0,
     startY: 0,
     startVx: 0,
@@ -154,6 +178,100 @@ export default function MermaidDiagramCanvas({
       svgEl.style.display = "block";
     });
   }, []);
+
+  // Sync selected node highlight state across inline & modal SVGs without re-mounting SVG
+  const syncSelectionClasses = useCallback((activeKey) => {
+    [inlineStageRef.current, modalStageRef.current].forEach((stage) => {
+      const svgEl = stage?.querySelector("svg");
+      if (!svgEl) return;
+      if (activeKey) {
+        svgEl.setAttribute("data-mmd-has-selection", "true");
+      } else {
+        svgEl.removeAttribute("data-mmd-has-selection");
+      }
+      svgEl.querySelectorAll("g.node").forEach((nodeEl) => {
+        const key = nodeEl.getAttribute("data-node-key");
+        if (activeKey && key === activeKey) {
+          nodeEl.classList.add("mmd-node--selected");
+        } else {
+          nodeEl.classList.remove("mmd-node--selected");
+        }
+      });
+      svgEl.querySelectorAll("path.mmd-flow-overlay").forEach((overlayPath) => {
+        if (activeKey) {
+          overlayPath.classList.add("pm-flow-line--turbo");
+        } else {
+          overlayPath.classList.remove("pm-flow-line--turbo");
+        }
+      });
+    });
+  }, []);
+
+  useEffect(() => {
+    if (!enhanced) return;
+    syncSelectionClasses(selectedKey);
+  }, [enhanced, selectedKey, syncSelectionClasses]);
+
+  // Post-process Mermaid's exact rendered SVG to add live signal flow & node interactivity
+  const enhanceMermaidSvg = useCallback(
+    (svgEl) => {
+      if (!enhanced || !svgEl) return;
+
+      // 1. Overlay live animated white signal dashes directly onto Mermaid's exact edge paths
+      const edgePaths = svgEl.querySelectorAll(
+        "path.flowchart-link, .edgePath path.path, .edgePaths path"
+      );
+      edgePaths.forEach((pathEl) => {
+        if (pathEl.classList.contains("mmd-flow-overlay")) return;
+        const d = pathEl.getAttribute("d");
+        if (!d) return;
+
+        const overlay = document.createElementNS("http://www.w3.org/2000/svg", "path");
+        overlay.setAttribute("d", d);
+        overlay.setAttribute("fill", "none");
+        overlay.setAttribute("stroke", "#ffffff");
+        overlay.setAttribute("stroke-width", "2.1");
+        overlay.setAttribute("stroke-opacity", "0.86");
+        overlay.setAttribute("stroke-dasharray", "9 13");
+        overlay.setAttribute("stroke-linecap", "round");
+        overlay.setAttribute("class", "mmd-flow-overlay pm-flow-line");
+        pathEl.parentNode?.insertBefore(overlay, pathEl.nextSibling);
+      });
+
+      // 2. Wire hover tooltips & click spotlighting onto Mermaid's exact rendered nodes
+      svgEl.querySelectorAll("g.node").forEach((nodeEl) => {
+        const key = resolveNodeKey(nodeEl, nodeMeta);
+        if (key) {
+          nodeEl.setAttribute("data-node-key", key);
+        }
+        nodeEl.setAttribute("data-node-interactive", "true");
+
+        nodeEl.addEventListener("mouseenter", () => {
+          svgEl.setAttribute("data-mmd-hovering", "true");
+          if (key && nodeMeta?.[key]) {
+            setHoveredInfo({
+              ...nodeMeta[key],
+              hint: "Click node to spotlight · Click canvas to reset",
+            });
+          }
+        });
+
+        nodeEl.addEventListener("mouseleave", () => {
+          svgEl.removeAttribute("data-mmd-hovering");
+          setHoveredInfo(null);
+        });
+
+        nodeEl.addEventListener("click", (evt) => {
+          evt.stopPropagation();
+          if (!key) return;
+          setSelectedKey((prev) => (prev === key ? null : key));
+        });
+      });
+
+      syncSelectionClasses(selectedKey);
+    },
+    [enhanced, nodeMeta, selectedKey, syncSelectionClasses]
+  );
 
   // 1. Render Mermaid markup once on client
   useEffect(() => {
@@ -189,19 +307,25 @@ export default function MermaidDiagramCanvas({
     const svgEl = stage.querySelector("svg");
     if (!svgEl) return;
 
+    enhanceMermaidSvg(svgEl);
+
     let bx = 0;
     let by = 0;
     let bw = 1000;
     let bh = 520;
 
-    // Prefer getBBox() when available for exact rendered content bounds, fallback to viewBox
     const rawVb = svgEl.getAttribute("viewBox");
     if (rawVb) {
       const parts = rawVb
         .trim()
         .split(/[\s,]+/)
         .map(Number);
-      if (parts.length === 4 && parts.every((n) => Number.isFinite(n)) && parts[2] > 0 && parts[3] > 0) {
+      if (
+        parts.length === 4 &&
+        parts.every((n) => Number.isFinite(n)) &&
+        parts[2] > 0 &&
+        parts[3] > 0
+      ) {
         [bx, by, bw, bh] = parts;
       }
     } else {
@@ -235,9 +359,12 @@ export default function MermaidDiagramCanvas({
     // Compute natural viewport height matched to this specific diagram's shape
     const viewportWidth = inlineViewportRef.current?.clientWidth || 1100;
     const aspectH = Math.round((natural.h / natural.w) * viewportWidth);
-    const idealH = Math.max(minHeight, Math.min(maxHeight, Math.max(aspectH, Math.round(natural.h * 0.95))));
+    const idealH = Math.max(
+      minHeight,
+      Math.min(maxHeight, Math.max(aspectH, Math.round(natural.h * 0.95)))
+    );
     setComputedHeight(idealH);
-  }, [status, svgMarkup, minHeight, maxHeight, applyViewBoxToDom]);
+  }, [status, svgMarkup, minHeight, maxHeight, applyViewBoxToDom, enhanceMermaidSvg]);
 
   // 3. Mount SVG into modal stage when fullscreen opens
   useEffect(() => {
@@ -245,8 +372,12 @@ export default function MermaidDiagramCanvas({
     const modalStage = modalStageRef.current;
     if (!modalStage) return;
     modalStage.innerHTML = svgMarkup;
+    const svgEl = modalStage.querySelector("svg");
+    if (svgEl) {
+      enhanceMermaidSvg(svgEl);
+    }
     applyViewBoxToDom(currentBoxRef.current);
-  }, [fullscreen, status, svgMarkup, applyViewBoxToDom]);
+  }, [fullscreen, status, svgMarkup, applyViewBoxToDom, enhanceMermaidSvg]);
 
   const applyZoom = useCallback(
     (factor, focalNormX = 0.5, focalNormY = 0.5) => {
@@ -282,12 +413,11 @@ export default function MermaidDiagramCanvas({
   };
 
   const onPointerDown = (e, isModal) => {
-    if (e.button !== 0 || e.target.closest("button")) return;
+    if (e.button !== 0 || e.target.closest("button, [data-node-interactive]")) return;
     const vp = isModal ? modalViewportRef.current : inlineViewportRef.current;
     if (!vp) return;
     const rect = vp.getBoundingClientRect();
     const cur = currentBoxRef.current;
-    // Exact SVG meet-scaling factor: 1 screen pixel = scalePerPx SVG units
     const scalePerPx = Math.max(cur.w / (rect.width || 1), cur.h / (rect.height || 1));
 
     e.preventDefault();
@@ -295,6 +425,7 @@ export default function MermaidDiagramCanvas({
     setDragging(true);
     dragRef.current = {
       active: true,
+      moved: false,
       startX: e.clientX,
       startY: e.clientY,
       startVx: cur.x,
@@ -308,6 +439,9 @@ export default function MermaidDiagramCanvas({
     const d = dragRef.current;
     const dxPx = e.clientX - d.startX;
     const dyPx = e.clientY - d.startY;
+    if (Math.abs(dxPx) > 4 || Math.abs(dyPx) > 4) {
+      d.moved = true;
+    }
     const cur = currentBoxRef.current;
     applyViewBoxToDom({
       ...cur,
@@ -318,6 +452,7 @@ export default function MermaidDiagramCanvas({
 
   const onPointerUp = (e) => {
     if (!dragRef.current.active) return;
+    const wasClick = !dragRef.current.moved;
     dragRef.current.active = false;
     try {
       e.currentTarget.releasePointerCapture?.(e.pointerId);
@@ -325,6 +460,9 @@ export default function MermaidDiagramCanvas({
       // ignore if pointer already released
     }
     setDragging(false);
+    if (wasClick && enhanced && selectedKey) {
+      setSelectedKey(null);
+    }
   };
 
   const onWheel = (e, isModal) => {
@@ -359,7 +497,9 @@ export default function MermaidDiagramCanvas({
   const renderViewport = (isModal) => (
     <div
       ref={isModal ? modalViewportRef : inlineViewportRef}
-      className={`arch-viewport ${dragging ? "arch-viewport--dragging" : ""}`}
+      className={`arch-viewport ${dragging ? "arch-viewport--dragging" : ""} ${
+        enhanced ? "mmd-enhanced" : ""
+      }`}
       style={isModal ? undefined : { height: `${computedHeight}px` }}
       onPointerDown={(e) => onPointerDown(e, isModal)}
       onPointerMove={onPointerMove}
@@ -381,9 +521,37 @@ export default function MermaidDiagramCanvas({
 
       <div
         ref={isModal ? modalStageRef : inlineStageRef}
-        className="arch-svg-stage"
+        className={`arch-svg-stage ${enhanced ? "arch-svg-stage--interactive" : ""}`}
         style={{ display: status === "ready" ? "flex" : "none" }}
       />
+
+      {enhanced && hoveredInfo ? (
+        <div
+          className="pm-tooltip"
+          role="status"
+          aria-live="polite"
+          style={{ "--pm-accent": hoveredInfo.accent || "#fbbf24" }}
+        >
+          <div className="pm-tooltip-badge">
+            <span className="pm-tooltip-dot" />
+            <span>{hoveredInfo.badge}</span>
+          </div>
+          <div className="pm-tooltip-title">{hoveredInfo.title}</div>
+          <p className="pm-tooltip-desc">{hoveredInfo.description}</p>
+          <div className="pm-tooltip-hint">{hoveredInfo.hint}</div>
+        </div>
+      ) : enhanced && selectedKey ? (
+        <div className="pm-selection-pill">
+          <span>Component spotlight active — click again or press canvas to reset</span>
+          <button
+            type="button"
+            className="pm-selection-reset"
+            onClick={() => setSelectedKey(null)}
+          >
+            Show All
+          </button>
+        </div>
+      ) : null}
 
       <div className="arch-controls" aria-label="Diagram pan and zoom controls">
         <div className="arch-pan-pad">

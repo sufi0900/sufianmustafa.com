@@ -1274,3 +1274,74 @@
     animation: none !important;
   }
 }
+
+/* Enhanced Mermaid Flowchart Live Motion, Luminous Glow & Interactive Polish */
+.mmd-enhanced svg .cluster rect {
+  rx: 14px;
+  ry: 14px;
+  transition: filter 240ms ease, stroke-width 220ms ease;
+  filter: drop-shadow(0 0 10px rgba(99, 102, 241, 0.14));
+}
+
+.mmd-enhanced svg g.node {
+  cursor: pointer;
+  transition: opacity 240ms cubic-bezier(0.22, 1, 0.36, 1), filter 220ms ease;
+}
+
+.mmd-enhanced svg g.node rect,
+.mmd-enhanced svg g.node polygon,
+.mmd-enhanced svg g.node circle {
+  rx: 10px;
+  ry: 10px;
+  transition: stroke-width 200ms ease, filter 220ms ease;
+  filter: drop-shadow(0 0 6px rgba(148, 163, 184, 0.14));
+}
+
+.mmd-enhanced svg g.node:hover {
+  filter: brightness(1.22) drop-shadow(0 0 12px rgba(251, 191, 36, 0.32));
+}
+
+.mmd-enhanced svg g.node:hover rect {
+  stroke-width: 2.3px !important;
+}
+
+.mmd-enhanced svg[data-mmd-has-selection="true"] g.node {
+  opacity: 0.28;
+}
+
+.mmd-enhanced svg[data-mmd-has-selection="true"] g.node:hover {
+  opacity: 0.78;
+}
+
+.mmd-enhanced svg[data-mmd-has-selection="true"] g.node.mmd-node--selected {
+  opacity: 1;
+  filter: brightness(1.26) drop-shadow(0 0 16px rgba(251, 191, 36, 0.45));
+}
+
+.mmd-enhanced svg[data-mmd-has-selection="true"] g.node.mmd-node--selected rect {
+  stroke-width: 2.6px !important;
+}
+
+.mmd-enhanced svg[data-mmd-hovering="true"] path.mmd-flow-overlay {
+  animation-duration: 0.72s;
+  stroke-opacity: 0.98;
+}
+
+.mmd-enhanced svg path.flowchart-link,
+.mmd-enhanced svg .edgePath path.path {
+  filter: drop-shadow(0 0 5px rgba(148, 163, 184, 0.25));
+}
+
+.mmd-enhanced svg .edgeLabel rect,
+.mmd-enhanced svg .edgeLabel .labelBkg {
+  rx: 8px;
+  ry: 8px;
+  fill: #070e20 !important;
+  background-color: #070e20 !important;
+  border-radius: 8px;
+}
+
+.mmd-enhanced svg foreignObject,
+.mmd-enhanced svg .nodeLabel {
+  overflow: visible !important;
+}

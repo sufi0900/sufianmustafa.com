@@ -45,12 +45,9 @@ import {
   ARCH_ROADMAP,
   ARCH_MERMAID_DIAGRAMS,
 } from "./pcVoiceAgentArchData";
-import {
-  SYSTEM_OVERVIEW_MERMAID,
-  SYSTEM_OVERVIEW_NODE_META,
-} from "./systemOverviewEnhanced";
 import MermaidDiagramCanvas from "../../_architecture/MermaidDiagramCanvas";
 import ProductMapDiagram from "./ProductMapDiagram";
+import SystemOverviewDiagram from "./SystemOverviewDiagram";
 import CoverageDonutChart from "../../_architecture/CoverageDonutChart";
 import FileTreeExplorer from "../../_architecture/FileTreeExplorer";
 import ProjectAdjacentNav from "../../ProjectAdjacentNav";
@@ -278,8 +275,8 @@ export default function PcVoiceAgentArchitecture({ project, prevProject, nextPro
               PC Voice Agent is architected from first principles so a quantized 9-billion-parameter
               local model runs reliably as a daily Windows 11 desktop assistant on consumer GPU
               hardware—combining whisper-sensitive voice calls, deterministic intent routing,
-              4-tier cognitive memory, 20-page crash-recoverable web research, and receipt-verified
-              execution.
+              four-tier cognitive memory, crash-safe multi-page web research, and verified OS
+              execution without ever leaving the user&apos;s machine.
             </p>
 
             <div className="arch-table-wrap">
@@ -335,16 +332,7 @@ export default function PcVoiceAgentArchitecture({ project, prevProject, nextPro
               with a timing-safe session token.
             </p>
 
-            <MermaidDiagramCanvas
-              title="System Overview — 5-Layer Local-First Topology"
-              subtitle="Interactive Flowchart"
-              definition={SYSTEM_OVERVIEW_MERMAID}
-              minHeight={580}
-              maxHeight={820}
-              enhanced
-              nodeMeta={SYSTEM_OVERVIEW_NODE_META}
-              caption="Strict loopback isolation separates the Electron UI, Node reasoning core, Ollama GPU queue, Python FastAPI execution service, and multi-profile Chrome/Edge/Brave MV3 bridge. Hover any component for architecture details or click to spotlight."
-            />
+            <SystemOverviewDiagram copySource={ARCH_MERMAID_DIAGRAMS.systemOverview} />
           </section>
 
           {/* 04 TURN PIPELINE */}

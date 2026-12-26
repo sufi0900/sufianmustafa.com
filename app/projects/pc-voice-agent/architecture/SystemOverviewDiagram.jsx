@@ -4,35 +4,41 @@ import React, { useState, useCallback } from "react";
 import VectorDiagramCanvas from "../../_architecture/VectorDiagramCanvas";
 
 /**
- * Faithful 5-Layer Flowchart TB geometry (1180 x 940 natural proportions)
- * Preserves the exact original hierarchy, centered-card rhythm, and direct
- * top-to-bottom flow while upgrading to native vector typography, strategic
- * per-layer color identity, live animated signal paths, hover tooltips,
- * and interactive layer/module lineage spotlighting.
+ * Pixel-perfect 5-Layer Local-First System Overview (viewBox 1180 x 1036).
+ * - Dedicated 44px header bands with tier badge + single-line title + right meta pill
+ *   and 16px guaranteed air below each header hairline (zero text-behind-box overlap).
+ * - Aligned architectural grid across all 5 tiers with straight/smooth inter-layer buses
+ *   that terminate cleanly at tier boundaries (never crossing headers or card text).
+ * - High-visibility live flowing white signal dashes, breathing halos, hover tooltips,
+ *   and click-to-trace lineage spotlighting.
  */
 const LAYERS = [
   {
     id: "L1",
-    tag: "L1",
-    title: "Desktop Shell & React Workspace (Electron 41)",
+    badge: "LAYER 01",
+    title: "Desktop Shell & React Workspace",
+    meta: "Electron 41",
+    metaW: 116,
     accent: "#10b981",
-    bg: "rgba(7, 36, 30, 0.36)",
-    cardBg: "#09211f",
+    bg: "rgba(6, 36, 30, 0.56)",
+    headerBg: "rgba(16, 185, 129, 0.11)",
+    cardBg: "#0a2520",
     border: "#10b981",
-    text: "#a7f3d0",
-    x: 160,
-    y: 26,
-    w: 860,
-    h: 132,
+    text: "#ecfdf5",
+    metaText: "#a7f3d0",
+    x: 44,
+    y: 24,
+    w: 1092,
+    h: 152,
     description:
       "Electron 41 desktop shell and React workspace uniting Text Chat, Recorded Voice Notes, and Live Voice Calls. Context-isolated with zero direct OS access.",
     modules: [
       {
         id: "UI1",
-        x: 183,
-        y: 68,
-        w: 258,
-        h: 72,
+        x: 64,
+        y: 84,
+        w: 336,
+        h: 76,
         title: "3-Input Composer",
         sub: "Text · Voice Note · Live Call",
         description:
@@ -41,22 +47,22 @@ const LAYERS = [
       },
       {
         id: "UI2",
-        x: 461,
-        y: 68,
-        w: 258,
-        h: 72,
+        x: 422,
+        y: 84,
+        w: 336,
+        h: 76,
         title: "Live Action Streams",
         sub: "Collapsible Steps & Receipts",
         description:
-          "Renders collapsible real-time tool steps, deterministic receipts, and rich tables while local TTS speaks concise summaries.",
+          "Renders collapsible real-time tool steps, deterministic receipts, and rich tables while local TTS speaks concise 1–2 sentence summaries.",
         lineage: ["L1", "L2", "UI2", "CORE4", "bus-l1-l2"],
       },
       {
         id: "UI3",
-        x: 739,
-        y: 68,
-        w: 258,
-        h: 72,
+        x: 780,
+        y: 84,
+        w: 336,
+        h: 76,
         title: "Inspector Drawer",
         sub: "Scheduled · Outputs · Sources",
         description:
@@ -67,26 +73,30 @@ const LAYERS = [
   },
   {
     id: "L2",
-    tag: "L2",
-    title: "Node.js Conversation & Memory Core (82 Modules · 36.2K LOC)",
+    badge: "LAYER 02",
+    title: "Node.js Conversation & Memory Core",
+    meta: "82 Modules · 36.2K LOC",
+    metaW: 198,
     accent: "#a78bfa",
-    bg: "rgba(29, 20, 61, 0.38)",
-    cardBg: "#171136",
+    bg: "rgba(25, 17, 56, 0.58)",
+    headerBg: "rgba(139, 92, 246, 0.12)",
+    cardBg: "#181238",
     border: "#8b5cf6",
-    text: "#ddd6fe",
+    text: "#f5f3ff",
+    metaText: "#ddd6fe",
     x: 44,
-    y: 222,
+    y: 248,
     w: 1092,
-    h: 136,
+    h: 152,
     description:
       "Framework-free 82-module Node.js core coordinating deterministic intent routing, dynamic 2–5 tool shortlisting, 4-tier memory, crash-safe research, and receipt grounding.",
     modules: [
       {
         id: "CORE1",
-        x: 67,
-        y: 266,
+        x: 64,
+        y: 308,
         w: 248,
-        h: 74,
+        h: 76,
         title: "Universal Intent Router",
         sub: "temp: 0 · conf ≥ 0.65",
         description:
@@ -95,10 +105,10 @@ const LAYERS = [
       },
       {
         id: "CORE2",
-        x: 333,
-        y: 266,
+        x: 332,
+        y: 308,
         w: 248,
-        h: 74,
+        h: 76,
         title: "4-Tier Cognitive Memory",
         sub: "Turn · Work · Skills · Archive",
         description:
@@ -107,10 +117,10 @@ const LAYERS = [
       },
       {
         id: "CORE3",
-        x: 599,
-        y: 266,
+        x: 600,
+        y: 308,
         w: 248,
-        h: 74,
+        h: 76,
         title: "Research & Scheduler",
         sub: "20-Page Resume · Durable Jobs",
         description:
@@ -119,10 +129,10 @@ const LAYERS = [
       },
       {
         id: "CORE4",
-        x: 865,
-        y: 266,
+        x: 868,
+        y: 308,
         w: 248,
-        h: 74,
+        h: 76,
         title: "Zero-Lie Receipt Guard",
         sub: "2–5 Active Tools / Turn",
         description:
@@ -149,26 +159,30 @@ const LAYERS = [
   },
   {
     id: "L3A",
-    tag: "L3A",
-    title: "Local Inference (Ollama)",
+    badge: "LAYER 3A",
+    title: "Local Inference",
+    meta: "Ollama",
+    metaW: 68,
     accent: "#f59e0b",
-    bg: "rgba(38, 27, 7, 0.38)",
-    cardBg: "#1f1707",
+    bg: "rgba(38, 25, 6, 0.56)",
+    headerBg: "rgba(245, 158, 11, 0.12)",
+    cardBg: "#241908",
     border: "#f59e0b",
-    text: "#fde68a",
+    text: "#fffbeb",
+    metaText: "#fde68a",
     x: 44,
-    y: 432,
-    w: 304,
-    h: 224,
+    y: 476,
+    w: 336,
+    h: 232,
     description:
       "Serialized local GPU queue preventing VRAM contention between 9B LLM turns, Whisper STT decoding, and background jobs on consumer 8 GB GPUs.",
     modules: [
       {
         id: "LLM1",
-        x: 66,
-        y: 476,
-        w: 260,
-        h: 72,
+        x: 64,
+        y: 536,
+        w: 296,
+        h: 70,
         title: "qwen3.5:9b-q4_K_M",
         sub: "4K Context · Keep-Alive 2h",
         description:
@@ -177,12 +191,12 @@ const LAYERS = [
       },
       {
         id: "LLM2",
-        x: 66,
-        y: 564,
-        w: 260,
-        h: 72,
+        x: 64,
+        y: 622,
+        w: 296,
+        h: 70,
         title: "Optional Cloud Switcher",
-        sub: "OFF by Default",
+        sub: "OFF by Default (Local-First)",
         description:
           "Optional provider failover when local-only mode is explicitly toggled off by the user; remains disabled by default.",
         lineage: ["L2", "L3A", "CORE1", "LLM2", "bus-gpu"],
@@ -191,41 +205,45 @@ const LAYERS = [
   },
   {
     id: "L3B",
-    tag: "L3B",
-    title: "Python FastAPI Execution Service (127.0.0.1:8776 · 14.1K LOC)",
+    badge: "LAYER 3B",
+    title: "Python FastAPI Execution Service",
+    meta: "127.0.0.1:8776 · 14.1K LOC",
+    metaW: 214,
     accent: "#38bdf8",
-    bg: "rgba(7, 32, 51, 0.4)",
-    cardBg: "#081e32",
+    bg: "rgba(7, 30, 49, 0.58)",
+    headerBg: "rgba(14, 165, 233, 0.12)",
+    cardBg: "#0a2238",
     border: "#0ea5e9",
-    text: "#bae6fd",
-    x: 378,
-    y: 432,
-    w: 758,
-    h: 224,
+    text: "#f0f9ff",
+    metaText: "#bae6fd",
+    x: 400,
+    y: 476,
+    w: 736,
+    h: 232,
     description:
       "Loopback-only FastAPI + Uvicorn service authenticated with per-session constant-time x-agent-token verification for speech, Playwright pools, and Windows 11 OS control.",
     modules: [
       {
         id: "PY1",
-        x: 400,
-        y: 500,
-        w: 228,
-        h: 112,
+        x: 420,
+        y: 536,
+        w: 220,
+        h: 156,
         title: "Audio & Speech",
-        sub: "Silero VAD · Whisper",
-        sub2: "Local Neural TTS",
+        sub: "Silero VAD · Whisper STT",
+        sub2: "Half-Duplex Neural TTS",
         description:
           "Close-mic whisper-formant VAD, deterministic temp-0 full-recording Whisper STT decode, and half-duplex local neural TTS.",
         lineage: ["L1", "L2", "L3B", "UI1", "CORE4", "PY1", "bus-l1-l2", "bus-http"],
       },
       {
         id: "PY2",
-        x: 644,
-        y: 500,
-        w: 228,
-        h: 112,
+        x: 658,
+        y: 536,
+        w: 220,
+        h: 156,
         title: "Browser Pools",
-        sub: "Isolated Playwright",
+        sub: "Per-Chat Playwright Pools",
         sub2: "CAPTCHA / 2FA Handoff",
         description:
           "Per-chat isolated Playwright browser pools prevent cookie bleed and tab collisions, pausing cleanly on CAPTCHA or 2FA barriers.",
@@ -243,13 +261,13 @@ const LAYERS = [
       },
       {
         id: "PY3",
-        x: 888,
-        y: 500,
-        w: 228,
-        h: 112,
+        x: 896,
+        y: 536,
+        w: 220,
+        h: 156,
         title: "Windows 11 OS",
-        sub: "pywinauto UIA",
-        sub2: "Atomic File I/O",
+        sub: "pywinauto Win32 UIA",
+        sub2: "Crash-Safe Atomic I/O",
         description:
           "Native Windows 11 window enumeration, targeted screenshots, and crash-safe atomic workspace writes under adapter capability contracts.",
         lineage: ["L2", "L3B", "L4", "CORE4", "PY3", "OS2", "bus-http", "bus-uia"],
@@ -258,26 +276,30 @@ const LAYERS = [
   },
   {
     id: "L4",
-    tag: "L4",
+    badge: "LAYER 04",
     title: "Windows 11 Desktop & Multi-Profile Browsers",
+    meta: "Indexed Targets",
+    metaW: 134,
     accent: "#fb7185",
-    bg: "rgba(43, 13, 25, 0.38)",
-    cardBg: "#220c16",
+    bg: "rgba(42, 12, 24, 0.56)",
+    headerBg: "rgba(244, 63, 94, 0.12)",
+    cardBg: "#280f1a",
     border: "#f43f5e",
-    text: "#fecdd3",
-    x: 446,
-    y: 726,
-    w: 690,
-    h: 134,
+    text: "#fff1f2",
+    metaText: "#fecdd3",
+    x: 400,
+    y: 784,
+    w: 736,
+    h: 152,
     description:
       "Live Windows 11 desktop environment and multi-profile browser fleet indexed deterministically as [B#], [W#], and [N#] targets.",
     modules: [
       {
         id: "OS1",
-        x: 467,
-        y: 770,
-        w: 314,
-        h: 72,
+        x: 420,
+        y: 844,
+        w: 338,
+        h: 76,
         title: "Chrome · Edge · Brave MV3 [B#]",
         sub: "Multi-Profile Tabs · Unsaved-Form Guard",
         description:
@@ -286,10 +308,10 @@ const LAYERS = [
       },
       {
         id: "OS2",
-        x: 801,
-        y: 770,
-        w: 314,
-        h: 72,
+        x: 778,
+        y: 844,
+        w: 338,
+        h: 76,
         title: "Open Windows [W#] & Notes [N#]",
         sub: "Win32 UIA Targets · Atomic Workspace",
         description:
@@ -303,64 +325,70 @@ const LAYERS = [
 const BUSES = [
   {
     id: "bus-l1-l2",
-    d: "M 590 158 L 590 222",
+    d: "M 590 176 L 590 246",
     label: "Context-Isolated Preload IPC",
     pillX: 590,
-    pillY: 190,
-    pillW: 232,
+    pillY: 212,
+    pillW: 248,
     accent: "#10b981",
     endX: 590,
-    endY: 217,
+    endY: 242,
     layers: ["L1", "L2"],
     description:
       "Electron preload bridge enforces strict context isolation—exposing only typed IPC channels between the React workspace and the Node core.",
   },
   {
     id: "bus-gpu",
-    d: "M 191 340 L 191 432",
+    d: "M 212 400 L 212 474",
     label: "Serialized GPU Queue",
-    pillX: 191,
-    pillY: 395,
-    pillW: 184,
+    pillX: 212,
+    pillY: 438,
+    pillW: 204,
     accent: "#f59e0b",
-    endX: 191,
-    endY: 427,
+    endX: 212,
+    endY: 470,
     layers: ["L2", "L3A"],
     description:
       "Strict request serialization prevents VRAM contention between local Qwen 3.5 9B inference, Whisper decoding, and background jobs.",
   },
   {
     id: "bus-http",
-    d: "M 989 340 C 989 384, 890 388, 890 432",
+    d: "M 768 400 L 768 474",
     label: "Loopback HTTP + x-agent-token",
-    pillX: 940,
-    pillY: 395,
-    pillW: 244,
+    pillX: 768,
+    pillY: 438,
+    pillW: 264,
     accent: "#38bdf8",
-    endX: 890,
-    endY: 427,
+    endX: 768,
+    endY: 470,
     layers: ["L2", "L3B"],
     description:
       "Localhost-only HTTP/streaming bridge on 127.0.0.1:8776 authenticated on every call via constant-time comparison against x-agent-token.",
   },
   {
     id: "bus-mv3",
-    d: "M 758 612 C 758 672, 624 672, 624 770",
-    label: null,
+    d: "M 768 708 C 768 746, 589 746, 589 782",
+    label: "MV3 Tabs [B#]",
+    pillX: 656,
+    pillY: 746,
+    pillW: 152,
     accent: "#fb7185",
-    endX: 624,
-    endY: 765,
+    endX: 589,
+    endY: 778,
     layers: ["L3B", "L4"],
     description:
       "Routes browser tasks to per-chat isolated Playwright pools and queries live multi-profile Chrome, Edge, and Brave tabs via MV3.",
   },
   {
     id: "bus-uia",
-    d: "M 1002 612 C 1002 672, 958 672, 958 770",
-    label: null,
+    d: "M 1006 708 C 1006 746, 947 746, 947 782",
+    label: "Win32 UIA [W#]/[N#]",
+    pillX: 976,
+    pillY: 746,
+    pillW: 186,
     accent: "#fb7185",
-    endX: 958,
-    endY: 765,
+    endX: 947,
+    endY: 778,
     layers: ["L3B", "L4"],
     description:
       "Executes native pywinauto window enumeration, targeted screenshots, and crash-safe atomic workspace file writes.",
@@ -459,16 +487,16 @@ export default function SystemOverviewDiagram({ copySource }) {
       title="System Overview — 5-Layer Local-First Topology"
       subtitle="Interactive Flowchart"
       viewBoxWidth={1180}
-      viewBoxHeight={940}
-      minHeight={680}
-      maxHeight={840}
+      viewBoxHeight={1036}
+      minHeight={660}
+      maxHeight={860}
       copySource={copySource}
       copyLabel="Mermaid"
       overlay={tooltipOverlay}
       onBackgroundClick={handleBackgroundClick}
-      caption="Strict loopback isolation separates the Electron UI, Node reasoning core, Ollama GPU queue, Python FastAPI execution service, and multi-profile Chrome/Edge/Brave MV3 bridge. Click any layer or module to trace live paths."
+      caption="Strict loopback isolation separates the Electron UI, Node reasoning core, Ollama GPU queue, Python FastAPI execution service, and multi-profile Chrome/Edge/Brave MV3 bridge. Click any layer or component to trace live paths."
     >
-      {/* Intentionally omit JSX `viewBox` prop so VectorDiagramCanvas owns pan/zoom imperatively */}
+      {/* Omit JSX `viewBox` so VectorDiagramCanvas owns 60fps pan/zoom imperatively */}
       <svg
         xmlns="http://www.w3.org/2000/svg"
         role="img"
@@ -486,9 +514,15 @@ export default function SystemOverviewDiagram({ copySource }) {
               <feMergeNode in="SourceGraphic" />
             </feMerge>
           </filter>
+          {LAYERS.map((layer) => (
+            <clipPath key={`clip-${layer.id}`} id={`so-header-clip-${layer.id}`}>
+              <rect x={layer.x} y={layer.y} width={layer.w} height={44} rx="14" />
+              <rect x={layer.x} y={layer.y + 18} width={layer.w} height={26} />
+            </clipPath>
+          ))}
         </defs>
 
-        {/* 1. LAYER CONTAINERS (Rendered first so connectors & module cards sit cleanly above) */}
+        {/* 1. LAYER CONTAINERS WITH DEDICATED 44PX HEADER BANDS */}
         {LAYERS.map((layer) => {
           const layerLit = isLayerHighlighted(layer.id);
           const layerDimmed = Boolean(selection) && !layerLit;
@@ -516,17 +550,18 @@ export default function SystemOverviewDiagram({ copySource }) {
                 setHovered({
                   id: layer.id,
                   layerId: layer.id,
-                  badge: `${layer.tag} · Architecture Tier`,
+                  badge: `${layer.badge} · Architecture Tier`,
                   accent: layer.accent,
-                  title: layer.title,
+                  title: `${layer.title} (${layer.meta})`,
                   description: layer.description,
                   hint: isLayerSelected
                     ? "Click again to show all 5 layers"
-                    : "Click to highlight this layer & its connected channels",
+                    : "Click to isolate this tier and its connected channels",
                 })
               }
               onMouseLeave={() => setHovered(null)}
             >
+              {/* Soft breathing outer aura */}
               {!layerDimmed && (
                 <rect
                   x={layer.x - 2.5}
@@ -536,13 +571,14 @@ export default function SystemOverviewDiagram({ copySource }) {
                   rx="16"
                   fill="none"
                   stroke={layer.accent}
-                  strokeWidth={isLayerBoosted ? 3 : 1.6}
-                  strokeOpacity={isLayerBoosted ? 0.65 : 0.25}
+                  strokeWidth={isLayerBoosted ? 3 : 1.5}
+                  strokeOpacity={isLayerBoosted ? 0.65 : 0.24}
                   filter="url(#so-soft-glow)"
                   className={isLayerBoosted ? "pm-transition" : "pm-node-breathe"}
                 />
               )}
 
+              {/* Container body */}
               <rect
                 x={layer.x}
                 y={layer.y}
@@ -551,15 +587,61 @@ export default function SystemOverviewDiagram({ copySource }) {
                 rx="14"
                 fill={layer.bg}
                 stroke={layer.border}
-                strokeWidth={isLayerBoosted ? 2.2 : 1.4}
-                strokeOpacity={isLayerBoosted ? 0.95 : 0.52}
+                strokeWidth={isLayerBoosted ? 2.2 : 1.5}
+                strokeOpacity={isLayerBoosted ? 0.96 : 0.58}
                 className="pm-transition"
               />
 
+              {/* Dedicated 44px Header Band (clipped cleanly to top corners) */}
+              <rect
+                x={layer.x}
+                y={layer.y}
+                width={layer.w}
+                height={44}
+                fill={layer.headerBg}
+                clipPath={`url(#so-header-clip-${layer.id})`}
+              />
+
+              {/* Crisp Header Divider Hairline */}
+              <line
+                x1={layer.x + 1}
+                y1={layer.y + 44}
+                x2={layer.x + layer.w - 1}
+                y2={layer.y + 44}
+                stroke={layer.border}
+                strokeOpacity={isLayerBoosted ? 0.5 : 0.26}
+                strokeWidth="1"
+              />
+
+              {/* Left Tier Badge Pill */}
+              <rect
+                x={layer.x + 18}
+                y={layer.y + 11}
+                width={72}
+                height={22}
+                rx="6"
+                fill="#070e20"
+                stroke={layer.border}
+                strokeOpacity="0.6"
+                strokeWidth="1"
+              />
               <text
-                x={layer.x + layer.w / 2}
-                y={layer.y + 26}
+                x={layer.x + 54}
+                y={layer.y + 25.5}
                 textAnchor="middle"
+                fill={layer.accent}
+                fontSize="10"
+                fontWeight="800"
+                letterSpacing="0.06em"
+              >
+                {layer.badge}
+              </text>
+
+              {/* Single-Line Layer Title (left-aligned, zero wrapping possible) */}
+              <text
+                x={layer.x + 102}
+                y={layer.y + 27}
+                textAnchor="start"
                 fill={isLayerBoosted ? "#ffffff" : layer.text}
                 fontSize="14.5"
                 fontWeight="700"
@@ -567,11 +649,105 @@ export default function SystemOverviewDiagram({ copySource }) {
               >
                 {layer.title}
               </text>
+
+              {/* Right-Aligned Spec Meta Pill */}
+              <rect
+                x={layer.x + layer.w - layer.metaW - 18}
+                y={layer.y + 11}
+                width={layer.metaW}
+                height={22}
+                rx="999"
+                fill="rgba(7, 14, 32, 0.82)"
+                stroke={layer.border}
+                strokeOpacity="0.42"
+                strokeWidth="1"
+              />
+              <text
+                x={layer.x + layer.w - layer.metaW / 2 - 18}
+                y={layer.y + 25.5}
+                textAnchor="middle"
+                fill={layer.metaText}
+                fontSize="11"
+                fontWeight="600"
+                style={{ fontFamily: 'ui-monospace, SFMono-Regular, Menlo, monospace' }}
+              >
+                {layer.meta}
+              </text>
             </g>
           );
         })}
 
-        {/* 2. ANIMATED FLOW ARROWS & PROTOCOL PILLS */}
+        {/* 1B. BALANCED BOTTOM-LEFT RUNTIME GUARANTEES CARD (Aligned cleanly with L3A & L4) */}
+        <g className={selection ? "pm-node pm-node--dimmed" : "pm-node"}>
+          <rect
+            x={44}
+            y={784}
+            width={336}
+            height={152}
+            rx="14"
+            fill="rgba(11, 20, 41, 0.72)"
+            stroke="rgba(148, 163, 184, 0.28)"
+            strokeWidth="1.3"
+            strokeDasharray="6 5"
+          />
+          <line
+            x1={45}
+            y1={828}
+            x2={379}
+            y2={828}
+            stroke="rgba(148, 163, 184, 0.16)"
+            strokeWidth="1"
+          />
+          <text
+            x={64}
+            y={811}
+            textAnchor="start"
+            fill="#94a3b8"
+            fontSize="11"
+            fontWeight="800"
+            letterSpacing="0.08em"
+          >
+            RUNTIME GUARANTEES
+          </text>
+          <rect
+            x={300}
+            y={795}
+            width={62}
+            height={22}
+            rx="999"
+            fill="rgba(15, 23, 42, 0.9)"
+            stroke="rgba(148, 163, 184, 0.3)"
+            strokeWidth="1"
+          />
+          <text
+            x={331}
+            y={809.5}
+            textAnchor="middle"
+            fill="#cbd5e1"
+            fontSize="10.5"
+            fontWeight="700"
+            style={{ fontFamily: 'ui-monospace, SFMono-Regular, Menlo, monospace' }}
+          >
+            v5.13.0
+          </text>
+
+          <circle cx={68} cy={854} r="4" fill="#f59e0b" className="pm-dot-pulse" />
+          <text x={82} y={858} fill="#e2e8f0" fontSize="12.5" fontWeight="600">
+            Local-first default · 8 GB VRAM
+          </text>
+
+          <circle cx={68} cy={883} r="4" fill="#38bdf8" className="pm-dot-pulse" />
+          <text x={82} y={887} fill="#e2e8f0" fontSize="12.5" fontWeight="600">
+            Loopback-only 127.0.0.1:8776
+          </text>
+
+          <circle cx={68} cy={912} r="4" fill="#10b981" className="pm-dot-pulse" />
+          <text x={82} y={916} fill="#cbd5e1" fontSize="12" fontWeight="500">
+            Click any layer or card to trace flow
+          </text>
+        </g>
+
+        {/* 2. ANIMATED INTER-LAYER BUSES & PROTOCOL PILLS (Strictly inside 72-76px gutters) */}
         {BUSES.map((bus) => {
           const lit = isBusHighlighted(bus);
           const boosted = isBusBoosted(bus);
@@ -580,98 +756,99 @@ export default function SystemOverviewDiagram({ copySource }) {
           return (
             <g
               key={bus.id}
-              data-node-interactive={bus.label ? "true" : undefined}
+              data-node-interactive="true"
               className={`pm-node ${dimmed ? "pm-node--dimmed" : ""}`}
               onMouseEnter={() =>
                 setHovered({
                   id: bus.id,
                   badge: "Inter-Layer Channel",
                   accent: bus.accent,
-                  title: bus.label || "Direct Execution Path",
+                  title: bus.label,
                   description: bus.description,
-                  hint: "Click any module to trace this path end-to-end",
+                  hint: "Click any component to trace this channel end-to-end",
                 })
               }
               onMouseLeave={() => setHovered(null)}
             >
+              {/* Luminous ambient halo */}
               {!dimmed && (
                 <path
                   d={bus.d}
                   fill="none"
                   stroke={bus.accent}
-                  strokeWidth={boosted ? 6.5 : 4.5}
-                  strokeOpacity={boosted ? 0.38 : 0.18}
+                  strokeWidth={boosted ? 7 : 5}
+                  strokeOpacity={boosted ? 0.42 : 0.22}
                   filter="url(#so-soft-glow)"
                   className="pm-curve"
                 />
               )}
 
+              {/* Primary colored signal bus */}
               <path
                 d={bus.d}
                 fill="none"
                 stroke={bus.accent}
-                strokeWidth={boosted ? 3.4 : 2.5}
-                strokeOpacity={dimmed ? 0.16 : boosted ? 1 : 0.85}
+                strokeWidth={boosted ? 3.5 : 2.6}
+                strokeOpacity={dimmed ? 0.16 : boosted ? 1 : 0.88}
                 className="pm-curve"
               />
 
+              {/* Live flowing white signal dashes */}
               {!dimmed && (
                 <path
                   d={bus.d}
                   fill="none"
                   stroke="#ffffff"
                   strokeWidth={boosted ? 2.6 : 2.0}
-                  strokeOpacity={boosted ? 0.98 : 0.8}
+                  strokeOpacity={boosted ? 0.98 : 0.84}
                   strokeDasharray="9 13"
                   strokeLinecap="round"
                   className={boosted ? "pm-flow-line pm-flow-line--turbo" : "pm-flow-line"}
                 />
               )}
 
+              {/* Crisp arrowhead terminating cleanly at target tier top border */}
               <polygon
-                points={`${bus.endX - 5.5},${bus.endY - 5} ${bus.endX + 5.5},${bus.endY - 5} ${bus.endX},${bus.endY + 5}`}
+                points={`${bus.endX - 6},${bus.endY - 5} ${bus.endX + 6},${bus.endY - 5} ${bus.endX},${bus.endY + 5}`}
                 fill={bus.accent}
                 opacity={dimmed ? 0.2 : 1}
               />
 
-              {bus.label && (
-                <>
-                  <rect
-                    x={bus.pillX - bus.pillW / 2}
-                    y={bus.pillY - 14}
-                    width={bus.pillW}
-                    height={28}
-                    rx="999"
-                    fill="#070e20"
-                    stroke={bus.accent}
-                    strokeWidth={boosted ? 2 : 1.35}
-                    strokeOpacity={boosted ? 0.98 : 0.68}
-                    className="pm-transition"
-                  />
-                  <circle
-                    cx={bus.pillX - bus.pillW / 2 + 14}
-                    cy={bus.pillY}
-                    r="3.4"
-                    fill={bus.accent}
-                    className={!dimmed ? "pm-dot-pulse" : undefined}
-                  />
-                  <text
-                    x={bus.pillX + 6}
-                    y={bus.pillY + 4}
-                    textAnchor="middle"
-                    fill={boosted ? "#ffffff" : "#e2e8f0"}
-                    fontSize="12"
-                    fontWeight="700"
-                  >
-                    {bus.label}
-                  </text>
-                </>
-              )}
+              {/* Floating Protocol Pill centered cleanly in the gutter */}
+              <rect
+                x={bus.pillX - bus.pillW / 2}
+                y={bus.pillY - 14}
+                width={bus.pillW}
+                height={28}
+                rx="999"
+                fill="#070e20"
+                stroke={bus.accent}
+                strokeWidth={boosted ? 2 : 1.4}
+                strokeOpacity={boosted ? 0.98 : 0.72}
+                className="pm-transition"
+              />
+              <circle
+                cx={bus.pillX - bus.pillW / 2 + 14}
+                cy={bus.pillY}
+                r="3.4"
+                fill={bus.accent}
+                className={!dimmed ? "pm-dot-pulse" : undefined}
+              />
+              <text
+                x={bus.pillX + 6}
+                y={bus.pillY + 4}
+                textAnchor="middle"
+                fill={boosted ? "#ffffff" : "#f1f5f9"}
+                fontSize="12"
+                fontWeight="700"
+              >
+                {bus.label}
+              </text>
             </g>
           );
         })}
 
-        {/* 3. CENTERED MODULE CARDS (Rendered on top of arrows for crisp connections) */}
+        {/* 3. CRISP MODULE CARDS (Guaranteed zero text overlap, uniform heights per tier) */}
         {LAYERS.map((layer) =>
           layer.modules.map((mod) => {
             const modLit = isModuleHighlighted(layer.id, mod.id);
@@ -688,7 +865,7 @@ export default function SystemOverviewDiagram({ copySource }) {
               (selection?.type === "module" && modLit);
 
             const cx = mod.x + mod.w / 2;
-            const isTall = mod.h >= 100;
+            const isTall = mod.h >= 120;
 
             return (
               <g
@@ -709,7 +886,7 @@ export default function SystemOverviewDiagram({ copySource }) {
                   setHovered({
                     id: mod.id,
                     lineage: mod.lineage,
-                    badge: `${layer.tag} · Component`,
+                    badge: `${layer.badge} · Component`,
                     accent: layer.accent,
                     title: mod.title,
                     description: mod.description,
@@ -720,6 +897,7 @@ export default function SystemOverviewDiagram({ copySource }) {
                 }
                 onMouseLeave={() => setHovered(null)}
               >
+                {/* Breathing luminous card halo */}
                 {!modDimmed && (
                   <rect
                     x={mod.x - 2.5}
@@ -729,38 +907,51 @@ export default function SystemOverviewDiagram({ copySource }) {
                     rx="13"
                     fill="none"
                     stroke={layer.accent}
-                    strokeWidth={isSpotlight ? 3 : isModBoosted ? 2.2 : 1.4}
-                    strokeOpacity={isSpotlight ? 0.9 : isModBoosted ? 0.65 : 0.28}
+                    strokeWidth={isSpotlight ? 3 : isModBoosted ? 2.2 : 1.3}
+                    strokeOpacity={isSpotlight ? 0.92 : isModBoosted ? 0.65 : 0.25}
                     filter="url(#so-soft-glow)"
                     className={isModBoosted ? "pm-transition" : "pm-node-breathe"}
                   />
                 )}
 
+                {/* Card surface */}
                 <rect
                   x={mod.x}
                   y={mod.y}
                   width={mod.w}
                   height={mod.h}
                   rx="11"
-                  fill={isSpotlight ? layer.cardBg : isModBoosted ? "#132140" : "#0b1429"}
+                  fill={isSpotlight ? layer.cardBg : isModBoosted ? "#132242" : "#0c162d"}
                   stroke={layer.border}
                   strokeWidth={isSpotlight ? 2.4 : isModBoosted ? 1.9 : 1.4}
                   strokeOpacity={isSpotlight ? 1 : isModBoosted ? 0.96 : 0.72}
                   className="pm-transition"
                 />
 
-                {/* Subtle top-left live pulse dot */}
+                {/* Top accent bar */}
+                <rect
+                  x={mod.x + 14}
+                  y={mod.y + 1.5}
+                  width={mod.w - 28}
+                  height={2.5}
+                  rx="1.5"
+                  fill={layer.accent}
+                  opacity={isModBoosted ? 0.98 : 0.62}
+                />
+
+                {/* Top-right live pulse dot (never collides with centered text) */}
                 <circle
-                  cx={mod.x + 15}
-                  cy={mod.y + 15}
-                  r={isSpotlight ? 4 : 3.2}
+                  cx={mod.x + mod.w - 14}
+                  cy={mod.y + 16}
+                  r={isSpotlight ? 3.8 : 3.0}
                   fill={layer.accent}
                   className={!modDimmed ? "pm-dot-pulse" : "pm-transition"}
                 />
 
+                {/* Card Title */}
                 <text
                   x={cx}
-                  y={mod.y + (isTall ? 38 : 30)}
+                  y={mod.y + (isTall ? 44 : 33)}
                   textAnchor="middle"
                   fill="#ffffff"
                   fontSize="14.5"
@@ -770,21 +961,36 @@ export default function SystemOverviewDiagram({ copySource }) {
                   {mod.title}
                 </text>
 
+                {/* Optional subtle inner divider on tall L3B cards */}
+                {isTall && (
+                  <line
+                    x1={mod.x + 22}
+                    y1={mod.y + 62}
+                    x2={mod.x + mod.w - 22}
+                    y2={mod.y + 62}
+                    stroke={layer.border}
+                    strokeOpacity="0.24"
+                    strokeWidth="1"
+                  />
+                )}
+
+                {/* Card Subtitle Line 1 */}
                 <text
                   x={cx}
-                  y={mod.y + (isTall ? 66 : 53)}
+                  y={mod.y + (isTall ? 94 : 55)}
                   textAnchor="middle"
-                  fill={isSpotlight || isModBoosted ? layer.text : "#cbd5e1"}
-                  fontSize="12.5"
+                  fill={isSpotlight || isModBoosted ? layer.metaText : "#cbd5e1"}
+                  fontSize="12"
                   fontWeight="500"
                 >
                   {mod.sub}
                 </text>
 
+                {/* Card Subtitle Line 2 (tall L3B cards) */}
                 {mod.sub2 && (
                   <text
                     x={cx}
-                    y={mod.y + 88}
+                    y={mod.y + 124}
                     textAnchor="middle"
                     fill="#94a3b8"
                     fontSize="12"

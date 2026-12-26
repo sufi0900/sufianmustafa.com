@@ -22,6 +22,8 @@ import BizoveyaDeepDive from "../bizoveya/BizoveyaDeepDive";
 import { BIZOVEYA_FAQS, BIZOVEYA_ASSETS } from "../bizoveya/bizoveyaData";
 import PcControlDeepDive from "../personal-pc-control-system/PcControlDeepDive";
 import { PC_CONTROL_FAQS, PC_CONTROL_ASSETS } from "../personal-pc-control-system/pcControlData";
+import PcVoiceAgentDeepDive from "../pc-voice-agent/PcVoiceAgentDeepDive";
+import { PC_VOICE_FAQS, PC_VOICE_ASSETS } from "../pc-voice-agent/pcVoiceAgentData";
 import "../projects.css";
 
 function getBaseUrl() {
@@ -46,6 +48,7 @@ export function generateMetadata({ params }) {
   const isVoxfolio = project.slug === "voxfolio-3d";
   const isBizoveya = project.slug === "bizoveya";
   const isPcControl = project.slug === "personal-pc-control-system";
+  const isPcVoice = project.slug === "pc-voice-agent";
 
   const title = isDoItWithAI
     ? "DoItWithAI.tools & AI Content Studio — 2.5-Year Solo SaaS & AI SEO Case Study | Sufian Mustafa"
@@ -59,6 +62,8 @@ export function generateMetadata({ params }) {
     ? "Bizoveya — Dual-App AI Governance Platform & MCP Server Architecture | Sufian Mustafa"
     : isPcControl
     ? "Personal PC Control System (v3.20) — Zero-Trust Mobile-to-Windows Remote Bridge | Sufian Mustafa"
+    : isPcVoice
+    ? "PC Voice Agent (v5.13.0) — Local-First 9B Windows Desktop AI Agent OS | Sufian Mustafa"
     : `${project.title} — Deep Dive | Sufian Mustafa`;
 
   const description = isDoItWithAI
@@ -73,6 +78,8 @@ export function generateMetadata({ params }) {
     ? "Inside Bizoveya (v1.26.0): a 573-file dual-app Next.js 15 pnpm monorepo uniting a business site builder, 3-role governed AI campaign workforce, spending policy gates, 77 Supabase RLS migrations, and a stateless OAuth 2.1 MCP server."
     : isPcControl
     ? "Inside Personal PC Control System (v3.20): a loopback-only FastAPI + SQLite companion, static-exported Next.js 16 mobile PWA, Chrome MV3 extension, direct Win32 SendInput 250ms lease watchdog, and Tailscale Serve private HTTPS."
+    : isPcVoice
+    ? "Inside PC Voice Agent (v5.13.0): a 277-file, 54,686-LOC local-first Windows Electron + Python FastAPI AI Agent OS running qwen3.5:9b-q4_K_M in 3–5s warm turns, with an 82-module cognitive core, 172 KB crash-recoverable deep-research engine, 1,068 automated tests, and 415 indexed engineering docs."
     : project.summary;
 
   const ogImage = isDoItWithAI
@@ -87,6 +94,8 @@ export function generateMetadata({ params }) {
     ? BIZOVEYA_ASSETS.heroPlatform
     : isPcControl
     ? PC_CONTROL_ASSETS.heroDashboard
+    : isPcVoice
+    ? PC_VOICE_ASSETS.heroWorkspace
     : null;
 
   return {
@@ -106,6 +115,8 @@ export function generateMetadata({ params }) {
         ? "Bizoveya — Dual-App AI Governance Platform & MCP Server | Sufian Mustafa"
         : isPcControl
         ? "Personal PC Control System (v3.20) — Mobile-to-Windows Bridge | Sufian Mustafa"
+        : isPcVoice
+        ? "PC Voice Agent (v5.13.0) — Local-First 9B Windows Desktop AI Agent OS | Sufian Mustafa"
         : `${project.title} — Deep Dive | Sufian Mustafa`,
       description: project.tagline,
       url: canonicalUrl,
@@ -152,6 +163,7 @@ export default function ProjectDeepDivePage({ params }) {
   const isVoxfolio = project.slug === "voxfolio-3d";
   const isBizoveya = project.slug === "bizoveya";
   const isPcControl = project.slug === "personal-pc-control-system";
+  const isPcVoice = project.slug === "pc-voice-agent";
 
   const breadcrumbSchema = {
     "@context": "https://schema.org",
@@ -574,6 +586,74 @@ export default function ProjectDeepDivePage({ params }) {
           strategy="afterInteractive"
         />
         <PcControlDeepDive
+          project={project}
+          prevProject={prevProject}
+          nextProject={nextProject}
+        />
+      </>
+    );
+  }
+
+  if (isPcVoice) {
+    const pcVoiceArticleSchema = {
+      "@context": "https://schema.org",
+      "@type": "TechArticle",
+      headline:
+        "PC Voice Agent (v5.13.0): Engineering a Local-First 9B Windows Desktop AI Agent OS With Electron, FastAPI & Ollama",
+      description: project.summary,
+      url: `${baseUrl}/projects/${project.slug}`,
+      image: PC_VOICE_ASSETS.heroWorkspace.src,
+      datePublished: "2025-08-15",
+      dateModified: "2026-12-26",
+      author: {
+        "@type": "Person",
+        "@id": `${baseUrl}/#person`,
+        name: "Sufian Mustafa",
+        jobTitle: "Founder & AI SEO Builder",
+        url: baseUrl,
+      },
+      about: {
+        "@type": "SoftwareApplication",
+        name: "PC Voice Agent (v5.13.0)",
+        applicationCategory: "UtilitiesApplication",
+        operatingSystem: "Windows 11",
+      },
+    };
+
+    const pcVoiceFaqSchema = {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      mainEntity: PC_VOICE_FAQS.map((item) => ({
+        "@type": "Question",
+        name: item.q,
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: item.a,
+        },
+      })),
+    };
+
+    return (
+      <>
+        <Script
+          id="schema-project-pc-voice-article"
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(pcVoiceArticleSchema) }}
+          strategy="afterInteractive"
+        />
+        <Script
+          id="schema-project-pc-voice-faq"
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(pcVoiceFaqSchema) }}
+          strategy="afterInteractive"
+        />
+        <Script
+          id="schema-breadcrumb-pc-voice"
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+          strategy="afterInteractive"
+        />
+        <PcVoiceAgentDeepDive
           project={project}
           prevProject={prevProject}
           nextProject={nextProject}

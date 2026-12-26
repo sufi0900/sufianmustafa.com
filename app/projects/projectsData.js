@@ -74,9 +74,10 @@ export const PROJECTS = [
     status: "v5.13.0 · Local-First",
     featured: true,
     title: "PC Voice Agent (v5.13.0)",
-    tagline: "Local-first Windows Electron + Python desktop AI Agent OS with voice, chat & OS control.",
+    tagline:
+      "Local-first Windows Electron + Python FastAPI AI Agent OS engineered around a local 9B model (qwen3.5:9b-q4_K_M) in 3–5s warm turns.",
     summary:
-      "My deepest AI engineering build — a local-first desktop Agent OS uniting natural voice control, a full chat UI, local LLM routing, autonomous research, and real Windows execution.",
+      "My deepest AI systems engineering build — a 277-file, 54,686-LOC local-first desktop Agent OS uniting an 82-module cognitive core, multilingual Hinglish/Urdu-mixed intent classification, a 172 KB crash-recoverable deep-research engine, real Windows automation, 1,068 automated tests, and 415 indexed engineering docs.",
     color: "#A78BFA",
     liveUrl: null,
     liveLabel: null,
@@ -84,45 +85,59 @@ export const PROJECTS = [
     genre: "Desktop AI Agent OS",
     whatsInside: [
       {
-        name: "Electron + Python Dual Runtime",
-        detail: "Responsive desktop shell bridged cleanly to a Python AI orchestration and OS-execution backend.",
+        name: "82-Module Local 9B Cognitive Core",
+        detail:
+          "33,651 LOC in desktop/conversation-core/ running qwen3.5:9b-q4_K_M on Ollama (num_ctx: 4096, serialized queue, 2–5 shortlisted tools per turn) in 3–5s warm turns.",
       },
       {
-        name: "Voice Pipeline & Full Chat UI",
-        detail: "Hands-free speech-to-action control paired with a persistent, inspectable desktop chat workspace.",
+        name: "Universal Multilingual Intent Classifier",
+        detail:
+          "v5.13.0 structured JSON router (temperature: 0, think: false) handling English, Hinglish, and Urdu-mixed commands validated verbatim against live [B#]/[N#]/[W#] candidates.",
       },
       {
-        name: "Local LLM & Autonomous Research",
-        detail: "Local-first model orchestration with structured tool calling and multi-step autonomous web research.",
+        name: "172 KB Autonomous Deep-Research Engine",
+        detail:
+          "Multi-hop Playwright scraping with 20-page manifest.json crash recovery, stripNegatedClauses preprocessing, and MiniCheck/FActScore claim-by-claim auditing.",
       },
       {
-        name: "Safe Windows OS Execution",
-        detail: "Direct desktop automation, file workflows, and system task execution designed with explicit guardrails.",
+        name: "Voice Pipeline, OS Control & 415-Doc Dashboard",
+        detail:
+          "Silero + whisper-formant close-mic VAD, Whisper STT, Piper TTS, pywinauto/MV3 browser control, unverifiedDesktopClaim() zero-lie guards, and 1,068 automated tests.",
       },
     ],
     metrics: [
-      { label: "Current release", value: "v5.13.0" },
-      { label: "Runtime stack", value: "Electron + Py" },
-      { label: "Architecture", value: "Local-First OS" },
+      { label: "Production codebase", value: "54,686 LOC" },
+      { label: "Automated tests", value: "1,068" },
+      { label: "In-app docs", value: "415" },
     ],
     what:
-      "PC Voice Agent (v5.13.0) is my core AI engineering mega-project: a local-first Windows desktop AI Agent OS. It goes far beyond a simple voice wrapper by combining real-time voice interaction, a full desktop chat interface, local LLM orchestration, autonomous research, and direct Windows task execution.",
+      "PC Voice Agent (v5.13.0) is my core AI systems engineering mega-project: a 277-file, 54,686-LOC local-first Windows desktop AI Agent OS. It goes far beyond a cloud API wrapper by engineering an 82-module cognitive core around a local 9-billion-parameter model (qwen3.5:9b-q4_K_M) with natural voice interaction, multilingual intent routing, crash-recoverable web research, and receipt-grounded Windows execution.",
     why:
-      "I wanted to move past calling hosted chat APIs and genuinely understand how real-world AI agents work under the hood — latency, local inference, IPC reliability, tool execution, and desktop UX.",
+      "I wanted to move past calling hosted chat APIs and engineer a complete local AI operating system from scratch on consumer hardware (Intel Core i7 + AMD RX 580 8 GB) — solving real latency, KV-cache budgeting, tool-schema dilution, hallucinated OS actions, and multi-runtime reliability firsthand.",
     how: [
-      "Architected a dual-runtime system pairing an Electron desktop interface with a Python agent core for model orchestration and OS-level tools.",
-      "Integrated voice capture, transcription, and intent routing alongside a full chat interface so complex tasks stay inspectable.",
-      "Built autonomous research and multi-step execution loops capable of reading context, invoking local tools, and completing desktop workflows.",
-      "Iterated through dozens of versions up to v5.13.0, refining stability, memory handling, and execution safety at every step.",
+      "Architected a 5-layer system bridging Electron 41 (114 files), Python FastAPI on 127.0.0.1:8776 with timing-safe x-agent-token auth (83 files), React UI + 415-doc dashboard (73 files), Chrome MV3 tab extension (6 files), and shared contracts.",
+      "Engineered local 9B reliability with unified num_ctx: 4096, OLLAMA_KEEP_ALIVE=2h, serialized enqueueOllamaRequest, and per-turn buildActiveToolsForTurn shortlisting (2–5 tools) for 3–5s warm turns.",
+      "Replaced brittle keyword matching with universal-intent-classifier.cjs (structured JSON into 6 canonical actions with confidence >= 0.65 gating) and reply-grounding.cjs unverifiedDesktopClaim() zero-lie enforcement.",
+      "Built a 172 KB autonomous deep-research engine with 20-page manifest.json checkpoints, CAPTCHA/2FA pause_for_handoff, durable <job_id>@<slot_ms> scheduling, and 1,068 automated tests (410 pytest + 658 Node).",
     ],
     hurdles: [
-      "Keeping Electron-to-Python IPC fast, resilient, and free of zombie processes or race conditions across long sessions.",
-      "Balancing local LLM latency and memory constraints on consumer Windows hardware while maintaining reliable tool calling.",
-      "Designing safe OS-level execution boundaries so autonomous actions remain predictable and recoverable.",
+      "Making a local 9B model execute multi-step desktop tasks reliably without VRAM thrashing or tool-schema confusion on an 8 GB GPU.",
+      "Eliminating hallucinated OS confirmations via strict tool-receipt grounding (unverifiedDesktopClaim()) and verbatim [B#]/[N#]/[W#] candidate checks.",
+      "Designing close-mic whisper-formant + Silero VAD and crash-recoverable 20-page research pipelines verified by 1,068 automated tests.",
     ],
-    stack: ["Electron", "Python", "Local LLMs", "Voice Pipeline", "IPC Architecture", "Windows Automation", "Agent Tooling"],
+    stack: [
+      "Electron 41",
+      "Python FastAPI",
+      "Ollama (qwen3.5:9b)",
+      "Playwright",
+      "pywinauto",
+      "Whisper + Silero VAD",
+      "Piper TTS",
+      "Chrome MV3",
+      "1,068 Tests",
+    ],
     proves:
-      "Deep, persistent AI systems engineering — pushing a complex local-first desktop Agent OS through real technical struggles to v5.13.0.",
+      "End-to-end local AI systems engineering — turning a 9B consumer-hardware model into a verified, 54,686-LOC desktop Agent OS across 13 major iterations to v5.13.0.",
   },
   {
     slug: "personal-pc-control-system",

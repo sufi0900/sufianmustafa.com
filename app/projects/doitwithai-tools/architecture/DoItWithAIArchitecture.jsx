@@ -14,6 +14,7 @@ import {
   Cpu,
   FolderTree,
   Globe,
+  Layers,
   Lock,
   Monitor,
   Network,
@@ -21,6 +22,7 @@ import {
   ShieldCheck,
   Sparkles,
   Terminal,
+  Workflow,
 } from "lucide-react";
 import { R2_ASSETS } from "../doitwithaiData";
 import {
@@ -42,6 +44,8 @@ import {
   ARCH_MERMAID_DIAGRAMS,
 } from "./doitwithaiArchData";
 import DoItWithAIProductMapDiagram from "./DoItWithAIProductMapDiagram";
+import DoItWithAISystemDiagram from "./DoItWithAISystemDiagram";
+import ContentStudioPipelineDiagram from "./ContentStudioPipelineDiagram";
 import CoverageDonutChart from "../../_architecture/CoverageDonutChart";
 import FileTreeExplorer from "../../_architecture/FileTreeExplorer";
 import ProjectAdjacentNav from "../../ProjectAdjacentNav";
@@ -314,11 +318,49 @@ export default function DoItWithAIArchitecture({ project, prevProject, nextProje
             <DoItWithAIProductMapDiagram copySource={ARCH_MERMAID_DIAGRAMS.productMap} />
           </section>
 
-          {/* 03 CAPABILITIES */}
+          {/* 03 SYSTEM OVERVIEW */}
+          <section id="system-overview" className="arch-section">
+            <div className="dd-eyebrow">
+              <Layers size={13} aria-hidden="true" />
+              <span>03 · System Overview</span>
+            </div>
+            <h2 className="dd-h2">
+              Five-layer edge topology across Cloudflare Workers, Supabase &amp; Creem
+            </h2>
+            <p className="dd-p">
+              Browser tools and Studio clients never talk directly to AI providers or privileged
+              database tables. Every request traverses Cloudflare Workers OpenNext edge auth,
+              multi-layer KV caching, Durable Object job coordination, AES-256 encrypted AI pools,
+              and Supabase PostgreSQL with Row-Level Security and pgvector embeddings.
+            </p>
+
+            <DoItWithAISystemDiagram copySource={ARCH_MERMAID_DIAGRAMS.systemOverview} />
+          </section>
+
+          {/* 04 STUDIO RAG & VISUAL PIPELINE */}
+          <section id="studio-pipeline" className="arch-section">
+            <div className="dd-eyebrow">
+              <Workflow size={13} aria-hidden="true" />
+              <span>04 · Website-Aware RAG &amp; Brand Visual Pipeline</span>
+            </div>
+            <h2 className="dd-h2">
+              From live XML sitemap crawl to grounded authority drafts &amp; branded visuals
+            </h2>
+            <p className="dd-p">
+              Connecting a domain once indexes its live XML sitemap and fetches its brand logo.
+              Every generation dispatches parallel Editorial (Durable Object drafting, live Google
+              SERP scoring, and 1-click NLP fixes) and Infographic Studio V5 lanes converging into
+              1-click WordPress publishing and a 10+ channel social/email pack.
+            </p>
+
+            <ContentStudioPipelineDiagram copySource={ARCH_MERMAID_DIAGRAMS.studioPipeline} />
+          </section>
+
+          {/* 05 CAPABILITIES */}
           <section id="capabilities" className="arch-section">
             <div className="dd-eyebrow">
               <Cpu size={13} aria-hidden="true" />
-              <span>03 · Subsystems &amp; Engineering Capabilities</span>
+              <span>05 · Subsystems &amp; Engineering Capabilities</span>
             </div>
             <h2 className="dd-h2">
               Complete capability breakdown across Studio RAG, SEO Workbenches &amp; SaaS Ops
@@ -358,11 +400,11 @@ export default function DoItWithAIArchitecture({ project, prevProject, nextProje
             ))}
           </section>
 
-          {/* 04 GUARDRAILS */}
+          {/* 06 GUARDRAILS */}
           <section id="guardrails" className="arch-section">
             <div className="dd-eyebrow">
               <ShieldCheck size={13} aria-hidden="true" />
-              <span>04 · Security, Billing &amp; Multi-Tenant Guardrails</span>
+              <span>06 · Security, Billing &amp; Multi-Tenant Guardrails</span>
             </div>
             <h2 className="dd-h2">Ten enforced invariants protecting users, quotas &amp; compute</h2>
             <p className="dd-p">
@@ -391,11 +433,11 @@ export default function DoItWithAIArchitecture({ project, prevProject, nextProje
             </div>
           </section>
 
-          {/* 05 TECH MAP & COVERAGE */}
+          {/* 07 TECH MAP & COVERAGE */}
           <section id="tech-map" className="arch-section">
             <div className="dd-eyebrow">
               <Terminal size={13} aria-hidden="true" />
-              <span>05 · Technology Map &amp; Platform Coverage</span>
+              <span>07 · Technology Map &amp; Platform Coverage</span>
             </div>
             <h2 className="dd-h2">Production edge stack &amp; interactive platform distribution</h2>
             <p className="dd-p">
@@ -479,11 +521,11 @@ export default function DoItWithAIArchitecture({ project, prevProject, nextProje
             />
           </section>
 
-          {/* 06 CONFIG & API SURFACE */}
+          {/* 08 CONFIG & API SURFACE */}
           <section id="config-routes" className="arch-section">
             <div className="dd-eyebrow">
               <Server size={13} aria-hidden="true" />
-              <span>06 · Edge Configuration &amp; API Surface</span>
+              <span>08 · Edge Configuration &amp; API Surface</span>
             </div>
             <h2 className="dd-h2">
               Security-scoped worker bindings &amp; production API contracts
@@ -598,11 +640,11 @@ export default function DoItWithAIArchitecture({ project, prevProject, nextProje
             </div>
           </section>
 
-          {/* 07 PROJECT STRUCTURE */}
+          {/* 09 PROJECT STRUCTURE */}
           <section id="project-structure" className="arch-section">
             <div className="dd-eyebrow">
               <FolderTree size={13} aria-hidden="true" />
-              <span>07 · Project Structure</span>
+              <span>09 · Project Structure</span>
             </div>
             <h2 className="dd-h2">Modular SaaS repository architecture (interactive explorer)</h2>
             <p className="dd-p">
@@ -619,11 +661,11 @@ export default function DoItWithAIArchitecture({ project, prevProject, nextProje
             />
           </section>
 
-          {/* 08 VERIFICATION & ROADMAP */}
+          {/* 10 VERIFICATION & ROADMAP */}
           <section id="verification-roadmap" className="arch-section">
             <div className="dd-eyebrow">
               <CheckCircle2 size={13} aria-hidden="true" />
-              <span>08 · Reliability &amp; ContentGrit Evolution Roadmap</span>
+              <span>10 · Reliability &amp; ContentGrit Evolution Roadmap</span>
             </div>
             <h2 className="dd-h2">Production safeguards &amp; unified ContentGrit consolidation</h2>
             <p className="dd-p">

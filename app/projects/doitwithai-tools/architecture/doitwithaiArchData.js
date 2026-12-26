@@ -5,12 +5,14 @@
 export const ARCH_TOC = [
   { id: "overview", num: "01", title: "Overview & Design Thesis", shortLabel: "Overview" },
   { id: "product-map", num: "02", title: "Product Map (Interactive)", shortLabel: "Product Map" },
-  { id: "capabilities", num: "03", title: "Subsystems & Capabilities", shortLabel: "Capabilities" },
-  { id: "guardrails", num: "04", title: "Security & Billing Guardrails", shortLabel: "Guardrails" },
-  { id: "tech-map", num: "05", title: "Technology Map & Coverage", shortLabel: "Tech Map" },
-  { id: "config-routes", num: "06", title: "Config & API Surface", shortLabel: "Config & API" },
-  { id: "project-structure", num: "07", title: "Project Structure", shortLabel: "Structure" },
-  { id: "verification-roadmap", num: "08", title: "Reliability & ContentGrit Path", shortLabel: "Roadmap" },
+  { id: "system-overview", num: "03", title: "5-Layer Edge & SaaS System", shortLabel: "System" },
+  { id: "studio-pipeline", num: "04", title: "Studio RAG & Visual Pipeline", shortLabel: "Pipeline" },
+  { id: "capabilities", num: "05", title: "Subsystems & Capabilities", shortLabel: "Capabilities" },
+  { id: "guardrails", num: "06", title: "Security & Billing Guardrails", shortLabel: "Guardrails" },
+  { id: "tech-map", num: "07", title: "Technology Map & Coverage", shortLabel: "Tech Map" },
+  { id: "config-routes", num: "08", title: "Config & API Surface", shortLabel: "Config & API" },
+  { id: "project-structure", num: "09", title: "Project Structure", shortLabel: "Structure" },
+  { id: "verification-roadmap", num: "10", title: "Reliability & ContentGrit Path", shortLabel: "Roadmap" },
 ];
 
 export const ARCH_BADGES = [
@@ -657,4 +659,43 @@ export const ARCH_MERMAID_DIAGRAMS = {
       Atomic Quota Ledger
       AES-256 Provider Pool
       ContentGrit 301 Path`,
+  systemOverview: `flowchart TB
+  subgraph L1["Layer 01 · Next.js & TypeScript UI"]
+    UI1["109 Free Tools & Hub"]
+    UI2["Authority Content Studio"]
+    UI3["3-in-1 SEO Workbenches"]
+  end
+  subgraph L2["Layer 02 · Cloudflare Workers (@opennextjs/cloudflare)"]
+    EDGE1["JWT Auth & Tier Gate"]
+    EDGE2["Multi-Layer Edge KV"]
+    EDGE3["Durable Object Jobs"]
+    EDGE4["7+ JSON-LD & IndexNow"]
+  end
+  subgraph L3A["Layer 3A · Encrypted AI Routing"]
+    AI1["Tier-Isolated LLM Pools"]
+    AI2["Infographic Studio V5"]
+  end
+  subgraph L3B["Layer 3B · Supabase PostgreSQL (37+ Migrations)"]
+    DB1["Multi-Tenant RLS"]
+    DB2["pgvector Site Index"]
+    DB3["Atomic Quota Ledger"]
+  end
+  subgraph L4["Layer 04 · Billing & Ops"]
+    OPS1["Live Creem MoR Billing"]
+    OPS2["Ops Console & Distribution"]
+  end
+  L1 -->|"HTTPS · JWT · Turnstile"| L2
+  L2 -->|"AES-256 Pool + Failover"| L3A
+  L2 -->|"RLS SQL · pgvector · Row Lock"| L3B
+  L3B -->|"Signed Creem Webhooks"| L4`,
+  studioPipeline: `flowchart LR
+  IN1["XML Sitemap Crawl"] --> GATE{"pgvector RAG Core"}
+  IN2["Brand Profile Sync"] --> GATE
+  IN3["Topic & Keyword"] --> GATE
+  GATE -->|"RAG Links + Outline"| DRAFT["Authority Draft"]
+  DRAFT --> SERP["Live SERP Score"]
+  SERP --> FIX["1-Click NLP Fix"]
+  FIX --> OUT["Multi-Channel Pack"]
+  GATE -.->|"Parallel Brand Art"| VIS["Infographic Studio V5"]
+  VIS -.-> OUT`,
 };

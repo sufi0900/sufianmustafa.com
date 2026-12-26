@@ -20,6 +20,8 @@ import VoxfolioDeepDive from "../voxfolio-3d/VoxfolioDeepDive";
 import { VOXFOLIO_FAQS, VOXFOLIO_ASSETS } from "../voxfolio-3d/voxfolioData";
 import BizoveyaDeepDive from "../bizoveya/BizoveyaDeepDive";
 import { BIZOVEYA_FAQS, BIZOVEYA_ASSETS } from "../bizoveya/bizoveyaData";
+import PcControlDeepDive from "../personal-pc-control-system/PcControlDeepDive";
+import { PC_CONTROL_FAQS, PC_CONTROL_ASSETS } from "../personal-pc-control-system/pcControlData";
 import "../projects.css";
 
 function getBaseUrl() {
@@ -43,6 +45,7 @@ export function generateMetadata({ params }) {
   const isEnterpriseAudit = project.slug === "enterprise-87-site-audit";
   const isVoxfolio = project.slug === "voxfolio-3d";
   const isBizoveya = project.slug === "bizoveya";
+  const isPcControl = project.slug === "personal-pc-control-system";
 
   const title = isDoItWithAI
     ? "DoItWithAI.tools & AI Content Studio — 2.5-Year Solo SaaS & AI SEO Case Study | Sufian Mustafa"
@@ -54,6 +57,8 @@ export function generateMetadata({ params }) {
     ? "Voxfolio 3D — Voice-Directed 3D Portfolio Builder Architecture | Sufian Mustafa"
     : isBizoveya
     ? "Bizoveya — Dual-App AI Governance Platform & MCP Server Architecture | Sufian Mustafa"
+    : isPcControl
+    ? "Personal PC Control System (v3.20) — Zero-Trust Mobile-to-Windows Remote Bridge | Sufian Mustafa"
     : `${project.title} — Deep Dive | Sufian Mustafa`;
 
   const description = isDoItWithAI
@@ -66,6 +71,8 @@ export function generateMetadata({ params }) {
     ? "Inside Voxfolio 3D: a 193-file Next.js 15, React Three Fiber, AssemblyAI, and Supabase voice-directed 3D portfolio builder with a unified Zod command bus, 35 voice tools, 4-provider AI gateway, and immutable snapshots."
     : isBizoveya
     ? "Inside Bizoveya (v1.26.0): a 573-file dual-app Next.js 15 pnpm monorepo uniting a business site builder, 3-role governed AI campaign workforce, spending policy gates, 77 Supabase RLS migrations, and a stateless OAuth 2.1 MCP server."
+    : isPcControl
+    ? "Inside Personal PC Control System (v3.20): a loopback-only FastAPI + SQLite companion, static-exported Next.js 16 mobile PWA, Chrome MV3 extension, direct Win32 SendInput 250ms lease watchdog, and Tailscale Serve private HTTPS."
     : project.summary;
 
   const ogImage = isDoItWithAI
@@ -78,6 +85,8 @@ export function generateMetadata({ params }) {
     ? VOXFOLIO_ASSETS.heroStudio
     : isBizoveya
     ? BIZOVEYA_ASSETS.heroPlatform
+    : isPcControl
+    ? PC_CONTROL_ASSETS.heroDashboard
     : null;
 
   return {
@@ -95,6 +104,8 @@ export function generateMetadata({ params }) {
         ? "Voxfolio 3D — Voice-Directed 3D Portfolio Builder | Sufian Mustafa"
         : isBizoveya
         ? "Bizoveya — Dual-App AI Governance Platform & MCP Server | Sufian Mustafa"
+        : isPcControl
+        ? "Personal PC Control System (v3.20) — Mobile-to-Windows Bridge | Sufian Mustafa"
         : `${project.title} — Deep Dive | Sufian Mustafa`,
       description: project.tagline,
       url: canonicalUrl,
@@ -140,6 +151,7 @@ export default function ProjectDeepDivePage({ params }) {
   const isEnterpriseAudit = project.slug === "enterprise-87-site-audit";
   const isVoxfolio = project.slug === "voxfolio-3d";
   const isBizoveya = project.slug === "bizoveya";
+  const isPcControl = project.slug === "personal-pc-control-system";
 
   const breadcrumbSchema = {
     "@context": "https://schema.org",
@@ -494,6 +506,74 @@ export default function ProjectDeepDivePage({ params }) {
           strategy="afterInteractive"
         />
         <BizoveyaDeepDive
+          project={project}
+          prevProject={prevProject}
+          nextProject={nextProject}
+        />
+      </>
+    );
+  }
+
+  if (isPcControl) {
+    const pcControlArticleSchema = {
+      "@context": "https://schema.org",
+      "@type": "TechArticle",
+      headline:
+        "Personal PC Control System (v3.20): Zero-Trust Mobile-to-Windows Remote Bridge With FastAPI, Next.js 16 & Chrome MV3",
+      description: project.summary,
+      url: `${baseUrl}/projects/${project.slug}`,
+      image: PC_CONTROL_ASSETS.heroDashboard.src,
+      datePublished: "2025-10-05",
+      dateModified: "2026-12-26",
+      author: {
+        "@type": "Person",
+        "@id": `${baseUrl}/#person`,
+        name: "Sufian Mustafa",
+        jobTitle: "Founder & AI SEO Builder",
+        url: baseUrl,
+      },
+      about: {
+        "@type": "SoftwareApplication",
+        name: "Personal PC Control System (PC Assistant v3.20)",
+        applicationCategory: "UtilitiesApplication",
+        operatingSystem: "Windows 11, Android",
+      },
+    };
+
+    const pcControlFaqSchema = {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      mainEntity: PC_CONTROL_FAQS.map((item) => ({
+        "@type": "Question",
+        name: item.q,
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: item.a,
+        },
+      })),
+    };
+
+    return (
+      <>
+        <Script
+          id="schema-project-pc-control-article"
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(pcControlArticleSchema) }}
+          strategy="afterInteractive"
+        />
+        <Script
+          id="schema-project-pc-control-faq"
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(pcControlFaqSchema) }}
+          strategy="afterInteractive"
+        />
+        <Script
+          id="schema-breadcrumb-pc-control"
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+          strategy="afterInteractive"
+        />
+        <PcControlDeepDive
           project={project}
           prevProject={prevProject}
           nextProject={nextProject}

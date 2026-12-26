@@ -5,8 +5,14 @@
 const R2_BASE = "https://assets.sufianmustafa.com/projects/bizoveya";
 
 export const BIZOVEYA_ASSETS = {
+  logo: {
+    src: "/images/projects/logos/bizoveya-logo.svg",
+    width: 128,
+    height: 128,
+    alt: "Bizoveya brand emblem — emerald and gold governance shield B monogram",
+  },
   heroPlatform: {
-    src: `${R2_BASE}/bizoveya-hero-platform.webp`,
+    src: `${R2_BASE}/bizoveya-hero-platform.webp?v=2`,
     width: 1344,
     height: 756,
     alt: "Bizoveya dual-app monorepo showing apps/web Business Site Studio and apps/admin Operator Governance Console separated by CI boundary checks",
@@ -14,7 +20,7 @@ export const BIZOVEYA_ASSETS = {
       "Two physically isolated Next.js 15 applications in one pnpm monorepo: customer Business Studio on port 3000 and Operator Governance on port 3001, enforced by check-app-boundaries.mjs.",
   },
   agentWorkforce: {
-    src: `${R2_BASE}/bizoveya-agent-workforce.webp`,
+    src: `${R2_BASE}/bizoveya-agent-workforce.webp?v=2`,
     width: 1248,
     height: 832,
     alt: "Governed 3-role AI campaign pipeline from @bizoveya/agent-contract: Coordinator, Content Specialist, and Quality Reviewer",
@@ -22,7 +28,7 @@ export const BIZOVEYA_ASSETS = {
       "Every campaign flows through three strict Zod 4 contracts in @bizoveya/agent-contract — Coordinator (plan-v1), Content Specialist (Blog, Pinterest, LinkedIn drafts), and Quality Reviewer (citation checks).",
   },
   mcpServer: {
-    src: `${R2_BASE}/bizoveya-mcp-server.webp`,
+    src: `${R2_BASE}/bizoveya-mcp-server.webp?v=2`,
     width: 1248,
     height: 832,
     alt: "Bizoveya stateless JSON-RPC 2.0 MCP server with Bearer-only OAuth 2.1 authentication, 128 KB payload cap, and 14 allowlisted workspace tools",
@@ -30,7 +36,7 @@ export const BIZOVEYA_ASSETS = {
       "POST-only stateless JSON-RPC 2.0 MCP endpoint (bizoveya-workspaces v0.2.0) with Bearer-only OAuth 2.1, blocked cookie auth, 128 KB request cap, and 14 schema-validated workspace tools.",
   },
   adminGovernance: {
-    src: `${R2_BASE}/bizoveya-admin-governance.webp`,
+    src: `${R2_BASE}/bizoveya-admin-governance.webp?v=2`,
     width: 1248,
     height: 832,
     alt: "Bizoveya Admin Console displaying Spending Controls, Pricing Policy Gate, Default-OFF feature flags, and Model Connectivity evaluation",

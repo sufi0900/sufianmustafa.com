@@ -5,8 +5,14 @@
 const R2_BASE = "https://assets.sufianmustafa.com/projects/voxfolio-3d";
 
 export const VOXFOLIO_ASSETS = {
+  logo: {
+    src: "/images/projects/logos/voxfolio-3d-logo.svg",
+    width: 128,
+    height: 128,
+    alt: "Voxfolio 3D brand emblem — isometric violet-and-gold 3D cube with orbiting voice ring",
+  },
   heroStudio: {
-    src: `${R2_BASE}/voxfolio-hero-studio.webp?v=2`,
+    src: `${R2_BASE}/voxfolio-hero-studio.webp?v=3`,
     width: 1344,
     height: 756,
     alt: "Voxfolio 3D Studio workspace showing the live Cinematic Orbit 3D canvas alongside the Speak to direct Voice Assistant panel",
@@ -14,7 +20,7 @@ export const VOXFOLIO_ASSETS = {
       "Voxfolio Studio pairs a live React Three Fiber canvas (Cinematic Orbit) with the docked Speak-to-Direct Voice Assistant panel, routing voice and text through one typed command bus.",
   },
   commandBus: {
-    src: `${R2_BASE}/voxfolio-command-bus.webp?v=2`,
+    src: `${R2_BASE}/voxfolio-command-bus.webp?v=3`,
     width: 1248,
     height: 832,
     alt: "Voxfolio Guided Onboarding exact-value confirmation UI connected to the Zod-validated Command Bus and immutable Revision Timeline",
@@ -22,7 +28,7 @@ export const VOXFOLIO_ASSETS = {
       "Two-turn exact-value confirmation ('Yes, this is exact' vs. 'Correct spelling') feeds the Zod-validated Command Bus, immutable snapshots, and 1-click undo timeline.",
   },
   sceneFamilies: {
-    src: `${R2_BASE}/voxfolio-scene-families.webp?v=2`,
+    src: `${R2_BASE}/voxfolio-scene-families.webp?v=3`,
     width: 1248,
     height: 832,
     alt: "Voxfolio template gallery showcasing Cinematic Orbit, Kinetic Gallery, Velocity Atelier, and Olive Journal",

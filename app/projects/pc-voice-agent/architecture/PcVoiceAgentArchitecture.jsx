@@ -48,6 +48,7 @@ import {
 import MermaidDiagramCanvas from "../../_architecture/MermaidDiagramCanvas";
 import ProductMapDiagram from "./ProductMapDiagram";
 import SystemOverviewDiagram from "./SystemOverviewDiagram";
+import TurnPipelineDiagram from "./TurnPipelineDiagram";
 import CoverageDonutChart from "../../_architecture/CoverageDonutChart";
 import FileTreeExplorer from "../../_architecture/FileTreeExplorer";
 import ProjectAdjacentNav from "../../ProjectAdjacentNav";
@@ -348,14 +349,7 @@ export default function PcVoiceAgentArchitecture({ project, prevProject, nextPro
               shortlisting and automatic chat bypass for conceptual or negative turns.
             </p>
 
-            <MermaidDiagramCanvas
-              title="End-to-End 9B Turn Pipeline (3–5s Warm Budget)"
-              subtitle="flowchart LR"
-              definition={ARCH_MERMAID_DIAGRAMS.turnPipeline}
-              minHeight={420}
-              maxHeight={580}
-              caption="Conceptual questions, math, hypotheticals, and negative instructions ('do not close...') bypass OS tools automatically; every executed tool must produce a receipt before final reply delivery."
-            />
+            <TurnPipelineDiagram copySource={ARCH_MERMAID_DIAGRAMS.turnPipeline} />
           </section>
 
           {/* 05 HANDOFF & CRASH RECOVERY */}

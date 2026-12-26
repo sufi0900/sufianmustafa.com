@@ -77,7 +77,7 @@ export const PROJECTS = [
     tagline:
       "Local-first Windows Electron + Python FastAPI AI Agent OS engineered around a local 9B model in 3–5s warm turns.",
     summary:
-      "My deepest AI systems engineering build — iterated across 100+ versions (v0.1 to v5.13.0) into a 54,000+ LOC local-first desktop Agent OS uniting custom 4-tier memory, structured intent routing, 20-page crash-recoverable web research, receipt-verified Windows automation, and 1,000+ automated tests.",
+      "My deepest AI systems engineering build — iterated across 100+ versions (v0.1 to v5.13.0) into a 54,000+ LOC local-first desktop Agent OS uniting whisper-sensitive close-mic voice calls, unified 3-input chat, custom 4-tier memory, structured intent routing, 20-page crash-recoverable research, and receipt-verified Windows 11 control.",
     color: "#A78BFA",
     liveUrl: null,
     liveLabel: null,
@@ -102,7 +102,7 @@ export const PROJECTS = [
       {
         name: "Local Voice, Windows OS Control & 1,000+ Tests",
         detail:
-          "Close-mic VAD, local Whisper STT, neural TTS, Manifest V3 browser tab bridging, human handoff gates, and receipt-verified execution backed by 1,000+ tests.",
+          "Whisper-sensitive close-mic VAD, unified Text/Voice Note/Live Call pipeline, Speak-Short/Show-Rich delivery, interleaved action streams, multi-profile browser bridging, and receipt-verified execution backed by 1,000+ tests.",
       },
     ],
     metrics: [

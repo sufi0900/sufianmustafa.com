@@ -79,7 +79,7 @@ export function generateMetadata({ params }) {
     : isPcControl
     ? "Inside Personal PC Control System (v3.20): a loopback-only FastAPI + SQLite companion, static-exported Next.js 16 mobile PWA, Chrome MV3 extension, direct Win32 SendInput 250ms lease watchdog, and Tailscale Serve private HTTPS."
     : isPcVoice
-    ? "Inside PC Voice Agent (v5.13.0): iterated across 100+ versions from v0.1 to v5.13.0, a 54,000+ LOC local-first Windows Electron + Python FastAPI AI Agent OS delivering 3–5s warm turns on a local 9B model, structured intent routing, 20-page crash-recoverable research, and 1,000+ automated tests."
+    ? "Inside PC Voice Agent (v5.13.0): iterated across 100+ versions from v0.1 to v5.13.0, a 54,000+ LOC local-first Windows AI Agent OS featuring 3–5s warm 9B turns, whisper-sensitive close-mic voice calls, unified 3-input chat, structured intent routing, 20-page crash-safe research, and 1,000+ automated tests."
     : project.summary;
 
   const ogImage = isDoItWithAI
@@ -661,6 +661,7 @@ export default function ProjectDeepDivePage({ params }) {
       </>
     );
   }
+
 
   const projectSchema = {
     "@context": "https://schema.org",

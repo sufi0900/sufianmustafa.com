@@ -114,12 +114,21 @@ export default function PcControlDeepDive({ project, prevProject, nextProject })
         {/* Hero Banner */}
         <header className="dd-hero">
           <div className="dd-hero-top">
-            <div className="dd-pill-row">
+            <div className="dd-brand-lockup">
+              <img
+                src={PC_CONTROL_ASSETS.logo.src}
+                alt={PC_CONTROL_ASSETS.logo.alt}
+                width={44}
+                height={44}
+                className="dd-logo-img"
+              />
+              <div className="dd-pill-row">
               <span className="dd-pill dd-pill--blue">
                 Project {project.num} · Applied AI &amp; Systems
               </span>
               <span className="dd-pill dd-pill--amber">v3.20 · Mobile-to-PC Control</span>
               <span className="dd-pill">FastAPI · Next.js 16 PWA · Chrome MV3 · Tailscale</span>
+            </div>
             </div>
           </div>
 

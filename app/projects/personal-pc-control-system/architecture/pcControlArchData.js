@@ -7,12 +7,13 @@ export const ARCH_TOC = [
   { id: "product-map", num: "02", title: "Product Map (Interactive)", shortLabel: "Product Map" },
   { id: "system-overview", num: "03", title: "System Overview", shortLabel: "System" },
   { id: "command-pipeline", num: "04", title: "Input & Voice Pipeline", shortLabel: "Pipeline" },
-  { id: "capabilities", num: "05", title: "Subsystems & Capabilities", shortLabel: "Capabilities" },
-  { id: "guardrails", num: "06", title: "Zero-Trust Security Guardrails", shortLabel: "Guardrails" },
-  { id: "tech-map", num: "07", title: "Technology Map & Coverage", shortLabel: "Tech Map" },
-  { id: "config-routes", num: "08", title: "Config & API Surface", shortLabel: "Config & API" },
-  { id: "project-structure", num: "09", title: "Project Structure", shortLabel: "Structure" },
-  { id: "verification-roadmap", num: "10", title: "Verification & Honest Limits", shortLabel: "Verification" },
+  { id: "state-flow", num: "05", title: "Pairing & Watchdog State Flow", shortLabel: "State Flow" },
+  { id: "capabilities", num: "06", title: "Subsystems & Capabilities", shortLabel: "Capabilities" },
+  { id: "guardrails", num: "07", title: "Zero-Trust Security Guardrails", shortLabel: "Guardrails" },
+  { id: "tech-map", num: "08", title: "Technology Map & Coverage", shortLabel: "Tech Map" },
+  { id: "config-routes", num: "09", title: "Config & API Surface", shortLabel: "Config & API" },
+  { id: "project-structure", num: "10", title: "Project Structure", shortLabel: "Structure" },
+  { id: "verification-roadmap", num: "11", title: "Verification & Honest Limits", shortLabel: "Verification" },
 ];
 
 export const ARCH_BADGES = [
@@ -635,4 +636,33 @@ export const ARCH_MERMAID_DIAGRAMS = {
   GATE -.->|nativeMessaging · MV3| MV3_LOCK[4-Tuple MV3 Lock]
   MV3_LOCK -.-> VOICE_HOOK[Passive voice-hook.js]
   VOICE_HOOK -.-> OUT`,
+  pairingRevocationFlow: `stateDiagram-v2
+  [*] --> TailscaleConnect
+  TailscaleConnect --> PairingFlow : Pairing & Session Lifecycle
+  TailscaleConnect --> WatchdogFlow : Authenticated WS /api/events
+  state PairingFlow {
+    CodeMint : Owner.ps1 code (8-Digit · 300s TTL)
+    PairingReq : POST /api/pairing/request (SHA-256)
+    OwnerApprove : Owner.ps1 approve (Physical PC)
+    CookieSession : 30-Day HttpOnly Cookie + CSRF
+    LiveRevoke : Owner.ps1 revoke (1s WS 4401/4403)
+    CodeMint --> PairingReq : Submit 8-Digit Code
+    PairingReq --> OwnerApprove : Verify SHA-256 + TTL
+    OwnerApprove --> CookieSession : Issue Cookie & CSRF
+    CookieSession --> LiveRevoke : Revoke -> Wipe Client
+  }
+  state WatchdogFlow {
+    LeaseAcquire : control.acquire (Scoped Lease)
+    SendInputFrame : Win32 SendInput (4KB WS Cap)
+    WatchdogTick : 250ms Lease Watchdog
+    AckMonitor : 8s input_ack (control.stop)
+    SafeRelease : Zero-Drift Release (0 Stuck Keys)
+    LeaseAcquire --> SendInputFrame : Verify Cookie + CSRF
+    SendInputFrame --> WatchdogTick : Reset 250ms Watchdog
+    WatchdogTick --> AckMonitor : Confirm Seq input_ack
+    AckMonitor --> SendInputFrame : 250ms / 8s Recovery
+    AckMonitor --> SafeRelease : Release on Idle / Hide
+  }
+  PairingFlow --> [*]
+  WatchdogFlow --> [*]`,
 };

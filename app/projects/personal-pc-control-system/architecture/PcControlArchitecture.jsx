@@ -46,6 +46,7 @@ import {
 import PcControlProductMapDiagram from "./PcControlProductMapDiagram";
 import PcControlSystemDiagram from "./PcControlSystemDiagram";
 import PcControlCommandPipelineDiagram from "./PcControlCommandPipelineDiagram";
+import PairingRevocationFlowDiagram from "./PairingRevocationFlowDiagram";
 import CoverageDonutChart from "../../_architecture/CoverageDonutChart";
 import FileTreeExplorer from "../../_architecture/FileTreeExplorer";
 import ProjectAdjacentNav from "../../ProjectAdjacentNav";
@@ -354,11 +355,31 @@ export default function PcControlArchitecture({ project, prevProject, nextProjec
             <PcControlCommandPipelineDiagram copySource={ARCH_MERMAID_DIAGRAMS.commandPipeline} />
           </section>
 
-          {/* 05 CAPABILITIES */}
+          {/* 05 PAIRING, REVOCATION & WATCHDOG STATE FLOW */}
+          <section id="state-flow" className="arch-section">
+            <div className="dd-eyebrow">
+              <Lock size={13} aria-hidden="true" />
+              <span>05 · Pairing, Revocation &amp; Input Safety State Flow</span>
+            </div>
+            <h2 className="dd-h2">
+              Physical Owner.ps1 terminal enrollment &amp; 250ms Win32 watchdog recovery
+            </h2>
+            <p className="dd-p">
+              Two parallel fail-closed state machines protect the Windows host: physical{" "}
+              <code>Owner.ps1</code> pairing mints 8-digit SHA-256 codes (<code>300s</code> TTL)
+              and enforces 1-second live WebSocket revocation (<code>4401/4403</code>), while
+              connection-scoped desktop leases pair a <code>250ms</code> modifier watchdog with an{" "}
+              <code>8s input_ack</code> recovery loop.
+            </p>
+
+            <PairingRevocationFlowDiagram copySource={ARCH_MERMAID_DIAGRAMS.pairingRevocationFlow} />
+          </section>
+
+          {/* 06 CAPABILITIES */}
           <section id="capabilities" className="arch-section">
             <div className="dd-eyebrow">
               <Cpu size={13} aria-hidden="true" />
-              <span>05 · Subsystems &amp; Engineering Capabilities</span>
+              <span>06 · Subsystems &amp; Engineering Capabilities</span>
             </div>
             <h2 className="dd-h2">
               Complete capability breakdown across Zero-Trust Transport, Win32 Input &amp; Chrome MV3
@@ -398,11 +419,11 @@ export default function PcControlArchitecture({ project, prevProject, nextProjec
             ))}
           </section>
 
-          {/* 06 GUARDRAILS */}
+          {/* 07 GUARDRAILS */}
           <section id="guardrails" className="arch-section">
             <div className="dd-eyebrow">
               <ShieldCheck size={13} aria-hidden="true" />
-              <span>06 · Zero-Trust Security &amp; Safety Guardrails</span>
+              <span>07 · Zero-Trust Security &amp; Safety Guardrails</span>
             </div>
             <h2 className="dd-h2">Ten fail-closed invariants protecting host input, files &amp; tabs</h2>
             <p className="dd-p">
@@ -431,11 +452,11 @@ export default function PcControlArchitecture({ project, prevProject, nextProjec
             </div>
           </section>
 
-          {/* 07 TECH MAP & COVERAGE */}
+          {/* 08 TECH MAP & COVERAGE */}
           <section id="tech-map" className="arch-section">
             <div className="dd-eyebrow">
               <Terminal size={13} aria-hidden="true" />
-              <span>07 · Technology Map &amp; Codebase Coverage</span>
+              <span>08 · Technology Map &amp; Codebase Coverage</span>
             </div>
             <h2 className="dd-h2">Three-runtime footprint &amp; automated verification distribution</h2>
             <p className="dd-p">
@@ -519,11 +540,11 @@ export default function PcControlArchitecture({ project, prevProject, nextProjec
             />
           </section>
 
-          {/* 08 CONFIG & API SURFACE */}
+          {/* 09 CONFIG & API SURFACE */}
           <section id="config-routes" className="arch-section">
             <div className="dd-eyebrow">
               <Server size={13} aria-hidden="true" />
-              <span>08 · Loopback Configuration &amp; API Surface</span>
+              <span>09 · Loopback Configuration &amp; API Surface</span>
             </div>
             <h2 className="dd-h2">
               Windows ACL-scoped bindings &amp; 27 loopback REST/WebSocket contracts
@@ -638,11 +659,11 @@ export default function PcControlArchitecture({ project, prevProject, nextProjec
             </div>
           </section>
 
-          {/* 09 PROJECT STRUCTURE */}
+          {/* 10 PROJECT STRUCTURE */}
           <section id="project-structure" className="arch-section">
             <div className="dd-eyebrow">
               <FolderTree size={13} aria-hidden="true" />
-              <span>09 · Project Structure</span>
+              <span>10 · Project Structure</span>
             </div>
             <h2 className="dd-h2">40-file three-runtime repository layout (interactive explorer)</h2>
             <p className="dd-p">
@@ -658,11 +679,11 @@ export default function PcControlArchitecture({ project, prevProject, nextProjec
             />
           </section>
 
-          {/* 10 VERIFICATION & ROADMAP */}
+          {/* 11 VERIFICATION & ROADMAP */}
           <section id="verification-roadmap" className="arch-section">
             <div className="dd-eyebrow">
               <CheckCircle2 size={13} aria-hidden="true" />
-              <span>10 · Verification Baseline &amp; Honest Limits</span>
+              <span>11 · Verification Baseline &amp; Honest Limits</span>
             </div>
             <h2 className="dd-h2">Automated test proof vs. physical hardware acceptance gates</h2>
             <p className="dd-p">

@@ -1,9 +1,148 @@
-/* Secondary Architecture Spec button on /projects flagship cards */
+/* Full-Width Horizontal Flagship Project Cards + Secondary Architecture Spec Button */
+
+.work-root .work-grid {
+  grid-template-columns: 1fr;
+  gap: 28px;
+}
+
+.work-card--horizontal {
+  display: grid;
+  grid-template-columns: minmax(0, 1.32fr) minmax(340px, 0.92fr);
+  gap: 28px;
+  align-items: stretch;
+  padding: 28px;
+}
+
+.work-card-content {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+
+.work-card-identity {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.work-card-logo-box {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: rgba(7, 13, 29, 0.92);
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px;
+  flex-shrink: 0;
+  overflow: hidden;
+  box-shadow: 0 6px 18px rgba(2, 6, 23, 0.35);
+}
+
+.work-card-logo-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.work-card-media-col {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+}
+
+.work-card-media-link {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 270px;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid rgba(148, 163, 184, 0.18);
+  background: #070d1d;
+  text-decoration: none;
+  box-shadow: 0 16px 40px rgba(2, 6, 23, 0.45);
+  transition: border-color 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.work-card-media-link:hover {
+  border-color: var(--case-color, #fbbf24);
+  transform: translateY(-2px);
+  box-shadow: 0 20px 48px rgba(2, 6, 23, 0.62);
+}
+
+.work-card-media-frame {
+  position: relative;
+  flex: 1 1 auto;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: #050914;
+}
+
+.work-card-media-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+  transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.work-card-media-link:hover .work-card-media-img {
+  transform: scale(1.03);
+}
+
+.work-card-media-caption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 11px 15px;
+  background: rgba(9, 15, 31, 0.94);
+  border-top: 1px solid rgba(148, 163, 184, 0.14);
+  font-size: 12px;
+  font-weight: 600;
+  color: #cbd5e1;
+}
+
+.work-card-media-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #f8fafc;
+}
+
+.work-card-media-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--case-color, #38bdf8);
+  box-shadow: 0 0 8px var(--case-color, #38bdf8);
+  flex-shrink: 0;
+}
+
+.work-card-media-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--case-color, #fbbf24);
+  font-weight: 700;
+  white-space: nowrap;
+}
 
 .work-card-primary-actions {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: 9px;
   flex-wrap: wrap;
 }
 
@@ -11,20 +150,37 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 8.5px 13px;
+  padding: 9px 14px;
   border-radius: 11px;
-  border: 1px solid rgba(148, 163, 184, 0.24);
-  background: rgba(15, 23, 42, 0.72);
+  border: 1px solid rgba(148, 163, 184, 0.26);
+  background: rgba(15, 23, 42, 0.78);
   color: #e2e8f0;
   font-size: 12.5px;
   font-weight: 700;
   text-decoration: none;
-  transition: transform 200ms ease-out, border-color 200ms ease-out, background 200ms ease-out, color 200ms ease-out;
+  transition: transform 200ms ease-out, border-color 200ms ease-out, background 200ms ease-out,
+    color 200ms ease-out;
 }
 
 .work-btn-arch:hover {
   transform: translateY(-1px);
   border-color: var(--case-color, #fbbf24);
-  background: rgba(30, 41, 59, 0.92);
+  background: rgba(30, 41, 59, 0.94);
   color: #ffffff;
+}
+
+@media (max-width: 960px) {
+  .work-card--horizontal {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    padding: 20px;
+  }
+
+  .work-card-media-col {
+    order: -1;
+  }
+
+  .work-card-media-link {
+    min-height: 210px;
+  }
 }

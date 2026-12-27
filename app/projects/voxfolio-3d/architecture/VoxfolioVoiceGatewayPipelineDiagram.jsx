@@ -9,7 +9,7 @@ import VectorDiagramCanvas from "../../_architecture/VectorDiagramCanvas";
  * - 6 wide horizontal stage columns with 14.5px bold #f8fafc headers inside 34px (rx=17, ry=17) capsules.
  * - Central diamond Policy Gate (Ephemeral Token & Tool Allowlist) splits into:
  *   - Upper Lane: 4-Provider AI Failover Cascade (Nebius -> OpenRouter -> Gemini -> OpenAI, 20s cap)
- *     -> Two-Turn review_*/confirm_* Gate
+ *     -> Two-Turn review_* and confirm_* Gate
  *   - Lower Lane: Zero-LLM Deterministic Local Bus (Nav, Undo, Skills, Links) -> Zod 4 SiteCommand
  *   -> Both lanes converge into SiteDocument & 60 FPS R3F Canvas.
  * - 142px bottom clearance (>= 104px) above the floating 3x3 cross pan/zoom cluster.
@@ -461,6 +461,8 @@ export default function VoxfolioVoiceGatewayPipelineDiagram({ copySource }) {
 
         {/* Central Diamond Policy Gate */}
         <g
+          data-node-interactive="true"
+          role="button"
           style={{
             cursor: "pointer",
             opacity: isDimmed(DIAMOND_GATE.id) ? 0.16 : 1,
@@ -523,6 +525,8 @@ export default function VoxfolioVoiceGatewayPipelineDiagram({ copySource }) {
           return (
             <g
               key={card.id}
+              data-node-interactive="true"
+              role="button"
               style={{
                 cursor: "pointer",
                 opacity: dimmed ? 0.16 : 1,

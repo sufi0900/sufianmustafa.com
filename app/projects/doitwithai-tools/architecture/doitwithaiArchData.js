@@ -7,12 +7,13 @@ export const ARCH_TOC = [
   { id: "product-map", num: "02", title: "Product Map (Interactive)", shortLabel: "Product Map" },
   { id: "system-overview", num: "03", title: "5-Layer Edge & SaaS System", shortLabel: "System" },
   { id: "studio-pipeline", num: "04", title: "Studio RAG & Visual Pipeline", shortLabel: "Pipeline" },
-  { id: "capabilities", num: "05", title: "Subsystems & Capabilities", shortLabel: "Capabilities" },
-  { id: "guardrails", num: "06", title: "Security & Billing Guardrails", shortLabel: "Guardrails" },
-  { id: "tech-map", num: "07", title: "Technology Map & Coverage", shortLabel: "Tech Map" },
-  { id: "config-routes", num: "08", title: "Config & API Surface", shortLabel: "Config & API" },
-  { id: "project-structure", num: "09", title: "Project Structure", shortLabel: "Structure" },
-  { id: "verification-roadmap", num: "10", title: "Reliability & ContentGrit Path", shortLabel: "Roadmap" },
+  { id: "state-flow", num: "05", title: "Billing, Metering & Continuity", shortLabel: "State Flow" },
+  { id: "capabilities", num: "06", title: "Subsystems & Capabilities", shortLabel: "Capabilities" },
+  { id: "guardrails", num: "07", title: "Security & Billing Guardrails", shortLabel: "Guardrails" },
+  { id: "tech-map", num: "08", title: "Technology Map & Coverage", shortLabel: "Tech Map" },
+  { id: "config-routes", num: "09", title: "Config & API Surface", shortLabel: "Config & API" },
+  { id: "project-structure", num: "10", title: "Project Structure", shortLabel: "Structure" },
+  { id: "verification-roadmap", num: "11", title: "Reliability & ContentGrit Path", shortLabel: "Roadmap" },
 ];
 
 export const ARCH_BADGES = [
@@ -698,4 +699,23 @@ export const ARCH_MERMAID_DIAGRAMS = {
   FIX --> OUT["Multi-Channel Pack"]
   GATE -.->|"Parallel Brand Art"| VIS["Infographic Studio V5"]
   VIS -.-> OUT`,
+  billingStateFlow: `stateDiagram-v2
+  [*] --> EdgeRequest
+  EdgeRequest --> QuotaFlow: Webhook / Metered Job
+  EdgeRequest --> TenantFlow: Authenticated / Public Route
+  state QuotaFlow {
+    CreemWebhook --> TierSync: HMAC Signature Verified
+    TierSync --> RowLock: Lock Monthly Quota Row
+    RowLock --> DurableJob: Coordinate Long Job
+    DurableJob --> LedgerCommit: Job Succeeded -> Commit
+  }
+  state TenantFlow {
+    JwtVerify --> WorkspaceRls: Bind Authenticated Tenant
+    WorkspaceRls --> TierFilter: Filter Paid Payloads
+    TierFilter --> EdgeKvCache: Serve & Cache at Edge
+    EdgeKvCache --> WorkspaceRls: Webhook / KV Purge
+    EdgeKvCache --> ContentGrit301: Preserve 301 Slug Map
+  }
+  QuotaFlow --> [*]
+  TenantFlow --> [*]`,
 };

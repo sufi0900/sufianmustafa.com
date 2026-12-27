@@ -46,6 +46,7 @@ import {
 import DoItWithAIProductMapDiagram from "./DoItWithAIProductMapDiagram";
 import DoItWithAISystemDiagram from "./DoItWithAISystemDiagram";
 import ContentStudioPipelineDiagram from "./ContentStudioPipelineDiagram";
+import BillingMeteringFlowDiagram from "./BillingMeteringFlowDiagram";
 import CoverageDonutChart from "../../_architecture/CoverageDonutChart";
 import FileTreeExplorer from "../../_architecture/FileTreeExplorer";
 import ProjectAdjacentNav from "../../ProjectAdjacentNav";
@@ -356,11 +357,30 @@ export default function DoItWithAIArchitecture({ project, prevProject, nextProje
             <ContentStudioPipelineDiagram copySource={ARCH_MERMAID_DIAGRAMS.studioPipeline} />
           </section>
 
-          {/* 05 CAPABILITIES */}
+          {/* 05 BILLING, METERING & CONTINUITY STATE FLOW */}
+          <section id="state-flow" className="arch-section">
+            <div className="dd-eyebrow">
+              <Lock size={13} aria-hidden="true" />
+              <span>05 · Billing, Metering &amp; Multi-Tenant State Flow</span>
+            </div>
+            <h2 className="dd-h2">
+              Atomic Creem quota locking &amp; edge-enforced tenant continuity
+            </h2>
+            <p className="dd-p">
+              Two parallel state machines protect revenue integrity and multi-tenant isolation:
+              signed Creem webhooks and PostgreSQL row-level locks serialize metered jobs inside
+              abort-safe Durable Objects, while edge-verified JWTs, RLS scoping, pre-JSON tier
+              filtering, and instant Edge KV purges scale cleanly into ContentGrit 301 continuity.
+            </p>
+
+            <BillingMeteringFlowDiagram copySource={ARCH_MERMAID_DIAGRAMS.billingStateFlow} />
+          </section>
+
+          {/* 06 CAPABILITIES */}
           <section id="capabilities" className="arch-section">
             <div className="dd-eyebrow">
               <Cpu size={13} aria-hidden="true" />
-              <span>05 · Subsystems &amp; Engineering Capabilities</span>
+              <span>06 · Subsystems &amp; Engineering Capabilities</span>
             </div>
             <h2 className="dd-h2">
               Complete capability breakdown across Studio RAG, SEO Workbenches &amp; SaaS Ops
@@ -400,11 +420,11 @@ export default function DoItWithAIArchitecture({ project, prevProject, nextProje
             ))}
           </section>
 
-          {/* 06 GUARDRAILS */}
+          {/* 07 GUARDRAILS */}
           <section id="guardrails" className="arch-section">
             <div className="dd-eyebrow">
               <ShieldCheck size={13} aria-hidden="true" />
-              <span>06 · Security, Billing &amp; Multi-Tenant Guardrails</span>
+              <span>07 · Security, Billing &amp; Multi-Tenant Guardrails</span>
             </div>
             <h2 className="dd-h2">Ten enforced invariants protecting users, quotas &amp; compute</h2>
             <p className="dd-p">
@@ -433,11 +453,11 @@ export default function DoItWithAIArchitecture({ project, prevProject, nextProje
             </div>
           </section>
 
-          {/* 07 TECH MAP & COVERAGE */}
+          {/* 08 TECH MAP & COVERAGE */}
           <section id="tech-map" className="arch-section">
             <div className="dd-eyebrow">
               <Terminal size={13} aria-hidden="true" />
-              <span>07 · Technology Map &amp; Platform Coverage</span>
+              <span>08 · Technology Map &amp; Platform Coverage</span>
             </div>
             <h2 className="dd-h2">Production edge stack &amp; interactive platform distribution</h2>
             <p className="dd-p">
@@ -521,11 +541,11 @@ export default function DoItWithAIArchitecture({ project, prevProject, nextProje
             />
           </section>
 
-          {/* 08 CONFIG & API SURFACE */}
+          {/* 09 CONFIG & API SURFACE */}
           <section id="config-routes" className="arch-section">
             <div className="dd-eyebrow">
               <Server size={13} aria-hidden="true" />
-              <span>08 · Edge Configuration &amp; API Surface</span>
+              <span>09 · Edge Configuration &amp; API Surface</span>
             </div>
             <h2 className="dd-h2">
               Security-scoped worker bindings &amp; production API contracts
@@ -640,11 +660,11 @@ export default function DoItWithAIArchitecture({ project, prevProject, nextProje
             </div>
           </section>
 
-          {/* 09 PROJECT STRUCTURE */}
+          {/* 10 PROJECT STRUCTURE */}
           <section id="project-structure" className="arch-section">
             <div className="dd-eyebrow">
               <FolderTree size={13} aria-hidden="true" />
-              <span>09 · Project Structure</span>
+              <span>10 · Project Structure</span>
             </div>
             <h2 className="dd-h2">Modular SaaS repository architecture (interactive explorer)</h2>
             <p className="dd-p">
@@ -661,11 +681,11 @@ export default function DoItWithAIArchitecture({ project, prevProject, nextProje
             />
           </section>
 
-          {/* 10 VERIFICATION & ROADMAP */}
+          {/* 11 VERIFICATION & ROADMAP */}
           <section id="verification-roadmap" className="arch-section">
             <div className="dd-eyebrow">
               <CheckCircle2 size={13} aria-hidden="true" />
-              <span>10 · Reliability &amp; ContentGrit Evolution Roadmap</span>
+              <span>11 · Reliability &amp; ContentGrit Evolution Roadmap</span>
             </div>
             <h2 className="dd-h2">Production safeguards &amp; unified ContentGrit consolidation</h2>
             <p className="dd-p">

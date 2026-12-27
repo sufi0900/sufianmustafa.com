@@ -14,6 +14,51 @@ import {
 import { BLOG_POSTS, getPostBySlug } from "../postsData";
 import { DEFAULT_ROBOTS, getBaseUrl, serializeJsonLd } from "../../projects/_seo/projectSeo";
 
+function renderRichText(text) {
+  if (typeof text !== "string" || !text.includes("[")) return text;
+  const parts = [];
+  const linkRegex = /\[([^\]]+)\]\(([^)]+)\)/g;
+  let lastIndex = 0;
+  let match;
+  let keyIdx = 0;
+
+  while ((match = linkRegex.exec(text)) !== null) {
+    if (match.index > lastIndex) {
+      parts.push(text.slice(lastIndex, match.index));
+    }
+    const label = match[1];
+    const href = match[2];
+    const linkClass =
+      "text-amber-300 hover:text-amber-200 underline decoration-amber-400/40 underline-offset-4 transition-colors font-medium";
+
+    if (href.startsWith("/")) {
+      parts.push(
+        <Link key={`link-${keyIdx++}`} href={href} className={linkClass}>
+          {label}
+        </Link>
+      );
+    } else {
+      parts.push(
+        <a
+          key={`link-${keyIdx++}`}
+          href={href}
+          target="_blank"
+          rel="noopener noreferrer"
+          className={linkClass}
+        >
+          {label}
+        </a>
+      );
+    }
+    lastIndex = linkRegex.lastIndex;
+  }
+
+  if (lastIndex < text.length) {
+    parts.push(text.slice(lastIndex));
+  }
+  return parts;
+}
+
 export async function generateStaticParams() {
   return BLOG_POSTS.map((post) => ({ slug: post.slug }));
 }
@@ -207,7 +252,7 @@ export default function BlogPostPage({ params }) {
         {post.introParagraphs && post.introParagraphs.length > 0 && (
           <div className="space-y-4 text-base sm:text-[17px] text-slate-300 leading-relaxed mb-12">
             {post.introParagraphs.map((p, idx) => (
-              <p key={idx}>{p}</p>
+              <p key={idx}>{renderRichText(p)}</p>
             ))}
           </div>
         )}
@@ -222,7 +267,7 @@ export default function BlogPostPage({ params }) {
               {section.paragraphs && section.paragraphs.length > 0 && (
                 <div className="space-y-4 text-base sm:text-[17px] text-slate-300 leading-relaxed">
                   {section.paragraphs.map((p, idx) => (
-                    <p key={idx}>{p}</p>
+                    <p key={idx}>{renderRichText(p)}</p>
                   ))}
                 </div>
               )}
@@ -231,7 +276,7 @@ export default function BlogPostPage({ params }) {
                 <ul className="mt-5 space-y-3 rounded-2xl border border-white/[0.1] bg-[#0a1122] p-6">
                   {section.bullets.map((item, idx) => (
                     <li key={idx} className="text-sm sm:text-base text-slate-300 leading-relaxed">
-                      <strong className="text-white font-bold">{item.label}</strong> {item.text}
+                      <strong className="text-white font-bold">{item.label}</strong> {renderRichText(item.text)}
                     </li>
                   ))}
                 </ul>
@@ -298,7 +343,7 @@ export default function BlogPostPage({ params }) {
               {section.afterTableParagraphs && section.afterTableParagraphs.length > 0 && (
                 <div className="space-y-4 text-base sm:text-[17px] text-slate-300 leading-relaxed">
                   {section.afterTableParagraphs.map((p, idx) => (
-                    <p key={idx}>{p}</p>
+                    <p key={idx}>{renderRichText(p)}</p>
                   ))}
                 </div>
               )}
@@ -339,7 +384,7 @@ export default function BlogPostPage({ params }) {
               {section.closingParagraphs && section.closingParagraphs.length > 0 && (
                 <div className="mt-5 space-y-4 text-base sm:text-[17px] text-slate-300 leading-relaxed">
                   {section.closingParagraphs.map((p, idx) => (
-                    <p key={idx}>{p}</p>
+                    <p key={idx}>{renderRichText(p)}</p>
                   ))}
                 </div>
               )}

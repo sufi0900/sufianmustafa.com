@@ -43,7 +43,7 @@ export const BLOG_POSTS = [
     introParagraphs: [
       "Almost every AI builder has seen the same frustrating pattern. On Turn 1, your assistant follows instructions cleanly, cites facts accurately, and writes sharp code. By Turn 15 of the exact same conversation, it starts ignoring constraints you set earlier, contradicting its own previous answers, and inventing details with total confidence.",
       "The intuitive fix is to switch to a model with a bigger context window—200K, 500K, or 1M+ tokens—and keep appending the entire transcript. In practice, that rarely solves the problem. Peer-reviewed multi-turn evaluations show that advertised context capacity is not the same thing as effective reasoning capacity.",
-      "This is Part 2 of my AI reliability series (following How to Reduce LLM Hallucinations in AI Agents). Below is why hallucinations accelerate as chats grow longer—a failure mode researchers call Context Rot—and the five model-agnostic memory layers that keep long conversations accurate across both frontier cloud APIs and compact local models.",
+      "This is Part 2 of my AI reliability series, following [How to Reduce LLM Hallucinations in AI Agents](/blogs/how-to-reduce-llm-hallucinations-in-ai-agents). Below is why hallucinations accelerate as chats grow longer—a failure mode researchers call Context Rot—and the five model-agnostic memory layers that keep long conversations accurate across both frontier cloud APIs and compact local models.",
     ],
     sections: [
       {
@@ -200,9 +200,9 @@ export const BLOG_POSTS = [
         id: "tight-token-budget-field-note",
         heading: "What Testing Under a Tight Token Budget Taught Me",
         paragraphs: [
-          "While building and stress-testing PC Voice Agent (v5.13.0) locally on Windows 11 with a compact 9B model (qwen3.5:9b-q4_K_M) locked to a strict 4,096-token context window (num_ctx: 4096), I could not hide behind a 200K token buffer. Any sloppy context management broke the agent within three turns.",
+          "While building and stress-testing [PC Voice Agent (v5.13.0)](/projects/pc-voice-agent)—now packaged as open-source downloadable Windows software under [DeskPilot](https://deskpilot-web.vercel.app/) with full source on [GitHub](https://github.com/sufi0900/deskpilot)—I ran a compact 9B model (qwen3.5:9b-q4_K_M) locked to a strict 4,096-token context window (num_ctx: 4096). Without a 200K token buffer to hide behind, any sloppy context management broke the agent within three turns.",
           "That constraint forced disciplined context architecture from day one: shortlisting only 2–5 active tools per turn (buildActiveToolsForTurn), validating UI targets against fresh live candidates ([B#], [N#], [W#]) instead of stale transcript guesses, and offloading 20-page deep research progress to a crash-recoverable disk manifest (manifest.json) rather than dumping raw pages into chat history.",
-          "The surprise was how well those exact habits transfer upward. Even when you run frontier cloud models with massive windows, treating context as a scarce, curated budget produces faster responses, lower token bills, and dramatically fewer long-chat hallucinations.",
+          "You can inspect the full token-budgeted pipeline in the [PC Voice Agent architecture spec](/projects/pc-voice-agent/architecture). The surprise was how well those exact habits transfer upward: even on frontier cloud models with massive windows, treating context as a scarce, curated budget produces faster responses, lower token bills, and dramatically fewer long-chat hallucinations.",
         ],
         references: [
           {
@@ -300,7 +300,7 @@ export const BLOG_POSTS = [
     },
     introParagraphs: [
       "When you build an AI agent—whether it runs on a frontier cloud API or a compact local model—the most dangerous bug is not a crash. A crash is obvious. The real danger is an agent that confidently hands you wrong information, invents facts from a web search it barely read, or replies \"Done!\" when a task never actually succeeded.",
-      "While building and testing PC Voice Agent on Windows 11, hallucinations were the hardest failure mode I encountered. Early iterations mixed outdated training facts with live web results, answered ambiguous follow-ups with fabricated details, and politely claimed desktop actions had completed even when a tool failed. Stronger prompt wording alone (\"Never lie, only tell the truth\") did not fix it—prompts cannot override how language models predict tokens.",
+      "While building and testing [PC Voice Agent](/projects/pc-voice-agent) on Windows 11—now released as open-source Windows software under [DeskPilot](https://deskpilot-web.vercel.app/)—hallucinations were the hardest failure mode I encountered. Early iterations mixed outdated training facts with live web results, answered ambiguous follow-ups with fabricated details, and politely claimed desktop actions had completed even when a tool failed. Stronger prompt wording alone (\"Never lie, only tell the truth\") did not fix it—prompts cannot override how language models predict tokens.",
       "What worked was treating hallucination reduction as a systems engineering problem and separating chatting hallucinations from tasking hallucinations before touching automation. Regardless of which model you use—large or small, cloud or local—the verification layers below turn an unpredictable prototype into a dependable agent.",
     ],
     sections: [
@@ -370,7 +370,7 @@ export const BLOG_POSTS = [
             "Multi-turn conversations compound attention decay and early-turn assumption anchoring. Compacting and curating active context is mandatory for long-session reliability.",
         },
         closingParagraphs: [
-          "Raw chat logs are not memory—they are accumulating distractors. Keeping hallucination rates low across long sessions requires active memory compaction and focused context injection, which I will break down in detail in Part 2 of this series.",
+          "Raw chat logs are not memory—they are accumulating distractors. Keeping hallucination rates low across long sessions requires active memory compaction and focused context injection, which I break down step by step in [Part 2: Why AI Hallucinations Spike in Long Chats](/blogs/why-ai-hallucinations-spike-in-long-chats).",
         ],
       },
       {
@@ -443,9 +443,9 @@ export const BLOG_POSTS = [
         id: "pc-voice-agent-stress-test",
         heading: "Real-World Stress Test: Validating This Stack in PC Voice Agent",
         paragraphs: [
-          "To verify that these guardrails hold up under real constraints, I stress-tested them across 100+ iterative versions of PC Voice Agent (v5.13.0)—a local-first Windows desktop AI agent running on consumer hardware with a compact 9B quantized model (qwen3.5:9b-q4_K_M).",
+          "To verify that these guardrails hold up under real constraints, I stress-tested them across 100+ iterative versions of [PC Voice Agent (v5.13.0)](/projects/pc-voice-agent)—now available to download as [DeskPilot](https://deskpilot-web.vercel.app/) or inspect directly on [GitHub](https://github.com/sufi0900/deskpilot)—running locally on consumer hardware with a compact 9B quantized model (qwen3.5:9b-q4_K_M).",
           "Testing on a smaller local model actually made the engineering stronger, because compact models expose weak grounding immediately. By combining a credit-protected smart search gate, 20-page crash-recoverable disk checkpoints (manifest.json), negation-safe follow-up parsing (stripNegatedClauses), claim-by-claim MiniCheck fact auditing inside the research pipeline (deep-research-engine.cjs), and deterministic receipt grounding (reply-grounding.cjs), the system held consistent grounding across more than 1,000 automated verification tests.",
-          "The takeaway is simple: if a verification architecture keeps a compact local model honest inside a tight context budget, it will perform even more reliably when paired with frontier cloud models.",
+          "You can trace every stage of that verification stack in the [PC Voice Agent technical architecture spec](/projects/pc-voice-agent/architecture). The takeaway is simple: if a verification architecture keeps a compact local model honest inside a tight context budget, it will perform even more reliably when paired with frontier cloud models.",
         ],
         references: [
           {

@@ -1,86 +1,91 @@
 /* eslint-disable react/no-unescaped-entities */
 import React from "react";
 import Link from "next/link";
-import Script from "next/script";
 import { ArrowUpRight, BookOpen, ChevronRight, Clock, Layers } from "lucide-react";
 import { BLOG_POSTS } from "./postsData";
+import { DEFAULT_ROBOTS, getBaseUrl, serializeJsonLd } from "../projects/_seo/projectSeo";
 
-function getBaseUrl() {
-  if (process.env.NODE_ENV === "production") return "https://sufianmustafa.com";
-  if (process.env.NEXT_PUBLIC_SITE_URL) return process.env.NEXT_PUBLIC_SITE_URL;
-  return "http://localhost:3000";
-}
+const baseUrl = getBaseUrl();
 
 export const metadata = {
-  title: "Blog & Build Logs — Sufian Mustafa | Founder & AI SEO Builder",
+  title: "Blog & Engineering Build Logs — Sufian Mustafa",
   description:
-    "Original essays, technical SEO breakdowns, and engineering build logs written directly by Sufian Mustafa—covering AI SEO, Next.js SaaS, PC Voice Agent, and LIONXE™.",
+    "Original engineering build logs, AI agent verification guides, and systems architecture essays written directly by Sufian Mustafa.",
+  keywords:
+    "AI agent engineering blog, LLM hallucination guardrails, Next.js systems architecture, local AI agents, technical build logs, Sufian Mustafa",
+  authors: [{ name: "Sufian Mustafa", url: baseUrl }],
+  creator: "Sufian Mustafa",
+  publisher: "Sufian Mustafa",
+  robots: DEFAULT_ROBOTS,
   alternates: {
-    canonical: `${getBaseUrl()}/blogs`,
+    canonical: `${baseUrl}/blogs`,
   },
   openGraph: {
-    title: "Blog & Build Logs — Sufian Mustafa | Founder & AI SEO Builder",
+    title: "Blog & Engineering Build Logs — Sufian Mustafa",
     description:
-      "First-principles essays and engineering build logs across AI SEO, full-stack SaaS, and applied AI systems.",
-    url: `${getBaseUrl()}/blogs`,
+      "First-principles engineering essays and AI systems build logs across local AI agents, Next.js SaaS, and technical architecture.",
+    url: `${baseUrl}/blogs`,
     siteName: "Sufian Mustafa",
     locale: "en_US",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Blog & Build Logs — Sufian Mustafa | Founder & AI SEO Builder",
+    title: "Blog & Engineering Build Logs — Sufian Mustafa",
     description:
-      "Original essays and engineering build logs on AI SEO, Next.js SaaS, and applied AI systems.",
+      "Original engineering build logs and AI agent architecture guides by Sufian Mustafa.",
     creator: "@SufianWebDev",
   },
 };
 
 export default function BlogsPage() {
-  const blogSchema = {
-    "@context": "https://schema.org",
-    "@type": "Blog",
-    name: "Sufian Mustafa — Blog & Build Logs",
-    url: `${getBaseUrl()}/blogs`,
-    description:
-      "Original technical essays, AI SEO research, and engineering build logs published directly by Sufian Mustafa.",
-    author: {
-      "@type": "Person",
-      name: "Sufian Mustafa",
-      jobTitle: "Founder & AI SEO Builder",
-      url: "https://sufianmustafa.com",
-    },
-    blogPost: BLOG_POSTS.map((post) => ({
-      "@type": "BlogPosting",
-      headline: post.title,
-      description: post.excerpt,
-      datePublished: post.publishedAt,
-      url: `${getBaseUrl()}/blogs/${post.slug}`,
-    })),
-  };
+  const siteBase = getBaseUrl();
 
-  const breadcrumbSchema = {
+  const blogGraphSchema = {
     "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    itemListElement: [
-      { "@type": "ListItem", position: 1, name: "Home", item: getBaseUrl() },
-      { "@type": "ListItem", position: 2, name: "Blog", item: `${getBaseUrl()}/blogs` },
+    "@graph": [
+      {
+        "@type": "Blog",
+        "@id": `${siteBase}/blogs#blog`,
+        name: "Sufian Mustafa — Blog & Engineering Build Logs",
+        url: `${siteBase}/blogs`,
+        description:
+          "Original engineering build logs, AI agent reliability guides, and systems architecture essays published directly by Sufian Mustafa.",
+        inLanguage: "en-US",
+        author: {
+          "@type": "Person",
+          "@id": `${siteBase}/#person`,
+          name: "Sufian Mustafa",
+          jobTitle: "Founder & AI SEO Builder",
+          url: siteBase,
+        },
+        blogPost: BLOG_POSTS.map((post) => ({
+          "@type": "BlogPosting",
+          headline: post.title,
+          description: post.excerpt,
+          datePublished: post.publishedAt,
+          dateModified: post.updatedAt || post.publishedAt,
+          url: `${siteBase}/blogs/${post.slug}`,
+          ...(post.heroImage ? { image: post.heroImage.src } : {}),
+        })),
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": `${siteBase}/blogs#breadcrumb`,
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: siteBase },
+          { "@type": "ListItem", position: 2, name: "Blog", item: `${siteBase}/blogs` },
+        ],
+      },
     ],
   };
 
   return (
     <div className="min-h-screen bg-[#050a18] text-slate-200 selection:bg-amber-500/30">
-      <Script
-        id="schema-blog"
+      <script
+        id="schema-blog-graph"
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(blogSchema) }}
-        strategy="afterInteractive"
-      />
-      <Script
-        id="schema-blog-breadcrumb"
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
-        strategy="afterInteractive"
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(blogGraphSchema) }}
       />
 
       <section className="pt-14 pb-20 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto">
@@ -105,8 +110,8 @@ export default function BlogsPage() {
         </h1>
 
         <p className="text-base sm:text-lg text-slate-300 max-w-2xl leading-relaxed mb-12">
-          First-principles notes on AI SEO, full-stack Next.js SaaS, local-first AI agents,
-          and forensic site auditing—written and published directly from code.
+          First-principles notes on AI agent reliability, full-stack Next.js SaaS architecture,
+          local-first AI systems, and forensic diagnostics—written and published directly from code.
         </p>
 
         {BLOG_POSTS.length > 0 ? (
@@ -114,40 +119,58 @@ export default function BlogsPage() {
             {BLOG_POSTS.map((post) => (
               <article
                 key={post.slug}
-                className="flex flex-col rounded-2xl border border-white/[0.1] bg-[#0a1122] p-7 transition-colors duration-200 hover:border-amber-400/40"
+                className="flex flex-col rounded-2xl border border-white/[0.1] bg-[#0a1122] overflow-hidden transition-colors duration-200 hover:border-amber-400/40"
               >
-                <div className="flex items-center justify-between gap-2 text-xs font-semibold text-slate-400 mb-3">
-                  <span className="px-2.5 py-1 rounded-full bg-amber-400/10 text-amber-300 border border-amber-400/20">
-                    {post.category}
-                  </span>
-                  <span className="inline-flex items-center gap-1.5">
-                    <Clock size={13} />
-                    {post.readTime}
-                  </span>
-                </div>
-
-                <h2 className="text-xl font-black text-white leading-snug mb-3">
+                {post.heroImage && (
                   <Link
                     href={`/blogs/${post.slug}`}
-                    className="hover:text-amber-300 transition-colors"
+                    className="block aspect-video w-full overflow-hidden border-b border-white/[0.08] bg-[#070d1c]"
                   >
-                    {post.title}
+                    <img
+                      src={post.heroImage.src}
+                      alt={post.heroImage.alt}
+                      width={post.heroImage.width}
+                      height={post.heroImage.height}
+                      className="h-full w-full object-cover transition-transform duration-300 hover:scale-[1.02]"
+                      loading="lazy"
+                    />
                   </Link>
-                </h2>
+                )}
 
-                <p className="text-sm text-slate-300 leading-relaxed flex-1 mb-5">
-                  {post.excerpt}
-                </p>
+                <div className="flex flex-col flex-1 p-7">
+                  <div className="flex items-center justify-between gap-2 text-xs font-semibold text-slate-400 mb-3">
+                    <span className="px-2.5 py-1 rounded-full bg-amber-400/10 text-amber-300 border border-amber-400/20">
+                      {post.category}
+                    </span>
+                    <span className="inline-flex items-center gap-1.5">
+                      <Clock size={13} />
+                      {post.readTime}
+                    </span>
+                  </div>
 
-                <div className="pt-4 border-t border-white/[0.08] flex items-center justify-between">
-                  <span className="text-xs text-slate-400">{post.publishedAt}</span>
-                  <Link
-                    href={`/blogs/${post.slug}`}
-                    className="inline-flex items-center gap-1.5 text-xs font-bold text-amber-300 hover:text-amber-200 transition-colors"
-                  >
-                    Read Article
-                    <ArrowUpRight size={14} />
-                  </Link>
+                  <h2 className="text-xl font-black text-white leading-snug mb-3">
+                    <Link
+                      href={`/blogs/${post.slug}`}
+                      className="hover:text-amber-300 transition-colors"
+                    >
+                      {post.title}
+                    </Link>
+                  </h2>
+
+                  <p className="text-sm text-slate-300 leading-relaxed flex-1 mb-5">
+                    {post.excerpt}
+                  </p>
+
+                  <div className="pt-4 border-t border-white/[0.08] flex items-center justify-between">
+                    <span className="text-xs text-slate-400">{post.publishedAt}</span>
+                    <Link
+                      href={`/blogs/${post.slug}`}
+                      className="inline-flex items-center gap-1.5 text-xs font-bold text-amber-300 hover:text-amber-200 transition-colors"
+                    >
+                      Read Article
+                      <ArrowUpRight size={14} />
+                    </Link>
+                  </div>
                 </div>
               </article>
             ))}

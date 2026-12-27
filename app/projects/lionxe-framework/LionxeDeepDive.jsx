@@ -11,6 +11,7 @@ import {
   ChevronDown,
   Clock,
   Layers,
+  Network,
   RotateCcw,
   Scale,
   ShieldCheck,
@@ -34,6 +35,7 @@ import {
 import ProjectAdjacentNav from "../ProjectAdjacentNav";
 import "../doitwithai-tools/deepDive.css";
 import "./lionxeDeepDive.css";
+import "../_architecture/architecture.css";
 
 const ANCHOR_VALUES = [0, 6, 12, 18, 25];
 
@@ -173,10 +175,29 @@ export default function LionxeDeepDive({ project, prevProject, nextProject }) {
             <ArrowLeft size={15} aria-hidden="true" />
             <span>Back to all 7 projects</span>
           </Link>
-          <span className="dd-reading-badge">
-            <Clock size={13} aria-hidden="true" />
-            <span>10-Chapter Blueprint &amp; Rubric Deep Dive · ~14 min read</span>
-          </span>
+          <div style={{ display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap" }}>
+            <div className="arch-mode-bar" role="navigation" aria-label="Project view mode">
+              <Link
+                href="/projects/lionxe-framework"
+                className="arch-mode-link arch-mode-link--active"
+                aria-current="page"
+              >
+                <BookOpen size={13} aria-hidden="true" />
+                <span>Deep Dive</span>
+              </Link>
+              <Link
+                href="/projects/lionxe-framework/architecture"
+                className="arch-mode-link"
+              >
+                <Network size={13} aria-hidden="true" />
+                <span>Architecture Spec</span>
+              </Link>
+            </div>
+            <span className="dd-reading-badge">
+              <Clock size={13} aria-hidden="true" />
+              <span>10-Chapter Blueprint &amp; Rubric Deep Dive · ~14 min read</span>
+            </span>
+          </div>
         </div>
 
         {/* Hero Banner */}

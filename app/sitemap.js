@@ -41,6 +41,13 @@ export default async function sitemap() {
       changeFrequency: 'weekly',
       priority: 0.9,
     })),
+    // Flagship Technical Architecture Specifications
+    ...PROJECT_SLUGS.map((slug) => ({
+      url: `${baseURL}projects/${slug}/architecture`,
+      lastModified: new Date(),
+      changeFrequency: 'weekly',
+      priority: 0.85,
+    })),
     // Services
     {
       url: `${baseURL}services`,

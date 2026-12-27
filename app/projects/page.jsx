@@ -1,14 +1,13 @@
-// app/projects/page.jsx — Server Component (SEO + Schema Layer for Flagship Projects)
+// app/projects/page.jsx — Server Component (SEO + SSR Schema Layer for Flagship Projects)
 import React from "react";
-import Script from "next/script";
 import ProjectsClient from "./ProjectsClient";
 import { PROJECTS } from "./projectsData";
-
-function getBaseUrl() {
-  if (process.env.NODE_ENV === "production") return "https://sufianmustafa.com";
-  if (process.env.NEXT_PUBLIC_SITE_URL) return process.env.NEXT_PUBLIC_SITE_URL;
-  return "http://localhost:3000";
-}
+import {
+  DEFAULT_ROBOTS,
+  JsonLd,
+  getAuthorEntity,
+  getBaseUrl,
+} from "./_seo/projectSeo";
 
 function generateOGImageURL(params) {
   const baseURL = `${getBaseUrl()}/api/og`;
@@ -17,20 +16,20 @@ function generateOGImageURL(params) {
 }
 
 export const metadata = {
-  title: "Projects — Sufian Mustafa | Founder & AI SEO Builder",
+  title: "AI SEO SaaS & Systems Architecture Projects | Sufian Mustafa",
   description:
-    "Seven flagship projects by Sufian Mustafa: DoItWithAI.tools Studio, PC Voice Agent (v5.13.0), Personal PC Control System, Bizoveya MCP, Voxfolio 3D, 87-Site Enterprise SEO Audit, and LIONXE™.",
+    "Explore 7 flagship builds by Sufian Mustafa: AI SEO SaaS, local 9B Windows voice agent, zero-trust PC control, Next.js 15 MCP server, 3D studio & audits.",
   keywords: [
-    "Sufian Mustafa Projects",
-    "Founder & AI SEO Builder",
-    "DoItWithAI Tools",
-    "PC Voice Agent",
-    "Personal PC Control System",
-    "Bizoveya MCP",
-    "Voxfolio 3D",
-    "Enterprise SEO Audit",
-    "LIONXE Framework",
-    "AI SaaS Portfolio",
+    "AI SEO SaaS Projects",
+    "System Architecture Portfolio",
+    "Local Windows AI Voice Agent",
+    "Next.js 15 MCP Server",
+    "Zero-Trust Phone to PC Remote Control",
+    "React Three Fiber Voice 3D Studio",
+    "Enterprise Technical SEO Audit",
+    "LIONXE Quality Framework",
+    "DoItWithAI.tools",
+    "Sufian Mustafa",
   ].join(", "),
   authors: [{ name: "Sufian Mustafa", url: "https://sufianmustafa.com" }],
   creator: "Sufian Mustafa",
@@ -38,9 +37,9 @@ export const metadata = {
   formatDetection: { email: false, address: false, telephone: false },
 
   openGraph: {
-    title: "Projects — Sufian Mustafa | Founder & AI SEO Builder",
+    title: "AI SEO SaaS & Systems Architecture Projects | Sufian Mustafa",
     description:
-      "Seven flagship systems spanning AI SEO SaaS, local-first desktop AI agents, mobile-to-PC control, enterprise research, and original frameworks.",
+      "Seven flagship builds with full engineering deep dives and 28 interactive vector architecture diagrams spanning AI SEO SaaS, local AI agents, and MCP systems.",
     url: `${getBaseUrl()}/projects`,
     siteName: "Sufian Mustafa",
     locale: "en_US",
@@ -49,13 +48,13 @@ export const metadata = {
       {
         url: generateOGImageURL({
           title: "Flagship Projects",
-          subtitle: "DoItWithAI.tools · PC Voice Agent · Applied AI & SEO Systems",
+          subtitle: "AI SEO SaaS · Local AI Agents · 28 Architecture Diagrams",
           category: "Projects",
           theme: "gold",
         }),
         width: 1200,
         height: 630,
-        alt: "Sufian Mustafa — Flagship AI SEO & Applied AI Projects",
+        alt: "Sufian Mustafa — Flagship AI SEO & Applied AI Systems Architecture Projects",
         type: "image/png",
       },
     ],
@@ -63,13 +62,13 @@ export const metadata = {
 
   twitter: {
     card: "summary_large_image",
-    title: "Projects — Sufian Mustafa | Founder & AI SEO Builder",
+    title: "AI SEO SaaS & Systems Architecture Projects | Sufian Mustafa",
     description:
-      "Seven flagship builds: DoItWithAI.tools Studio, PC Voice Agent (v5.13.0), Personal PC Control System, Bizoveya, Voxfolio 3D, 87-Site Audit & LIONXE™.",
+      "Seven flagship systems with engineering deep dives and 28 interactive vector architecture diagrams by Sufian Mustafa.",
     images: [
       generateOGImageURL({
         title: "Flagship Projects",
-        subtitle: "DoItWithAI.tools · PC Voice Agent · Applied AI & SEO Systems",
+        subtitle: "AI SEO SaaS · Local AI Agents · 28 Architecture Diagrams",
         category: "Projects",
         theme: "gold",
       }),
@@ -78,96 +77,73 @@ export const metadata = {
   },
 
   alternates: { canonical: `${getBaseUrl()}/projects` },
-
-  robots: {
-    index: true,
-    follow: true,
-    nocache: false,
-    googleBot: {
-      index: true,
-      follow: true,
-      noimageindex: false,
-      "max-video-preview": -1,
-      "max-image-preview": "large",
-      "max-snippet": -1,
-    },
-  },
+  robots: DEFAULT_ROBOTS,
 };
 
 export default function WorkPage() {
   const baseUrl = getBaseUrl();
+  const author = getAuthorEntity(baseUrl);
 
-  const projectsListSchema = {
+  const projectsGraph = {
     "@context": "https://schema.org",
-    "@type": "ItemList",
-    name: "Sufian Mustafa — Flagship Projects",
-    description:
-      "Seven flagship software, AI agent, research, and framework projects built by Sufian Mustafa.",
-    numberOfItems: PROJECTS.length,
-    itemListOrder: "https://schema.org/ItemListOrderAscending",
-    itemListElement: PROJECTS.map((project, idx) => ({
-      "@type": "ListItem",
-      position: idx + 1,
-      item: {
-        "@type": "CreativeWork",
-        name: project.title,
-        url: `${baseUrl}/projects/${project.slug}`,
-        author: { "@type": "Person", name: "Sufian Mustafa", url: baseUrl },
-        description: project.summary,
-        genre: project.genre,
-        dateCreated: project.dateCreated,
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "@id": `${baseUrl}/projects#breadcrumb`,
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: baseUrl },
+          { "@type": "ListItem", position: 2, name: "Projects", item: `${baseUrl}/projects` },
+        ],
       },
-    })),
-  };
-
-  const breadcrumbSchema = {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    itemListElement: [
-      { "@type": "ListItem", position: 1, name: "Home", item: baseUrl },
-      { "@type": "ListItem", position: 2, name: "Projects", item: `${baseUrl}/projects` },
+      {
+        "@type": "CollectionPage",
+        "@id": `${baseUrl}/projects#webpage`,
+        name: "AI SEO SaaS & Systems Architecture Projects — Sufian Mustafa",
+        url: `${baseUrl}/projects`,
+        inLanguage: "en-US",
+        description:
+          "Seven flagship systems spanning AI SEO SaaS, local-first desktop AI agents, zero-trust mobile-to-PC control, MCP servers, enterprise research, and quality frameworks.",
+        isPartOf: { "@type": "WebSite", name: "Sufian Mustafa", url: baseUrl },
+        about: author,
+        mainEntity: { "@id": `${baseUrl}/projects#itemlist` },
+        speakable: {
+          "@type": "SpeakableSpecification",
+          cssSelector: ["h1", ".work-lede"],
+        },
+      },
+      {
+        "@type": "ItemList",
+        "@id": `${baseUrl}/projects#itemlist`,
+        name: "Sufian Mustafa — Flagship Projects & Architecture Specifications",
+        description:
+          "Seven flagship software, AI agent, research, and framework projects paired with interactive technical architecture blueprints.",
+        numberOfItems: PROJECTS.length,
+        itemListOrder: "https://schema.org/ItemListOrderAscending",
+        itemListElement: PROJECTS.map((project, idx) => ({
+          "@type": "ListItem",
+          position: idx + 1,
+          item: {
+            "@type": "CreativeWork",
+            name: project.title,
+            url: `${baseUrl}/projects/${project.slug}`,
+            author,
+            description: project.summary,
+            genre: project.genre,
+            dateCreated: project.dateCreated,
+            hasPart: {
+              "@type": "TechArticle",
+              name: `${project.title} — Technical Architecture Specification`,
+              url: `${baseUrl}/projects/${project.slug}/architecture`,
+            },
+          },
+        })),
+      },
     ],
-  };
-
-  const webPageSchema = {
-    "@context": "https://schema.org",
-    "@type": "WebPage",
-    name: "Projects — Sufian Mustafa",
-    url: `${baseUrl}/projects`,
-    description:
-      "Seven flagship builds spanning AI SEO SaaS, local-first desktop AI agents, mobile-to-PC systems, enterprise research, and frameworks.",
-    isPartOf: { "@type": "WebSite", name: "Sufian Mustafa", url: baseUrl },
-    about: {
-      "@type": "Person",
-      name: "Sufian Mustafa",
-      jobTitle: "Founder & AI SEO Builder",
-    },
-    speakable: {
-      "@type": "SpeakableSpecification",
-      cssSelector: ["h1", ".work-lede"],
-    },
   };
 
   return (
     <>
-      <Script
-        id="schema-work-list"
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(projectsListSchema) }}
-        strategy="afterInteractive"
-      />
-      <Script
-        id="schema-work-breadcrumb"
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
-        strategy="afterInteractive"
-      />
-      <Script
-        id="schema-work-webpage"
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(webPageSchema) }}
-        strategy="afterInteractive"
-      />
+      <JsonLd id="schema-projects-graph" data={projectsGraph} />
       <ProjectsClient />
     </>
   );

@@ -14,6 +14,7 @@ import {
   Cpu,
   FolderTree,
   Globe,
+  Layers,
   Lock,
   Monitor,
   Network,
@@ -21,6 +22,7 @@ import {
   ShieldCheck,
   Sparkles,
   Terminal,
+  Workflow,
 } from "lucide-react";
 import { PC_CONTROL_ASSETS } from "../pcControlData";
 import {
@@ -42,6 +44,8 @@ import {
   ARCH_MERMAID_DIAGRAMS,
 } from "./pcControlArchData";
 import PcControlProductMapDiagram from "./PcControlProductMapDiagram";
+import PcControlSystemDiagram from "./PcControlSystemDiagram";
+import PcControlCommandPipelineDiagram from "./PcControlCommandPipelineDiagram";
 import CoverageDonutChart from "../../_architecture/CoverageDonutChart";
 import FileTreeExplorer from "../../_architecture/FileTreeExplorer";
 import ProjectAdjacentNav from "../../ProjectAdjacentNav";
@@ -309,11 +313,52 @@ export default function PcControlArchitecture({ project, prevProject, nextProjec
             <PcControlProductMapDiagram copySource={ARCH_MERMAID_DIAGRAMS.productMap} />
           </section>
 
-          {/* 03 CAPABILITIES */}
+          {/* 03 SYSTEM OVERVIEW */}
+          <section id="system-overview" className="arch-section">
+            <div className="dd-eyebrow">
+              <Layers size={13} aria-hidden="true" />
+              <span>03 · System Overview</span>
+            </div>
+            <h2 className="dd-h2">
+              Zero-trust Tailscale Serve HTTPS &amp; 3-runtime loopback bridge topology
+            </h2>
+            <p className="dd-p">
+              The phone PWA never speaks to an exposed LAN port or public tunnel. Every frame
+              traverses private Tailscale Serve HTTPS into FastAPI bound strictly to{" "}
+              <code>127.0.0.1:8765</code> (<code>proxy_headers=False</code>), splitting across
+              physical <code>Owner.ps1</code> ACL verification, direct Win32{" "}
+              <code>ctypes</code> / owner-scoped file execution, and the per-site Chrome MV3{" "}
+              <code>nativeMessaging</code> bridge.
+            </p>
+
+            <PcControlSystemDiagram copySource={ARCH_MERMAID_DIAGRAMS.systemOverview} />
+          </section>
+
+          {/* 04 COMMAND & PASSIVE VOICE PIPELINE */}
+          <section id="command-pipeline" className="arch-section">
+            <div className="dd-eyebrow">
+              <Workflow size={13} aria-hidden="true" />
+              <span>04 · Input Lease, Chrome MV3 &amp; Passive Voice Pipeline</span>
+            </div>
+            <h2 className="dd-h2">
+              From one-handed mobile gesture to watchdog-guarded Win32 input &amp; scalar voice orb
+            </h2>
+            <p className="dd-p">
+              Every mobile command clears the loopback CSRF and lease gate before branching into
+              either the deterministic Win32 lane (<code>SendInput</code>, <code>250ms</code>{" "}
+              modifier watchdog, and <code>8s input_ack</code>) or the Chrome MV3 lane (4-tuple
+              tab isolation and passive <code>voice-hook.js</code> scalar metering with zero second{" "}
+              <code>MediaRecorder</code>).
+            </p>
+
+            <PcControlCommandPipelineDiagram copySource={ARCH_MERMAID_DIAGRAMS.commandPipeline} />
+          </section>
+
+          {/* 05 CAPABILITIES */}
           <section id="capabilities" className="arch-section">
             <div className="dd-eyebrow">
               <Cpu size={13} aria-hidden="true" />
-              <span>03 · Subsystems &amp; Engineering Capabilities</span>
+              <span>05 · Subsystems &amp; Engineering Capabilities</span>
             </div>
             <h2 className="dd-h2">
               Complete capability breakdown across Zero-Trust Transport, Win32 Input &amp; Chrome MV3
@@ -353,11 +398,11 @@ export default function PcControlArchitecture({ project, prevProject, nextProjec
             ))}
           </section>
 
-          {/* 04 GUARDRAILS */}
+          {/* 06 GUARDRAILS */}
           <section id="guardrails" className="arch-section">
             <div className="dd-eyebrow">
               <ShieldCheck size={13} aria-hidden="true" />
-              <span>04 · Zero-Trust Security &amp; Safety Guardrails</span>
+              <span>06 · Zero-Trust Security &amp; Safety Guardrails</span>
             </div>
             <h2 className="dd-h2">Ten fail-closed invariants protecting host input, files &amp; tabs</h2>
             <p className="dd-p">
@@ -386,11 +431,11 @@ export default function PcControlArchitecture({ project, prevProject, nextProjec
             </div>
           </section>
 
-          {/* 05 TECH MAP & COVERAGE */}
+          {/* 07 TECH MAP & COVERAGE */}
           <section id="tech-map" className="arch-section">
             <div className="dd-eyebrow">
               <Terminal size={13} aria-hidden="true" />
-              <span>05 · Technology Map &amp; Codebase Coverage</span>
+              <span>07 · Technology Map &amp; Codebase Coverage</span>
             </div>
             <h2 className="dd-h2">Three-runtime footprint &amp; automated verification distribution</h2>
             <p className="dd-p">
@@ -474,11 +519,11 @@ export default function PcControlArchitecture({ project, prevProject, nextProjec
             />
           </section>
 
-          {/* 06 CONFIG & API SURFACE */}
+          {/* 08 CONFIG & API SURFACE */}
           <section id="config-routes" className="arch-section">
             <div className="dd-eyebrow">
               <Server size={13} aria-hidden="true" />
-              <span>06 · Loopback Configuration &amp; API Surface</span>
+              <span>08 · Loopback Configuration &amp; API Surface</span>
             </div>
             <h2 className="dd-h2">
               Windows ACL-scoped bindings &amp; 27 loopback REST/WebSocket contracts
@@ -593,11 +638,11 @@ export default function PcControlArchitecture({ project, prevProject, nextProjec
             </div>
           </section>
 
-          {/* 07 PROJECT STRUCTURE */}
+          {/* 09 PROJECT STRUCTURE */}
           <section id="project-structure" className="arch-section">
             <div className="dd-eyebrow">
               <FolderTree size={13} aria-hidden="true" />
-              <span>07 · Project Structure</span>
+              <span>09 · Project Structure</span>
             </div>
             <h2 className="dd-h2">40-file three-runtime repository layout (interactive explorer)</h2>
             <p className="dd-p">
@@ -613,11 +658,11 @@ export default function PcControlArchitecture({ project, prevProject, nextProjec
             />
           </section>
 
-          {/* 08 VERIFICATION & ROADMAP */}
+          {/* 10 VERIFICATION & ROADMAP */}
           <section id="verification-roadmap" className="arch-section">
             <div className="dd-eyebrow">
               <CheckCircle2 size={13} aria-hidden="true" />
-              <span>08 · Verification Baseline &amp; Honest Limits</span>
+              <span>10 · Verification Baseline &amp; Honest Limits</span>
             </div>
             <h2 className="dd-h2">Automated test proof vs. physical hardware acceptance gates</h2>
             <p className="dd-p">

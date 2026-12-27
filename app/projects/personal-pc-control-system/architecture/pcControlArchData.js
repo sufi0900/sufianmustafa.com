@@ -5,12 +5,14 @@
 export const ARCH_TOC = [
   { id: "overview", num: "01", title: "Overview & Design Thesis", shortLabel: "Overview" },
   { id: "product-map", num: "02", title: "Product Map (Interactive)", shortLabel: "Product Map" },
-  { id: "capabilities", num: "03", title: "Subsystems & Capabilities", shortLabel: "Capabilities" },
-  { id: "guardrails", num: "04", title: "Zero-Trust Security Guardrails", shortLabel: "Guardrails" },
-  { id: "tech-map", num: "05", title: "Technology Map & Coverage", shortLabel: "Tech Map" },
-  { id: "config-routes", num: "06", title: "Config & API Surface", shortLabel: "Config & API" },
-  { id: "project-structure", num: "07", title: "Project Structure", shortLabel: "Structure" },
-  { id: "verification-roadmap", num: "08", title: "Verification & Honest Limits", shortLabel: "Verification" },
+  { id: "system-overview", num: "03", title: "System Overview", shortLabel: "System" },
+  { id: "command-pipeline", num: "04", title: "Input & Voice Pipeline", shortLabel: "Pipeline" },
+  { id: "capabilities", num: "05", title: "Subsystems & Capabilities", shortLabel: "Capabilities" },
+  { id: "guardrails", num: "06", title: "Zero-Trust Security Guardrails", shortLabel: "Guardrails" },
+  { id: "tech-map", num: "07", title: "Technology Map & Coverage", shortLabel: "Tech Map" },
+  { id: "config-routes", num: "08", title: "Config & API Surface", shortLabel: "Config & API" },
+  { id: "project-structure", num: "09", title: "Project Structure", shortLabel: "Structure" },
+  { id: "verification-roadmap", num: "10", title: "Verification & Honest Limits", shortLabel: "Verification" },
 ];
 
 export const ARCH_BADGES = [
@@ -592,4 +594,45 @@ export const ARCH_MERMAID_DIAGRAMS = {
       20 Mobile UI Viewports
       Chromium Fake-Mic E2E
       HTTP 410 Voice Retire`,
+  systemOverview: `flowchart TB
+  subgraph L1[Layer 01 · Android Phone & 6-View Static PWA]
+    PWA1[Radial Touchpad & Apps]
+    PWA2[Composer & Voice Orb]
+    PWA3[Files & APK Handoff]
+  end
+  subgraph L2[Layer 02 · Loopback Gateway 127.0.0.1:8765]
+    GW1[Origin & Host Gate]
+    GW2[SQLite Auth & CSRF]
+    GW3[Auth WS /api/events]
+    GW4[HTTP 410 Voice Retire]
+  end
+  subgraph L3A[Layer 3A · Physical Owner CLI & ACL]
+    OWN1[8-Digit Pairing Codes]
+    OWN2[Approve & Live Revoke]
+  end
+  subgraph L3B[Layer 3B · Windows Companion Engine]
+    WIN1[Win32 ctypes SendInput]
+    WIN2[Owner-Scoped Files & APK]
+    WIN3[Window & Static Host]
+  end
+  subgraph L4[Layer 04 · Chrome MV3 Bridge v0.3.20]
+    EXT1[4-Tuple Target Lock]
+    EXT2[Passive voice-hook.js]
+    EXT3[Attach Bridge & Keys]
+  end
+  L1 -->|Tailscale Serve HTTPS · WireGuard| L2
+  L2 -->|Owner.ps1 · Windows ACL| L3A
+  L2 -->|Win32 ctypes · Scoped I/O| L3B
+  L3B -->|nativeMessaging · Bridge Key| L4`,
+  commandPipeline: `flowchart LR
+  IN1[Radial Touchpad] --> GATE{CSRF & Lease Auth Gate}
+  IN2[Mobile Composer] --> GATE
+  IN3[Browser & Voice Orb] --> GATE
+  GATE -->|Desktop Lease · Win32| WIN_SEND[Win32 SendInput]
+  WIN_SEND --> WATCHDOG[250ms Watchdog]
+  WATCHDOG --> ACK_GUARD[8s input_ack]
+  ACK_GUARD --> OUT[Zero-Drift State]
+  GATE -.->|nativeMessaging · MV3| MV3_LOCK[4-Tuple MV3 Lock]
+  MV3_LOCK -.-> VOICE_HOOK[Passive voice-hook.js]
+  VOICE_HOOK -.-> OUT`,
 };

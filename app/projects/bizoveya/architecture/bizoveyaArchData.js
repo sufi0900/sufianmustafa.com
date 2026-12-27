@@ -7,12 +7,13 @@ export const ARCH_TOC = [
   { id: "product-map", num: "02", shortLabel: "Product Map" },
   { id: "system-overview", num: "03", shortLabel: "System" },
   { id: "workforce-pipeline", num: "04", shortLabel: "Workforce" },
-  { id: "capabilities", num: "05", shortLabel: "Capabilities" },
-  { id: "guardrails", num: "06", shortLabel: "Guardrails" },
-  { id: "tech-map", num: "07", shortLabel: "Tech Map" },
-  { id: "config-routes", num: "08", shortLabel: "Config & API" },
-  { id: "project-structure", num: "09", shortLabel: "Structure" },
-  { id: "verification-roadmap", num: "10", shortLabel: "Verification" },
+  { id: "mcp-oauth-state", num: "05", shortLabel: "MCP & Locks" },
+  { id: "capabilities", num: "06", shortLabel: "Capabilities" },
+  { id: "guardrails", num: "07", shortLabel: "Guardrails" },
+  { id: "tech-map", num: "08", shortLabel: "Tech Map" },
+  { id: "config-routes", num: "09", shortLabel: "Config & API" },
+  { id: "project-structure", num: "10", shortLabel: "Structure" },
+  { id: "verification-roadmap", num: "11", shortLabel: "Verification" },
 ];
 
 export const ARCH_BADGES = [
@@ -597,10 +598,10 @@ export const ARCH_ROADMAP = [
       "OAuth 2.1 Bearer-only JSON-RPC 2.0 MCP server (14 allowlisted tools), plugins/bizoveya/ bundle, reviewed pricing gates, and 720 Vitest tests across 127 files.",
   },
   {
-    stage: "Architecture Blueprint Expansion",
-    status: "In Progress",
+    stage: "Architecture Blueprint Specification",
+    status: "Completed",
     milestones:
-      "Turns 1 & 2 live with Product Map, Dual-App System Topology, and 3-Role AI Workforce Pipeline; Turn 3 adds the MCP OAuth 2.1, expectedVersion & Knowledge Approval State Flow diagram plus final geometric audit.",
+      "All 4 interactive native vector diagrams live (Product Map, Dual-App System Topology, 3-Role AI Workforce Pipeline, and OAuth 2.1 MCP / expectedVersion / Knowledge Invalidation State Flow) across 11 audited sections.",
   },
 ];
 
@@ -677,4 +678,27 @@ export const ARCH_MERMAID_DIAGRAMS = {
   GATE -->|Zero Spend| PREVIEW[preview_agent_context]
   PREVIEW --> AUDIT[Deliberations & Audit · >=10-Char]
   AUDIT --> OUT`,
+
+  mcpOAuthState: `stateDiagram-v2
+  [*] --> McpDiscovery : External MCP Client
+  McpDiscovery --> OAuthConsent : Bearer Token Auth
+  McpDiscovery --> DraftWriteCall : Draft Write Mutation
+
+  state "Flow 01 · OAuth 2.1 Bearer-Only MCP" as McpAuthFlow {
+    OAuthConsent --> CookieOriginGate : POST /api/mcp (JSON-RPC 2.0)
+    CookieOriginGate --> FlagVersionCheck : Bearer OK · Cookies Blocked · <= 128 KB
+    FlagVersionCheck --> ToolDispatch : BIZOVEYA_ENABLE_MCP_SERVER ON
+    ToolDispatch --> StatelessResponse : 10 Read + 4 Draft Tools (RBAC + RLS)
+  }
+
+  state "Flow 02 · Draft Locks & Knowledge Invalidation" as DraftLockFlow {
+    DraftWriteCall --> VersionLockCheck : Check expectedVersion
+    VersionLockCheck --> DraftWriteCall : 409 Stale Conflict · Reload
+    VersionLockCheck --> KnowledgeInvalidated : Version Match · save_knowledge_draft
+    KnowledgeInvalidated --> HumanReApprove : AI Citation Blocked Until RBAC Approval
+    HumanReApprove --> PrivateDraftReady : PATCH /knowledge/approve
+  }
+
+  StatelessResponse --> [*] : Zero Cookie / CSRF
+  PrivateDraftReady --> [*] : Zero Stale Overwrite · Zero Auto-Publish`,
 };

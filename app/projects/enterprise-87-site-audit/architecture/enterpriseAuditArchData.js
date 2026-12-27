@@ -5,12 +5,14 @@
 export const ARCH_TOC = [
   { id: "overview", num: "01", label: "Executive Overview" },
   { id: "product-map", num: "02", label: "Audit Architecture Map" },
-  { id: "capabilities", num: "03", label: "Diagnostic Systems" },
-  { id: "guardrails", num: "04", label: "Methodological Guardrails" },
-  { id: "tech-stack", num: "05", label: "Framework & Telemetry" },
-  { id: "governance-contracts", num: "06", label: "Evidence & Contracts" },
-  { id: "report-structure", num: "07", label: "190-Page Report Tree" },
-  { id: "verification-roadmap", num: "08", label: "Verification & Roadmap" },
+  { id: "system-architecture", num: "03", label: "URL & 8-Layer System" },
+  { id: "lionxe-pipeline", num: "04", label: "LIONXE™ 4-Gate Pipeline" },
+  { id: "capabilities", num: "05", label: "Diagnostic Systems" },
+  { id: "guardrails", num: "06", label: "Methodological Guardrails" },
+  { id: "tech-stack", num: "07", label: "Framework & Telemetry" },
+  { id: "governance-contracts", num: "08", label: "Evidence & Contracts" },
+  { id: "report-structure", num: "09", label: "190-Page Report Tree" },
+  { id: "verification-roadmap", num: "10", label: "Verification & Roadmap" },
 ];
 
 export const ARCH_BADGES = [
@@ -601,10 +603,10 @@ export const ARCH_ROADMAP = [
       "Decommission the 87 legacy doorway domains cleanly as organic revenue shifts to the Single Authority Brand.",
   },
   {
-    stage: "Architecture Spec · Turn 2 & Turn 3 Diagrams",
+    stage: "Architecture Spec · Turn 3 Final Diagram",
     status: "In Progress",
     milestones:
-      "Turn 1 live (Product Map + 8-section spec); upcoming turns add URL Multiplication & 8-Layer Diagnostic System, LIONXE™ 4-Gate Scorecard Flow, and 6-Phase Clean-Slate Migration State Machine.",
+      "Turn 1 (Product Map) and Turn 2 (URL & 8-Layer System + LIONXE™ 4-Gate Pipeline) live; Turn 3 adds Diagram #4 (6-Phase Clean-Slate Migration & Zero-301 Isolation State Machine) and final 11-section QA audit.",
   },
 ];
 
@@ -647,4 +649,39 @@ export const ARCH_MERMAID_DIAGRAMS = {
   B5 --> L5B["1 Domain · ~450 URLs"]
   B5 --> L5C["Zero Legacy 301s"]
   B5 --> L5D["6-Phase Roadmap"]`,
+
+  systemArchitecture: `flowchart TB
+  subgraph T1["Tier 01 · Audited Legacy Footprint"]
+    D1["87 US Location Microsites\\n25 base × 104 city swaps"]
+    D2["Template & Paraphraser Loop\\n1,200w cap · 13.7% stuffing"]
+    D3["261 Fragmented Socials\\n87 sites × 3 platforms"]
+    D4["4-Person Specialist Core\\n2 writers + 2 SEO"]
+  end
+  subgraph T2["Tier 02 · 8-Layer Forensic Diagnostic Engine"]
+    E1["L1–L2 · URL Multiplier\\n226,200+ URLs · 45,240 clones"]
+    E2["L3–L4 · Copy & AI Theater\\n83% SERP AI-flag paradox"]
+    E3["L5–L6 · Flat SEO & FTC\\n809-row sheets · Dummy copy"]
+    E4["L7–L8 · 5-Lens Org Matrix\\nUpstream–Downstream Split"]
+  end
+  subgraph T3["Tier 03 · Systemic Collapse & Executive Mandate"]
+    O1["5.2M+ URL Expansion Cliff\\n~2,000 domains · 1.04M clones"]
+    O2["Structural Hiring Fallacy\\nFix the water, not the fish"]
+    O3["Clean-Slate Single Authority Brand\\n1 domain · ~450 URLs · 0 301s"]
+  end
+  D1 --> E1
+  D2 --> E2
+  D3 --> E3
+  D4 --> E4
+  E1 --> O1
+  E2 --> O1
+  E3 --> O2
+  E4 --> O2
+  E3 --> O3
+  E4 --> O3`,
+
+  lionxePipeline: `flowchart LR
+  S1["1 · Legacy Inputs\\n226.2k URLs · 13.7% bloat · 4 staff"] --> S2["2 · Gate L (6/100 FAIL)\\nPost-Flood Collapse · 2 blockers"]
+  S2 --> S3["3 · Gate IO (24/100 FAIL)\\nWeakest Link · 809-row sheets"]
+  S3 --> S4["4 · Gates N (18) & XE (24) FAIL\\nDummy copy · FTC · Zero moat"]
+  S4 --> S5["5 · 72/400 Verdict (0/4 Gates)\\nZero legacy 301s · Clean-Slate 4/4"]`,
 };

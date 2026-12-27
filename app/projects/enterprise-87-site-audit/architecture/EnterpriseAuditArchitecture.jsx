@@ -14,6 +14,7 @@ import {
   Cpu,
   FileSearch,
   FolderTree,
+  GitBranch,
   Globe,
   Layers,
   Lock,
@@ -22,6 +23,7 @@ import {
   Server,
   ShieldCheck,
   Sparkles,
+  Workflow,
 } from "lucide-react";
 import { AUDIT_ASSETS } from "../enterpriseAuditData";
 import {
@@ -43,6 +45,8 @@ import {
   ARCH_MERMAID_DIAGRAMS,
 } from "./enterpriseAuditArchData";
 import EnterpriseAuditProductMapDiagram from "./EnterpriseAuditProductMapDiagram";
+import EnterpriseAuditSystemDiagram from "./EnterpriseAuditSystemDiagram";
+import EnterpriseAuditLionxePipelineDiagram from "./EnterpriseAuditLionxePipelineDiagram";
 import CoverageDonutChart from "../../_architecture/CoverageDonutChart";
 import FileTreeExplorer from "../../_architecture/FileTreeExplorer";
 import ProjectAdjacentNav from "../../ProjectAdjacentNav";
@@ -309,11 +313,51 @@ export default function EnterpriseAuditArchitecture({ project, prevProject, next
             <EnterpriseAuditProductMapDiagram mermaidSource={ARCH_MERMAID_DIAGRAMS.productMap} />
           </section>
 
-          {/* 03 DIAGNOSTIC SYSTEMS & CAPABILITIES */}
+          {/* 03 URL MULTIPLICATION & 8-LAYER SYSTEM ARCHITECTURE (DIAGRAM #2) */}
+          <section id="system-architecture" className="arch-section">
+            <div className="dd-eyebrow">
+              <GitBranch size={13} aria-hidden="true" />
+              <span>03 · URL Multiplication &amp; 8-Layer Diagnostic System (Diagram #2)</span>
+            </div>
+            <h2 className="dd-h2">
+              Three-tier causal engine: 87-domain fleet to 5.2M-URL expansion cliff
+            </h2>
+            <p className="dd-p">
+              Trace how 87 cloned microsites, paraphraser loops, 261 social accounts, and a
+              4-person team compound across all eight diagnostic layers into Load Inversion and the
+              Clean-Slate mandate. Click any node to spotlight its upstream and downstream lineage:
+            </p>
+
+            <EnterpriseAuditSystemDiagram
+              mermaidSource={ARCH_MERMAID_DIAGRAMS.systemArchitecture}
+            />
+          </section>
+
+          {/* 04 LIONXE 4-GATE SCORECARD PIPELINE (DIAGRAM #3) */}
+          <section id="lionxe-pipeline" className="arch-section">
+            <div className="dd-eyebrow">
+              <Workflow size={13} aria-hidden="true" />
+              <span>04 · LIONXE™ 4-Gate Scorecard &amp; Collapse Pipeline (Diagram #3)</span>
+            </div>
+            <h2 className="dd-h2">
+              Sequential 400-point gate evaluation: 72/400 (0/4) verdict to zero-301 quarantine
+            </h2>
+            <p className="dd-p">
+              Follow the five-stage diagnostic pipeline from raw legacy evidence through Gates L,
+              IO, N, and XE to see why blocking criteria rule out incremental patching and mandate a
+              quarantined Clean-Slate Single Authority Brand:
+            </p>
+
+            <EnterpriseAuditLionxePipelineDiagram
+              mermaidSource={ARCH_MERMAID_DIAGRAMS.lionxePipeline}
+            />
+          </section>
+
+          {/* 05 DIAGNOSTIC SYSTEMS & CAPABILITIES */}
           <section id="capabilities" className="arch-section">
             <div className="dd-eyebrow">
               <Layers size={13} aria-hidden="true" />
-              <span>03 · 8-Layer Root-Cause &amp; Remediation Matrix</span>
+              <span>05 · 8-Layer Root-Cause &amp; Remediation Matrix</span>
             </div>
             <h2 className="dd-h2">
               Forensic failure mechanics across infrastructure, content, org &amp; LIONXE™ gates
@@ -359,11 +403,11 @@ export default function EnterpriseAuditArchitecture({ project, prevProject, next
             ))}
           </section>
 
-          {/* 04 METHODOLOGICAL GUARDRAILS */}
+          {/* 06 METHODOLOGICAL GUARDRAILS */}
           <section id="guardrails" className="arch-section">
             <div className="dd-eyebrow">
               <ShieldCheck size={13} aria-hidden="true" />
-              <span>04 · Methodological &amp; Remediation Guardrails</span>
+              <span>06 · Methodological &amp; Remediation Guardrails</span>
             </div>
             <h2 className="dd-h2">
               Eight non-negotiable rules governing evidence integrity &amp; clean-slate isolation
@@ -386,11 +430,11 @@ export default function EnterpriseAuditArchitecture({ project, prevProject, next
             </div>
           </section>
 
-          {/* 05 FRAMEWORK & TELEMETRY STACK */}
+          {/* 07 FRAMEWORK & TELEMETRY STACK */}
           <section id="tech-stack" className="arch-section">
             <div className="dd-eyebrow">
               <Sparkles size={13} aria-hidden="true" />
-              <span>05 · Diagnostic Framework &amp; Coverage Distribution</span>
+              <span>07 · Diagnostic Framework &amp; Coverage Distribution</span>
             </div>
             <h2 className="dd-h2">
               Six-layer forensic stack &amp; 190-page dossier allocation
@@ -479,11 +523,11 @@ export default function EnterpriseAuditArchitecture({ project, prevProject, next
             />
           </section>
 
-          {/* 06 EVIDENCE & GOVERNANCE CONTRACTS */}
+          {/* 08 EVIDENCE & GOVERNANCE CONTRACTS */}
           <section id="governance-contracts" className="arch-section">
             <div className="dd-eyebrow">
               <Server size={13} aria-hidden="true" />
-              <span>06 · Evidence Governance &amp; Diagnostic Contracts</span>
+              <span>08 · Evidence Governance &amp; Diagnostic Contracts</span>
             </div>
             <h2 className="dd-h2">
               Scope &amp; Confidence tiers, anonymization gates &amp; chapter contracts
@@ -599,11 +643,11 @@ export default function EnterpriseAuditArchitecture({ project, prevProject, next
             </div>
           </section>
 
-          {/* 07 190-PAGE REPORT STRUCTURE */}
+          {/* 09 190-PAGE REPORT STRUCTURE */}
           <section id="report-structure" className="arch-section">
             <div className="dd-eyebrow">
               <FolderTree size={13} aria-hidden="true" />
-              <span>07 · 190-Page Dossier Architecture</span>
+              <span>09 · 190-Page Dossier Architecture</span>
             </div>
             <h2 className="dd-h2">
               Three-part, 16-chapter forensic dossier structure (interactive explorer)
@@ -622,11 +666,11 @@ export default function EnterpriseAuditArchitecture({ project, prevProject, next
             />
           </section>
 
-          {/* 08 VERIFICATION & 6-PHASE ROLLOUT */}
+          {/* 10 VERIFICATION & 6-PHASE ROLLOUT */}
           <section id="verification-roadmap" className="arch-section">
             <div className="dd-eyebrow">
               <CheckCircle2 size={13} aria-hidden="true" />
-              <span>08 · Verification Baseline &amp; 6-Phase Remediation Roadmap</span>
+              <span>10 · Verification Baseline &amp; 6-Phase Remediation Roadmap</span>
             </div>
             <h2 className="dd-h2">
               Forensic audit verification &amp; dependency-ordered execution sequence

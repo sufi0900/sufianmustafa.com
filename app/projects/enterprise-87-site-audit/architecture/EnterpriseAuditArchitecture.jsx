@@ -66,7 +66,7 @@ const ENTERPRISE_AUDIT_SPEC = {
       title: "Five-domain forensic topology: baseline rigor to Clean-Slate remediation",
       lead: "Hover any node for forensic details or click a branch to spotlight its complete diagnostic lineage across Parts I–III of the 190-page dossier:",
       render: () => (
-        <EnterpriseAuditProductMapDiagram copySource={ARCH_MERMAID_DIAGRAMS.productMap} />
+        <EnterpriseAuditProductMapDiagram mermaidSource={ARCH_MERMAID_DIAGRAMS.productMap} />
       ),
     },
     {
@@ -76,7 +76,7 @@ const ENTERPRISE_AUDIT_SPEC = {
       title: "Three-tier causal engine: 87-domain fleet to 5.2M-URL expansion cliff",
       lead: "Trace how 87 cloned microsites, paraphraser loops, 261 social accounts, and a 4-person team compound across all eight diagnostic layers into Load Inversion and the Clean-Slate mandate. Click any node to spotlight its upstream and downstream lineage:",
       render: () => (
-        <EnterpriseAuditSystemDiagram copySource={ARCH_MERMAID_DIAGRAMS.systemArchitecture} />
+        <EnterpriseAuditSystemDiagram mermaidSource={ARCH_MERMAID_DIAGRAMS.systemArchitecture} />
       ),
     },
     {
@@ -86,7 +86,7 @@ const ENTERPRISE_AUDIT_SPEC = {
       title: "Sequential 400-point gate evaluation: 72/400 (0/4) verdict to zero-301 quarantine",
       lead: "Follow the five-stage diagnostic pipeline from raw legacy evidence through Gates L, IO, N, and XE to see why blocking criteria rule out incremental patching and mandate a quarantined Clean-Slate Single Authority Brand:",
       render: () => (
-        <EnterpriseAuditLionxePipelineDiagram copySource={ARCH_MERMAID_DIAGRAMS.lionxePipeline} />
+        <EnterpriseAuditLionxePipelineDiagram mermaidSource={ARCH_MERMAID_DIAGRAMS.lionxePipeline} />
       ),
     },
     {
@@ -96,7 +96,7 @@ const ENTERPRISE_AUDIT_SPEC = {
       title: "Dependency-ordered rollout: freeze, quarantine, 450 hubs & legacy sunsetting",
       lead: "Every transition enforces three non-negotiable invariants—strict zero legacy 301 isolation, retraining the existing 4-person specialist team, and 4/4 LIONXE™ exit verification before retiring the 87 legacy domains:",
       render: () => (
-        <EnterpriseAuditMigrationStateDiagram copySource={ARCH_MERMAID_DIAGRAMS.migrationState} />
+        <EnterpriseAuditMigrationStateDiagram mermaidSource={ARCH_MERMAID_DIAGRAMS.migrationState} />
       ),
     },
   ],

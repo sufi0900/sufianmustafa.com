@@ -63,7 +63,7 @@ const LIONXE_SPEC = {
       eyebrow: "02 · Interactive Framework & Prototype Map (Diagram #1)",
       title: "Five-domain topology: 4-gate rubric, epistemic laws & Next.js 14 web stack",
       lead: "Hover any node for technical details or click a branch to spotlight its complete lineage across the scoring doctrine, epistemic rules, prototype app, caching/export layer, and governance gates:",
-      render: () => <LionxeProductMapDiagram copySource={ARCH_MERMAID_DIAGRAMS.productMap} />,
+      render: () => <LionxeProductMapDiagram mermaidSource={ARCH_MERMAID_DIAGRAMS.productMap} />,
     },
     {
       id: "cascade-engine",
@@ -72,7 +72,7 @@ const LIONXE_SPEC = {
       title: "Three-tier evaluation engine: altitude separation, discrete anchors & cascade fails",
       lead: "Trace how the four sequential gates feed the 5-point anchor quantizer, 96/400 No-Evidence baseline, Domain Purity firewall, and deterministic blocker gate into six outcome tiers. Click any node to spotlight its complete lineage:",
       render: () => (
-        <LionxeCascadeEngineDiagram copySource={ARCH_MERMAID_DIAGRAMS.cascadeEngine} />
+        <LionxeCascadeEngineDiagram mermaidSource={ARCH_MERMAID_DIAGRAMS.cascadeEngine} />
       ),
     },
     {
@@ -82,7 +82,7 @@ const LIONXE_SPEC = {
       title: "From reproducible public signals through 4 filing laws & 5 scoring rules to verdict",
       lead: "Follow how raw observations are routed strictly by Domain Purity, Violation Homing, Facet separation, and Evidence Ceiling rules before dynamic blocker checks assign final certification tiers:",
       render: () => (
-        <LionxeEvidencePipelineDiagram copySource={ARCH_MERMAID_DIAGRAMS.evidencePipeline} />
+        <LionxeEvidencePipelineDiagram mermaidSource={ARCH_MERMAID_DIAGRAMS.evidencePipeline} />
       ),
     },
     {
@@ -92,7 +92,7 @@ const LIONXE_SPEC = {
       title: "Sanity 3, Upstash Redis, IndexedDB offline sync & Puppeteer PDF lifecycle",
       lead: "Trace how structured Sanity 3 audit schemas flow through Upstash Redis caching, webhook invalidation, Next.js 14 App Router hydration, IndexedDB offline persistence, and headless Chromium PDF/OG/llms.txt export surfaces. Click any state node to spotlight its full runtime lineage:",
       render: () => (
-        <LionxePrototypeRuntimeDiagram copySource={ARCH_MERMAID_DIAGRAMS.prototypeRuntime} />
+        <LionxePrototypeRuntimeDiagram mermaidSource={ARCH_MERMAID_DIAGRAMS.prototypeRuntime} />
       ),
     },
   ],

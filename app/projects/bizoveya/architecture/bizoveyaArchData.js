@@ -5,12 +5,14 @@
 export const ARCH_TOC = [
   { id: "overview", num: "01", shortLabel: "Overview" },
   { id: "product-map", num: "02", shortLabel: "Product Map" },
-  { id: "capabilities", num: "03", shortLabel: "Capabilities" },
-  { id: "guardrails", num: "04", shortLabel: "Guardrails" },
-  { id: "tech-map", num: "05", shortLabel: "Tech Map" },
-  { id: "config-routes", num: "06", shortLabel: "Config & API" },
-  { id: "project-structure", num: "07", shortLabel: "Structure" },
-  { id: "verification-roadmap", num: "08", shortLabel: "Verification" },
+  { id: "system-overview", num: "03", shortLabel: "System" },
+  { id: "workforce-pipeline", num: "04", shortLabel: "Workforce" },
+  { id: "capabilities", num: "05", shortLabel: "Capabilities" },
+  { id: "guardrails", num: "06", shortLabel: "Guardrails" },
+  { id: "tech-map", num: "07", shortLabel: "Tech Map" },
+  { id: "config-routes", num: "08", shortLabel: "Config & API" },
+  { id: "project-structure", num: "09", shortLabel: "Structure" },
+  { id: "verification-roadmap", num: "10", shortLabel: "Verification" },
 ];
 
 export const ARCH_BADGES = [
@@ -598,7 +600,7 @@ export const ARCH_ROADMAP = [
     stage: "Architecture Blueprint Expansion",
     status: "In Progress",
     milestones:
-      "Turn 1 live with Product Map & full platform spec; upcoming turns add bespoke interactive Dual-App System Topology, 3-Role AI Workforce Pipeline, and MCP OAuth & Approval State Flow diagrams.",
+      "Turns 1 & 2 live with Product Map, Dual-App System Topology, and 3-Role AI Workforce Pipeline; Turn 3 adds the MCP OAuth 2.1, expectedVersion & Knowledge Approval State Flow diagram plus final geometric audit.",
   },
 ];
 
@@ -630,4 +632,49 @@ export const ARCH_MERMAID_DIAGRAMS = {
       Workspace RBAC & Owner RLS
       720 Vitest Tests (127 Files)
       expectedVersion Draft Locks`,
+
+  systemOverview: `flowchart TB
+  subgraph L1[Layer 01 · External Clients]
+    CLI1[Customer Browser · Port 3000]
+    CLI2[External MCP Clients · Bearer OAuth 2.1]
+    CLI3[Operator Browser · Port 3001]
+  end
+  subgraph L2A[Layer 2A · apps/web · 75 Routes]
+    WEB1[Business Site Studio]
+    WEB2[Knowledge & Campaigns]
+    WEB3[Stateless MCP Handler · 14 Tools]
+  end
+  subgraph L2B[Layer 2B · apps/admin · 20 Routes]
+    ADM1[Models & Spending Gate]
+    ADM2[Audit & Bindings]
+  end
+  subgraph L3[Layer 03 · Shared Contracts & CI Perimeter]
+    CORE1[@bizoveya/agent-contract · Zod 4]
+    CORE2[Vercel AI SDK v7 · generateStage]
+    CORE3[plugins/bizoveya v0.2.0]
+    CORE4[check-app-boundaries.mjs · 720 Vitest]
+  end
+  subgraph L4[Layer 04 · Supabase RLS · 77 Migrations]
+    DB1[Workspace RBAC & RLS]
+    DB2[Approved Knowledge]
+    DB3[Drafts & Audit Log]
+  end
+  CLI1 --> WEB1 & WEB2
+  CLI2 -->|POST Bearer 128KB| WEB3
+  CLI3 -->|adminCookieOptions| ADM1 & ADM2
+  WEB2 & WEB3 --> CORE1 & CORE2
+  ADM1 & ADM2 --> CORE2 & CORE4
+  CORE1 & CORE2 --> DB1 & DB2 & DB3`,
+
+  workforcePipeline: `flowchart LR
+  IN1[Approved Knowledge] --> GATE{Pricing & Flag Policy Gate}
+  IN2[Campaign Brief] --> GATE
+  IN3[Admin Bindings] --> GATE
+  GATE -->|3-Role AI SDK v7| COORD[Coordinator · plan-v1]
+  COORD --> SPEC[Content Specialist · Blog/Pin/LI]
+  SPEC --> REVIEW[Quality Reviewer · 50 Issues / 80 Cites]
+  REVIEW --> OUT[Private Draft State · expectedVersion]
+  GATE -->|Zero Spend| PREVIEW[preview_agent_context]
+  PREVIEW --> AUDIT[Deliberations & Audit · >=10-Char]
+  AUDIT --> OUT`,
 };

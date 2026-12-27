@@ -14,6 +14,7 @@ import {
   Cpu,
   FolderTree,
   Globe,
+  Layers,
   Lock,
   Monitor,
   Network,
@@ -21,6 +22,7 @@ import {
   ShieldCheck,
   Sparkles,
   Terminal,
+  Workflow,
 } from "lucide-react";
 import { BIZOVEYA_ASSETS } from "../bizoveyaData";
 import {
@@ -42,6 +44,8 @@ import {
   ARCH_MERMAID_DIAGRAMS,
 } from "./bizoveyaArchData";
 import BizoveyaProductMapDiagram from "./BizoveyaProductMapDiagram";
+import BizoveyaSystemDiagram from "./BizoveyaSystemDiagram";
+import BizoveyaWorkforcePipelineDiagram from "./BizoveyaWorkforcePipelineDiagram";
 import CoverageDonutChart from "../../_architecture/CoverageDonutChart";
 import FileTreeExplorer from "../../_architecture/FileTreeExplorer";
 import ProjectAdjacentNav from "../../ProjectAdjacentNav";
@@ -318,11 +322,53 @@ export default function BizoveyaArchitecture({ project, prevProject, nextProject
             <BizoveyaProductMapDiagram copySource={ARCH_MERMAID_DIAGRAMS.productMap} />
           </section>
 
-          {/* 03 CAPABILITIES */}
+          {/* 03 SYSTEM OVERVIEW */}
+          <section id="system-overview" className="arch-section">
+            <div className="dd-eyebrow">
+              <Layers size={13} aria-hidden="true" />
+              <span>03 · System Overview</span>
+            </div>
+            <h2 className="dd-h2">
+              CI-isolated dual-app monorepo, stateless MCP server &amp; 77-migration Supabase RLS topology
+            </h2>
+            <p className="dd-p">
+              Customer traffic (<code>apps/web</code>, port <code>3000</code>), external OAuth 2.1
+              MCP clients (Bearer-only, <code>128 KB</code> cap), and operator consoles (
+              <code>apps/admin</code>, port <code>3001</code>, dedicated{" "}
+              <code>adminCookieOptions</code>) stay physically separated across deployment roots,
+              CI boundary scans (<code>check-app-boundaries.mjs</code>), and shared{" "}
+              <code>@bizoveya/agent-contract</code> Zod 4 schemas.
+            </p>
+
+            <BizoveyaSystemDiagram copySource={ARCH_MERMAID_DIAGRAMS.systemOverview} />
+          </section>
+
+          {/* 04 3-ROLE AI WORKFORCE & SPEND-CONTROL PIPELINE */}
+          <section id="workforce-pipeline" className="arch-section">
+            <div className="dd-eyebrow">
+              <Workflow size={13} aria-hidden="true" />
+              <span>04 · 3-Role AI Workforce &amp; Spend-Control Pipeline</span>
+            </div>
+            <h2 className="dd-h2">
+              From human-approved knowledge through reviewed pricing gates to private drafts
+            </h2>
+            <p className="dd-p">
+              Every campaign run clears default-OFF <code>BIZOVEYA_ENABLE_AGENT_RUNS</code> and
+              operator-reviewed pricing policy in <code>/admin/spending</code> before{" "}
+              <code>generateStage</code> (Vercel AI SDK v7, <code>20s</code> timeout,{" "}
+              <code>maxRetries: 0</code>) drives the Coordinator, Content Specialist, and Quality
+              Reviewer—with a parallel zero-spend <code>preview_agent_context</code> and{" "}
+              <code>/admin/audit</code> lane converging into private draft state.
+            </p>
+
+            <BizoveyaWorkforcePipelineDiagram copySource={ARCH_MERMAID_DIAGRAMS.workforcePipeline} />
+          </section>
+
+          {/* 05 CAPABILITIES */}
           <section id="capabilities" className="arch-section">
             <div className="dd-eyebrow">
               <Cpu size={13} aria-hidden="true" />
-              <span>03 · Subsystems &amp; Engineering Capabilities</span>
+              <span>05 · Subsystems &amp; Engineering Capabilities</span>
             </div>
             <h2 className="dd-h2">
               Complete capability breakdown across Dual-App Isolation, AI Workforce, MCP &amp; Admin Governance
@@ -362,11 +408,11 @@ export default function BizoveyaArchitecture({ project, prevProject, nextProject
             ))}
           </section>
 
-          {/* 04 GUARDRAILS */}
+          {/* 06 GUARDRAILS */}
           <section id="guardrails" className="arch-section">
             <div className="dd-eyebrow">
               <ShieldCheck size={13} aria-hidden="true" />
-              <span>04 · Governance &amp; Fail-Closed Guardrails</span>
+              <span>06 · Governance &amp; Fail-Closed Guardrails</span>
             </div>
             <h2 className="dd-h2">
               Ten fail-closed invariants protecting tenant isolation, AI spend &amp; live publishing
@@ -397,11 +443,11 @@ export default function BizoveyaArchitecture({ project, prevProject, nextProject
             </div>
           </section>
 
-          {/* 05 TECH MAP & COVERAGE */}
+          {/* 07 TECH MAP & COVERAGE */}
           <section id="tech-map" className="arch-section">
             <div className="dd-eyebrow">
               <Terminal size={13} aria-hidden="true" />
-              <span>05 · Technology Map &amp; Monorepo Coverage</span>
+              <span>07 · Technology Map &amp; Monorepo Coverage</span>
             </div>
             <h2 className="dd-h2">
               Dual-app pnpm monorepo footprint &amp; verified API/MCP surface distribution
@@ -487,11 +533,11 @@ export default function BizoveyaArchitecture({ project, prevProject, nextProject
             />
           </section>
 
-          {/* 06 CONFIG & API SURFACE */}
+          {/* 08 CONFIG & API SURFACE */}
           <section id="config-routes" className="arch-section">
             <div className="dd-eyebrow">
               <Server size={13} aria-hidden="true" />
-              <span>06 · Feature Flags, Secrets &amp; API / MCP Surface</span>
+              <span>08 · Feature Flags, Secrets &amp; API / MCP Surface</span>
             </div>
             <h2 className="dd-h2">
               Default-OFF governance flags &amp; 95 Next.js + 14 MCP endpoint contracts
@@ -607,11 +653,11 @@ export default function BizoveyaArchitecture({ project, prevProject, nextProject
             </div>
           </section>
 
-          {/* 07 PROJECT STRUCTURE */}
+          {/* 09 PROJECT STRUCTURE */}
           <section id="project-structure" className="arch-section">
             <div className="dd-eyebrow">
               <FolderTree size={13} aria-hidden="true" />
-              <span>07 · Project Structure</span>
+              <span>09 · Project Structure</span>
             </div>
             <h2 className="dd-h2">
               573-file dual-app pnpm monorepo layout (interactive explorer)
@@ -631,11 +677,11 @@ export default function BizoveyaArchitecture({ project, prevProject, nextProject
             />
           </section>
 
-          {/* 08 VERIFICATION & ROADMAP */}
+          {/* 10 VERIFICATION & ROADMAP */}
           <section id="verification-roadmap" className="arch-section">
             <div className="dd-eyebrow">
               <CheckCircle2 size={13} aria-hidden="true" />
-              <span>08 · Verification Baseline &amp; Rollout Status</span>
+              <span>10 · Verification Baseline &amp; Rollout Status</span>
             </div>
             <h2 className="dd-h2">
               720 Vitest assertions, CI boundary checks &amp; architecture roadmap

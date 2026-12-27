@@ -186,6 +186,10 @@ export default function PcControlDeepDive({ project, prevProject, nextProject })
               <Link href="/contact" className="dd-btn-primary">
                 <span>Discuss Systems &amp; AI Engineering</span>
               </Link>
+              <Link href="/projects/personal-pc-control-system/architecture" className="dd-btn-ghost">
+                <Network size={15} aria-hidden="true" />
+                <span>View Architecture Spec</span>
+              </Link>
               <Link href="/projects/pc-voice-agent" className="dd-btn-ghost">
                 <span>Compare With PC Voice Agent</span>
               </Link>

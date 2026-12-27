@@ -185,6 +185,10 @@ export default function BizoveyaDeepDive({ project, prevProject, nextProject }) 
                 <span>Inspect Monorepo on GitHub</span>
                 <ArrowUpRight size={15} aria-hidden="true" />
               </a>
+              <Link href="/projects/bizoveya/architecture" className="dd-btn-ghost">
+                <Network size={15} aria-hidden="true" />
+                <span>View Architecture Spec</span>
+              </Link>
               <Link href="/contact" className="dd-btn-ghost">
                 <span>Discuss AI Platform &amp; MCP</span>
               </Link>

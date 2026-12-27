@@ -1,0 +1,161 @@
+/* Unified Animation, Hover Polish, Tooltip & Legend Rules Across All 28 Interactive Diagrams */
+
+.arch-vec-svg {
+  display: block;
+  user-select: none;
+}
+
+.pm-hub-node {
+  cursor: pointer;
+  transition: filter 220ms ease, opacity 220ms ease;
+}
+
+.pm-hub-node:hover {
+  filter: brightness(1.14) drop-shadow(0 0 14px rgba(56, 189, 248, 0.34));
+}
+
+.arch-svg-stage--interactive g[role="button"],
+.arch-svg-stage--interactive g[data-node-interactive] {
+  cursor: pointer;
+  outline: none;
+  transition: opacity 220ms cubic-bezier(0.22, 1, 0.36, 1), filter 200ms ease;
+}
+
+.arch-svg-stage--interactive g[role="button"]:hover,
+.arch-svg-stage--interactive g[data-node-interactive]:hover {
+  filter: brightness(1.14) drop-shadow(0 0 10px rgba(56, 189, 248, 0.24));
+}
+
+.arch-svg-stage--interactive g[role="button"]:focus-visible rect,
+.arch-svg-stage--interactive g[data-node-interactive]:focus-visible rect {
+  stroke: #fbbf24;
+  stroke-width: 2.4px;
+}
+
+/* Live flowing white signal dashes for Bizoveya D4, Voxfolio 3D, Enterprise Audit & LIONXE */
+.arch-signal-flow,
+.pm-flow-dash,
+.vec-flow-line {
+  animation: pmFlowDash 1.4s linear infinite;
+  pointer-events: none;
+}
+
+.arch-svg-stage--interactive:hover .arch-signal-flow,
+.arch-svg-stage--interactive:hover .pm-flow-dash,
+.arch-svg-stage--interactive:hover .vec-flow-line {
+  animation-duration: 0.92s;
+}
+
+/* Ambient pulsing rings for Enterprise Audit & LIONXE Product Map hubs */
+@keyframes pmAmbientRingPulse {
+  0%,
+  100% {
+    stroke-opacity: 0.36;
+    stroke-width: 1.5px;
+  }
+  50% {
+    stroke-opacity: 0.92;
+    stroke-width: 2.8px;
+  }
+}
+
+.pm-pulse-ring,
+.vec-pulse {
+  animation: pmAmbientRingPulse 2.6s ease-in-out infinite;
+  pointer-events: none;
+}
+
+/* Tooltip header & sub-label variants (fixes run-together spans across Voxfolio, Bizoveya, Audit & LIONXE) */
+.pm-tooltip-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  margin-bottom: 7px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+}
+
+.pm-tooltip-branch {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #e2e8f0;
+  margin-right: auto;
+}
+
+.pm-tooltip-tag {
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: #94a3b8;
+  background: rgba(148, 163, 184, 0.1);
+  border: 1px solid rgba(148, 163, 184, 0.18);
+  border-radius: 999px;
+  padding: 2px 8px;
+  white-space: nowrap;
+}
+
+.pm-tooltip-head {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px 10px;
+  margin-bottom: 6px;
+}
+
+.pm-tooltip-head .pm-tooltip-title {
+  margin-bottom: 0;
+}
+
+.pm-tooltip-sub {
+  font-size: 0.72rem;
+  font-weight: 600;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  color: #94a3b8;
+  background: rgba(15, 23, 42, 0.9);
+  border: 1px solid rgba(148, 163, 184, 0.18);
+  border-radius: 6px;
+  padding: 2px 7px;
+}
+
+/* Optional bottom legend bar rendered by VectorDiagramCanvas */
+.arch-legend-bar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px 18px;
+  padding: 11px 18px;
+  background: rgba(7, 13, 29, 0.9);
+  border-top: 1px solid rgba(148, 163, 184, 0.12);
+}
+
+.arch-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: #cbd5e1;
+}
+
+.arch-legend-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .arch-signal-flow,
+  .pm-flow-dash,
+  .vec-flow-line,
+  .pm-pulse-ring,
+  .vec-pulse {
+    animation: none !important;
+  }
+}

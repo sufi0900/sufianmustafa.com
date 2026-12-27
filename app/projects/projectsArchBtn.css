@@ -1,0 +1,30 @@
+/* Secondary Architecture Spec button on /projects flagship cards */
+
+.work-card-primary-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.work-btn-arch {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8.5px 13px;
+  border-radius: 11px;
+  border: 1px solid rgba(148, 163, 184, 0.24);
+  background: rgba(15, 23, 42, 0.72);
+  color: #e2e8f0;
+  font-size: 12.5px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: transform 200ms ease-out, border-color 200ms ease-out, background 200ms ease-out, color 200ms ease-out;
+}
+
+.work-btn-arch:hover {
+  transform: translateY(-1px);
+  border-color: var(--case-color, #fbbf24);
+  background: rgba(30, 41, 59, 0.92);
+  color: #ffffff;
+}

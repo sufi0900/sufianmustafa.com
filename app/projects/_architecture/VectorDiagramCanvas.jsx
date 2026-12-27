@@ -14,6 +14,7 @@ import {
   ZoomIn,
   ZoomOut,
 } from "lucide-react";
+import "./diagramMotion.css";
 
 const MIN_ZOOM = 0.5;
 const MAX_ZOOM = 4.0;
@@ -34,11 +35,16 @@ export default function VectorDiagramCanvas({
   minHeight = 580,
   maxHeight = 720,
   copySource,
+  mermaidSource,
   copyLabel = "Mermaid",
   overlay = null,
+  legend = null,
   onBackgroundClick,
+  onResetSelection,
   children,
 }) {
+  const effectiveCopySource = copySource || mermaidSource;
+  const effectiveBackgroundClick = onBackgroundClick || onResetSelection;
   const [copied, setCopied] = useState(false);
   const [fullscreen, setFullscreen] = useState(false);
   const [zoomPct, setZoomPct] = useState(100);
@@ -147,7 +153,7 @@ export default function VectorDiagramCanvas({
   };
 
   const onPointerDown = (e, isModal) => {
-    if (e.button !== 0 || e.target.closest("button, [data-node-interactive]")) return;
+    if (e.button !== 0 || e.target.closest("button, [role='button'], [data-node-interactive]")) return;
     const vp = isModal ? modalViewportRef.current : inlineViewportRef.current;
     if (!vp) return;
     const rect = vp.getBoundingClientRect();
@@ -197,8 +203,8 @@ export default function VectorDiagramCanvas({
     } catch {
       // ignore if already released
     }
-    if (!wasDrag && onBackgroundClick) {
-      onBackgroundClick();
+    if (!wasDrag && effectiveBackgroundClick) {
+      effectiveBackgroundClick();
     }
   };
 
@@ -213,9 +219,9 @@ export default function VectorDiagramCanvas({
   };
 
   const handleCopySource = async () => {
-    if (!copySource) return;
+    if (!effectiveCopySource) return;
     try {
-      await navigator.clipboard.writeText(copySource.trim());
+      await navigator.clipboard.writeText(effectiveCopySource.trim());
       setCopied(true);
       setTimeout(() => setCopied(false), 1800);
     } catch {
@@ -335,7 +341,7 @@ export default function VectorDiagramCanvas({
             <span className="arch-zoom-readout" aria-label="Current zoom level">
               {zoomPct}%
             </span>
-            {copySource && (
+            {effectiveCopySource && (
               <button
                 type="button"
                 className="arch-copy-btn"
@@ -374,6 +380,7 @@ export default function VectorDiagramCanvas({
 
         {renderViewport(false)}
 
+        {legend && <div className="arch-legend-bar">{legend}</div>}
         {caption && <div className="arch-diagram-caption">{caption}</div>}
       </div>
 
@@ -406,6 +413,7 @@ export default function VectorDiagramCanvas({
               </div>
             </div>
             {renderViewport(true)}
+            {legend && <div className="arch-legend-bar">{legend}</div>}
             {caption && <div className="arch-diagram-caption">{caption}</div>}
           </div>
         </div>

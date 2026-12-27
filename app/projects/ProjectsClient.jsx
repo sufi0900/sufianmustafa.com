@@ -10,12 +10,14 @@ import {
   ChevronDown,
   Globe2,
   Layers,
+  Network,
   Shield,
   Sparkles,
   Zap,
 } from "lucide-react";
 import { PROJECT_CATEGORIES, PROJECTS } from "./projectsData";
 import "./projects.css";
+import "./projectsArchBtn.css";
 
 export default function ProjectsClient() {
   const [activeCategory, setActiveCategory] = useState("all");
@@ -152,10 +154,19 @@ export default function ProjectsClient() {
 
                 {/* Card Actions Footer */}
                 <div className="work-card-actions">
-                  <Link href={`/projects/${project.slug}`} className="work-btn-primary">
-                    <span>Read Deep Dive</span>
-                    <ArrowRight size={14} aria-hidden="true" />
-                  </Link>
+                  <div className="work-card-primary-actions">
+                    <Link href={`/projects/${project.slug}`} className="work-btn-primary">
+                      <span>Read Deep Dive</span>
+                      <ArrowRight size={14} aria-hidden="true" />
+                    </Link>
+                    <Link
+                      href={`/projects/${project.slug}/architecture`}
+                      className="work-btn-arch"
+                    >
+                      <Network size={14} aria-hidden="true" />
+                      <span>Architecture</span>
+                    </Link>
+                  </div>
 
                   <div className="work-card-secondary-actions">
                     <button

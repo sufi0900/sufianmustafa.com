@@ -4,12 +4,14 @@
 export const ARCH_TOC = [
   { num: "01", id: "overview", label: "Overview" },
   { num: "02", id: "product-map", label: "Architecture Map" },
-  { num: "03", id: "capabilities", label: "4-Gate Matrix" },
-  { num: "04", id: "guardrails", label: "Epistemic Rules" },
-  { num: "05", id: "tech-stack", label: "Prototype Stack" },
-  { num: "06", id: "governance-contracts", label: "APIs & Contracts" },
-  { num: "07", id: "repo-structure", label: "Repo Structure" },
-  { num: "08", id: "verification-roadmap", label: "Audit & Roadmap" },
+  { num: "03", id: "cascade-engine", label: "Cascade Engine" },
+  { num: "04", id: "evidence-pipeline", label: "Evidence Pipeline" },
+  { num: "05", id: "capabilities", label: "4-Gate Matrix" },
+  { num: "06", id: "guardrails", label: "Epistemic Rules" },
+  { num: "07", id: "tech-stack", label: "Prototype Stack" },
+  { num: "08", id: "governance-contracts", label: "APIs & Contracts" },
+  { num: "09", id: "repo-structure", label: "Repo Structure" },
+  { num: "10", id: "verification-roadmap", label: "Audit & Roadmap" },
 ];
 
 export const ARCH_BADGES = [
@@ -540,9 +542,9 @@ export const ARCH_ROADMAP = [
   },
   {
     stage: "Architecture Spec Diagrams (Turns 1–3)",
-    status: "Turn 1 Active",
+    status: "Turn 2 Active",
     milestones:
-      "Turn 1 live (Diagram #1 Architecture Map + 8-section spec); Turn 2 adds 4-Gate Cascade Engine & Evidence Filing Pipeline; Turn 3 adds Prototype Runtime State Machine & full QA.",
+      "Turn 1 live (Diagram #1 Architecture Map); Turn 2 live (Diagrams #2 Cascade Engine & #3 Evidence Filing Pipeline across 10 sections); Turn 3 adds Prototype Runtime State Machine & full 4-diagram QA.",
   },
 ];
 
@@ -561,4 +563,35 @@ export const ARCH_MERMAID_DIAGRAMS = {
   B3 --> L3A["Interactive Rubric UI"] & L3B["400-Pt Score Simulator"] & L3C["33 Report Visuals"] & L3D["Audits & Case Studies"]
   B4 --> L4A["Sanity CMS 3"] & L4B["React Query + IDB"] & L4C["Upstash Redis Cache"] & L4D["Puppeteer PDF + OG"]
   B5 --> L5A["Cascade Disqualifier"] & L5B["Right-of-Reply Gate"] & L5C["3 Operating Modes"] & L5D["ContentGrit CA Synergy"]`,
+  cascadeEngine: `flowchart TD
+  subgraph T1["Tier 1: Four Sequential Gates (400 Pts Max)"]
+    L["Gate 1: L · Long-Term Logic (Strategy Only)"] --> IO["Gate 2: IO · Internal Optimization (Execution Only)"]
+    IO --> N["Gate 3: N · Non-Negotiable Integrity (Violation Home)"]
+    N --> XE["Gate 4: XE · eXceptional Distinction (Moat & Renewal)"]
+  end
+  subgraph T2["Tier 2: Discrete Anchor & Cascade Engine"]
+    A["5-Point Anchor Scale (0·6·12·18·25)"]
+    B["96/400 Neutral Baseline (16 × 6)"]
+    P["Altitude & Domain Purity Firewall"]
+    D["Dynamic Cascade Gate (score===0 || pillar<15)"]
+  end
+  subgraph T3["Tier 3: 6-Tier Outcomes"]
+    DQ["DISQUALIFIED / Does Not Pass (0-199)"]
+    MID["Below Threshold (200-299) & Conditional (300-349)"]
+    CERT["Certified (350-379) · Gold (380-399) · Platinum (400)"]
+  end
+  L --> A
+  IO --> B
+  N --> P
+  XE --> D
+  A --> DQ
+  B --> MID
+  P --> MID
+  D --> DQ
+  D --> CERT`,
+  evidencePipeline: `flowchart LR
+  S1["1. Raw Evidence<br/>Public Tools · Track Scope · 6 Lenses"] --> S2["2. Filing Laws<br/>Domain Purity · Violation Homing · Facet + Home"]
+  S2 --> S3["3. Scoring Rules<br/>Altitude · Fast-Fail · Proportion · Composite · Ceiling 6"]
+  S3 --> S4["4. Cascade Check<br/>Affirmative 0 · Pillar < 15 · Dynamic Blocker Calc"]
+  S4 --> S5["5. Tier & Output<br/>6 Tiers · 3 Operating Modes · Right-of-Reply Gate"]`,
 };

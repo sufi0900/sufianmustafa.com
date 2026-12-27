@@ -1,7 +1,7 @@
 // app/projects/[slug]/page.jsx — Dedicated Deep-Dive & Build-Log Page for Each Flagship Project
 import React from "react";
 import Link from "next/link";
-import Script from "next/script";
+import { DEFAULT_ROBOTS, serializeJsonLd } from "../_seo/projectSeo";
 import { notFound } from "next/navigation";
 import {
   ArrowLeft,
@@ -52,36 +52,52 @@ export function generateMetadata({ params }) {
   const isPcVoice = project.slug === "pc-voice-agent";
 
   const title = isDoItWithAI
-    ? "DoItWithAI.tools & AI Content Studio — 2.5-Year Solo SaaS & AI SEO Case Study | Sufian Mustafa"
+    ? "DoItWithAI.tools: AI SEO SaaS & Content Studio Case Study"
     : isLionxe
-    ? "LIONXE™ Quality Framework — 4-Gate, 400-Point Digital Audit Blueprint | Sufian Mustafa"
+    ? "LIONXE™: 4-Gate, 400-Point Website & AI Audit Framework"
     : isEnterpriseAudit
-    ? "87-Site Enterprise SEO Audit (226,200+ URLs) — 190-Page Forensic Case Study | Sufian Mustafa"
+    ? "87-Site Enterprise Technical SEO Audit (226k URLs Study)"
     : isVoxfolio
-    ? "Voxfolio 3D — Voice-Directed 3D Portfolio Builder Architecture | Sufian Mustafa"
+    ? "Voxfolio 3D: Voice-Directed React Three Fiber 3D Studio"
     : isBizoveya
-    ? "Bizoveya — Dual-App AI Governance Platform & MCP Server Architecture | Sufian Mustafa"
+    ? "Bizoveya: Next.js 15 AI Workforce & OAuth 2.1 MCP Server"
     : isPcControl
-    ? "Personal PC Control System (v3.20) — Zero-Trust Mobile-to-Windows Remote Bridge | Sufian Mustafa"
+    ? "Zero-Trust Phone-to-PC Remote Control (Tailscale + Win32)"
     : isPcVoice
-    ? "PC Voice Agent (v5.13.0) — Local-First 9B Windows Desktop AI Agent OS | Sufian Mustafa"
+    ? "PC Voice Agent: Local 9B Windows Desktop AI Agent OS"
     : `${project.title} — Deep Dive | Sufian Mustafa`;
 
   const description = isDoItWithAI
-    ? "Inside the 2.5-year solo engineering and AI SEO build log of DoItWithAI.tools, tracing its evolution from hand-coded topical authority hub to 109 free browser SEO tools and a commercial multi-tenant Content Writer Studio."
+    ? "2.5-year solo AI SEO SaaS case study of DoItWithAI.tools: 109 free browser SEO tools, 960+ prompts, pgvector RAG linking, and multi-tenant Writer Studio."
     : isLionxe
-    ? "Inside LIONXE™, a proprietary 4-gate, 16-criterion (400-point) digital quality and audit framework built by Sufian Mustafa with sequential cascade failure logic, epistemic scoring rules, and real-world enterprise validation."
+    ? "Inside LIONXE™, a 4-gate, 16-criterion (400-point) website and AI audit framework with discrete anchor math, epistemic rules, and cascade disqualification."
     : isEnterpriseAudit
-    ? "Inside a 190-page, 16-chapter forensic SEO and operations audit of an 87-domain, 226,200+ URL US home services network—exposing crawl bloat, 261 fragmented social accounts, and a 6-phase clean-slate consolidation roadmap."
+    ? "190-page forensic technical SEO audit of an 87-domain, 226,200+ URL network exposing crawl bloat, 261 social accounts, and a zero-301 clean-slate roadmap."
     : isVoxfolio
-    ? "Inside Voxfolio 3D: a 193-file Next.js 15, React Three Fiber, AssemblyAI, and Supabase voice-directed 3D portfolio builder with a unified Zod command bus, 35 voice tools, 4-provider AI gateway, and immutable snapshots."
+    ? "Voice-directed 3D portfolio studio built on Next.js 15, React Three Fiber, AssemblyAI 24 kHz voice, a 50+ command Zod bus, and 4-provider AI failover."
     : isBizoveya
-    ? "Inside Bizoveya (v1.26.0): a 573-file dual-app Next.js 15 pnpm monorepo uniting a business site builder, 3-role governed AI campaign workforce, spending policy gates, 77 Supabase RLS migrations, and a stateless OAuth 2.1 MCP server."
+    ? "Dual-app Next.js 15 pnpm monorepo uniting a business site builder, 3-role governed AI campaign workforce, 77 Supabase RLS migrations, and OAuth 2.1 MCP."
     : isPcControl
-    ? "Inside Personal PC Control System (v3.20): a loopback-only FastAPI + SQLite companion, static-exported Next.js 16 mobile PWA, Chrome MV3 extension, direct Win32 SendInput 250ms lease watchdog, and Tailscale Serve private HTTPS."
+    ? "Zero-trust mobile-to-Windows remote control built on loopback FastAPI, Next.js 16 PWA, Chrome MV3, Win32 SendInput 250ms lease watchdog, and Tailscale."
     : isPcVoice
-    ? "Inside PC Voice Agent (v5.13.0): iterated across 100+ versions from v0.1 to v5.13.0, a 54,000+ LOC local-first Windows AI Agent OS featuring 3–5s warm 9B turns, whisper-sensitive close-mic voice calls, unified 3-input chat, structured intent routing, 20-page crash-safe research, and 1,000+ automated tests."
+    ? "Local-first Windows 11 AI Agent OS (54,000+ LOC, 100+ versions): 3–5s local 9B warm turns, close-mic voice calls, 20-page research, and 1,000+ tests."
     : project.summary;
+
+  const keywords = isDoItWithAI
+    ? ["AI SEO SaaS", "AI Content Writer Studio", "pgvector RAG internal linking", "Free SEO Tools", "Creem Billing", "DoItWithAI.tools"]
+    : isLionxe
+    ? ["Website Quality Audit Framework", "400-Point SEO Rubric", "LIONXE Framework", "Epistemic Scoring Model", "Digital Audit Standard"]
+    : isEnterpriseAudit
+    ? ["Enterprise Technical SEO Audit", "Multi-Domain Crawl Bloat", "Doorway Page Consolidation", "Zero 301 Clean Slate Migration", "SEO Case Study"]
+    : isVoxfolio
+    ? ["React Three Fiber Portfolio Builder", "AssemblyAI Voice 3D App", "Next.js 15 3D WebGL Studio", "Zod Command Bus", "Voxfolio 3D"]
+    : isBizoveya
+    ? ["Next.js 15 MCP Server", "OAuth 2.1 MCP Server", "AI Campaign Workforce Governance", "Supabase RLS Monorepo", "Bizoveya"]
+    : isPcControl
+    ? ["Phone to PC Remote Control", "Tailscale Serve FastAPI", "Win32 SendInput Automation", "Zero-Trust Remote Desktop PWA", "Chrome MV3 Extension"]
+    : isPcVoice
+    ? ["Local Windows AI Voice Agent", "Local 9B Desktop AI Agent OS", "Electron Python FastAPI Agent", "Close-Mic Voice AI Control", "PC Voice Agent"]
+    : [project.title, "Sufian Mustafa"];
 
   const ogImage = isDoItWithAI
     ? R2_ASSETS.homepageHero
@@ -102,7 +118,12 @@ export function generateMetadata({ params }) {
   return {
     title,
     description,
+    keywords: keywords.join(", "),
+    authors: [{ name: "Sufian Mustafa", url: baseUrl }],
+    creator: "Sufian Mustafa",
+    publisher: "Sufian Mustafa",
     alternates: { canonical: canonicalUrl },
+    robots: DEFAULT_ROBOTS,
     openGraph: {
       title: isDoItWithAI
         ? "DoItWithAI.tools & AI Content Studio — Flagship Build Log | Sufian Mustafa"
@@ -228,23 +249,20 @@ export default function ProjectDeepDivePage({ params }) {
 
     return (
       <>
-        <Script
+        <script
           id="schema-project-doitwithai-article"
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(techArticleSchema) }}
-          strategy="afterInteractive"
+          dangerouslySetInnerHTML={{ __html: serializeJsonLd(techArticleSchema) }}
         />
-        <Script
+        <script
           id="schema-project-doitwithai-faq"
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
-          strategy="afterInteractive"
+          dangerouslySetInnerHTML={{ __html: serializeJsonLd(faqSchema) }}
         />
-        <Script
+        <script
           id="schema-breadcrumb-doitwithai"
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
-          strategy="afterInteractive"
+          dangerouslySetInnerHTML={{ __html: serializeJsonLd(breadcrumbSchema) }}
         />
         <DoItWithAIDeepDive
           project={project}
@@ -295,23 +313,20 @@ export default function ProjectDeepDivePage({ params }) {
 
     return (
       <>
-        <Script
+        <script
           id="schema-project-lionxe-article"
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(lionxeArticleSchema) }}
-          strategy="afterInteractive"
+          dangerouslySetInnerHTML={{ __html: serializeJsonLd(lionxeArticleSchema) }}
         />
-        <Script
+        <script
           id="schema-project-lionxe-faq"
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(lionxeFaqSchema) }}
-          strategy="afterInteractive"
+          dangerouslySetInnerHTML={{ __html: serializeJsonLd(lionxeFaqSchema) }}
         />
-        <Script
+        <script
           id="schema-breadcrumb-lionxe"
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
-          strategy="afterInteractive"
+          dangerouslySetInnerHTML={{ __html: serializeJsonLd(breadcrumbSchema) }}
         />
         <LionxeDeepDive
           project={project}
@@ -362,23 +377,20 @@ export default function ProjectDeepDivePage({ params }) {
 
     return (
       <>
-        <Script
+        <script
           id="schema-project-enterprise-audit-article"
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(auditArticleSchema) }}
-          strategy="afterInteractive"
+          dangerouslySetInnerHTML={{ __html: serializeJsonLd(auditArticleSchema) }}
         />
-        <Script
+        <script
           id="schema-project-enterprise-audit-faq"
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(auditFaqSchema) }}
-          strategy="afterInteractive"
+          dangerouslySetInnerHTML={{ __html: serializeJsonLd(auditFaqSchema) }}
         />
-        <Script
+        <script
           id="schema-breadcrumb-enterprise-audit"
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
-          strategy="afterInteractive"
+          dangerouslySetInnerHTML={{ __html: serializeJsonLd(breadcrumbSchema) }}
         />
         <EnterpriseAuditDeepDive
           project={project}
@@ -431,23 +443,20 @@ export default function ProjectDeepDivePage({ params }) {
 
     return (
       <>
-        <Script
+        <script
           id="schema-project-voxfolio-article"
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(voxfolioArticleSchema) }}
-          strategy="afterInteractive"
+          dangerouslySetInnerHTML={{ __html: serializeJsonLd(voxfolioArticleSchema) }}
         />
-        <Script
+        <script
           id="schema-project-voxfolio-faq"
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(voxfolioFaqSchema) }}
-          strategy="afterInteractive"
+          dangerouslySetInnerHTML={{ __html: serializeJsonLd(voxfolioFaqSchema) }}
         />
-        <Script
+        <script
           id="schema-breadcrumb-voxfolio"
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
-          strategy="afterInteractive"
+          dangerouslySetInnerHTML={{ __html: serializeJsonLd(breadcrumbSchema) }}
         />
         <VoxfolioDeepDive
           project={project}
@@ -500,23 +509,20 @@ export default function ProjectDeepDivePage({ params }) {
 
     return (
       <>
-        <Script
+        <script
           id="schema-project-bizoveya-article"
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(bizoveyaArticleSchema) }}
-          strategy="afterInteractive"
+          dangerouslySetInnerHTML={{ __html: serializeJsonLd(bizoveyaArticleSchema) }}
         />
-        <Script
+        <script
           id="schema-project-bizoveya-faq"
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(bizoveyaFaqSchema) }}
-          strategy="afterInteractive"
+          dangerouslySetInnerHTML={{ __html: serializeJsonLd(bizoveyaFaqSchema) }}
         />
-        <Script
+        <script
           id="schema-breadcrumb-bizoveya"
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
-          strategy="afterInteractive"
+          dangerouslySetInnerHTML={{ __html: serializeJsonLd(breadcrumbSchema) }}
         />
         <BizoveyaDeepDive
           project={project}
@@ -568,23 +574,20 @@ export default function ProjectDeepDivePage({ params }) {
 
     return (
       <>
-        <Script
+        <script
           id="schema-project-pc-control-article"
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(pcControlArticleSchema) }}
-          strategy="afterInteractive"
+          dangerouslySetInnerHTML={{ __html: serializeJsonLd(pcControlArticleSchema) }}
         />
-        <Script
+        <script
           id="schema-project-pc-control-faq"
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(pcControlFaqSchema) }}
-          strategy="afterInteractive"
+          dangerouslySetInnerHTML={{ __html: serializeJsonLd(pcControlFaqSchema) }}
         />
-        <Script
+        <script
           id="schema-breadcrumb-pc-control"
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
-          strategy="afterInteractive"
+          dangerouslySetInnerHTML={{ __html: serializeJsonLd(breadcrumbSchema) }}
         />
         <PcControlDeepDive
           project={project}
@@ -636,23 +639,20 @@ export default function ProjectDeepDivePage({ params }) {
 
     return (
       <>
-        <Script
+        <script
           id="schema-project-pc-voice-article"
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(pcVoiceArticleSchema) }}
-          strategy="afterInteractive"
+          dangerouslySetInnerHTML={{ __html: serializeJsonLd(pcVoiceArticleSchema) }}
         />
-        <Script
+        <script
           id="schema-project-pc-voice-faq"
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(pcVoiceFaqSchema) }}
-          strategy="afterInteractive"
+          dangerouslySetInnerHTML={{ __html: serializeJsonLd(pcVoiceFaqSchema) }}
         />
-        <Script
+        <script
           id="schema-breadcrumb-pc-voice"
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
-          strategy="afterInteractive"
+          dangerouslySetInnerHTML={{ __html: serializeJsonLd(breadcrumbSchema) }}
         />
         <PcVoiceAgentDeepDive
           project={project}
@@ -682,17 +682,15 @@ export default function ProjectDeepDivePage({ params }) {
 
   return (
     <div className="work-root" style={{ "--case-color": project.color }}>
-      <Script
+      <script
         id={`schema-project-${project.slug}`}
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(projectSchema) }}
-        strategy="afterInteractive"
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(projectSchema) }}
       />
-      <Script
+      <script
         id={`schema-breadcrumb-${project.slug}`}
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
-        strategy="afterInteractive"
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(breadcrumbSchema) }}
       />
 
       <main className="work-detail-container">

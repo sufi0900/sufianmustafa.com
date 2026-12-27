@@ -2,7 +2,7 @@
 // Single source of truth for /projects/pc-voice-agent deep dive (definitive client-facing edition)
 
 const R2_BASE = "https://assets.sufianmustafa.com/projects/pc-voice-agent";
-const ASSET_VER = "v=8";
+const ASSET_VER = "v=10";
 
 export const PC_VOICE_ASSETS = {
   logo: {

@@ -14,6 +14,269 @@ export const BLOG_CATEGORIES = [
 
 export const BLOG_POSTS = [
   {
+    slug: "stop-ai-agents-hallucinating-tool-calls",
+    seoTitle: "How to Stop AI Agents From Hallucinating Tool Calls",
+    title: "How to Stop AI Agents From Hallucinating Tool Calls",
+    excerpt:
+      "Why LLMs invent parameters, trigger phantom tool calls, or claim failed actions succeeded—and the 5-stage receipt-verified loop that stops tool-use hallucinations across cloud and local models.",
+    category: "AI Agents",
+    publishedAt: "2026-12-28",
+    updatedAt: "2026-12-28",
+    readTime: "11 min read",
+    keywords: [
+      "stop AI agents from hallucinating tool calls",
+      "LLM function calling hallucinations fix",
+      "AI agent tool calling reliability",
+      "Berkeley Function Calling Leaderboard BFCL",
+      "deterministic execution receipts AI agents",
+      "tool shortlisting LLM agents",
+    ],
+    tags: ["AI Agents", "Tool Calling", "Function Calling", "LLM Architecture"],
+    heroImage: {
+      src: `${BLOG_R2_BASE}/stop-ai-agents-hallucinating-tool-calls/hero-tool-call-guard.webp?v=1`,
+      width: 1344,
+      height: 756,
+      alt: "Editorial side-by-side comparison of an unguarded AI agent hallucinating a tool call and claiming success versus a receipt-verified execution loop that validates live targets and requires an execution receipt",
+      caption:
+        "Reliable tool use replaces blind trust in natural-language confirmations (left) with live target validation, capability checks, and deterministic execution receipts (right).",
+    },
+    introParagraphs: [
+      "A hallucination in a chat reply is embarrassing. A hallucination inside a tool-calling loop is dangerous. The moment you connect an LLM to browser tabs, local files, SQL queries, or external APIs, a fabricated parameter or guessed confirmation stops being a harmless text glitch and turns into a real-world side effect.",
+      "In [Part 1](/blogs/how-to-reduce-llm-hallucinations-in-ai-agents) I laid out the seven-layer verification stack for conversational grounding, and in [Part 2](/blogs/why-ai-hallucinations-spike-in-long-chats) I covered why long conversations suffer from Context Rot. This final part of the series focuses on the hardest layer of agent engineering: stopping models—whether frontier cloud APIs or compact local weights—from hallucinating tool calls, inventing target IDs, or politely claiming a failed action succeeded.",
+    ],
+    sections: [
+      {
+        id: "five-tool-hallucination-modes",
+        heading: "Five Ways AI Agents Hallucinate Tool Calls",
+        paragraphs: [
+          "Most developers treat tool-calling errors as a generic JSON formatting bug. Modern structured outputs have largely solved broken JSON syntax—yet production agents still fail constantly. When you audit real agent traces, tool hallucinations fall into five recurring failure modes:",
+        ],
+        figure: {
+          src: `${BLOG_R2_BASE}/stop-ai-agents-hallucinating-tool-calls/five-tool-hallucination-modes.webp?v=1`,
+          width: 1344,
+          height: 756,
+          alt: "Five-card editorial taxonomy of AI tool-calling hallucinations: Phantom Calls, Invented IDs, Schema Overlap, The Polite Lie, and Irrelevance Loop",
+          caption:
+            "Valid JSON syntax does not guarantee safe execution. Production agents fail across five semantic tool-calling modes that must be caught in code outside the prompt.",
+        },
+        bullets: [
+          {
+            label: "Phantom Tool Calls:",
+            text: "The model invokes a tool name that does not exist in the active registry or fabricates optional arguments that the underlying API never declared.",
+          },
+          {
+            label: "Invented Targets and Stale IDs:",
+            text: "Instead of reading live state, the model guesses a file path, guesses a database row ID, or reuses a stale browser tab handle from six turns earlier.",
+          },
+          {
+            label: "Schema-Overlap Misrouting:",
+            text: "When 30 to 50 overlapping tools sit in the prompt at once (such as search_files, find_file, and list_directory), the model routes the user's request to the wrong tool or splits parameters awkwardly across two calls.",
+          },
+          {
+            label: "The Polite Lie (False Completion Claims):",
+            text: "A tool returns an empty result, times out, or is never executed at all—yet the model reads the user's intent and replies \"Done! I've updated the file\" because helpful completion prose has high token probability.",
+          },
+          {
+            label: "Irrelevance Loops:",
+            text: "The user asks a purely conceptual question, a math question, or a negated request (\"don't open Chrome\"), and the agent fires a tool anyway because its system prompt over-biases toward action.",
+          },
+        ],
+      },
+      {
+        id: "what-benchmarks-prove",
+        heading: "What Benchmarks Prove About Function-Calling Failure",
+        paragraphs: [
+          "Tool-calling hallucinations are not limited to small open-weight models. Public benchmarks designed specifically for stateful, multi-turn function calling confirm that even top frontier models struggle when tool schemas grow noisy or required parameters are missing:",
+        ],
+        bullets: [
+          {
+            label: "Berkeley Function Calling Leaderboard (BFCL V4):",
+            text: "Evaluating 5,088 scored entries across leading cloud and open models, BFCL V4 weights agentic workflows (40%), multi-turn execution including missing functions and missing parameters (30%), and single-turn accuracy including irrelevance detection (30%)—specifically testing whether a model knows when calling no tool at all is the only right answer.",
+          },
+          {
+            label: "ToolSandbox (Lu et al., NAACL 2025 Findings):",
+            text: "Unlike static single-turn API tests, ToolSandbox evaluates LLMs in stateful, conversational, interactive environments with implicit state dependencies, canonical milestone checks, and insufficient-information scenarios where the agent must ask or abstain rather than guess arguments.",
+          },
+          {
+            label: "Multi-Turn Compounding (Laban et al., ICLR 2026):",
+            text: "In multi-turn conversations, an early wrong assumption or misrouted tool result anchors the rest of the session. Once a bad tool output lands in chat history, subsequent turns treat it as ground truth and compound the error instead of recovering.",
+          },
+        ],
+        closingParagraphs: [
+          "The lesson from both benchmarks and production logs is consistent: you cannot prompt-engineer your way out of semantic tool-use failures. Reliable execution requires deterministic guardrails wrapping every step around the model.",
+        ],
+      },
+      {
+        id: "five-stage-receipt-verified-loop",
+        heading: "The Five-Stage Receipt-Verified Execution Loop",
+        paragraphs: [
+          "Anthropic's engineering guidance on building effective agents and writing effective tools emphasizes two ideas that work across every LLM tier: make tool interfaces narrow and unambiguous, and keep verification deterministic. Putting those principles into practice produces a five-stage execution loop:",
+        ],
+        figure: {
+          src: `${BLOG_R2_BASE}/stop-ai-agents-hallucinating-tool-calls/receipt-verified-execution-loop.webp?v=1`,
+          width: 1344,
+          height: 756,
+          alt: "Five-stage horizontal execution architecture: Intent Gate, Tool Shortlist, Target Check, Execute or Handoff, and Receipt Guard",
+          caption:
+            "Every tool invocation passes through five deterministic checkpoints so unverified targets are rejected before execution and unverified completion claims are blocked before the user sees them.",
+        },
+        comparisonList: [
+          {
+            title: "1. Intent and Abstention Gate (Before Loading Tools)",
+            badPractice:
+              "Sending the full tool registry on every user message, including conceptual questions, arithmetic, or negated follow-ups where no action should run.",
+            goodPractice:
+              "Classify intent first at temperature 0 with a strict confidence floor. Conceptual, mathematical, and negated turns bypass tool execution cleanly, and low-confidence ambiguous requests ask a concise clarifying question instead of firing a speculative call.",
+          },
+          {
+            title: "2. Dynamic Tool Shortlisting and Consolidation",
+            badPractice:
+              "Dumping 40+ granular, overlapping API wrappers into every prompt so the model has to guess between near-duplicate tool names and bloated JSON schemas.",
+            goodPractice:
+              "Consolidate overlapping actions into clear, namespaced workflows—following Anthropic's tool-design guidance—and shortlist only the 2–5 tools relevant to the active turn. Fewer competing schemas immediately cut misrouting and token overhead.",
+          },
+          {
+            title: "3. Live Target and Parameter Validation",
+            badPractice:
+              "Accepting any file path, button name, record ID, or window handle the model outputs in JSON and executing it blindly.",
+            goodPractice:
+              "Validate every target ID against the live candidate snapshot captured for that exact turn (such as active window handles, DOM element indices, or verified record IDs). If the ID is not in the live list, reject the call before it touches the OS or database.",
+          },
+          {
+            title: "4. Actionable Error Messages and Clean Human Handoff",
+            badPractice:
+              "Returning raw stack traces or opaque HTTP 400 blobs that trap the agent in infinite retry loops—or letting the agent guess past login walls, 2FA prompts, and CAPTCHAs.",
+            goodPractice:
+              "Return concise, self-correcting error messages that tell the model exactly which parameter was invalid and what valid values exist. When an external authentication wall, CAPTCHA, or irreversible action appears, pause explicitly for human handoff instead of faking progress.",
+          },
+          {
+            title: "5. Deterministic Execution Receipts (Zero-Lie Grounding)",
+            badPractice:
+              "Letting the model narrate \"I clicked Save and closed the window\" solely because it intended to call a tool or saw a generic HTTP 200 wrapper.",
+            goodPractice:
+              "Require every tool adapter to emit a structured execution receipt (status, target verified, side effect confirmed, timestamp) for the current turn. Run a deterministic post-generation guard that blocks or rewrites any completion claim lacking a matching receipt.",
+          },
+        ],
+      },
+      {
+        id: "guardrail-tradeoffs-table",
+        heading: "Choosing the Right Tool-Calling Guardrail for Each Failure Mode",
+        paragraphs: [
+          "Each stage in the loop eliminates a specific class of tool-use hallucination while introducing a manageable engineering trade-off:",
+        ],
+        table: {
+          caption: "Mapping Tool-Call Hallucination Modes to Deterministic Code Guardrails",
+          headers: ["Failure Mode", "Primary Code Guardrail", "What It Blocks", "Engineering Trade-Off"],
+          rows: [
+            [
+              "Irrelevance Loops",
+              "Intent & confidence gate (temp 0)",
+              "Tools firing on chat, math, or negated turns",
+              "Adds one fast classification pass (~100–300 ms)",
+            ],
+            [
+              "Schema-Overlap Misrouting",
+              "Tool consolidation + 2–5 tool shortlisting",
+              "Wrong tool selection across bloated registries",
+              "Shortlister must stay synchronized with new tools",
+            ],
+            [
+              "Invented / Stale Target IDs",
+              "Live candidate-list validation",
+              "Actions on missing files, tabs, or guessed IDs",
+              "Requires capturing fresh state right before routing",
+            ],
+            [
+              "The Polite Lie",
+              "Turn-scoped execution receipt guard",
+              "Fake \"Done!\" replies when tools fail or skip",
+              "Adapters must return structured proof of state change",
+            ],
+          ],
+        },
+        closingParagraphs: [
+          "If you only have time to implement two layers this week, start with dynamic tool shortlisting and turn-scoped execution receipts. Together, they eliminate the highest-frequency routing mistakes and guarantee your agent never tells a user a failed action succeeded.",
+        ],
+      },
+      {
+        id: "deskpilot-deskbridge-field-notes",
+        heading: "Field Notes: Hardening Tool Calls Across DeskPilot and DeskBridge",
+        paragraphs: [
+          "I stress-tested this exact five-stage loop while building [PC Voice Agent (v5.13.0)](/projects/pc-voice-agent)—now packaged as open-source downloadable Windows software under [DeskPilot](https://deskpilot-web.vercel.app/) with full source on [GitHub](https://github.com/sufi0900/deskpilot). Running a compact 9B local model (qwen3.5:9b-q4_K_M) inside a tight 4,096-token context window (num_ctx: 4096) meant there was zero room for bloated tool registries or forgiving cloud-scale guessing.",
+          "Every user turn routes through a deterministic intent classifier (universal-intent-classifier.cjs) running at temperature 0 with think disabled, which rejects any candidate below a 0.65 confidence floor and bypasses conceptual, mathematical, and negated turns cleanly. From there, buildActiveToolsForTurn narrows the registry to just 2–5 relevant tools, validates target_id against fresh live desktop and browser candidates ([B#], [N#], [W#]), enforces adapter capability contracts (adapter-capability-contracts.cjs), pauses cleanly via pause_for_handoff whenever a CAPTCHA or 2FA wall appears, and passes the final reply through unverifiedDesktopClaim() so the assistant can never claim a desktop action succeeded without a real execution receipt. Across more than 1,000 automated verification tests, that architecture kept warm local turns in the 3–5 second range on consumer hardware while eliminating silent false confirmations.",
+          "The same deterministic boundary principle shaped my companion project, [Personal PC Control System (v3.20)](/projects/personal-pc-control-system)—now released as [DeskBridge](https://deskbridge-web.vercel.app/) on [GitHub](https://github.com/sufi0900/deskbridge) for private phone-to-PC remote control and browser attachment bridging. Whether a command originates from a local LLM or a remote mobile client, keeping target validation and execution receipts strictly deterministic in code is what makes automation trustworthy. You can inspect all four interactive architecture blueprints in the [PC Voice Agent technical architecture spec](/projects/pc-voice-agent/architecture).",
+        ],
+        references: [
+          {
+            label: "Anthropic Engineering — Writing Effective Tools for AI Agents (2025)",
+            url: "https://www.anthropic.com/research/writing-tools-for-agents",
+          },
+          {
+            label: "Anthropic Engineering — Building Effective AI Agents (2024)",
+            url: "https://www.anthropic.com/research/building-effective-agents",
+          },
+          {
+            label: "UC Berkeley Gorilla Project — Berkeley Function Calling Leaderboard (BFCL V4)",
+            url: "https://gorilla.cs.berkeley.edu/leaderboard.html",
+          },
+          {
+            label: "Lu et al. — ToolSandbox: A Stateful, Conversational, Interactive Evaluation Benchmark for LLM Tool Use Capabilities (NAACL 2025 Findings)",
+            url: "https://aclanthology.org/2025.findings-naacl.65/",
+          },
+          {
+            label: "Laban et al. (Microsoft Research & Salesforce) — LLMs Get Lost in Multi-Turn Conversation (ICLR 2026)",
+            url: "https://arxiv.org/abs/2505.06120",
+          },
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: "Why do AI agents still hallucinate tool calls when using strict JSON schemas?",
+        a: "Strict JSON schemas only guarantee valid syntax—they do not verify semantics. A model can still output perfectly formatted JSON containing a guessed file path, a stale database ID, or a call to the wrong overlapping tool unless your code validates targets against live state.",
+      },
+      {
+        q: "How many tools should I pass to an LLM in a single turn?",
+        a: "Keep active tool definitions as narrow as possible—ideally shortlisting 2 to 5 consolidated tools relevant to the current turn rather than injecting 30+ raw API wrappers into every prompt. Fewer overlapping schemas reduce misrouting and save attention budget.",
+      },
+      {
+        q: "How do I stop an AI agent from saying 'Done!' when a tool fails?",
+        a: "Never rely on the model's prose alone. Have every tool adapter return a structured, turn-scoped execution receipt confirming the real state change, and run a deterministic post-check that blocks or rewrites completion claims whenever no verified receipt exists for that turn.",
+      },
+      {
+        q: "What should an AI agent do when it hits a CAPTCHA, 2FA prompt, or missing parameter?",
+        a: "It should pause and ask for human handoff or clarification rather than guessing. Returning actionable error messages for missing fields and triggering an explicit handoff state on authentication barriers prevents silent failures and broken retries.",
+      },
+      {
+        q: "Do these tool-calling guardrails apply to frontier cloud models or only local LLMs?",
+        a: "Both. Public evaluations like BFCL V4 and ToolSandbox show that frontier cloud models still fail on irrelevance detection, missing parameters, and stateful multi-turn dependencies. Deterministic gates, shortlisting, and execution receipts improve reliability across every model tier.",
+      },
+    ],
+    relatedProjects: [
+      {
+        title: "Part 2: Why AI Hallucinations Spike in Long Chats (Context Rot Fix)",
+        description:
+          "Learn how surgical tool-result clearing, anchored compaction, and externalized state stop multi-turn Context Rot.",
+        href: "/blogs/why-ai-hallucinations-spike-in-long-chats",
+        cta: "Read Part 2",
+      },
+      {
+        title: "Part 1: How to Reduce LLM Hallucinations in AI Agents",
+        description:
+          "Start with the 7-layer verification stack covering chatting vs. tasking hallucinations, MiniCheck auditing, and honest abstention.",
+        href: "/blogs/how-to-reduce-llm-hallucinations-in-ai-agents",
+        cta: "Read Part 1",
+      },
+      {
+        title: "PC Voice Agent — Technical Architecture Spec",
+        description:
+          "Inspect 4 interactive native SVG architecture blueprints detailing the intent gate, tool shortlister, and zero-lie receipt guard.",
+        href: "/projects/pc-voice-agent/architecture",
+        cta: "View Architecture Spec",
+      },
+    ],
+  },
+  {
     slug: "why-ai-hallucinations-spike-in-long-chats",
     seoTitle: "Why AI Hallucinations Spike in Long Chats (Context Rot Fix)",
     title: "Why AI Hallucinations Spike in Long Chats (Context Rot Fix)",
@@ -255,6 +518,13 @@ export const BLOG_POSTS = [
       },
     ],
     relatedProjects: [
+      {
+        title: "Part 3: How to Stop AI Agents From Hallucinating Tool Calls",
+        description:
+          "Continue to the final part on function-calling hallucinations, BFCL V4 & ToolSandbox benchmarks, and the 5-stage receipt-verified execution loop.",
+        href: "/blogs/stop-ai-agents-hallucinating-tool-calls",
+        cta: "Read Part 3",
+      },
       {
         title: "Part 1: How to Reduce LLM Hallucinations in AI Agents",
         description:

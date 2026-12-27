@@ -11,6 +11,7 @@ import {
   ChevronDown,
   Clock,
   Cpu,
+  Github,
   Globe,
   Layers,
   Mic,
@@ -174,15 +175,31 @@ export default function PcVoiceAgentDeepDive({ project, prevProject, nextProject
 
           <div className="dd-hero-actions">
             <div className="dd-cta-group">
-              <Link href="/projects/pc-voice-agent/architecture" className="dd-btn-primary">
+              <a
+                href="https://deskpilot-web.vercel.app/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="dd-btn-primary"
+              >
+                <Globe size={15} aria-hidden="true" />
+                <span>Download DeskPilot</span>
+                <ArrowUpRight size={14} aria-hidden="true" />
+              </a>
+              <a
+                href="https://github.com/sufi0900/deskpilot"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="dd-btn-ghost"
+              >
+                <Github size={15} aria-hidden="true" />
+                <span>GitHub Repo</span>
+              </a>
+              <Link href="/projects/pc-voice-agent/architecture" className="dd-btn-ghost">
                 <Network size={15} aria-hidden="true" />
-                <span>View System Architecture</span>
-              </Link>
-              <Link href="/contact" className="dd-btn-ghost">
-                <span>Discuss Local AI Agent Architecture</span>
+                <span>System Architecture</span>
               </Link>
               <Link href="/projects/personal-pc-control-system" className="dd-btn-ghost">
-                <span>Compare With PC Control System (v3.20)</span>
+                <span>Compare With DeskBridge (v3.20)</span>
               </Link>
             </div>
 
@@ -724,12 +741,26 @@ export default function PcVoiceAgentDeepDive({ project, prevProject, nextProject
                   </p>
                 </div>
                 <div className="dd-cta-group">
-                  <Link href="/contact" className="dd-btn-primary">
-                    <span>Start a Technical Conversation</span>
+                  <a
+                    href="https://deskpilot-web.vercel.app/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="dd-btn-primary"
+                  >
+                    <span>Download DeskPilot</span>
                     <ArrowUpRight size={15} aria-hidden="true" />
-                  </Link>
-                  <Link href="/projects" className="dd-btn-ghost">
-                    <span>View All 7 Flagship Projects</span>
+                  </a>
+                  <a
+                    href="https://github.com/sufi0900/deskpilot"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="dd-btn-ghost"
+                  >
+                    <Github size={15} aria-hidden="true" />
+                    <span>View Source on GitHub</span>
+                  </a>
+                  <Link href="/contact" className="dd-btn-ghost">
+                    <span>Start a Technical Conversation</span>
                   </Link>
                 </div>
               </div>

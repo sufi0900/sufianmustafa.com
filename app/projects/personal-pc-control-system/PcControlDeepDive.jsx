@@ -11,6 +11,8 @@ import {
   Clock,
   Cpu,
   FolderLock,
+  Github,
+  Globe,
   Layers,
   Lock,
   Mic,
@@ -183,15 +185,31 @@ export default function PcControlDeepDive({ project, prevProject, nextProject })
 
           <div className="dd-hero-actions">
             <div className="dd-cta-group">
-              <Link href="/contact" className="dd-btn-primary">
-                <span>Discuss Systems &amp; AI Engineering</span>
-              </Link>
+              <a
+                href="https://deskbridge-web.vercel.app/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="dd-btn-primary"
+              >
+                <Globe size={15} aria-hidden="true" />
+                <span>Download DeskBridge</span>
+                <ArrowUpRight size={14} aria-hidden="true" />
+              </a>
+              <a
+                href="https://github.com/sufi0900/deskbridge"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="dd-btn-ghost"
+              >
+                <Github size={15} aria-hidden="true" />
+                <span>GitHub Repo</span>
+              </a>
               <Link href="/projects/personal-pc-control-system/architecture" className="dd-btn-ghost">
                 <Network size={15} aria-hidden="true" />
-                <span>View Architecture Spec</span>
+                <span>Architecture Spec</span>
               </Link>
               <Link href="/projects/pc-voice-agent" className="dd-btn-ghost">
-                <span>Compare With PC Voice Agent</span>
+                <span>Compare With DeskPilot (v5.13.0)</span>
               </Link>
             </div>
 
@@ -687,12 +705,26 @@ export default function PcControlDeepDive({ project, prevProject, nextProject })
                   </p>
                 </div>
                 <div className="dd-cta-group">
-                  <Link href="/contact" className="dd-btn-primary">
-                    <span>Start a Technical Conversation</span>
+                  <a
+                    href="https://deskbridge-web.vercel.app/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="dd-btn-primary"
+                  >
+                    <span>Download DeskBridge</span>
                     <ArrowUpRight size={15} aria-hidden="true" />
-                  </Link>
+                  </a>
+                  <a
+                    href="https://github.com/sufi0900/deskbridge"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="dd-btn-ghost"
+                  >
+                    <Github size={15} aria-hidden="true" />
+                    <span>View Source on GitHub</span>
+                  </a>
                   <Link href="/projects/pc-voice-agent" className="dd-btn-ghost">
-                    <span>Explore PC Voice Agent (v5.13.0)</span>
+                    <span>Explore DeskPilot (PC Voice Agent)</span>
                   </Link>
                 </div>
               </div>

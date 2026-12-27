@@ -543,7 +543,7 @@ export default function ProjectDeepDivePage({ params }) {
       url: `${baseUrl}/projects/${project.slug}`,
       image: PC_CONTROL_ASSETS.heroDashboard.src,
       datePublished: "2025-10-05",
-      dateModified: "2026-12-26",
+      dateModified: "2026-12-28",
       author: {
         "@type": "Person",
         "@id": `${baseUrl}/#person`,
@@ -553,9 +553,12 @@ export default function ProjectDeepDivePage({ params }) {
       },
       about: {
         "@type": "SoftwareApplication",
-        name: "Personal PC Control System (PC Assistant v3.20)",
+        name: "DeskBridge (Personal PC Control System v3.20)",
+        url: "https://deskbridge-web.vercel.app/",
+        downloadUrl: "https://deskbridge-web.vercel.app/",
+        sameAs: ["https://github.com/sufi0900/deskbridge"],
         applicationCategory: "UtilitiesApplication",
-        operatingSystem: "Windows 11, Android",
+        operatingSystem: "Windows 10, Windows 11, Android",
       },
     };
 
@@ -608,7 +611,7 @@ export default function ProjectDeepDivePage({ params }) {
       url: `${baseUrl}/projects/${project.slug}`,
       image: PC_VOICE_ASSETS.heroWorkspace.src,
       datePublished: "2025-08-15",
-      dateModified: "2026-12-26",
+      dateModified: "2026-12-28",
       author: {
         "@type": "Person",
         "@id": `${baseUrl}/#person`,
@@ -618,9 +621,12 @@ export default function ProjectDeepDivePage({ params }) {
       },
       about: {
         "@type": "SoftwareApplication",
-        name: "PC Voice Agent (v5.13.0)",
+        name: "DeskPilot (PC Voice Agent v5.13.0)",
+        url: "https://deskpilot-web.vercel.app/",
+        downloadUrl: "https://deskpilot-web.vercel.app/",
+        sameAs: ["https://github.com/sufi0900/deskpilot"],
         applicationCategory: "UtilitiesApplication",
-        operatingSystem: "Windows 11",
+        operatingSystem: "Windows 10, Windows 11",
       },
     };
 

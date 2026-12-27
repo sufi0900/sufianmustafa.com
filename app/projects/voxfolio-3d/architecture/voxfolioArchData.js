@@ -5,12 +5,14 @@
 export const ARCH_TOC = [
   { id: "overview", num: "01", shortLabel: "Overview" },
   { id: "product-map", num: "02", shortLabel: "Product Map" },
-  { id: "capabilities", num: "03", shortLabel: "Capabilities" },
-  { id: "guardrails", num: "04", shortLabel: "Guardrails" },
-  { id: "tech-map", num: "05", shortLabel: "Tech Map" },
-  { id: "config-routes", num: "06", shortLabel: "Config & API" },
-  { id: "project-structure", num: "07", shortLabel: "Structure" },
-  { id: "verification-roadmap", num: "08", shortLabel: "Verification" },
+  { id: "system-overview", num: "03", shortLabel: "System" },
+  { id: "voice-gateway-pipeline", num: "04", shortLabel: "Voice & AI" },
+  { id: "capabilities", num: "05", shortLabel: "Capabilities" },
+  { id: "guardrails", num: "06", shortLabel: "Guardrails" },
+  { id: "tech-map", num: "07", shortLabel: "Tech Map" },
+  { id: "config-routes", num: "08", shortLabel: "Config & API" },
+  { id: "project-structure", num: "09", shortLabel: "Structure" },
+  { id: "verification-roadmap", num: "10", shortLabel: "Verification" },
 ];
 
 export const ARCH_BADGES = [
@@ -555,7 +557,7 @@ export const ARCH_ROADMAP = [
     stage: "Architecture Blueprint Expansion",
     status: "In Progress",
     milestones:
-      "Turn 1 live with Executive Spec, Product Map, Guardrails, Coverage Donuts, and Explorer; Turn 2 adds the 24 kHz Voice -> Zod Command Bus -> 4-Provider Gateway Pipeline and 3D WebGL / Snapshot System Topology diagrams.",
+      "Turn 1 live with Executive Spec, Product Map, Guardrails, Coverage Donuts, and Explorer; Turn 2 live with the 4-Layer System Topology and 24 kHz Voice -> 4-Provider AI Gateway -> Zod Bus Pipeline; Turn 3 adds the Two-Turn Safety Gates & Migration 016 Atomic Snapshot State Diagram.",
   },
 ];
 
@@ -587,4 +589,57 @@ export const ARCH_MERMAID_DIAGRAMS = {
       7-Day Opportunity Variants
       Join the Vox Visitor Agent
       17 RLS Migrations · 177 Vitest`,
+
+  systemOverview: `flowchart TB
+  subgraph L1[Layer 1: Browser Studio & 3D WebGL Client]
+    L1A[24 kHz PCM AudioWorkletNode<br/>use-assemblyai-agent.ts]
+    L1B[Next.js 15 Studio & TipTap<br/>Manual + Text + CV Upload]
+    L1C[3D Scene Renderer<br/>4 WebGL Families + 2D Fallback]
+    L1D[Published /p/slug & Join the Vox<br/>Immutable Snapshot + Visitor UI]
+  end
+
+  subgraph L2[Layer 2: Next.js 15 App Router & Voice Gateway (29 API Routes)]
+    L2A[Ephemeral Token Minting<br/>/api/assemblyai/token + session.end]
+    L2B[4-Provider AI Gateway<br/>Nebius -> OpenRouter -> Gemini -> OpenAI]
+    L2C[CV & Evidence Ingestion<br/>pdf-parse + mammoth (<=5 MB in-memory)]
+    L2D[Publish RPC & Variant Routes<br/>/api/publish/snapshot + 7-day shares]
+  end
+
+  subgraph L3[Layer 3: Unified Zod 4 Command Bus & Safety Engine]
+    L3A[src/domain/commands.ts<br/>50+ Atomic SiteCommands]
+    L3B[35 Allowlisted Voice Tools<br/>27 Studio + 8 Onboarding]
+    L3C[Two-Turn Safety Gates<br/>review_* -> confirm_*]
+    L3D[Optimistic Revision & Undo<br/>expectedRevision + 1-Click Undo]
+  end
+
+  subgraph L4[Layer 4: Supabase PostgreSQL, RLS & CI Verification]
+    L4A[17 Ordered SQL Migrations<br/>Owner-Only RLS Policies]
+    L4B[Migration 016 Atomic Snapshot<br/>Frozen /p/slug Releases]
+    L4C[Variants (Mig 007/008/012) & Rate Limits<br/>noindex + Mig 013 Pseudonymous Limits]
+  end
+
+  L1A --> L2A
+  L1B --> L2B
+  L1B --> L2C
+  L1D --> L2D
+  L2A --> L3B
+  L2B --> L3A
+  L2C --> L3A
+  L3B --> L3C
+  L3C --> L3A
+  L3A --> L3D
+  L3D --> L4A
+  L2D --> L4B
+  L4B --> L4C`,
+
+  voiceGatewayPipeline: `flowchart LR
+  S1[1. Mic Capture<br/>24 kHz PCM AudioWorkletNode] --> S2[2. Ephemeral WS<br/>Single-Use Token + Barge-In]
+  S2 --> G{Token & 35-Tool Gate<br/>27 Studio + 8 Onboard}
+  G -->|AI Planning| A1[3A. 4-Provider Failover<br/>Nebius -> OpenRouter -> Gemini -> OpenAI<br/>20s Total / <=8s Each]
+  A1 --> A2[4A. Two-Turn Safety Gate<br/>review_* -> confirm_*]
+  G -->|Deterministic / Offline| B1[3B. Zero-LLM Local Fast Path<br/>Nav, Undo, Exact Replace, Skills]
+  B1 --> B2[4B. Zod 4 Command Bus<br/>50+ SiteCommands + expectedRevision]
+  A2 --> B2
+  B2 --> S5[5. SiteDocument & 60 FPS R3F<br/>4 WebGL + 2D · <=800 KB Chunk]
+  S5 --> S6[6. Supabase RLS & Snapshot<br/>17 Migrations · Mig 016 RPC]`,
 };

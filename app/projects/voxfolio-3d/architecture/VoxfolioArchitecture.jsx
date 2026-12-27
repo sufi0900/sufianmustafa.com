@@ -14,6 +14,7 @@ import {
   Cpu,
   FolderTree,
   Globe,
+  Layers,
   Lock,
   Monitor,
   Network,
@@ -21,6 +22,7 @@ import {
   ShieldCheck,
   Sparkles,
   Terminal,
+  Workflow,
 } from "lucide-react";
 import { VOXFOLIO_ASSETS } from "../voxfolioData";
 import {
@@ -42,6 +44,8 @@ import {
   ARCH_MERMAID_DIAGRAMS,
 } from "./voxfolioArchData";
 import VoxfolioProductMapDiagram from "./VoxfolioProductMapDiagram";
+import VoxfolioSystemDiagram from "./VoxfolioSystemDiagram";
+import VoxfolioVoiceGatewayPipelineDiagram from "./VoxfolioVoiceGatewayPipelineDiagram";
 import CoverageDonutChart from "../../_architecture/CoverageDonutChart";
 import FileTreeExplorer from "../../_architecture/FileTreeExplorer";
 import ProjectAdjacentNav from "../../ProjectAdjacentNav";
@@ -319,11 +323,50 @@ export default function VoxfolioArchitecture({ project, prevProject, nextProject
             <VoxfolioProductMapDiagram copySource={ARCH_MERMAID_DIAGRAMS.productMap} />
           </section>
 
-          {/* 03 CAPABILITIES */}
+          {/* 03 SYSTEM OVERVIEW */}
+          <section id="system-overview" className="arch-section">
+            <div className="dd-eyebrow">
+              <Layers size={13} aria-hidden="true" />
+              <span>03 · System Overview</span>
+            </div>
+            <h2 className="dd-h2">
+              Four-layer topology from 24 kHz AudioWorkletNode &amp; WebGL Studio to 17 Supabase RLS migrations
+            </h2>
+            <p className="dd-p">
+              Trace how browser voice streaming, 3D WebGL scene rendering, and TipTap authoring cross
+              the 29-route Next.js App Router API boundary into the single Zod 4 command bus and
+              owner-scoped PostgreSQL storage. Click any module to spotlight its cross-layer lineage.
+            </p>
+
+            <VoxfolioSystemDiagram copySource={ARCH_MERMAID_DIAGRAMS.systemOverview} />
+          </section>
+
+          {/* 04 VOICE, AI GATEWAY & ZOD COMMAND PIPELINE */}
+          <section id="voice-gateway-pipeline" className="arch-section">
+            <div className="dd-eyebrow">
+              <Workflow size={13} aria-hidden="true" />
+              <span>04 · 24 kHz Voice, 4-Provider AI Gateway &amp; Zod Command Pipeline</span>
+            </div>
+            <h2 className="dd-h2">
+              Dual-lane execution: 4-provider failover cascade &amp; zero-LLM deterministic fast path
+            </h2>
+            <p className="dd-p">
+              Every spoken utterance streams off-main-thread at 24 kHz PCM through a single-use
+              ephemeral token gate into 35 allowlisted voice tools—routing complex planning through
+              the 20-second 4-provider cascade and two-turn safety gates while deterministic commands
+              remain operational even offline.
+            </p>
+
+            <VoxfolioVoiceGatewayPipelineDiagram
+              copySource={ARCH_MERMAID_DIAGRAMS.voiceGatewayPipeline}
+            />
+          </section>
+
+          {/* 05 CAPABILITIES */}
           <section id="capabilities" className="arch-section">
             <div className="dd-eyebrow">
               <Cpu size={13} aria-hidden="true" />
-              <span>03 · Subsystems &amp; Engineering Capabilities</span>
+              <span>05 · Subsystems &amp; Engineering Capabilities</span>
             </div>
             <h2 className="dd-h2">
               Complete capability breakdown across Command Bus, 24 kHz Voice, 3D Scenes &amp; Join the Vox
@@ -363,11 +406,11 @@ export default function VoxfolioArchitecture({ project, prevProject, nextProject
             ))}
           </section>
 
-          {/* 04 GUARDRAILS */}
+          {/* 06 GUARDRAILS */}
           <section id="guardrails" className="arch-section">
             <div className="dd-eyebrow">
               <ShieldCheck size={13} aria-hidden="true" />
-              <span>04 · Safety, Voice &amp; Publication Guardrails</span>
+              <span>06 · Safety, Voice &amp; Publication Guardrails</span>
             </div>
             <h2 className="dd-h2">
               Eight fail-closed invariants preventing hallucinated credentials, voice mis-edits &amp; live leaks
@@ -398,11 +441,11 @@ export default function VoxfolioArchitecture({ project, prevProject, nextProject
             </div>
           </section>
 
-          {/* 05 TECH MAP & COVERAGE */}
+          {/* 07 TECH MAP & COVERAGE */}
           <section id="tech-map" className="arch-section">
             <div className="dd-eyebrow">
               <Terminal size={13} aria-hidden="true" />
-              <span>05 · Technology Map &amp; Codebase Coverage</span>
+              <span>07 · Technology Map &amp; Codebase Coverage</span>
             </div>
             <h2 className="dd-h2">
               193-file Next.js 15 / Three.js footprint &amp; voice/API surface distribution
@@ -488,11 +531,11 @@ export default function VoxfolioArchitecture({ project, prevProject, nextProject
             />
           </section>
 
-          {/* 06 CONFIG & API SURFACE */}
+          {/* 08 CONFIG & API SURFACE */}
           <section id="config-routes" className="arch-section">
             <div className="dd-eyebrow">
               <Server size={13} aria-hidden="true" />
-              <span>06 · Secrets, AI Providers &amp; 29-Route API Surface</span>
+              <span>08 · Secrets, AI Providers &amp; 29-Route API Surface</span>
             </div>
             <h2 className="dd-h2">
               Server-only provider keys, ephemeral voice tokens &amp; core API contracts
@@ -608,11 +651,11 @@ export default function VoxfolioArchitecture({ project, prevProject, nextProject
             </div>
           </section>
 
-          {/* 07 PROJECT STRUCTURE */}
+          {/* 09 PROJECT STRUCTURE */}
           <section id="project-structure" className="arch-section">
             <div className="dd-eyebrow">
               <FolderTree size={13} aria-hidden="true" />
-              <span>07 · Project Structure</span>
+              <span>09 · Project Structure</span>
             </div>
             <h2 className="dd-h2">
               193-file Next.js 15 &amp; React Three Fiber repository layout (interactive explorer)
@@ -631,11 +674,11 @@ export default function VoxfolioArchitecture({ project, prevProject, nextProject
             />
           </section>
 
-          {/* 08 VERIFICATION & ROADMAP */}
+          {/* 10 VERIFICATION & ROADMAP */}
           <section id="verification-roadmap" className="arch-section">
             <div className="dd-eyebrow">
               <CheckCircle2 size={13} aria-hidden="true" />
-              <span>08 · Verification Baseline &amp; Rollout Status</span>
+              <span>10 · Verification Baseline &amp; Rollout Status</span>
             </div>
             <h2 className="dd-h2">
               177 Vitest assertions, CI bundle-budget caps &amp; architecture roadmap

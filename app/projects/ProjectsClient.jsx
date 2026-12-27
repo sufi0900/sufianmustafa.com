@@ -33,7 +33,7 @@ const PROJECT_MEDIA = {
     logo: "/images/projects/logos/pc-voice-agent-logo.svg",
     logoAlt: "PC Voice Agent brand emblem",
     image:
-      "https://assets.sufianmustafa.com/projects/pc-voice-agent/pc-voice-agent-hero-workspace.webp?v=9",
+      "https://assets.sufianmustafa.com/projects/pc-voice-agent/pc-voice-agent-hero-workspace.webp?v=10",
     imageAlt:
       "PC Voice Agent v5.13.0 local-first Windows desktop AI Agent OS showcase",
     caption: "Local-First Agent OS · 4 Interactive Architecture Diagrams",

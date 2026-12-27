@@ -153,7 +153,7 @@ export default function VectorDiagramCanvas({
   };
 
   const onPointerDown = (e, isModal) => {
-    if (e.button !== 0 || e.target.closest("button, [role='button'], [data-node-interactive]")) return;
+    if (e.button !== 0 || e.target.closest("button, [role='button'], [data-node-interactive], g[style*='cursor']")) return;
     const vp = isModal ? modalViewportRef.current : inlineViewportRef.current;
     if (!vp) return;
     const rect = vp.getBoundingClientRect();

@@ -316,7 +316,7 @@ function buildEdgePath(edge, nodeMap) {
   return `M ${x1} ${y1} C ${x1} ${midY}, ${x2} ${midY}, ${x2} ${y2}`;
 }
 
-export default function LionxePrototypeRuntimeDiagram({ mermaidSource }) {
+export default function LionxePrototypeRuntimeDiagram({ copySource, mermaidSource }) {
   const [hoveredId, setHoveredId] = useState(null);
   const [selectedId, setSelectedId] = useState(null);
 
@@ -359,8 +359,22 @@ export default function LionxePrototypeRuntimeDiagram({ mermaidSource }) {
       subtitle="Sanity CMS 3 → Upstash Redis → Next.js 14 + IndexedDB Offline Sync → Puppeteer PDF, OG & llms.txt"
       viewBoxWidth={1560}
       viewBoxHeight={940}
-      mermaidSource={mermaidSource}
+      copySource={copySource || mermaidSource}
       onResetSelection={() => setSelectedId(null)}
+      overlay={
+        activeNode ? (
+          <div className="pm-tooltip" role="status" aria-live="polite">
+            <div className="pm-tooltip-top">
+              <span className="pm-tooltip-dot" style={{ background: activeNode.color }} />
+              <span className="pm-tooltip-branch">{activeNode.badge}</span>
+              <span className="pm-tooltip-tag">Click to spotlight lineage</span>
+            </div>
+            <div className="pm-tooltip-title">{activeNode.title}</div>
+            <div className="pm-tooltip-sub" style={{ marginBottom: 6 }}>{activeNode.meta}</div>
+            <p className="pm-tooltip-desc">{activeNode.desc}</p>
+          </div>
+        ) : null
+      }
     >
       <svg
         width="100%"
@@ -464,7 +478,7 @@ export default function LionxePrototypeRuntimeDiagram({ mermaidSource }) {
               height={phase.h}
               rx="18"
               ry="18"
-              fill="rgba(15, 23, 42, 0.72)"
+              fill="rgba(15, 23, 42, 0.56)"
               stroke={phase.color}
               strokeOpacity="0.34"
               strokeWidth="1.4"
@@ -496,7 +510,6 @@ export default function LionxePrototypeRuntimeDiagram({ mermaidSource }) {
               fontSize="12.5"
               fontWeight="800"
               letterSpacing="0.09em"
-              fontFamily="ui-sans-serif, system-ui, -apple-system, sans-serif"
             >
               {phase.eyebrow}
             </text>
@@ -507,7 +520,6 @@ export default function LionxePrototypeRuntimeDiagram({ mermaidSource }) {
               fill="#94a3b8"
               fontSize="11.5"
               fontWeight="500"
-              fontFamily="ui-sans-serif, system-ui, -apple-system, sans-serif"
             >
               {phase.subtitle}
             </text>
@@ -546,20 +558,13 @@ export default function LionxePrototypeRuntimeDiagram({ mermaidSource }) {
                 strokeOpacity={activeId && isHighlighted ? 0.95 : 0.72}
                 strokeDasharray="6 18"
                 strokeLinecap="round"
-              >
-                <animate
-                  attributeName="stroke-dashoffset"
-                  from="24"
-                  to="0"
-                  dur="1.5s"
-                  repeatCount="indefinite"
-                />
-              </path>
+                className="arch-signal-flow"
+              />
             </g>
           );
         })}
 
-        {/* Inter-Tier Transition Pills (Exact Half-Height Capsules: h=28 -> rx=14 ry=14) */}
+        {/* Inter-Tier Transition Pills (Exact half-height capsules: h=28 -> rx=14 ry=14) */}
         {TRANSITION_PILLS.map((pill) => (
           <g key={pill.id} pointerEvents="none">
             <rect
@@ -567,9 +572,9 @@ export default function LionxePrototypeRuntimeDiagram({ mermaidSource }) {
               y={pill.y - pill.h / 2}
               width={pill.w}
               height={pill.h}
-              rx="14"
-              ry="14"
-              fill="#0b1220"
+              rx={pill.h / 2}
+              ry={pill.h / 2}
+              fill="#0b1222"
               stroke={pill.color}
               strokeOpacity="0.65"
               strokeWidth="1.2"
@@ -582,7 +587,6 @@ export default function LionxePrototypeRuntimeDiagram({ mermaidSource }) {
               fontSize="11.2"
               fontWeight="700"
               letterSpacing="0.03em"
-              fontFamily="ui-sans-serif, system-ui, -apple-system, sans-serif"
             >
               {pill.text}
             </text>
@@ -600,6 +604,7 @@ export default function LionxePrototypeRuntimeDiagram({ mermaidSource }) {
           return (
             <g
               key={node.id}
+              data-node-interactive="true"
               role="button"
               tabIndex={0}
               aria-label={`${node.title}: ${node.meta}`}
@@ -686,7 +691,6 @@ export default function LionxePrototypeRuntimeDiagram({ mermaidSource }) {
                 fontSize="10"
                 fontWeight="800"
                 letterSpacing="0.06em"
-                fontFamily="ui-sans-serif, system-ui, -apple-system, sans-serif"
               >
                 {node.badge}
               </text>
@@ -698,7 +702,6 @@ export default function LionxePrototypeRuntimeDiagram({ mermaidSource }) {
                 fill="#f8fafc"
                 fontSize="15.5"
                 fontWeight="800"
-                fontFamily="ui-sans-serif, system-ui, -apple-system, sans-serif"
               >
                 {node.title}
               </text>
@@ -740,7 +743,6 @@ export default function LionxePrototypeRuntimeDiagram({ mermaidSource }) {
               fill="#f8fafc"
               fontSize="13.5"
               fontWeight="800"
-              fontFamily="ui-sans-serif, system-ui, -apple-system, sans-serif"
             >
               {activeNode.title} · {activeNode.meta}
             </text>
@@ -750,7 +752,6 @@ export default function LionxePrototypeRuntimeDiagram({ mermaidSource }) {
               fill="#cbd5e1"
               fontSize="12"
               fontWeight="500"
-              fontFamily="ui-sans-serif, system-ui, -apple-system, sans-serif"
             >
               {activeNode.desc}
             </text>

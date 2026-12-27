@@ -7,12 +7,13 @@ export const ARCH_TOC = [
   { id: "product-map", num: "02", label: "Audit Architecture Map" },
   { id: "system-architecture", num: "03", label: "URL & 8-Layer System" },
   { id: "lionxe-pipeline", num: "04", label: "LIONXE™ 4-Gate Pipeline" },
-  { id: "capabilities", num: "05", label: "Diagnostic Systems" },
-  { id: "guardrails", num: "06", label: "Methodological Guardrails" },
-  { id: "tech-stack", num: "07", label: "Framework & Telemetry" },
-  { id: "governance-contracts", num: "08", label: "Evidence & Contracts" },
-  { id: "report-structure", num: "09", label: "190-Page Report Tree" },
-  { id: "verification-roadmap", num: "10", label: "Verification & Roadmap" },
+  { id: "migration-state", num: "05", label: "6-Phase Migration State" },
+  { id: "capabilities", num: "06", label: "Diagnostic Systems" },
+  { id: "guardrails", num: "07", label: "Methodological Guardrails" },
+  { id: "tech-stack", num: "08", label: "Framework & Telemetry" },
+  { id: "governance-contracts", num: "09", label: "Evidence & Contracts" },
+  { id: "report-structure", num: "10", label: "190-Page Report Tree" },
+  { id: "verification-roadmap", num: "11", label: "Verification & Roadmap" },
 ];
 
 export const ARCH_BADGES = [
@@ -603,10 +604,10 @@ export const ARCH_ROADMAP = [
       "Decommission the 87 legacy doorway domains cleanly as organic revenue shifts to the Single Authority Brand.",
   },
   {
-    stage: "Architecture Spec · Turn 3 Final Diagram",
-    status: "In Progress",
+    stage: "Architecture Spec · 4-Diagram Gold Standard",
+    status: "Completed",
     milestones:
-      "Turn 1 (Product Map) and Turn 2 (URL & 8-Layer System + LIONXE™ 4-Gate Pipeline) live; Turn 3 adds Diagram #4 (6-Phase Clean-Slate Migration & Zero-301 Isolation State Machine) and final 11-section QA audit.",
+      "All 4 bespoke interactive vector SVG diagrams (Product Map, URL & 8-Layer System, LIONXE™ 4-Gate Pipeline, and 6-Phase Clean-Slate Migration State Machine) live and QA-verified across 11 sections.",
   },
 ];
 
@@ -684,4 +685,13 @@ export const ARCH_MERMAID_DIAGRAMS = {
   S2 --> S3["3 · Gate IO (24/100 FAIL)\\nWeakest Link · 809-row sheets"]
   S3 --> S4["4 · Gates N (18) & XE (24) FAIL\\nDummy copy · FTC · Zero moat"]
   S4 --> S5["5 · 72/400 Verdict (0/4 Gates)\\nZero legacy 301s · Clean-Slate 4/4"]`,
+
+  migrationState: `stateDiagram-v2
+  [*] --> Phase01_Freeze: LIONXE 72/400 (0/4)
+  Phase01_Freeze --> Phase02_CleanSlateMoat: Halt Microsites & Scrub FTC
+  Phase02_CleanSlateMoat --> Phase03_LocalHubs: 0 Legacy 301 Quarantine
+  Phase03_LocalHubs --> Phase04_ContentPipeline: ~450 Hubs + GeoCoordinates
+  Phase04_ContentPipeline --> Phase05_SocialGraph: 4 Staff Retrained (5-Stage)
+  Phase05_SocialGraph --> Phase06_LegacySunset: 261 -> 3 sameAs Channels
+  Phase06_LegacySunset --> [*]: 4/4 LIONXE Authority Brand`,
 };

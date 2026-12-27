@@ -47,6 +47,7 @@ import {
 import EnterpriseAuditProductMapDiagram from "./EnterpriseAuditProductMapDiagram";
 import EnterpriseAuditSystemDiagram from "./EnterpriseAuditSystemDiagram";
 import EnterpriseAuditLionxePipelineDiagram from "./EnterpriseAuditLionxePipelineDiagram";
+import EnterpriseAuditMigrationStateDiagram from "./EnterpriseAuditMigrationStateDiagram";
 import CoverageDonutChart from "../../_architecture/CoverageDonutChart";
 import FileTreeExplorer from "../../_architecture/FileTreeExplorer";
 import ProjectAdjacentNav from "../../ProjectAdjacentNav";
@@ -353,11 +354,31 @@ export default function EnterpriseAuditArchitecture({ project, prevProject, next
             />
           </section>
 
-          {/* 05 DIAGNOSTIC SYSTEMS & CAPABILITIES */}
+          {/* 05 6-PHASE CLEAN-SLATE MIGRATION STATE MACHINE (DIAGRAM #4) */}
+          <section id="migration-state" className="arch-section">
+            <div className="dd-eyebrow">
+              <ShieldCheck size={13} aria-hidden="true" />
+              <span>05 · 6-Phase Clean-Slate Migration &amp; Zero-301 State Machine (Diagram #4)</span>
+            </div>
+            <h2 className="dd-h2">
+              Dependency-ordered rollout: freeze, quarantine, 450 hubs &amp; legacy sunsetting
+            </h2>
+            <p className="dd-p">
+              Every transition enforces three non-negotiable invariants—strict zero legacy 301
+              isolation, retraining the existing 4-person specialist team, and 4/4 LIONXE™ exit
+              verification before retiring the 87 legacy domains:
+            </p>
+
+            <EnterpriseAuditMigrationStateDiagram
+              mermaidSource={ARCH_MERMAID_DIAGRAMS.migrationState}
+            />
+          </section>
+
+          {/* 06 DIAGNOSTIC SYSTEMS & CAPABILITIES */}
           <section id="capabilities" className="arch-section">
             <div className="dd-eyebrow">
               <Layers size={13} aria-hidden="true" />
-              <span>05 · 8-Layer Root-Cause &amp; Remediation Matrix</span>
+              <span>06 · 8-Layer Root-Cause &amp; Remediation Matrix</span>
             </div>
             <h2 className="dd-h2">
               Forensic failure mechanics across infrastructure, content, org &amp; LIONXE™ gates
@@ -403,11 +424,11 @@ export default function EnterpriseAuditArchitecture({ project, prevProject, next
             ))}
           </section>
 
-          {/* 06 METHODOLOGICAL GUARDRAILS */}
+          {/* 07 METHODOLOGICAL GUARDRAILS */}
           <section id="guardrails" className="arch-section">
             <div className="dd-eyebrow">
               <ShieldCheck size={13} aria-hidden="true" />
-              <span>06 · Methodological &amp; Remediation Guardrails</span>
+              <span>07 · Methodological &amp; Remediation Guardrails</span>
             </div>
             <h2 className="dd-h2">
               Eight non-negotiable rules governing evidence integrity &amp; clean-slate isolation
@@ -430,11 +451,11 @@ export default function EnterpriseAuditArchitecture({ project, prevProject, next
             </div>
           </section>
 
-          {/* 07 FRAMEWORK & TELEMETRY STACK */}
+          {/* 08 FRAMEWORK & TELEMETRY STACK */}
           <section id="tech-stack" className="arch-section">
             <div className="dd-eyebrow">
               <Sparkles size={13} aria-hidden="true" />
-              <span>07 · Diagnostic Framework &amp; Coverage Distribution</span>
+              <span>08 · Diagnostic Framework &amp; Coverage Distribution</span>
             </div>
             <h2 className="dd-h2">
               Six-layer forensic stack &amp; 190-page dossier allocation
@@ -523,11 +544,11 @@ export default function EnterpriseAuditArchitecture({ project, prevProject, next
             />
           </section>
 
-          {/* 08 EVIDENCE & GOVERNANCE CONTRACTS */}
+          {/* 09 EVIDENCE & GOVERNANCE CONTRACTS */}
           <section id="governance-contracts" className="arch-section">
             <div className="dd-eyebrow">
               <Server size={13} aria-hidden="true" />
-              <span>08 · Evidence Governance &amp; Diagnostic Contracts</span>
+              <span>09 · Evidence Governance &amp; Diagnostic Contracts</span>
             </div>
             <h2 className="dd-h2">
               Scope &amp; Confidence tiers, anonymization gates &amp; chapter contracts
@@ -643,11 +664,11 @@ export default function EnterpriseAuditArchitecture({ project, prevProject, next
             </div>
           </section>
 
-          {/* 09 190-PAGE REPORT STRUCTURE */}
+          {/* 10 190-PAGE REPORT STRUCTURE */}
           <section id="report-structure" className="arch-section">
             <div className="dd-eyebrow">
               <FolderTree size={13} aria-hidden="true" />
-              <span>09 · 190-Page Dossier Architecture</span>
+              <span>10 · 190-Page Dossier Architecture</span>
             </div>
             <h2 className="dd-h2">
               Three-part, 16-chapter forensic dossier structure (interactive explorer)
@@ -666,11 +687,11 @@ export default function EnterpriseAuditArchitecture({ project, prevProject, next
             />
           </section>
 
-          {/* 10 VERIFICATION & 6-PHASE ROLLOUT */}
+          {/* 11 VERIFICATION & 6-PHASE ROLLOUT */}
           <section id="verification-roadmap" className="arch-section">
             <div className="dd-eyebrow">
               <CheckCircle2 size={13} aria-hidden="true" />
-              <span>10 · Verification Baseline &amp; 6-Phase Remediation Roadmap</span>
+              <span>11 · Verification Baseline &amp; 6-Phase Remediation Roadmap</span>
             </div>
             <h2 className="dd-h2">
               Forensic audit verification &amp; dependency-ordered execution sequence
@@ -719,7 +740,7 @@ export default function EnterpriseAuditArchitecture({ project, prevProject, next
                       <td>
                         <span
                           className={`arch-scope-pill ${
-                            r.status === "Blueprint Ready"
+                            r.status === "Blueprint Ready" || r.status === "Completed"
                               ? "arch-scope-pill--local"
                               : "arch-scope-pill--optional"
                           }`}

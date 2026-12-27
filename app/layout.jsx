@@ -15,7 +15,6 @@ import { usePathname } from "next/navigation";
 import Header from "@/components/Hero/Navbar";
 import { CacheProvider } from "@/React_Query_Caching/CacheProvider";
 import Script from "next/script";
-import { AlertTriangle, XCircle } from "lucide-react";
 
 // EVERYTHING else lazy-loaded
 const ConditionalGlobalHeader = dynamic(
@@ -47,7 +46,6 @@ export default function RootLayout({ children }) {
   const isOnline = useOnlineStatus();
 
   const [isOfflineRetrying, setIsOfflineRetrying] = useState(false);
-  const [showConstructionBar, setShowConstructionBar] = useState(true);
 
   const handleOfflineRetry = () => {
     setIsOfflineRetrying(true);
@@ -319,91 +317,6 @@ export default function RootLayout({ children }) {
         )}
 
         <Providers>
-          {/* ADVANCED COORDINATED LAYOUT SYSTEM FOR TOP BAR */}
-          {showConstructionBar && (
-            <>
-              <div
-                className={[
-                  "construction-notice bg-amber-500/10 border border-amber-500/20 text-amber-800 dark:text-amber-400 px-3 py-2 sm:px-4 sm:py-2.5 text-center text-[11px] sm:text-[12.5px] font-bold flex items-center justify-between shadow-sm sm:backdrop-blur-md animate-fade-in",
-                  isSelectEngagementPage
-                    ? "relative z-[9999] rounded-xl mt-3 sm:mt-4 max-w-[calc(100%-24px)] sm:max-w-7xl mx-auto w-full"
-                    : "fixed top-0 left-0 right-0 w-full z-[10000] border-x-0 border-t-0 rounded-none"
-                ].join(" ")}
-              >
-                <div className="flex-1 flex items-center justify-center gap-1.5 sm:gap-2">
-                  <AlertTriangle className="shrink-0 animate-pulse text-amber-500 w-[14px] h-[14px] sm:w-[15px] sm:h-[15px]" />
-                  <span className="leading-tight sm:leading-normal">
-                    {/* Desktop Text */}
-                    <span className="hidden sm:inline">
-                      Notice: This platform is running optimization cycles under live construction. Core models are being synchronized.
-                    </span>
-                    {/* Mobile Text: Kept short to prevent multiline wrapping and height expansion */}
-                    <span className="sm:hidden">
-                      Live optimization in progress. Core models syncing.
-                    </span>
-                  </span>
-                </div>
-                <button
-                  onClick={() => setShowConstructionBar(false)}
-                  className="p-1 text-slate-400 hover:text-slate-900 dark:hover:text-white rounded-lg transition-colors ml-1 sm:ml-2 shrink-0 focus:outline-none"
-                  aria-label="Dismiss notice"
-                >
-                  <XCircle className="w-4 h-4 sm:w-4 sm:h-4" />
-                </button>
-              </div>
-
-              {/* AUTOMATED LAYOUT OVERRIDES WHEN THE BAR IS RENDERED WITH FIXED NAVBAR */}
-              {!isSelectEngagementPage && (
-                <style>{`
-                  /* Shift fixed navigation structures downward matching the bar size */
-                  .pn-header {
-                    top: 45px !important;
-                  }
-                  /* Shift the conditional global tracking header wrapper as well */
-                  .fixed.top-0.left-0.w-full.z-40 {
-                    top: 45px !important;
-                  }
-
-                  /* Balanced container normalization across homepage, contact, and inner pages */
-                  ${pathname === '/contact' ? `
-                    main {
-                      padding-top: 45px !important;
-                    }
-                  ` : isHomePage ? `
-                    main {
-                      padding-top: 117px !important;
-                    }
-                  ` : `
-                    main {
-                      padding-top: 135px !important;
-                    }
-                  `}
-
-                  /* Slimmer offsets for mobile since the text no longer wraps onto multiple lines */
-                  @media (max-width: 640px) {
-                    .pn-header, .fixed.top-0.left-0.w-full.z-40 {
-                      top: 36px !important;
-                    }
-
-                    ${pathname === '/contact' ? `
-                      main {
-                        padding-top: 36px !important;
-                      }
-                    ` : isHomePage ? `
-                      main {
-                        padding-top: 108px !important;
-                      }
-                    ` : `
-                      main {
-                        padding-top: 129px !important;
-                      }
-                    `}
-                  }
-                `}</style>
-              )}
-            </>
-          )}
-
           {shouldShowSlugHeader ? (
             <ConditionalGlobalHeader />
           ) : shouldShowPortfolioNavbar ? (
@@ -411,7 +324,7 @@ export default function RootLayout({ children }) {
           ) : null}
 
           <CacheProvider>
-            <main className={shouldAddTopPadding && !showConstructionBar ? (isHomePage ? "pt-[72px]" : "pt-[80px]") : ""}>
+            <main className={shouldAddTopPadding ? (isHomePage ? "pt-[72px]" : "pt-[80px]") : ""}>
               {children}
             </main>
 

@@ -7,12 +7,13 @@ export const ARCH_TOC = [
   { id: "product-map", num: "02", shortLabel: "Product Map" },
   { id: "system-overview", num: "03", shortLabel: "System" },
   { id: "voice-gateway-pipeline", num: "04", shortLabel: "Voice & AI" },
-  { id: "capabilities", num: "05", shortLabel: "Capabilities" },
-  { id: "guardrails", num: "06", shortLabel: "Guardrails" },
-  { id: "tech-map", num: "07", shortLabel: "Tech Map" },
-  { id: "config-routes", num: "08", shortLabel: "Config & API" },
-  { id: "project-structure", num: "09", shortLabel: "Structure" },
-  { id: "verification-roadmap", num: "10", shortLabel: "Verification" },
+  { id: "snapshot-safety-states", num: "05", shortLabel: "State Flows" },
+  { id: "capabilities", num: "06", shortLabel: "Capabilities" },
+  { id: "guardrails", num: "07", shortLabel: "Guardrails" },
+  { id: "tech-map", num: "08", shortLabel: "Tech Map" },
+  { id: "config-routes", num: "09", shortLabel: "Config & API" },
+  { id: "project-structure", num: "10", shortLabel: "Structure" },
+  { id: "verification-roadmap", num: "11", shortLabel: "Verification" },
 ];
 
 export const ARCH_BADGES = [
@@ -554,10 +555,10 @@ export const ARCH_ROADMAP = [
       "Shipped Migration 016 atomic immutable snapshots, 7-day revocable Opportunity Variants, evidence-grounded Join the Vox visitor agent, and 177 Vitest tests across 38 files.",
   },
   {
-    stage: "Architecture Blueprint Expansion",
-    status: "In Progress",
+    stage: "Architecture Blueprint Specification",
+    status: "Completed",
     milestones:
-      "Turn 1 live with Executive Spec, Product Map, Guardrails, Coverage Donuts, and Explorer; Turn 2 live with the 4-Layer System Topology and 24 kHz Voice -> 4-Provider AI Gateway -> Zod Bus Pipeline; Turn 3 adds the Two-Turn Safety Gates & Migration 016 Atomic Snapshot State Diagram.",
+      "Full 11-section interactive specification live with all 4 bespoke native SVG diagrams: Product Map, 4-Layer System Topology, 24 kHz Voice & 4-Provider AI Gateway Pipeline, and Two-Turn Safety Gates / Migration 016 Snapshot State Flow.",
   },
 ];
 
@@ -642,4 +643,31 @@ export const ARCH_MERMAID_DIAGRAMS = {
   A2 --> B2
   B2 --> S5[5. SiteDocument & 60 FPS R3F<br/>4 WebGL + 2D · <=800 KB Chunk]
   S5 --> S6[6. Supabase RLS & Snapshot<br/>17 Migrations · Mig 016 RPC]`,
+
+  snapshotSafetyState: `stateDiagram-v2
+  [*] --> StudioMutationEntry
+  StudioMutationEntry --> TwoTurnVoiceGateFlow: Draft & Voice Mutations
+  StudioMutationEntry --> SnapshotVariantVoxFlow: Publish, Variants & Vox
+
+  state TwoTurnVoiceGateFlow {
+    [*] --> VoiceToolProposal
+    VoiceToolProposal --> SpokenReadBack: Short-Lived reviewId
+    SpokenReadBack --> ConfirmTurnGate: Separate-Turn Approval
+    ConfirmTurnGate --> RevisionLockCheck: Zod 4 Parse + Lock
+    RevisionLockCheck --> SpokenReadBack: 409 Stale Revision (Abort & Reload)
+    RevisionLockCheck --> PrivateDraftCommitted: Commit Draft + 1-Click Undo
+    PrivateDraftCommitted --> [*]
+  }
+
+  state SnapshotVariantVoxFlow {
+    [*] --> AtomicPublishRpc
+    AtomicPublishRpc --> FrozenPublicSlug: Mig 016 Immutable Freeze
+    FrozenPublicSlug --> OpportunityVariant: Mig 007 noindex Fork / Diff
+    OpportunityVariant --> RevocableShareLink: Mig 008/012 7-Day Token
+    RevocableShareLink --> JoinTheVoxGrounded: Mig 013 Hashed Rate Limits
+    JoinTheVoxGrounded --> [*]
+  }
+
+  TwoTurnVoiceGateFlow --> [*]
+  SnapshotVariantVoxFlow --> [*]`,
 };

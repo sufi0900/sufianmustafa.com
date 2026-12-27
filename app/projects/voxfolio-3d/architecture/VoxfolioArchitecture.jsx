@@ -13,6 +13,7 @@ import {
   Copy,
   Cpu,
   FolderTree,
+  GitBranch,
   Globe,
   Layers,
   Lock,
@@ -46,6 +47,7 @@ import {
 import VoxfolioProductMapDiagram from "./VoxfolioProductMapDiagram";
 import VoxfolioSystemDiagram from "./VoxfolioSystemDiagram";
 import VoxfolioVoiceGatewayPipelineDiagram from "./VoxfolioVoiceGatewayPipelineDiagram";
+import VoxfolioSnapshotSafetyStateDiagram from "./VoxfolioSnapshotSafetyStateDiagram";
 import CoverageDonutChart from "../../_architecture/CoverageDonutChart";
 import FileTreeExplorer from "../../_architecture/FileTreeExplorer";
 import ProjectAdjacentNav from "../../ProjectAdjacentNav";
@@ -362,11 +364,33 @@ export default function VoxfolioArchitecture({ project, prevProject, nextProject
             />
           </section>
 
-          {/* 05 CAPABILITIES */}
+          {/* 05 SNAPSHOT & SAFETY STATE FLOWS */}
+          <section id="snapshot-safety-states" className="arch-section">
+            <div className="dd-eyebrow">
+              <GitBranch size={13} aria-hidden="true" />
+              <span>05 · Two-Turn Voice Gates, Atomic Snapshots &amp; Join the Vox State Flow</span>
+            </div>
+            <h2 className="dd-h2">
+              Fail-closed state machines isolating private voice drafts from frozen /p/[slug] releases
+            </h2>
+            <p className="dd-p">
+              Compare both parallel state machines side by side: Flow 01 enforces spoken read-back,
+              separate-turn confirmation, and <code>expectedRevision</code> locks before mutating
+              drafts, while Flow 02 executes Migration 016 atomic publishing, Migration 007{" "}
+              <code>noindex</code> Opportunity Variants with 7-day revocable links, and Migration 013
+              rate-limited Join the Vox visitor Q&amp;A.
+            </p>
+
+            <VoxfolioSnapshotSafetyStateDiagram
+              copySource={ARCH_MERMAID_DIAGRAMS.snapshotSafetyState}
+            />
+          </section>
+
+          {/* 06 CAPABILITIES */}
           <section id="capabilities" className="arch-section">
             <div className="dd-eyebrow">
               <Cpu size={13} aria-hidden="true" />
-              <span>05 · Subsystems &amp; Engineering Capabilities</span>
+              <span>06 · Subsystems &amp; Engineering Capabilities</span>
             </div>
             <h2 className="dd-h2">
               Complete capability breakdown across Command Bus, 24 kHz Voice, 3D Scenes &amp; Join the Vox
@@ -406,11 +430,11 @@ export default function VoxfolioArchitecture({ project, prevProject, nextProject
             ))}
           </section>
 
-          {/* 06 GUARDRAILS */}
+          {/* 07 GUARDRAILS */}
           <section id="guardrails" className="arch-section">
             <div className="dd-eyebrow">
               <ShieldCheck size={13} aria-hidden="true" />
-              <span>06 · Safety, Voice &amp; Publication Guardrails</span>
+              <span>07 · Safety, Voice &amp; Publication Guardrails</span>
             </div>
             <h2 className="dd-h2">
               Eight fail-closed invariants preventing hallucinated credentials, voice mis-edits &amp; live leaks
@@ -441,11 +465,11 @@ export default function VoxfolioArchitecture({ project, prevProject, nextProject
             </div>
           </section>
 
-          {/* 07 TECH MAP & COVERAGE */}
+          {/* 08 TECH MAP & COVERAGE */}
           <section id="tech-map" className="arch-section">
             <div className="dd-eyebrow">
               <Terminal size={13} aria-hidden="true" />
-              <span>07 · Technology Map &amp; Codebase Coverage</span>
+              <span>08 · Technology Map &amp; Codebase Coverage</span>
             </div>
             <h2 className="dd-h2">
               193-file Next.js 15 / Three.js footprint &amp; voice/API surface distribution
@@ -531,11 +555,11 @@ export default function VoxfolioArchitecture({ project, prevProject, nextProject
             />
           </section>
 
-          {/* 08 CONFIG & API SURFACE */}
+          {/* 09 CONFIG & API SURFACE */}
           <section id="config-routes" className="arch-section">
             <div className="dd-eyebrow">
               <Server size={13} aria-hidden="true" />
-              <span>08 · Secrets, AI Providers &amp; 29-Route API Surface</span>
+              <span>09 · Secrets, AI Providers &amp; 29-Route API Surface</span>
             </div>
             <h2 className="dd-h2">
               Server-only provider keys, ephemeral voice tokens &amp; core API contracts
@@ -651,11 +675,11 @@ export default function VoxfolioArchitecture({ project, prevProject, nextProject
             </div>
           </section>
 
-          {/* 09 PROJECT STRUCTURE */}
+          {/* 10 PROJECT STRUCTURE */}
           <section id="project-structure" className="arch-section">
             <div className="dd-eyebrow">
               <FolderTree size={13} aria-hidden="true" />
-              <span>09 · Project Structure</span>
+              <span>10 · Project Structure</span>
             </div>
             <h2 className="dd-h2">
               193-file Next.js 15 &amp; React Three Fiber repository layout (interactive explorer)
@@ -674,11 +698,11 @@ export default function VoxfolioArchitecture({ project, prevProject, nextProject
             />
           </section>
 
-          {/* 10 VERIFICATION & ROADMAP */}
+          {/* 11 VERIFICATION & ROADMAP */}
           <section id="verification-roadmap" className="arch-section">
             <div className="dd-eyebrow">
               <CheckCircle2 size={13} aria-hidden="true" />
-              <span>10 · Verification Baseline &amp; Rollout Status</span>
+              <span>11 · Verification Baseline &amp; Rollout Status</span>
             </div>
             <h2 className="dd-h2">
               177 Vitest assertions, CI bundle-budget caps &amp; architecture roadmap

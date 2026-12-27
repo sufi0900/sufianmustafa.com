@@ -12,8 +12,7 @@ export const ARCH_TOC = [
   { id: "guardrails", num: "07", label: "Methodological Guardrails" },
   { id: "tech-stack", num: "08", label: "Framework & Telemetry" },
   { id: "governance-contracts", num: "09", label: "Evidence & Contracts" },
-  { id: "report-structure", num: "10", label: "190-Page Report Tree" },
-  { id: "verification-roadmap", num: "11", label: "Verification & Roadmap" },
+  { id: "verification-roadmap", num: "10", label: "Verification & Roadmap" },
 ];
 
 export const ARCH_BADGES = [
@@ -607,7 +606,7 @@ export const ARCH_ROADMAP = [
     stage: "Architecture Spec · 4-Diagram Gold Standard",
     status: "Completed",
     milestones:
-      "All 4 bespoke interactive vector SVG diagrams (Product Map, URL & 8-Layer System, LIONXE™ 4-Gate Pipeline, and 6-Phase Clean-Slate Migration State Machine) live and QA-verified across 11 sections.",
+      "All 4 bespoke interactive vector SVG diagrams (Product Map, URL & 8-Layer System, LIONXE™ 4-Gate Pipeline, and 6-Phase Clean-Slate Migration State Machine) live and QA-verified across 10 sections.",
   },
 ];
 

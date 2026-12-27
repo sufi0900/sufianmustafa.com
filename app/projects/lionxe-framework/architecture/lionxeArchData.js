@@ -11,8 +11,7 @@ export const ARCH_TOC = [
   { num: "07", id: "guardrails", label: "Epistemic Rules" },
   { num: "08", id: "tech-stack", label: "Prototype Stack" },
   { num: "09", id: "governance-contracts", label: "APIs & Contracts" },
-  { num: "10", id: "repo-structure", label: "Repo Structure" },
-  { num: "11", id: "verification-roadmap", label: "Audit & Roadmap" },
+  { num: "10", id: "verification-roadmap", label: "Audit & Roadmap" },
 ];
 
 export const ARCH_BADGES = [
@@ -545,7 +544,7 @@ export const ARCH_ROADMAP = [
     stage: "Architecture Spec Diagrams (Turns 1–3)",
     status: "Completed",
     milestones:
-      "All 4 bespoke interactive vector diagrams live across 11 sections (Architecture Map, Cascade Engine, Evidence Filing Pipeline, and Prototype Runtime State Machine) with full geometric clearance & ESM QA.",
+      "All 4 bespoke interactive vector diagrams live across 10 sections (Architecture Map, Cascade Engine, Evidence Filing Pipeline, and Prototype Runtime State Machine) with full geometric clearance & ESM QA.",
   },
 ];
 

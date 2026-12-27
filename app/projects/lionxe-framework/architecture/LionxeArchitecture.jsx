@@ -14,8 +14,6 @@ import {
   ARCH_PLATFORM_COVERAGE,
   ARCH_GOVERNANCE_GATES,
   ARCH_SYSTEM_CONTRACTS,
-  ARCH_FILE_TREE_NODES,
-  ARCH_PROJECT_TREE,
   ARCH_VERIFICATION_CARDS,
   ARCH_ROADMAP,
   ARCH_MERMAID_DIAGRAMS,
@@ -170,24 +168,9 @@ const LIONXE_SPEC = {
       rows: ARCH_SYSTEM_CONTRACTS,
     },
   },
-  fileTree: {
-    id: "repo-structure",
-    eyebrow: "10 · Prototype Repository Architecture",
-    title: "Next.js 14 App Router, 33 report visuals & Sanity 3 structure (interactive explorer)",
-    lead: (
-      <>
-        Click any folder to expand or collapse the verified module layout of{" "}
-        <code>sufi0900/lionxe</code>:
-      </>
-    ),
-    rootTitle: "sufi0900/lionxe/",
-    subtitle: "Next.js 14.1.4 · React 18.2 · Sanity 3 · 33 Report Visuals · Upstash Redis",
-    nodes: ARCH_FILE_TREE_NODES,
-    copyText: ARCH_PROJECT_TREE,
-  },
   verification: {
     id: "verification-roadmap",
-    eyebrow: "11 · Verification Baseline & Evolution Roadmap",
+    eyebrow: "10 · Verification Baseline & Evolution Roadmap",
     title: "Field validations, honest hygiene audit & active cross-product synergy",
     lead: "LIONXE™ is validated on real diagnostic cases and actively shapes production builds while keeping institutional certification gates transparent:",
     cards: ARCH_VERIFICATION_CARDS,

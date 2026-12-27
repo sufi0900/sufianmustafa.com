@@ -33,7 +33,7 @@ const PROJECT_MEDIA = {
     logo: "/images/projects/logos/pc-voice-agent-logo.svg",
     logoAlt: "PC Voice Agent brand emblem",
     image:
-      "https://assets.sufianmustafa.com/projects/pc-voice-agent/pc-voice-agent-hero-workspace.webp?v=8",
+      "https://assets.sufianmustafa.com/projects/pc-voice-agent/pc-voice-agent-hero-workspace.webp?v=9",
     imageAlt:
       "PC Voice Agent v5.13.0 local-first Windows desktop AI Agent OS showcase",
     caption: "Local-First Agent OS · 4 Interactive Architecture Diagrams",
@@ -191,18 +191,6 @@ export default function ProjectsClient() {
                     <p className="work-card-summary">{project.summary}</p>
                   </div>
 
-                  {/* Grouped Sub-Systems ("What's Inside") */}
-                  <div className="work-card-inside">
-                    <span className="work-card-inside-label">What&apos;s inside</span>
-                    <div className="work-card-chips">
-                      {project.whatsInside.map((item) => (
-                        <span key={item.name} className="work-card-chip">
-                          {item.name}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-
                   {/* Proof Metrics Row */}
                   <div className="work-card-metrics">
                     {project.metrics.map((m) => (
@@ -221,6 +209,18 @@ export default function ProjectsClient() {
                     aria-hidden={!isOpen}
                   >
                     <div className="work-preview-inner">
+                      {project.whatsInside?.length > 0 && (
+                        <div className="work-preview-block">
+                          <span className="work-preview-label">Key modules</span>
+                          <div className="work-card-chips">
+                            {project.whatsInside.map((item) => (
+                              <span key={item.name} className="work-card-chip">
+                                {item.name}
+                              </span>
+                            ))}
+                          </div>
+                        </div>
+                      )}
                       <div className="work-preview-block">
                         <span className="work-preview-label">Why it was built</span>
                         <p className="work-preview-text">{project.why}</p>
@@ -240,48 +240,45 @@ export default function ProjectsClient() {
 
                   {/* Card Actions Footer */}
                   <div className="work-card-actions">
-                    <div className="work-card-primary-actions">
-                      <Link href={`/projects/${project.slug}`} className="work-btn-primary">
-                        <span>Read Deep Dive</span>
-                        <ArrowRight size={14} aria-hidden="true" />
-                      </Link>
-                      <Link
-                        href={`/projects/${project.slug}/architecture`}
-                        className="work-btn-arch"
-                      >
-                        <Network size={14} aria-hidden="true" />
-                        <span>Architecture Spec</span>
-                      </Link>
-                    </div>
+                    <Link href={`/projects/${project.slug}`} className="work-btn-primary">
+                      <span>Read Deep Dive</span>
+                      <ArrowRight size={14} aria-hidden="true" />
+                    </Link>
 
-                    <div className="work-card-secondary-actions">
-                      <button
-                        type="button"
-                        onClick={() => togglePreview(project.slug)}
-                        className="work-btn-ghost"
-                        aria-expanded={isOpen}
-                      >
-                        <span>{isOpen ? "Hide Preview" : "Quick Preview"}</span>
-                        <ChevronDown
-                          size={14}
-                          className={`work-chevron ${isOpen ? "work-chevron--open" : ""}`}
-                          aria-hidden="true"
-                        />
-                      </button>
+                    <Link
+                      href={`/projects/${project.slug}/architecture`}
+                      className="work-btn-arch"
+                    >
+                      <Network size={14} aria-hidden="true" />
+                      <span>Architecture Spec</span>
+                    </Link>
 
-                      {project.liveUrl && (
-                        <a
-                          href={project.liveUrl}
-                          target={isExternal ? "_blank" : undefined}
-                          rel={isExternal ? "noopener noreferrer" : undefined}
-                          className="work-btn-icon"
-                          aria-label={project.liveLabel || `Open ${project.title}`}
-                          title={project.liveLabel || `Open ${project.title}`}
-                        >
-                          <ArrowUpRight size={15} aria-hidden="true" />
-                        </a>
-                      )}
-                    </div>
+                    <button
+                      type="button"
+                      onClick={() => togglePreview(project.slug)}
+                      className="work-btn-ghost"
+                      aria-expanded={isOpen}
+                    >
+                      <span>{isOpen ? "Hide Preview" : "Quick Preview"}</span>
+                      <ChevronDown
+                        size={14}
+                        className={`work-chevron ${isOpen ? "work-chevron--open" : ""}`}
+                        aria-hidden="true"
+                      />
+                    </button>
+
+                    {project.liveUrl && (
+                      <a
+                        href={project.liveUrl}
+                        target={isExternal ? "_blank" : undefined}
+                        rel={isExternal ? "noopener noreferrer" : undefined}
+                        className="work-btn-icon"
+                        aria-label={project.liveLabel || `Open ${project.title}`}
+                        title={project.liveLabel || `Open ${project.title}`}
+                      >
+                        <ArrowUpRight size={15} aria-hidden="true" />
+                      </a>
+                    )}
                   </div>
                 </div>
 

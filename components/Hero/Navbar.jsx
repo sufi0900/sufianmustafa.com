@@ -10,13 +10,13 @@ import "./navbar.css";
 const navLinks = [
   { label: "About", href: "/about" },
   { label: "Projects", href: "/projects" },
+  { label: "Blogs", href: "/blogs" },
   { label: "Skills", href: "/skills" },
   { label: "Journey", href: "/success-journey" },
   { label: "Services", href: "/services" },
 ];
 
 const secondaryLinks = [
-  { label: "Blog", href: "/blogs" },
   { label: "Timeline", href: "/timeline" },
   { label: "FAQ", href: "/faq" },
 ];

@@ -377,18 +377,19 @@
           display: none;
         }
 
-        @media (max-width: 1180px) {
+        @media (max-width: 1260px) {
           .pn-brand-wrap,
           .pn-cta-wrap {
-            width: 240px;
+            width: auto;
+            min-width: 175px;
           }
 
           .pn-nav-group {
-            gap: 24px;
+            gap: 20px;
           }
 
           .pn-nav {
-            gap: 22px;
+            gap: 18px;
           }
         }
 

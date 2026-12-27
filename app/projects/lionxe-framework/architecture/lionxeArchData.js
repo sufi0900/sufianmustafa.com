@@ -6,12 +6,13 @@ export const ARCH_TOC = [
   { num: "02", id: "product-map", label: "Architecture Map" },
   { num: "03", id: "cascade-engine", label: "Cascade Engine" },
   { num: "04", id: "evidence-pipeline", label: "Evidence Pipeline" },
-  { num: "05", id: "capabilities", label: "4-Gate Matrix" },
-  { num: "06", id: "guardrails", label: "Epistemic Rules" },
-  { num: "07", id: "tech-stack", label: "Prototype Stack" },
-  { num: "08", id: "governance-contracts", label: "APIs & Contracts" },
-  { num: "09", id: "repo-structure", label: "Repo Structure" },
-  { num: "10", id: "verification-roadmap", label: "Audit & Roadmap" },
+  { num: "05", id: "prototype-runtime", label: "Prototype Runtime" },
+  { num: "06", id: "capabilities", label: "4-Gate Matrix" },
+  { num: "07", id: "guardrails", label: "Epistemic Rules" },
+  { num: "08", id: "tech-stack", label: "Prototype Stack" },
+  { num: "09", id: "governance-contracts", label: "APIs & Contracts" },
+  { num: "10", id: "repo-structure", label: "Repo Structure" },
+  { num: "11", id: "verification-roadmap", label: "Audit & Roadmap" },
 ];
 
 export const ARCH_BADGES = [
@@ -542,9 +543,9 @@ export const ARCH_ROADMAP = [
   },
   {
     stage: "Architecture Spec Diagrams (Turns 1–3)",
-    status: "Turn 2 Active",
+    status: "Completed",
     milestones:
-      "Turn 1 live (Diagram #1 Architecture Map); Turn 2 live (Diagrams #2 Cascade Engine & #3 Evidence Filing Pipeline across 10 sections); Turn 3 adds Prototype Runtime State Machine & full 4-diagram QA.",
+      "All 4 bespoke interactive vector diagrams live across 11 sections (Architecture Map, Cascade Engine, Evidence Filing Pipeline, and Prototype Runtime State Machine) with full geometric clearance & ESM QA.",
   },
 ];
 
@@ -594,4 +595,30 @@ export const ARCH_MERMAID_DIAGRAMS = {
   S2 --> S3["3. Scoring Rules<br/>Altitude · Fast-Fail · Proportion · Composite · Ceiling 6"]
   S3 --> S4["4. Cascade Check<br/>Affirmative 0 · Pillar < 15 · Dynamic Blocker Calc"]
   S4 --> S5["5. Tier & Output<br/>6 Tiers · 3 Operating Modes · Right-of-Reply Gate"]`,
+  prototypeRuntime: `flowchart TD
+  subgraph P1["Phase 1: Content Authoring & Edge Cache"]
+    CMS["Sanity CMS 3 Studio"] --> RED["Upstash Redis Layer"]
+    RED --> WH["Webhook Cache Purge"]
+    WH --> UPD["Update & Cache Probe"]
+  end
+  subgraph P2["Phase 2: Next.js 14 App Router & Offline Sync"]
+    APP["Next.js 14.1.4 + React 18"] --> IDB["React Query + IndexedDB"]
+    IDB --> VIS["33 Custom Visual Kit"]
+    VIS --> AUD["Interactive Audit Dossier (60/400)"]
+  end
+  subgraph P3["Phase 3: Export & AI Discovery"]
+    PDF["Puppeteer PDF Exporter (/api/export-pdf)"]
+    OG["Dynamic Open Graph (/api/og)"]
+    MD["Markdown & llms.txt"]
+    SM["Sitemaps & Comments"]
+  end
+  CMS --> APP
+  RED --> IDB
+  UPD --> IDB
+  RED --> VIS
+  APP --> PDF
+  APP --> OG
+  VIS --> PDF
+  AUD --> MD
+  AUD --> SM`,
 };

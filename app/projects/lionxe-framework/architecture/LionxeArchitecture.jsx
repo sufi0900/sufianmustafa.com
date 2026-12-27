@@ -47,6 +47,7 @@ import {
 import LionxeProductMapDiagram from "./LionxeProductMapDiagram";
 import LionxeCascadeEngineDiagram from "./LionxeCascadeEngineDiagram";
 import LionxeEvidencePipelineDiagram from "./LionxeEvidencePipelineDiagram";
+import LionxePrototypeRuntimeDiagram from "./LionxePrototypeRuntimeDiagram";
 import CoverageDonutChart from "../../_architecture/CoverageDonutChart";
 import FileTreeExplorer from "../../_architecture/FileTreeExplorer";
 import ProjectAdjacentNav from "../../ProjectAdjacentNav";
@@ -346,11 +347,30 @@ export default function LionxeArchitecture({ project, prevProject, nextProject }
             <LionxeEvidencePipelineDiagram mermaidSource={ARCH_MERMAID_DIAGRAMS.evidencePipeline} />
           </section>
 
-          {/* 05 4-GATE MATRIX & RUBRIC ENGINE */}
+          {/* 05 PROTOTYPE RUNTIME & EXPORT STATE MACHINE (DIAGRAM #4) */}
+          <section id="prototype-runtime" className="arch-section">
+            <div className="dd-eyebrow">
+              <Cpu size={13} aria-hidden="true" />
+              <span>05 · Prototype Runtime, Multi-Tier Caching &amp; Export State Machine (Diagram #4)</span>
+            </div>
+            <h2 className="dd-h2">
+              Sanity 3, Upstash Redis, IndexedDB offline sync &amp; Puppeteer PDF lifecycle
+            </h2>
+            <p className="dd-p">
+              Trace how structured Sanity 3 audit schemas flow through Upstash Redis caching,
+              webhook invalidation, Next.js 14 App Router hydration, IndexedDB offline persistence,
+              and headless Chromium PDF/OG/llms.txt export surfaces. Click any state node to
+              spotlight its full runtime lineage:
+            </p>
+
+            <LionxePrototypeRuntimeDiagram mermaidSource={ARCH_MERMAID_DIAGRAMS.prototypeRuntime} />
+          </section>
+
+          {/* 06 4-GATE MATRIX & RUBRIC ENGINE */}
           <section id="capabilities" className="arch-section">
             <div className="dd-eyebrow">
               <Layers size={13} aria-hidden="true" />
-              <span>05 · 4-Gate Matrix, Anchor Scale &amp; Prototype Engine</span>
+              <span>06 · 4-Gate Matrix, Anchor Scale &amp; Prototype Engine</span>
             </div>
             <h2 className="dd-h2">
               Sequential gate architecture, discrete anchor scoring &amp; web subsystems
@@ -396,11 +416,11 @@ export default function LionxeArchitecture({ project, prevProject, nextProject }
             ))}
           </section>
 
-          {/* 06 EPISTEMIC & LEGAL GUARDRAILS */}
+          {/* 07 EPISTEMIC & LEGAL GUARDRAILS */}
           <section id="guardrails" className="arch-section">
             <div className="dd-eyebrow">
               <ShieldCheck size={13} aria-hidden="true" />
-              <span>06 · Epistemic, Scoring &amp; Governance Guardrails</span>
+              <span>07 · Epistemic, Scoring &amp; Governance Guardrails</span>
             </div>
             <h2 className="dd-h2">
               Eight non-negotiable rules preventing bias, double-counting &amp; legal exposure
@@ -423,11 +443,11 @@ export default function LionxeArchitecture({ project, prevProject, nextProject }
             </div>
           </section>
 
-          {/* 07 PROTOTYPE TECH STACK & COVERAGE */}
+          {/* 08 PROTOTYPE TECH STACK & COVERAGE */}
           <section id="tech-stack" className="arch-section">
             <div className="dd-eyebrow">
               <Sparkles size={13} aria-hidden="true" />
-              <span>07 · Prototype Stack &amp; Architecture Distribution</span>
+              <span>08 · Prototype Stack &amp; Architecture Distribution</span>
             </div>
             <h2 className="dd-h2">
               Six-layer doctrine-to-web stack &amp; 400-point rubric balance
@@ -514,11 +534,11 @@ export default function LionxeArchitecture({ project, prevProject, nextProject }
             />
           </section>
 
-          {/* 08 GOVERNANCE & API CONTRACTS */}
+          {/* 09 GOVERNANCE & API CONTRACTS */}
           <section id="governance-contracts" className="arch-section">
             <div className="dd-eyebrow">
               <Server size={13} aria-hidden="true" />
-              <span>08 · Governance Gates &amp; System Contracts</span>
+              <span>09 · Governance Gates &amp; System Contracts</span>
             </div>
             <h2 className="dd-h2">
               Epistemic enforcement gates, API endpoints &amp; field-proof contracts
@@ -635,11 +655,11 @@ export default function LionxeArchitecture({ project, prevProject, nextProject }
             </div>
           </section>
 
-          {/* 09 REPOSITORY & RUBRIC STRUCTURE */}
+          {/* 10 REPOSITORY & RUBRIC STRUCTURE */}
           <section id="repo-structure" className="arch-section">
             <div className="dd-eyebrow">
               <FolderTree size={13} aria-hidden="true" />
-              <span>09 · Prototype Repository Architecture</span>
+              <span>10 · Prototype Repository Architecture</span>
             </div>
             <h2 className="dd-h2">
               Next.js 14 App Router, 33 report visuals &amp; Sanity 3 structure (interactive explorer)
@@ -657,11 +677,11 @@ export default function LionxeArchitecture({ project, prevProject, nextProject }
             />
           </section>
 
-          {/* 10 VERIFICATION & ROADMAP */}
+          {/* 11 VERIFICATION & ROADMAP */}
           <section id="verification-roadmap" className="arch-section">
             <div className="dd-eyebrow">
               <CheckCircle2 size={13} aria-hidden="true" />
-              <span>10 · Verification Baseline &amp; Evolution Roadmap</span>
+              <span>11 · Verification Baseline &amp; Evolution Roadmap</span>
             </div>
             <h2 className="dd-h2">
               Field validations, honest hygiene audit &amp; active cross-product synergy

@@ -188,6 +188,10 @@ export default function VoxfolioDeepDive({ project, prevProject, nextProject }) 
                 <span>Inspect Repository on GitHub</span>
                 <ArrowUpRight size={15} aria-hidden="true" />
               </a>
+              <Link href="/projects/voxfolio-3d/architecture" className="dd-btn-ghost">
+                <Network size={15} aria-hidden="true" />
+                <span>View Architecture Spec</span>
+              </Link>
               <Link href="/contact" className="dd-btn-ghost">
                 <span>Discuss AI Voice Architecture</span>
               </Link>

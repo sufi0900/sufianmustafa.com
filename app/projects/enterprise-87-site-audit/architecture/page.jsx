@@ -1,4 +1,4 @@
-import { getProjectBySlug, getAdjacentProjects } from "../../projectsData";
+import { PROJECTS, getProjectBySlug } from "../../projectsData";
 import EnterpriseAuditArchitecture from "./EnterpriseAuditArchitecture";
 
 const SITE_URL = "https://sufianmustafa.com";
@@ -42,7 +42,9 @@ export async function generateMetadata() {
 
 export default function EnterpriseAuditArchitecturePage() {
   const project = getProjectBySlug("enterprise-87-site-audit");
-  const { prev, next } = getAdjacentProjects("enterprise-87-site-audit");
+  const currentIndex = PROJECTS.findIndex((p) => p.slug === "enterprise-87-site-audit");
+  const prev = currentIndex > 0 ? PROJECTS[currentIndex - 1] : null;
+  const next = currentIndex >= 0 && currentIndex < PROJECTS.length - 1 ? PROJECTS[currentIndex + 1] : null;
 
   const breadcrumbSchema = {
     "@context": "https://schema.org",

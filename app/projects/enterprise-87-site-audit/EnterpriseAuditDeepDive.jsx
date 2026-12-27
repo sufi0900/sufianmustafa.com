@@ -176,6 +176,10 @@ export default function EnterpriseAuditDeepDive({ project, prevProject, nextProj
                 <span>Book a LIONXE™ Diagnostic Audit</span>
                 <ArrowUpRight size={15} aria-hidden="true" />
               </Link>
+              <Link href="/projects/enterprise-87-site-audit/architecture" className="dd-btn-ghost">
+                <Network size={15} aria-hidden="true" />
+                <span>View Architecture Spec</span>
+              </Link>
               <Link href="/projects/lionxe-framework" className="dd-btn-ghost">
                 <span>Explore LIONXE™ Framework</span>
               </Link>

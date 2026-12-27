@@ -1,4 +1,4 @@
-import { getProjectBySlug, getAdjacentProjects } from "../../projectsData";
+import { PROJECTS, getProjectBySlug } from "../../projectsData";
 import LionxeArchitecture from "./LionxeArchitecture";
 
 const SITE_URL = "https://sufianmustafa.com";
@@ -42,7 +42,9 @@ export async function generateMetadata() {
 
 export default function LionxeArchitecturePage() {
   const project = getProjectBySlug("lionxe-framework");
-  const { prev, next } = getAdjacentProjects("lionxe-framework");
+  const currentIndex = PROJECTS.findIndex((p) => p.slug === "lionxe-framework");
+  const prev = currentIndex > 0 ? PROJECTS[currentIndex - 1] : null;
+  const next = currentIndex >= 0 && currentIndex < PROJECTS.length - 1 ? PROJECTS[currentIndex + 1] : null;
 
   const breadcrumbSchema = {
     "@context": "https://schema.org",

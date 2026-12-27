@@ -175,6 +175,10 @@ export default function DoItWithAIDeepDive({ project, prevProject, nextProject }
                 <span>Visit DoItWithAI.tools</span>
                 <ArrowUpRight size={15} aria-hidden="true" />
               </a>
+              <Link href="/projects/doitwithai-tools/architecture" className="dd-btn-ghost">
+                <Network size={15} aria-hidden="true" />
+                <span>View Architecture Spec</span>
+              </Link>
               <Link href="/contact" className="dd-btn-ghost">
                 <span>Discuss an AI SEO or SaaS build</span>
               </Link>

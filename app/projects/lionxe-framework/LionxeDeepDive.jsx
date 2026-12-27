@@ -248,6 +248,10 @@ export default function LionxeDeepDive({ project, prevProject, nextProject }) {
                 <span>Explore LIONXE.com</span>
                 <ArrowUpRight size={15} aria-hidden="true" />
               </a>
+              <Link href="/projects/lionxe-framework/architecture" className="dd-btn-ghost">
+                <Network size={15} aria-hidden="true" />
+                <span>View Architecture Spec</span>
+              </Link>
               <Link href="/services/lionxe-audit" className="dd-btn-ghost">
                 <span>Book a LIONXE™ Diagnostic Audit</span>
               </Link>

@@ -14,7 +14,6 @@ import dynamic from "next/dynamic";
 import { usePathname } from "next/navigation";
 import Header from "@/components/Hero/Navbar";
 import { CacheProvider } from "@/React_Query_Caching/CacheProvider";
-import Script from "next/script";
 
 // EVERYTHING else lazy-loaded
 const ConditionalGlobalHeader = dynamic(
@@ -177,30 +176,6 @@ export default function RootLayout({ children }) {
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <link rel="manifest" href="/manifest.json" />
         <meta name="theme-color" content="#000000" />
-
-        {/* Ahrefs Web Analytics */}
-        <Script
-          src="https://analytics.ahrefs.com/analytics.js"
-          data-key="vodw9TgfqC4efMfrAO9xrw"
-          strategy="lazyOnload"
-        />
-
-        {/* Google Analytics (GA4) */}
-        <Script
-          src="https://www.googletagmanager.com/gtag/js?id=G-SHX78424XN"
-          strategy="lazyOnload"
-        />
-
-        <Script id="ga4-init" strategy="lazyOnload">
-          {`
-            window.dataLayer = window.dataLayer || [];
-            function gtag(){dataLayer.push(arguments);}
-            gtag('js', new Date());
-            gtag('config', 'G-SHX78424XN', {
-              page_path: window.location.pathname,
-            });
-          `}
-        </Script>
       </head>
 
       <body className={`${inter.className} overflow-x-clip bg-[#f0fdfa] dark:bg-black`}>
